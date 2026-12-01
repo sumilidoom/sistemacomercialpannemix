@@ -3350,7 +3350,7 @@ input, select, textarea,
 .st-formulado{background:rgba(58,120,168,.12);color:#3A78A8;border:1px solid rgba(58,120,168,.25)}
 .st-validado{background:rgba(203,101,39,.12);color:var(--gold);border:1px solid rgba(203,101,39,.25)}
 .st-assinado{background:rgba(62,154,106,.12);color:#3E9A6A;border:1px solid rgba(62,154,106,.25)}
-.st-cadastrado{background:rgba(62,154,106,.18);color:#00e0a0;border:1px solid rgba(62,154,106,.35)}
+.st-cadastrado{background:rgba(62,154,106,.18);color:#3E9A6A;border:1px solid rgba(62,154,106,.35)}
 
 /* ══ CONTRATOS — DETALHE ══ */
 .ct-detail-tabs{
@@ -10822,7 +10822,9 @@ function _buildModuleCards(userEntry){
       <div class="mod-card-badge" style="${m.locked?'background:rgba(90,103,128,.1);color:var(--muted);border-color:rgba(90,103,128,.2)':''}">${m.locked?'Sem acesso':m.badge}</div>
     </div>`;
 
-  let html=`<div class="mod-grid">${userMods.map(renderCard).join('')}</div>`;
+  try{ if(window._pnxShell) _pnxShell.setModules(allModules); }catch(e){console.warn('shell',e);}
+  let html=(window._pnxShell?_pnxShell.homeHtml(userMods,adminMods,renderCard):`<div class="mod-grid">${userMods.map(renderCard).join('')}</div>`);
+  if(window._pnxShell){ adminMods.length=0; }
   if(isGestor&&adminMods.length){
     html+=`<div style="margin:24px 0 12px;display:flex;align-items:center;gap:10px;"><div style="flex:1;height:1px;background:var(--border)"></div><span style="font-size:10px;letter-spacing:.08em;color:var(--muted);font-family:'Inter',sans-serif;white-space:nowrap">ADMINISTRAÇÃO</span><div style="flex:1;height:1px;background:var(--border)"></div></div><div class="mod-grid">${adminMods.map(renderCard).join('')}</div>`;
   }
@@ -10841,6 +10843,7 @@ function _buildModuleCards(userEntry){
 }
 function _modClick(id){
   const action=window._modActions&&window._modActions[id];
+  try{ if(window._pnxShell) _pnxShell.setActive(id); }catch(e){}
   if(action)action();
 }
 
@@ -11203,6 +11206,7 @@ function voltarModulos(){
     tabsClose(_activeTabId);
   }
   showScreen('sc-modulos');
+  try{ if(window._pnxShell) _pnxShell.setActive('home'); }catch(e){}
 }
 
 function atualizarNavRep(){
@@ -21411,7 +21415,7 @@ function _cleanCtForSave(ct){
 }
 var CT_STATUS=['Pendente','Em An\u00e1lise','An\u00e1lise OK','Formulado','Validado','Assinado','Cadastrado OK'];
 var CT_STATUS_CLASS={'Pendente':'st-pendente','Em An\u00e1lise':'st-analise','An\u00e1lise OK':'st-analiseok','Formulado':'st-formulado','Validado':'st-validado','Assinado':'st-assinado','Cadastrado OK':'st-cadastrado'};
-var CT_STATUS_COLORS={'Pendente':'#D9923F','Em An\u00e1lise':'#7E6AA8','An\u00e1lise OK':'#3F8F96','Formulado':'#3A78A8','Validado':'#CB6527','Assinado':'#3E9A6A','Cadastrado OK':'#00e0a0'};
+var CT_STATUS_COLORS={'Pendente':'#D9923F','Em An\u00e1lise':'#7E6AA8','An\u00e1lise OK':'#3F8F96','Formulado':'#3A78A8','Validado':'#CB6527','Assinado':'#3E9A6A','Cadastrado OK':'#3E9A6A'};
 
 function maskCpf(v){
   v=v.replace(/\D/g,'').slice(0,11);
@@ -24411,6 +24415,7 @@ function showScreen(id){
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
   var el=document.getElementById(id);
   if(el)el.classList.add('active');
+  try{ if(window._pnxShell) _pnxShell.onScreen(id); }catch(e){}
   // Atualizar sino só se o usuário já estiver logado
   try{
     if(typeof _renderNotifBadge==='function' && _tipoUsuario) _renderNotifBadge();
@@ -31808,5 +31813,231 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
+<script id="pnx-shell">
+/* ═══════════ PANNEMIX · SHELL v3 — navegação lateral, tela inicial e cabeçalhos ═══════════ */
+window._pnxShell=(function(){
+  var SHELL_SCREENS={'sc-modulos':1,'sc-app':1,'sc-manager':1};
+  var GROUPS=[
+    {key:'com',label:'Comercial',ids:['vendas','bi','analisevendas','clientes','comissoes','precos','tarefas']},
+    {key:'ope',label:'Produto e operação',ids:['receitas','rastreabilidade','vitrines','implantacao','farois','consultoria','tecnicos']},
+    {key:'adm',label:'Administração',ids:[],admin:true}
+  ];
+  var mods=[],active='home',built=false;
+  var HOME_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
+  var OUT_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>';
+  var MOON_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var MENU_SVG='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function groupOf(m){
+    if(String(m.id).indexOf('admin')===0)return 'adm';
+    for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].ids.indexOf(m.id)>-1)return GROUPS[i].key; }
+    return 'ope';
+  }
+  function visible(){return mods.filter(function(m){return m.badge!=='hidden';});}
+  function ensure(){
+    if(built)return; built=true;
+    var a=document.createElement('aside'); a.id='pnxSidebar'; a.setAttribute('aria-label','Navegação principal');
+    a.innerHTML='<div class="sb-brand"><img src="assets/logo-creme.png" alt="Pannemix" width="150"></div>'
+      +'<nav class="sb-nav" id="sbNav"></nav>'
+      +'<div class="sb-foot"><div class="sb-user"><div class="sb-av" id="sbAv">?</div><div class="sb-uinfo"><div class="sb-uname" id="sbName">Usuário</div><div class="sb-urole" id="sbRole"></div></div></div>'
+      +'<div class="sb-actions"><button type="button" class="sb-act" id="sbTheme" title="Alternar tema">'+MOON_SVG+'<span>Tema</span></button>'
+      +'<button type="button" class="sb-act" id="sbOut" title="Sair">'+OUT_SVG+'<span>Sair</span></button></div></div>';
+    document.body.appendChild(a);
+    var ov=document.createElement('div'); ov.id='pnxOverlay'; document.body.appendChild(ov);
+    ov.addEventListener('click',closeMenu);
+    a.addEventListener('click',function(e){
+      var b=e.target.closest('[data-nav]'); if(!b)return;
+      var id=b.getAttribute('data-nav'); closeMenu();
+      if(id==='home'){ if(typeof voltarModulos==='function')voltarModulos(); else showScreen('sc-modulos'); }
+      else if(typeof _modClick==='function'){ _modClick(id); }
+    });
+    document.getElementById('sbTheme').onclick=function(){ if(typeof toggleTheme==='function')toggleTheme(); };
+    document.getElementById('sbOut').onclick=function(){ closeMenu(); if(typeof goLogin==='function')goLogin(); };
+    document.addEventListener('click',function(e){
+      var bg=e.target.closest('.pnx-burger'); if(bg){ openMenu(); }
+    });
+  }
+  function openMenu(){document.body.classList.add('pnx-menu-open');}
+  function closeMenu(){document.body.classList.remove('pnx-menu-open');}
+  function renderNav(){
+    ensure();
+    var nav=document.getElementById('sbNav'); if(!nav)return;
+    var h='<button type="button" class="sb-item'+(active==='home'?' on':'')+'" data-nav="home"><span class="sb-ic">'+HOME_SVG+'</span><span class="sb-tx">Início</span></button>';
+    GROUPS.forEach(function(g){
+      var list=visible().filter(function(m){return groupOf(m)===g.key;});
+      if(!list.length)return;
+      h+='<div class="sb-group">'+esc(g.label)+'</div>';
+      list.forEach(function(m){
+        h+='<button type="button" class="sb-item'+(active===m.id?' on':'')+(m.locked?' lock':'')+'" data-nav="'+esc(m.id)+'"'+(m.locked?' disabled':'')+'>'
+          +'<span class="sb-ic">'+(typeof _pnxIcon==='function'?_pnxIcon(m.icon):'')+'</span><span class="sb-tx">'+esc(m.title)+'</span></button>';
+      });
+    });
+    nav.innerHTML=h;
+    syncUser();
+  }
+  function syncUser(){
+    var n=document.getElementById('modUserName'),r=document.getElementById('modUserRole'),av=document.getElementById('modUserAv');
+    var sn=document.getElementById('sbName'),sr=document.getElementById('sbRole'),sa=document.getElementById('sbAv');
+    if(n&&sn)sn.textContent=n.textContent; if(r&&sr)sr.textContent=r.textContent; if(av&&sa)sa.textContent=av.textContent;
+  }
+  function injectBurgers(){
+    document.querySelectorAll('#sc-app .top-hdr,#sc-manager .top-hdr').forEach(function(h){
+      if(h.querySelector('.pnx-burger'))return;
+      var b=document.createElement('button'); b.type='button'; b.className='pnx-burger'; b.setAttribute('aria-label','Abrir menu'); b.innerHTML=MENU_SVG;
+      h.insertBefore(b,h.firstChild);
+    });
+  }
+  function homeHtml(userMods,adminMods,renderCard){
+    var all=userMods.concat(adminMods);
+    var name=((document.getElementById('modUserName')||{}).textContent||'').split(' ')[0]||'';
+    var hr=new Date().getHours(); var sd=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+    var h='<button type="button" class="pnx-burger hm-burger" aria-label="Abrir menu">'+MENU_SVG+'</button><div class="hm-head"><div><h1 class="hm-title">'+sd+(name&&name!=='Usuário'?', '+esc(name):'')+'</h1>'
+      +'<p class="hm-sub">Escolha um módulo para começar.</p></div>'
+      +'<label class="hm-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+      +'<input type="search" id="hmFilter" placeholder="Buscar módulo…" autocomplete="off" oninput="_pnxShell.filterHome(this.value)"></label></div>';
+    GROUPS.forEach(function(g){
+      var list=all.filter(function(m){return groupOf(m)===g.key;}); if(!list.length)return;
+      h+='<section class="hm-sec"><h2 class="hm-sec-t">'+esc(g.label)+'<span>'+list.length+'</span></h2><div class="mod-grid">'+list.map(renderCard).join('')+'</div></section>';
+    });
+    return h;
+  }
+  function filterHome(q){
+    q=(q||'').toLowerCase().trim();
+    document.querySelectorAll('#modGrid .mod-card').forEach(function(c){
+      c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+    });
+    document.querySelectorAll('#modGrid .hm-sec').forEach(function(sec){
+      var any=Array.prototype.some.call(sec.querySelectorAll('.mod-card'),function(c){return c.style.display!=='none';});
+      sec.style.display=any?'':'none';
+    });
+  }
+  function onScreen(id){
+    var on=!!SHELL_SCREENS[id];
+    document.body.classList.toggle('pnx-shell',on);
+    if(on){ ensure(); injectBurgers(); syncUser(); }
+    if(id==='sc-modulos'){ active='home'; if(built)renderNav(); }
+    closeMenu();
+  }
+  function setActive(id){active=id; if(built)renderNav();}
+  function setModules(list){mods=list||[]; renderNav();}
+  return {setModules:setModules,setActive:setActive,onScreen:onScreen,homeHtml:homeHtml,filterHome:filterHome,syncUser:syncUser,openMenu:openMenu,closeMenu:closeMenu};
+})();
+</script>
+<style id="pnx-shell-css">
+/* ═══════════ SHELL v3 ═══════════ */
+:root{--sb-w:256px;--hdr-h:64px;}
+#pnxSidebar,#pnxOverlay{display:none;}
+#pnxSidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sb-w);background:#1E1917;color:#EDE5DD;flex-direction:column;z-index:10010;border-right:1px solid rgba(255,255,255,.05);}
+body.pnx-shell #pnxSidebar{display:flex;}
+#pnxSidebar .sb-brand{padding:22px 22px 14px;}
+#pnxSidebar .sb-brand img{display:block;width:150px;height:auto;opacity:.95;}
+#pnxSidebar .sb-nav{flex:1;overflow-y:auto;padding:6px 12px 12px;scrollbar-width:thin;scrollbar-color:#3a322e transparent;}
+#pnxSidebar .sb-group{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8d8279;padding:18px 12px 6px;}
+#pnxSidebar .sb-item{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;margin:1px 0;border:0;border-radius:8px;background:transparent;color:#CFC5BC;font:500 13.5px/1.25 var(--font);text-align:left;cursor:pointer;position:relative;transition:background var(--transition-fast),color var(--transition-fast);}
+#pnxSidebar .sb-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+#pnxSidebar .sb-item.on{background:rgba(203,101,39,.20);color:#fff;}
+#pnxSidebar .sb-item.on::before{content:'';position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--brand);}
+#pnxSidebar .sb-item.lock{opacity:.4;cursor:not-allowed;}
+#pnxSidebar .sb-ic{display:flex;flex:none;width:20px;height:20px;color:#A99F96;}
+#pnxSidebar .sb-ic svg{width:20px;height:20px;}
+#pnxSidebar .sb-item.on .sb-ic,#pnxSidebar .sb-item:hover .sb-ic{color:var(--brand-gold);}
+#pnxSidebar .sb-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#pnxSidebar .sb-foot{border-top:1px solid rgba(255,255,255,.07);padding:14px 14px 16px;}
+#pnxSidebar .sb-user{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+#pnxSidebar .sb-av{width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-cream);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none;}
+#pnxSidebar .sb-uinfo{min-width:0;}
+#pnxSidebar .sb-uname{font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#pnxSidebar .sb-urole{font-size:11.5px;color:#9A8F86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#pnxSidebar .sb-actions{display:flex;gap:8px;}
+#pnxSidebar .sb-act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.10);background:transparent;color:#CFC5BC;font:500 12.5px var(--font);cursor:pointer;}
+#pnxSidebar .sb-act:hover{background:rgba(255,255,255,.07);color:#fff;}
+
+/* conteúdo ao lado da barra lateral */
+body.pnx-shell .screen.active{margin-left:var(--sb-w);width:calc(100% - var(--sb-w));}
+body.pnx-shell .tabs-bar{left:var(--sb-w);}
+body.pnx-shell #sc-app .top-hdr>.hdr-btn[onclick*="voltarModulos"],
+body.pnx-shell #sc-manager .top-hdr>.hdr-btn[onclick*="voltarModulos"]{display:none;}
+.pnx-burger{display:none;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--s1);color:var(--text);cursor:pointer;flex:none;}
+
+/* cabeçalho de página */
+body.pnx-shell .top-hdr{height:var(--hdr-h);padding:0 28px !important;gap:14px;justify-content:flex-start;background:var(--s1) !important;border-bottom:1px solid var(--border);box-shadow:none;}
+body.pnx-shell .top-hdr .top-brand{flex:1;text-align:left !important;font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--text) !important;padding:0;}
+body.pnx-shell .top-hdr .hdr-right{margin-left:auto;gap:10px;}
+
+/* ── TELA INICIAL ── */
+body.pnx-shell #sc-modulos{padding:0;background:var(--bg);align-items:stretch;}
+body.pnx-shell #sc-modulos .mod-box{max-width:1180px;width:100%;margin:0 auto;padding:36px 40px 56px;}
+body.pnx-shell #sc-modulos .mod-user-header,body.pnx-shell #sc-modulos .mod-title{display:none;}
+.hm-burger{margin-bottom:16px;}
+.hm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px;}
+.hm-title{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--text);line-height:1.15;}
+.hm-sub{font-size:14px;color:var(--text-tertiary);margin-top:6px;}
+.hm-search{display:flex;align-items:center;gap:8px;min-width:280px;padding:0 12px;height:40px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--s1);color:var(--text-tertiary);}
+.hm-search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);}
+.hm-search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font:400 14px var(--font);box-shadow:none !important;}
+.hm-sec{margin-bottom:30px;}
+.hm-sec-t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:12px;}
+.hm-sec-t span{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--s3);color:var(--text-tertiary);letter-spacing:0;}
+body.pnx-shell #modGrid .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+body.pnx-shell #modGrid .mod-card{display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:2px;align-items:start;padding:16px;border-radius:var(--radius-lg);}
+body.pnx-shell #modGrid .mod-card-icon{grid-row:1 / span 2;width:44px;height:44px;margin:0;}
+body.pnx-shell #modGrid .mod-card-title{align-self:end;font-size:14.5px;}
+body.pnx-shell #modGrid .mod-card-desc{grid-column:2;margin:0;font-size:12.5px;}
+body.pnx-shell #modGrid .mod-card-badge{display:none;}
+
+
+/* ── refinamentos v3.1 ── */
+body.pnx-shell #sc-app .top-hdr>.hdr-btn[onclick*="voltarModulos"],
+body.pnx-shell #sc-manager .top-hdr>.hdr-btn[onclick*="voltarModulos"]{display:none !important;}
+button{text-transform:none !important;letter-spacing:0 !important;}
+body.pnx-shell #modGrid .mod-card-title{align-self:start;}
+body.pnx-shell #modGrid .mod-card-desc{align-self:start;}
+/* faixa de abas de módulos abertos: compacta e discreta */
+body.pnx-shell .tabs-bar{height:36px;background:var(--s0);padding:0 12px;}
+body.pnx-shell.has-tabs .screen{padding-top:36px;}
+body.pnx-shell .tabs-bar .tab-item{height:26px;font-size:12px;}
+/* o título da página já está no cabeçalho: esconde o título repetido do "hero" das páginas de gestão */
+body.pnx-shell .mgr-page>.card-modern:first-child{background:transparent;border:0;box-shadow:none;padding:4px 2px 0;margin-bottom:6px !important;}
+body.pnx-shell .mgr-page>.card-modern:first-child h1{display:none;}
+body.pnx-shell .mgr-page>.card-modern:first-child p{font-size:14px;color:var(--text-tertiary);margin:0 0 6px;}
+body.pnx-shell .mgr-page>.card-modern:first-child{margin-bottom:14px !important;}
+/* conteúdo: largura confortável e respiro */
+body.pnx-shell #sc-manager,body.pnx-shell #sc-app{background:var(--bg);}
+body.pnx-shell .mgr-page{padding:24px 28px 40px;}
+/* campos */
+body.pnx-shell input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),body.pnx-shell select{font-size:14px;}
+body.pnx-shell .input-modern{padding:9px 12px;min-height:40px;}
+body.pnx-shell .card-modern{padding:20px;}
+
+
+/* ── componentes v3.2: KPIs, filtros, campos ── */
+.ct-kpi-row{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;}
+body.pnx-shell .screen .top-hdr{min-height:var(--hdr-h);height:var(--hdr-h);box-sizing:border-box;}
+.ct-kpi{display:flex;flex-direction:column;text-align:left;padding:14px 16px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+.ct-kpi:hover{transform:none;border-color:var(--border-hover);}
+.ct-kpi-dot{position:absolute;top:16px;right:16px;margin:0;width:8px;height:8px;}
+.ct-kpi-l{order:1;font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-tertiary);}
+.ct-kpi-n{order:2;font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--text) !important;margin:6px 0 0;}
+body.pnx-shell select,body.pnx-shell input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),body.pnx-shell textarea{font-size:14px !important;}
+body.pnx-shell select{min-height:38px;padding:7px 32px 7px 12px;}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  #pnxSidebar{display:flex;transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--shadow-xl);}
+  body.pnx-menu-open #pnxSidebar{transform:none;}
+  body.pnx-menu-open #pnxOverlay{display:block;position:fixed;inset:0;background:rgba(20,17,16,.5);z-index:10005;}
+  body:not(.pnx-shell) #pnxSidebar{display:none;}
+  body.pnx-shell .screen.active{margin-left:0;width:100%;}
+  body.pnx-shell .tabs-bar{left:0;}
+  body.pnx-shell .pnx-burger{display:flex;}
+  body.pnx-shell .top-hdr{padding:0 14px !important;height:56px;}
+  body.pnx-shell .top-hdr .top-brand{font-size:15px;}
+  body.pnx-shell #sc-modulos .mod-box{padding:20px 16px 40px;}
+  #sc-modulos .pnx-burger-row{display:block;}
+  .hm-title{font-size:22px;}
+  .hm-search{min-width:0;width:100%;}
+  body.pnx-shell #modGrid .mod-grid{grid-template-columns:1fr;}
+}
+</style>
 </body>
 </html>
