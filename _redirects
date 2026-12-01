@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════
+# CLOUDFLARE PAGES - REWRITES & REDIRECTS
+# Pannemix SPA (Single Page Application)
+# ═══════════════════════════════════════════════════════
+
+# Regra 1: TODAS as rotas → index.html (SPA behavior)
+# Isso permite que o router do JavaScript funcione corretamente
+/*    /index.html   200
+
+# Regra 2: API/Backend - não aplicar SPA (se houver)
+# /api/*  /api/:splat  200
+
+# Regra 3: Assets estáticos - servir diretamente
+# (Cloudflare já faz isso automaticamente, mas explícito é melhor)
+/*.js   :splat.js   200
+/*.css  :splat.css  200
+/*.png  :splat.png  200
+/*.jpg  :splat.jpg  200
+/*.svg  :splat.svg  200
+/*.json :splat.json 200
+/*.woff2  :splat.woff2  200
+/*.ico  :splat.ico  200
+
+# Regra 4: Service Worker - prioridade máxima
+/firebase-messaging-sw.js  /firebase-messaging-sw.js  200
+
+# Regra 5: Manifest PWA
+/manifest.json  /manifest.json  200
+
+# ═══════════════════════════════════════════════════════
+# NOTAS:
+# - Código 200 = Rewrite (mantém URL, serve conteúdo diferente)
+# - Código 301/302 = Redirect (muda URL no navegador)
+# - Para SPAs, usamos 200 para que o router JS funcione
+# ═══════════════════════════════════════════════════════
