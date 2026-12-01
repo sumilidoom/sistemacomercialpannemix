@@ -32021,6 +32021,20 @@ body.pnx-shell .screen .top-hdr{min-height:var(--hdr-h);height:var(--hdr-h);box-
 body.pnx-shell select,body.pnx-shell input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),body.pnx-shell textarea{font-size:14px !important;}
 body.pnx-shell select{min-height:38px;padding:7px 32px 7px 12px;}
 
+
+/* ── componentes v3.3 ── */
+.gcal-kpi-row{background:transparent;border:0;gap:12px;overflow:visible;}
+.gcal-kpi-chip{border:1px solid var(--border) !important;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:12px 16px;}
+.gcal-kpi-chip-num{font-weight:600;}
+/* botões de ação: um só estilo secundário (fim dos botões azul/verde-água soltos) */
+.btn[style*="var(--blue)"],.btn[style*="var(--teal)"],.btn[style*="var(--green)"],.btn[style*="var(--purple)"]{background:var(--s1) !important;color:var(--text) !important;border:1px solid var(--border) !important;box-shadow:var(--shadow-sm);}
+.btn[style*="var(--blue)"]:hover,.btn[style*="var(--teal)"]:hover{border-color:var(--gold) !important;}
+/* assistente flutuante: menor e discreto */
+#ai-fab{width:46px;height:46px;bottom:20px;border:2px solid var(--s1);box-shadow:var(--shadow-md);opacity:.92;}
+#ai-fab:hover{opacity:1;box-shadow:var(--shadow-lg);}
+/* títulos internos repetidos pelo cabeçalho da página */
+body.pnx-shell #mod-bi .bi-titulo,body.pnx-shell #mod-comissoes .cm-titulo{display:none;}
+
 /* ── MOBILE ── */
 @media(max-width:900px){
   #pnxSidebar{display:flex;transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--shadow-xl);}
@@ -32036,7 +32050,7 @@ body.pnx-shell select{min-height:38px;padding:7px 32px 7px 12px;}
   #sc-modulos .pnx-burger-row{display:block;}
   .hm-title{font-size:22px;}
   .hm-search{min-width:0;width:100%;}
-  body.pnx-shell #modGrid .mod-grid{grid-template-columns:1fr;}
+  body.pnx-shell #modGrid .mod-grid{grid-template-columns:1fr !important;}
 }
 </style>
 </body>
