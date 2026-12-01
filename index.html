@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="Pannemix">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" id="apple-icon" href="">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" id="apple-icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -5904,8 +5905,7 @@ body.has-tabs .tabs-bar{display:flex;}
 <!-- ══════ SPLASH ══════ -->
 <div class="screen active" id="sc-splash">
   <div class="splash-inner">
-    <span class="splash-croissant">🥐</span>
-    <div class="splash-logo">Pannemix</div>
+    <img class="splash-mark" src="assets/logo-terracota.png" alt="Pannemix" width="220">
     <div class="splash-sub">Sistema Comercial</div>
     <div class="splash-bar-wrap"><div class="splash-bar" id="splash-bar"></div></div>
   </div>
@@ -5976,7 +5976,7 @@ body.has-tabs .tabs-bar{display:flex;}
 
     <div id="formFields">
     <div style="text-align:center;margin-bottom:24px">
-      <div style="font-size:42px;margin-bottom:8px">🥐</div>
+      <img src="assets/logo-terracota.png" alt="Pannemix" width="180" style="display:block;margin:0 auto 12px;height:auto;max-width:60%">
       <div id="formBannerTitle" style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:4px">👋 Quero ser cliente Pannemix</div>
       <div id="formBannerSub" style="font-size:12px;color:var(--muted);line-height:1.7">Preencha o formulário abaixo. Nossa equipe entrará em contato para finalizar seu cadastro.</div>
     </div>
@@ -6874,7 +6874,7 @@ body.has-tabs .tabs-bar{display:flex;}
     <button class="hdr-btn" onclick="voltarModulos()" style="display:flex;align-items:center;gap:5px;padding:7px 14px">
       <span style="font-size:14px">←</span> <span>Módulos</span>
     </button>
-    <div class="top-brand" id="appModuleTitle">🥐 Pannemix</div>
+    <div class="top-brand" id="appModuleTitle">Pannemix</div>
     <div class="hdr-right">
       <div id="mgr-rep-nav" style="display:none;align-items:center;gap:3px">
         <button class="hdr-btn" id="btnRepPrev" onclick="navRep(-1)" style="padding:5px 8px">‹</button>
@@ -12057,7 +12057,7 @@ async function abrirApp(modId='vendas'){
 
   // Título do módulo no header
   const titleEl=document.getElementById('appModuleTitle');
-  if(titleEl)titleEl.textContent=MODULE_TITLES[modId]||'🥐 Pannemix';
+  if(titleEl)titleEl.textContent=MODULE_TITLES[modId]||'Pannemix';
 
   // Pill do representante
   const pillEl=document.getElementById('dashPill');
@@ -12235,7 +12235,7 @@ function sysTab(id){
 
   // Atualizar título
   const titleEl=document.getElementById('appModuleTitle');
-  if(titleEl)titleEl.textContent=MODULE_TITLES[id]||'🥐 Pannemix';
+  if(titleEl)titleEl.textContent=MODULE_TITLES[id]||'Pannemix';
 
   // Log para debug
   console.log('[sysTab] Módulo ativado:', id);
@@ -21034,8 +21034,8 @@ function _sendNativeNotif(titulo, corpo){
   if(document.hasFocus())return;
   var opts={
     body:corpo,
-    icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🥐</text></svg>',
-    badge:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🥐</text></svg>',
+    icon:'assets/icon-192.png',
+    badge:'assets/icon-192.png',
     tag:'pannemix-'+Date.now(),
     renotify:true,
     vibrate:[200,100,200],
@@ -24558,7 +24558,7 @@ init();
     ctx.strokeStyle='rgba(203,101,39,0.3)';ctx.lineWidth=size*0.015;ctx.beginPath();ctx.moveTo(size*0.2,size*0.81);ctx.lineTo(size*0.8,size*0.81);ctx.stroke();
     return cv.toDataURL('image/png');
   }
-  try{const ico=gerarIcone(192);document.getElementById('apple-icon').href=ico;sessionStorage.setItem('pwa_icon',ico);}catch(e){}
+  try{document.getElementById('apple-icon').href='assets/icon-192.png';}catch(e){}
   try{
     const _origin = window.location.origin;
     const manifest={
@@ -31686,7 +31686,8 @@ h1,h2,h3,.lg-title,.mod-card-title{letter-spacing:-.01em;}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 
 /* ── LOGIN ── */
-#sc-login{background:var(--bg);}
+#sc-login{background:var(--bg);align-items:flex-start;justify-content:flex-start;}
+#sc-login .lg-box{margin:auto;padding:8px 0 16px;}
 .lg-bg,.lg-grid{display:none;}
 .lg-box{max-width:420px;}
 .lg-logo{display:block;margin:0 auto 20px;width:200px;height:auto;max-width:70%;}
@@ -31737,6 +31738,10 @@ h1,h2,h3,.lg-title,.mod-card-title{letter-spacing:-.01em;}
 .theme-toggle-thumb{background:var(--gold);}
 .themeIconSync{display:none;}
 .tab-item .tab-icon{display:none;}
+@media(max-width:480px){.mod-card{padding:14px 12px;}.mod-card-title{font-size:12.5px;hyphens:auto;}.mod-card-desc{font-size:11.5px;}}
+.splash-mark{display:block;width:220px;max-width:60vw;height:auto;margin:0 auto 14px;}
+.splash-sub{letter-spacing:.14em;font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;}
+[data-theme="dark"] .splash-mark{content:url("assets/logo-creme.png");}
 
 /* ═══════════ FASE 2 · TODAS AS TELAS ═══════════ */
 /* Barra superior e abas de navegação: clara, discreta, sem blur */
