@@ -7,25 +7,15 @@
 #mod-comissoes .cm-bloqueado{min-height:260px;}
 
 /* barra de filtros */
-#mod-comissoes .pg-bar input:not([type=date]):not([type=checkbox]){min-width:260px;max-width:340px;}
 #mod-comissoes .pg-bar input[type=date]{width:auto;}
 
 /* alerta de clientes sem vínculo */
 #mod-comissoes .cm-alerta{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(217,146,63,.12);border:1px solid rgba(217,146,63,.4);border-radius:6px;font-size:12.5px;color:var(--text);}
 #mod-comissoes .cm-alerta>svg{flex:none;color:var(--orange);}
 
-/* faixa de ação em lote */
-#mod-comissoes .cm-lote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--s2);border-bottom:1px solid var(--border);font-size:12.5px;}
-#mod-comissoes .cm-lote-t{font-size:12.5px;color:var(--text);margin-right:4px;}
-#mod-comissoes .cm-lote-n{font-size:12px;font-weight:600;color:var(--text-secondary);padding:2px 10px;border-radius:999px;background:var(--s3);}
-#mod-comissoes .cm-lote select{min-width:170px;}
-#mod-comissoes .cm-lote select#cmLoteTaxa{min-width:110px;}
-#mod-comissoes .cm-lote .btn:disabled{opacity:.45;cursor:not-allowed;}
-
 /* grade */
-#mod-comissoes .cm-grid{max-height:calc(100vh - 470px);min-height:320px;}
+#mod-comissoes .cm-grid{max-height:calc(100vh - 430px);min-height:320px;}
 #mod-comissoes .cm-row{cursor:pointer;}
-#mod-comissoes .cm-row td input[type=checkbox],#mod-comissoes #cmSelTodos{width:15px;height:15px;accent-color:var(--brand);cursor:pointer;}
 #mod-comissoes .cm-exp{color:var(--text-tertiary);width:26px;padding-right:0 !important;}
 #mod-comissoes .cm-exp svg{transition:transform .15s;display:block;}
 #mod-comissoes .cm-exp.open svg{transform:rotate(90deg);}
@@ -33,8 +23,8 @@
 #mod-comissoes .cm-pills{display:flex;flex-wrap:wrap;gap:5px;}
 #mod-comissoes .cm-pill{min-height:0;display:inline-flex;align-items:center;gap:6px;padding:1px 3px 1px 9px;border:1px solid var(--border);border-radius:999px;background:var(--s1);font-size:12px;color:var(--text);}
 #mod-comissoes .cm-pill.multi{border-color:var(--gold);background:var(--gold-glow);}
-#mod-comissoes .cm-pct{min-height:0 !important;height:20px;line-height:20px;border:0;background:var(--s3);color:var(--text);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;cursor:pointer;}
-#mod-comissoes .cm-pct:hover{background:var(--brand);color:#fff;}
+#mod-comissoes .cm-pct-x{min-height:0 !important;height:20px;line-height:20px;border:0;background:var(--s3);color:var(--text);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;cursor:pointer;}
+#mod-comissoes .cm-pct-x:hover{background:var(--brand);color:#fff;}
 
 /* linha detalhada (histórico + adicionar) */
 #mod-comissoes tr.cm-det>td{padding:0 !important;height:auto !important;background:var(--s2) !important;border-bottom:1px solid var(--border);}
@@ -75,3 +65,16 @@
 #mod-comissoes input[type=date]{color-scheme:light;}
 [data-theme="dark"] #mod-comissoes input[type=date]{color-scheme:dark;}
 #mod-comissoes .cm-vt td.num+td,#mod-comissoes .cm-vt th.num+th{padding-left:26px;}
+
+#mod-comissoes .cm-pill b{font-weight:600;padding:1px 7px;border-radius:999px;background:var(--s3);font-size:11.5px;font-variant-numeric:tabular-nums;}
+#mod-comissoes .cm-pill{padding:1px 3px 1px 9px;}
+#mod-comissoes .cm-pill.multi b{background:var(--s1);}
+#mod-comissoes .cm-row span.strong{display:inline;}
+#mod-comissoes .cm-add-linha .btn{align-self:flex-end;}
+#mod-comissoes .cm-vt td .btn-icon{width:26px;height:26px;}
+#mod-comissoes .cm-repkpi .kpi-l{margin-bottom:2px;}
+#mod-comissoes .cm-regra{padding:0 2px;}
+#mod-comissoes .cm-vt tbody td{height:36px;padding-top:4px;padding-bottom:4px;}
+#mod-comissoes .pg-bar input:not([type=date]):not([type=checkbox]){min-width:130px;max-width:170px;}
+#mod-comissoes .pg-bar select{max-width:150px;}
+#mod-comissoes .pg-bar .seg button{padding:5px 10px;}
