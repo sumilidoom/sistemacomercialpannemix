@@ -5436,374 +5436,33 @@ body.has-tabs .tabs-bar{display:flex;}
 
 
 
-<style>
-/* ═══ MÓDULO BI — ANÁLISE COMERCIAL ═══ */
-#mod-bi{display:flex;flex-direction:column;height:100%;background:#f7f4f1;}
-#mod-bi .bi-topbar{display:flex;align-items:center;gap:14px;padding:11px 18px;background:#fff;border-bottom:1px solid #e7ddd2;flex-shrink:0;}
-#mod-bi .bi-titulo{font-size:15px;font-weight:700;color:#6e0f18;}
-#mod-bi .bi-escopo{font-size:11px;padding:3px 9px;border-radius:20px;background:#f0e9e1;color:#5a4d43;font-weight:600;}
-#mod-bi .bi-escopo.rep{background:#e8f0fb;color:#1e5a96;}
-#mod-bi .bi-info{margin-left:auto;font-size:11.5px;color:#6b5f56;}
-
-/* barra de filtros */
-#mod-bi .bi-filtros-toggle{display:none;}
-#mod-bi .bi-filtros{background:#fff;border-bottom:1px solid #e7ddd2;padding:10px 18px;flex-shrink:0;display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;}
-#mod-bi .bi-fg{display:flex;flex-direction:column;gap:3px;}
-#mod-bi .bi-fg label{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#8a7a6d;font-weight:700;}
-#mod-bi .bi-fg input[type=date],#mod-bi .bi-fg select{padding:6px 9px;border:1px solid #e7ddd2;border-radius:5px;font-size:12px;background:#fff;color:#2b2320;}
-#mod-bi .bi-presets{display:flex;gap:4px;}
-#mod-bi .bi-preset{padding:6px 10px;border:1px solid #e7ddd2;background:#fff;border-radius:5px;font-size:11.5px;cursor:pointer;color:#5a4d43;font-weight:600;}
-#mod-bi .bi-preset:hover{background:#fbf3ec;border-color:#d8c8b8;}
-#mod-bi .bi-preset.on{background:#8c1420;color:#fff;border-color:#8c1420;}
-#mod-bi .bi-btn{background:#8c1420;color:#fff;border:none;padding:7px 14px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;}
-#mod-bi .bi-btn:hover{background:#6e0f18;}
-#mod-bi .bi-btn.sec{background:#fff;color:#2b2320;border:1px solid #e7ddd2;}
-#mod-bi .bi-btn.sec:hover{background:#fbf3ec;}
-#mod-bi .bi-fg-acoes{flex-direction:row;gap:8px;}
-
-/* multiselect */
-#mod-bi .bi-ms{position:relative;min-width:150px;}
-#mod-bi .bi-ms-bt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border:1px solid #e7ddd2;border-radius:5px;background:#fff;font-size:12px;cursor:pointer;color:#2b2320;}
-#mod-bi .bi-ms-bt:hover{border-color:#d8c8b8;}
-#mod-bi .bi-ms-bt.ativo{border-color:#8c1420;background:#fdf6f6;color:#8c1420;font-weight:600;}
-#mod-bi .bi-ms-pn{display:none;position:absolute;z-index:60;top:calc(100% + 3px);left:0;min-width:250px;max-width:330px;background:#fff;border:1px solid #d8c8b8;border-radius:7px;box-shadow:0 8px 26px rgba(0,0,0,.14);padding:8px;}
-#mod-bi .bi-ms.aberto .bi-ms-pn{display:block;}
-#mod-bi .bi-ms-busca{width:100%;padding:6px 8px;border:1px solid #e7ddd2;border-radius:4px;font-size:12px;margin-bottom:6px;box-sizing:border-box;}
-#mod-bi .bi-ms-acoes{display:flex;gap:6px;margin-bottom:6px;}
-#mod-bi .bi-ms-acoes button{flex:1;font-size:10.5px;padding:4px;border:1px solid #e7ddd2;background:#fbf9f6;border-radius:4px;cursor:pointer;color:#5a4d43;}
-#mod-bi .bi-ms-acoes button:hover{background:#f0e9e1;}
-#mod-bi .bi-ms-lista{max-height:240px;overflow:auto;}
-#mod-bi .bi-ms-item{display:flex;align-items:center;gap:7px;padding:4px 5px;font-size:12px;cursor:pointer;border-radius:4px;color:#2b2320;}
-#mod-bi .bi-ms-item:hover{background:#fbf3ec;}
-#mod-bi .bi-ms-item input{margin:0;cursor:pointer;}
-
-/* corpo */
-#mod-bi .bi-corpo{flex:1;overflow:auto;padding:16px 18px 26px;}
-#mod-bi .bi-chips-ativos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
-#mod-bi .bi-chip-f{font-size:11px;padding:3px 9px;border-radius:20px;background:#fdf0d8;color:#8a5a00;font-weight:600;display:flex;align-items:center;gap:5px;}
-#mod-bi .bi-chip-f b{font-weight:700;}
-#mod-bi .bi-chip-x{cursor:pointer;opacity:.6;font-weight:700;}
-#mod-bi .bi-chip-x:hover{opacity:1;}
-
-/* KPIs */
-#mod-bi .bi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-bottom:16px;}
-#mod-bi .bi-kpi{background:#fff;border:1px solid #e7ddd2;border-radius:9px;padding:13px 15px;position:relative;overflow:hidden;}
-#mod-bi .bi-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#8c1420;}
-#mod-bi .bi-kpi.g::before{background:#2d8a4e;}
-#mod-bi .bi-kpi.b::before{background:#2f6fb5;}
-#mod-bi .bi-kpi.o::before{background:#d98520;}
-#mod-bi .bi-kpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#8a7a6d;font-weight:700;}
-#mod-bi .bi-kpi-val{font-size:20px;font-weight:700;color:#2b2320;margin-top:4px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;}
-#mod-bi .bi-kpi-sub{font-size:11px;color:#6b5f56;margin-top:3px;}
-#mod-bi .bi-var{font-weight:700;}
-#mod-bi .bi-var.pos{color:#2d8a4e;}
-#mod-bi .bi-var.neg{color:#c0392b;}
-
-/* grid de gráficos */
-#mod-bi .bi-grid{display:grid;gap:14px;margin-bottom:16px;}
-#mod-bi .bi-grid.c2{grid-template-columns:1.6fr 1fr;}
-@media(max-width:1100px){#mod-bi .bi-grid.c2{grid-template-columns:1fr;}}
-#mod-bi .bi-card{background:#fff;border:1px solid #e7ddd2;border-radius:9px;padding:14px 16px;}
-#mod-bi .bi-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-#mod-bi .bi-card-t{font-size:12.5px;font-weight:700;color:#6e0f18;}
-#mod-bi .bi-card-acoes{margin-left:auto;display:flex;gap:4px;}
-#mod-bi .bi-mini{padding:3px 9px;border:1px solid #e7ddd2;background:#fff;border-radius:4px;font-size:10.5px;cursor:pointer;color:#5a4d43;font-weight:600;}
-#mod-bi .bi-mini.on{background:#8c1420;color:#fff;border-color:#8c1420;}
-#mod-bi .bi-canvas-wrap{position:relative;height:290px;}
-#mod-bi .bi-canvas-wrap.alto{height:340px;}
-
-/* drill-down */
-#mod-bi .bi-dims{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:12px;}
-#mod-bi .bi-dim{padding:7px 14px;border:1px solid #e7ddd2;background:#fff;border-radius:6px;font-size:12px;cursor:pointer;color:#5a4d43;font-weight:600;}
-#mod-bi .bi-dim:hover{background:#fbf3ec;}
-#mod-bi .bi-dim.on{background:#8c1420;color:#fff;border-color:#8c1420;}
-#mod-bi .bi-tab-wrap{overflow:auto;max-height:520px;border:1px solid #e7ddd2;border-radius:8px;background:#fff;}
-#mod-bi .bi-aviso-top{margin:0 0 12px;padding:10px 14px;border:1px solid #e8c9a0;border-left:4px solid #d98520;border-radius:8px;background:#fdf6ec;color:#5a4330;font-size:12.5px;line-height:1.45;}
-#mod-bi table.bi-t{width:100%;border-collapse:collapse;font-size:12.5px;}
-#mod-bi table.bi-t th{position:sticky;top:0;background:#fbf9f6;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:#8a7a6d;font-weight:700;padding:9px 11px;border-bottom:1px solid #e7ddd2;z-index:2;}
-#mod-bi table.bi-t th.num,#mod-bi table.bi-t td.num{text-align:right;}
-#mod-bi table.bi-t td{padding:8px 11px;border-bottom:1px solid #f2ece5;color:#2b2320;font-variant-numeric:tabular-nums;}
-#mod-bi table.bi-t tr:last-child td{border-bottom:none;}
-#mod-bi table.bi-t tr.dr{cursor:pointer;}
-#mod-bi table.bi-t tr.dr:hover{background:#fdf6f6;}
-#mod-bi .bi-barra{height:5px;border-radius:3px;background:#f0e9e1;overflow:hidden;margin-top:4px;}
-#mod-bi .bi-barra i{display:block;height:100%;background:#8c1420;border-radius:3px;}
-#mod-bi .bi-rk{display:inline-block;width:22px;font-size:10.5px;color:#8a7a6d;font-weight:700;}
-#mod-bi .bi-vazio{text-align:center;padding:44px 20px;color:#8a7a6d;font-size:13px;}
-#mod-bi .bi-load{text-align:center;padding:34px;color:#8a7a6d;font-size:13px;}
-#mod-bi .bi-bloq{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;text-align:center;color:#6b5f56;}
-#mod-bi .bi-nota{font-size:11px;color:#8a7a6d;margin-top:8px;line-height:1.55;}
-#mod-bi .cmp-meses{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
-#mod-bi .cmp-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
-#mod-bi .cmp-linha label{font-size:11px;font-weight:700;color:#6b5f56;text-transform:uppercase;letter-spacing:.03em;}
-#mod-bi .cmp-linha select{padding:8px 10px;border:1px solid #e3d9cd;border-radius:8px;font-size:13px;background:#fff;}
-#mod-bi .cmp-modos{display:flex;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f0e9e1;}
-#mod-bi .cmp-nota-topo{font-size:11px;color:#8a7a6d;margin-bottom:10px;}
-#mod-bi .cmp-vazio{padding:14px 2px;color:#8a7a6d;font-size:12.5px;}
-#mod-bi .cmp-linha-unica{display:flex;align-items:center;gap:10px;background:#fbf9f6;border:1px solid #e7ddd2;border-radius:8px;padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;}
-#mod-bi .cmp-linha-unica .cmp-meses{gap:4px;margin:0;flex-wrap:nowrap;flex-shrink:0;}
-#mod-bi .cmp-linha-unica .bi-mini{padding:4px 7px;font-size:11px;min-width:0;flex-shrink:0;}
-#mod-bi .cmp-linha-label{font-size:11px;font-weight:800;color:#6e0f18;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;}
-#mod-bi .cmp-vs-inline{font-size:11px;font-weight:800;color:#b4a89b;flex-shrink:0;}
-#mod-bi .cmp-ano-sel{padding:4px 7px;font-size:11px;border:1px solid #e3d9cd;border-radius:6px;background:#fff;color:#2b2320;flex-shrink:0;}
-#mod-bi .cmp-btn-comparar{background:#8c1420;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;margin-left:auto;}
-#mod-bi .cmp-btn-comparar:hover{background:#6e0f18;}
-@media(max-width:1100px){
-  #mod-bi .cmp-linha-unica{flex-wrap:wrap;}
-  #mod-bi .cmp-btn-comparar{margin-left:0;width:100%;}
-}
-
-/* ═══ RESPONSIVO MOBILE ═══ */
-@media(max-width:768px){
-  #mod-bi .bi-topbar{padding:9px 12px;gap:8px;flex-wrap:wrap;}
-  #mod-bi .bi-titulo{font-size:13px;}
-  #mod-bi .bi-info{width:100%;margin-left:0;order:5;font-size:10.5px;}
-
-  /* barra de alternância — só existe no mobile; controla se os filtros aparecem */
-  #mod-bi .bi-filtros-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fdf6f6;border-bottom:1px solid #e7ddd2;padding:11px 14px;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-  #mod-bi .bi-filtros-toggle-txt{font-size:12.5px;font-weight:700;color:#8c1420;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #mod-bi .bi-filtros-toggle-arrow{font-size:11px;color:#8c1420;transition:transform .15s;flex-shrink:0;}
-  #mod-bi.bi-filtros-fechado .bi-filtros-toggle-arrow{transform:rotate(180deg);}
-  #mod-bi.bi-filtros-fechado .bi-filtros{display:none;}
-
-  /* filtros: uma coluna só, ocupando a largura toda (evita painel de multiselect vazando da tela) */
-  /* altura limitada + rolagem própria: garante que TODOS os campos (até o botão Aplicar)
-     fiquem sempre alcançáveis, mesmo com muitos filtros, sem depender do scroll da página toda */
-  #mod-bi .bi-filtros{padding:10px 12px;flex-direction:column;align-items:stretch;gap:10px;max-height:min(62vh,460px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  #mod-bi .bi-fg{width:100%;}
-  #mod-bi .bi-fg input[type=date],#mod-bi .bi-fg select{width:100%;box-sizing:border-box;padding:9px 10px;font-size:13px;}
-  #mod-bi .bi-ms{width:100%;min-width:0;}
-  #mod-bi .bi-ms-bt{padding:9px 10px;font-size:13px;}
-  #mod-bi .bi-ms-pn{left:0;right:0;width:auto;min-width:0;max-width:none;}
-  #mod-bi .bi-ms-lista{max-height:170px;}
-
-  /* período: chips em rolagem horizontal, sem quebrar linha */
-  #mod-bi .bi-fg-periodo .bi-presets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:0 -2px;}
-  #mod-bi .bi-fg-periodo .bi-preset{flex-shrink:0;padding:8px 12px;}
-
-  /* De/Até lado a lado (2 col) pra não gastar tela à toa */
-  #mod-bi .bi-filtros{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;}
-  #mod-bi .bi-fg-periodo{grid-column:1 / -1;}
-
-  /* ações: Aplicar / Limpar sempre visíveis, fixas no rodapé do painel de filtros (não somem rolando) */
-  #mod-bi .bi-fg-acoes{grid-column:1 / -1;flex-direction:column;gap:8px;position:sticky;bottom:0;background:#fff;margin:2px -12px -10px;padding:10px 12px;box-shadow:0 -6px 10px -4px rgba(0,0,0,.08);}
-  #mod-bi .bi-fg-acoes .bi-btn{width:100%;padding:11px;font-size:13.5px;}
-
-  #mod-bi .bi-corpo{padding:12px 12px 22px;}
-
-  /* KPIs: 2 colunas, cartões mais enxutos */
-  #mod-bi .bi-kpis{grid-template-columns:repeat(2,1fr);gap:8px;}
-  #mod-bi .bi-kpi{padding:11px 12px;}
-  #mod-bi .bi-kpi-val{font-size:17px;}
-  #mod-bi .bi-kpi-lbl{font-size:9px;}
-  #mod-bi .bi-kpi-sub{font-size:10px;}
-
-  /* gráficos e cards */
-  #mod-bi .bi-grid{gap:10px;}
-  #mod-bi .bi-card{padding:11px 12px;}
-  #mod-bi .bi-card-h{flex-wrap:wrap;gap:6px;margin-bottom:8px;}
-  #mod-bi .bi-canvas-wrap{height:220px;}
-  #mod-bi .bi-canvas-wrap.alto{height:250px;}
-
-  /* dimensões de drill-down: rolagem horizontal em vez de quebrar em várias linhas */
-  #mod-bi .bi-dims{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px 10px;padding-bottom:2px;}
-  #mod-bi .bi-dim{flex-shrink:0;padding:7px 12px;font-size:11.5px;}
-
-  /* tabela: fonte menor e menos padding pra caber mais colunas na rolagem */
-  #mod-bi table.bi-t{font-size:11.5px;}
-  #mod-bi table.bi-t th,#mod-bi table.bi-t td{padding:7px 8px;white-space:nowrap;}
-  #mod-bi .bi-tab-wrap{max-height:420px;}
-  #mod-bi .cmp-linha{flex-direction:column;align-items:stretch;}
-  #mod-bi .cmp-linha select,#mod-bi .cmp-linha .bi-btn{width:100%;}
-  #mod-bi .cmp-meses{gap:5px;}
-  #mod-bi .cmp-meses .bi-mini{padding:6px 9px;font-size:11px;}
-}
-@media(max-width:400px){
-  #mod-bi .bi-kpis{grid-template-columns:1fr 1fr;}
-  #mod-bi .bi-kpi-val{font-size:16px;}
-  #mod-bi .bi-filtros{grid-template-columns:1fr;}
-  #mod-bi .bi-fg-periodo,#mod-bi .bi-fg-acoes{grid-column:1;}
-}
-
-/* ═══ SUBMÓDULO FARÓIS DE PEDIDOS (dentro da Análise Comercial) ═══ */
-#mod-bi .bi-subnav{display:flex;gap:2px;padding:0 18px;background:#fff;border-bottom:1px solid #e7ddd2;flex-shrink:0;overflow-x:auto;}
-#mod-bi .bi-subtab{background:none;border:none;border-bottom:2.5px solid transparent;padding:10px 14px;font-size:12.5px;font-weight:700;color:#8a7a6d;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;font-family:inherit;}
-#mod-bi .bi-subtab:hover{color:#6e0f18;}
-#mod-bi .bi-subtab.on{color:#8c1420;border-bottom-color:#8c1420;}
-#mod-bi .bi-subtab:focus-visible{outline:2px solid #8c1420;outline-offset:-2px;}
-#mod-bi .bi-subtab-badge{background:#c0392b;color:#fff;font-size:9.5px;font-weight:800;border-radius:20px;padding:1px 7px;line-height:1.5;}
-#mod-bi.farol-on > .bi-filtros-toggle,#mod-bi.farol-on > .bi-filtros,#mod-bi.farol-on > .bi-corpo{display:none !important;}
-#mod-bi:not(.farol-on) > .fr-wrap{display:none;}
-#mod-bi.so-farol #biSubAnalise,#mod-bi.so-farol .bi-escopo,#mod-bi.so-farol .bi-info{display:none !important;}
-#mod-bi .fr-escopo{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#e8f0fb;color:#1e5a96;margin-top:8px;}
-#mod-bi .fr-wrap{flex:1;overflow:auto;padding:18px 18px 34px;color:#2b2320;}
-#mod-bi .fr-msg{text-align:center;padding:60px 20px;color:#6b5f56;font-size:13px;}
-#mod-bi .fr-msg b{display:block;color:#2b2320;font-size:15px;margin-bottom:6px;}
-
-/* cabeçalho do dia */
-#mod-bi .fr-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
-#mod-bi .fr-titulo{font-size:20px;font-weight:800;color:#2b2320;letter-spacing:-.3px;line-height:1.2;}
-#mod-bi .fr-titulo small{display:block;font-size:12px;font-weight:500;color:#6b5f56;letter-spacing:0;margin-top:4px;max-width:640px;line-height:1.45;}
-#mod-bi .fr-upd{font-size:11px;color:#8a7a6d;text-align:right;}
-
-/* barra de ferramentas */
-#mod-bi .fr-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}
-#mod-bi .fr-data{display:flex;align-items:stretch;background:#fff;border:1px solid #e7ddd2;border-radius:6px;overflow:hidden;}
-#mod-bi .fr-data button{border:none;background:none;padding:6px 11px;cursor:pointer;font-size:15px;color:#5a4d43;font-family:inherit;}
-#mod-bi .fr-data button:hover:not(:disabled){background:#fbf3ec;}
-#mod-bi .fr-data button:disabled{opacity:.3;cursor:default;}
-#mod-bi .fr-data select{border:none;border-left:1px solid #e7ddd2;border-right:1px solid #e7ddd2;padding:6px 8px;font-size:12.5px;font-weight:700;color:#2b2320;background:#fff;cursor:pointer;}
-#mod-bi .fr-seg{display:flex;border:1px solid #e7ddd2;border-radius:6px;overflow:hidden;background:#fff;}
-#mod-bi .fr-seg button{border:none;background:none;padding:7px 12px;font-size:12px;font-weight:600;color:#5a4d43;cursor:pointer;font-family:inherit;}
-#mod-bi .fr-seg button + button{border-left:1px solid #e7ddd2;}
-#mod-bi .fr-seg button.on{background:#2b2320;color:#fff;}
-#mod-bi .fr-in{padding:7px 10px;border:1px solid #e7ddd2;border-radius:6px;font-size:12.5px;background:#fff;color:#2b2320;font-family:inherit;}
-#mod-bi .fr-in:focus{outline:none;border-color:#8c1420;}
-#mod-bi .fr-busca{flex:1;min-width:190px;}
-#mod-bi .fr-esp{flex:1;}
-#mod-bi .fr-bt{background:#fff;border:1px solid #e7ddd2;color:#2b2320;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit;}
-#mod-bi .fr-bt:hover{background:#fbf3ec;border-color:#d8c8b8;}
-#mod-bi .fr-bt.pri{background:#8c1420;color:#fff;border-color:#8c1420;}
-#mod-bi .fr-bt.pri:hover{background:#6e0f18;}
-#mod-bi .fr-bt:disabled{opacity:.55;cursor:wait;}
-
-/* o semáforo */
-#mod-bi .fr-sem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
-#mod-bi .fr-luz{background:#fff;border:1px solid #e7ddd2;border-radius:10px;padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s;}
-#mod-bi .fr-luz:hover{border-color:#cdbcab;}
-#mod-bi .fr-luz.on{border-color:#2b2320;box-shadow:inset 0 0 0 1px #2b2320;}
-#mod-bi .fr-luz:focus-visible{outline:2px solid #8c1420;outline-offset:2px;}
-#mod-bi .fr-lamp{width:30px;height:30px;border-radius:50%;flex-shrink:0;position:relative;background:#e9e2da;box-shadow:inset 0 -3px 5px rgba(0,0,0,.12);}
-#mod-bi .fr-lamp.acesa{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent),inset 0 -3px 5px rgba(0,0,0,.18);}
-#mod-bi .fr-luz .n{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
-#mod-bi .fr-luz .l{font-size:11.5px;color:#5a4d43;margin-top:4px;font-weight:600;}
-#mod-bi .fr-luz .s{font-size:10.5px;color:#8a7a6d;margin-top:2px;font-variant-numeric:tabular-nums;}
-#mod-bi .fr-prop{display:flex;height:5px;border-radius:4px;overflow:hidden;margin:10px 0 16px;background:#f0e9e1;}
-#mod-bi .fr-prop i{display:block;height:100%;}
-
-/* pendências */
-#mod-bi .fr-pend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:#5a4d43;}
-#mod-bi .fr-pend > span{font-weight:700;margin-right:2px;}
-#mod-bi .fr-chip{border:1px solid #e7ddd2;background:#fff;border-radius:20px;padding:4px 6px 4px 11px;font-size:11.5px;color:#2b2320;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;}
-#mod-bi .fr-chip:hover{border-color:#c0392b;}
-#mod-bi .fr-chip.on{border-color:#2b2320;background:#2b2320;color:#fff;}
-#mod-bi .fr-chip b{background:#c0392b;color:#fff;border-radius:20px;padding:0 7px;font-size:10.5px;line-height:1.7;}
-
-/* lista */
-#mod-bi .fr-lista{background:#fff;border:1px solid #e7ddd2;border-radius:10px;overflow:hidden;}
-#mod-bi .fr-row{display:grid;grid-template-columns:12px minmax(170px,2.4fr) minmax(140px,1.5fr) minmax(80px,.9fr) minmax(80px,.9fr) 80px minmax(84px,.9fr);grid-template-areas:"dot cli cad ped med var imp";gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #f2ece5;font-size:12.5px;}
-#mod-bi .fr-row:last-child{border-bottom:none;}
-#mod-bi .fr-row.item{cursor:pointer;}
-#mod-bi .fr-row.item:hover{background:#fdf9f5;}
-#mod-bi .fr-row.item:focus-visible{outline:2px solid #8c1420;outline-offset:-2px;}
-#mod-bi .fr-row.th{background:#fbf9f6;font-size:11px;color:#8a7a6d;font-weight:700;padding-top:9px;padding-bottom:9px;position:sticky;top:0;z-index:2;}
-#mod-bi .fr-row > .c-dot{grid-area:dot;width:12px;height:12px;border-radius:50%;}
-#mod-bi .fr-row > .c-cli{grid-area:cli;min-width:0;}
-#mod-bi .fr-row > .c-cad{grid-area:cad;min-width:0;}
-#mod-bi .fr-row > .c-ped{grid-area:ped;text-align:right;}
-#mod-bi .fr-row > .c-med{grid-area:med;text-align:right;}
-#mod-bi .fr-row > .c-var{grid-area:var;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;}
-#mod-bi .fr-row > .c-imp{grid-area:imp;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
-#mod-bi .fr-nome{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-bi .fr-sub{font-size:11px;color:#8a7a6d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-bi .fr-v{font-variant-numeric:tabular-nums;font-weight:600;}
-#mod-bi .fr-vazio{padding:40px 20px;text-align:center;color:#8a7a6d;font-size:12.5px;}
-#mod-bi .fr-legenda{font-size:11px;color:#8a7a6d;margin-top:10px;line-height:1.5;}
-
-/* modal (detalhe e ajustes) */
-#mod-bi .fr-ov{position:fixed;inset:0;background:rgba(43,35,32,.45);z-index:9500;display:none;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto;}
-#mod-bi .fr-ov.aberto{display:flex;}
-#mod-bi .fr-modal{background:#fff;border-radius:12px;width:100%;max-width:820px;box-shadow:0 18px 50px rgba(0,0,0,.25);color:#2b2320;}
-#mod-bi .fr-modal.peq{max-width:460px;}
-#mod-bi .fr-m-hdr{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid #f0e9e1;}
-#mod-bi .fr-m-hdr h3{margin:0;font-size:17px;font-weight:800;line-height:1.25;}
-#mod-bi .fr-m-x{margin-left:auto;align-self:flex-start;background:none;border:none;font-size:20px;color:#8a7a6d;cursor:pointer;padding:0 4px;line-height:1;}
-#mod-bi .fr-m-x:hover{color:#2b2320;}
-#mod-bi .fr-m-body{padding:18px 20px 22px;}
-#mod-bi .fr-frase{font-size:13.5px;line-height:1.55;margin:0 0 16px;max-width:680px;}
-#mod-bi .fr-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
-#mod-bi .fr-cmp > div{background:#fbf9f6;border:1px solid #f0e9e1;border-radius:8px;padding:11px 13px;}
-#mod-bi .fr-cmp .t{font-size:11px;color:#8a7a6d;font-weight:700;margin-bottom:5px;}
-#mod-bi .fr-cmp .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;}
-#mod-bi .fr-cmp .s{font-size:11.5px;color:#5a4d43;margin-top:3px;font-variant-numeric:tabular-nums;}
-#mod-bi .fr-h4{font-size:13px;font-weight:800;color:#6e0f18;margin:4px 0 10px;}
-#mod-bi .fr-graf{border:1px solid #f0e9e1;border-radius:8px;padding:10px 10px 4px;margin-bottom:6px;overflow-x:auto;}
-#mod-bi .fr-graf svg{display:block;width:100%;height:auto;}
-#mod-bi .fr-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#6b5f56;margin-bottom:20px;}
-#mod-bi .fr-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
-#mod-bi .fr-prod{border:1px solid #f0e9e1;border-radius:8px;overflow:auto;max-height:340px;margin-bottom:20px;}
-#mod-bi .fr-prod table{width:100%;border-collapse:collapse;font-size:12px;}
-#mod-bi .fr-prod th{position:sticky;top:0;background:#fbf9f6;text-align:left;font-size:10.5px;color:#8a7a6d;font-weight:700;padding:8px 10px;border-bottom:1px solid #f0e9e1;font-family:inherit;text-transform:none;letter-spacing:0;z-index:1;}
-#mod-bi .fr-prod tbody tr,#mod-bi .fr-prod tbody tr:hover{background:transparent;}
-#mod-bi .fr-prod tbody tr td{background:#fff;color:#2b2320;}
-#mod-bi .fr-prod tbody tr:hover td{background:#fdf6ee;}
-#mod-bi .fr-prod tbody tr.grp td,#mod-bi .fr-prod tbody tr.grp:hover td{background:#fbf6f0;color:#5a4d43;}
-#mod-bi .fr-prod td.fr-neg{color:#c0392b;}
-#mod-bi .fr-prod td.fr-pos{color:#2d8a4e;}
-#mod-bi .fr-prod th.n,#mod-bi .fr-prod td.n{text-align:right;}
-#mod-bi .fr-prod td{padding:8px 10px;border-bottom:1px solid #f6f1eb;font-variant-numeric:tabular-nums;}
-#mod-bi .fr-prod tr.grp td{background:#fdf9f5;font-weight:700;font-size:11px;color:#5a4d43;}
-#mod-bi .fr-prod .pn{font-weight:600;}
-#mod-bi .fr-prod .ps{font-size:10.5px;color:#a0948a;}
-#mod-bi .fr-neg{color:#c0392b;}
-#mod-bi .fr-pos{color:#2d8a4e;}
-#mod-bi .fr-form-row{margin-bottom:13px;}
-#mod-bi .fr-form-row label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;}
-#mod-bi .fr-form-row .fr-in{width:100%;box-sizing:border-box;}
-#mod-bi .fr-form-row .dica{font-size:11px;color:#8a7a6d;margin-top:4px;line-height:1.45;}
-#mod-bi .fr-form-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-
-@media (max-width:900px){
-  #mod-bi .fr-sem{grid-template-columns:repeat(3,minmax(0,1fr));}
-}
-@media (max-width:760px){
-  #mod-bi .bi-subnav{padding:0 8px;}
-  #mod-bi .fr-wrap{padding:14px 12px 30px;}
-  #mod-bi .fr-titulo{font-size:17px;}
-  #mod-bi .fr-sem{grid-template-columns:repeat(2,minmax(0,1fr));}
-  #mod-bi .fr-luz{padding:10px 11px;gap:10px;}
-  #mod-bi .fr-luz .n{font-size:20px;}
-  #mod-bi .fr-row.th{display:none;}
-  #mod-bi .fr-row{grid-template-columns:12px minmax(0,1fr) auto;grid-template-areas:"dot cli var" ". ped imp";row-gap:4px;padding:11px 12px;}
-  #mod-bi .fr-row > .c-cad,#mod-bi .fr-row > .c-med{display:none;}
-  #mod-bi .fr-row > .c-ped{text-align:left;}
-  #mod-bi .fr-cmp{grid-template-columns:1fr;}
-  #mod-bi .fr-form-g{grid-template-columns:1fr;}
-  #mod-bi .fr-barra > select.fr-in,#mod-bi .fr-busca{flex:1 1 100%;}
-  #mod-bi .fr-prod th,#mod-bi .fr-prod td{padding:7px 7px;}
-  #mod-bi .fr-titulo small{font-size:11.5px;}
-  #mod-bi .fr-ov{padding:0;}
-  #mod-bi .fr-modal{border-radius:0;min-height:100%;}
-}
-@media (prefers-reduced-motion:reduce){
-  #mod-bi .fr-luz{transition:none;}
-}
-</style>
-
 <div class="sys-module" id="mod-bi">
  <div class="pg bi-pg">
   <div class="pg-head bi-topbar">
     <div class="bi-head-l">
       <span class="bi-head-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
       <div>
-        <h1 class="pg-title">Análise comercial</h1>
+        <h1 class="pg-title bi-titulo">Análise comercial</h1>
         <div class="pg-sub bi-info" id="biInfo">Carregando…</div>
       </div>
     </div>
     <div class="pg-actions bi-ctx">
-      <span class="badge" id="biEscopo">—</span>
-      <button class="btn btn-secondary btn-sm" onclick="_BI.recarregar()" title="Recarregar base analítica"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Recarregar</button>
+      <span class="badge bi-escopo" id="biEscopo">—</span>
+      <button type="button" class="btn btn-secondary btn-sm bi-recarregar" onclick="_BI.recarregar()" title="Recarregar base analítica"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Recarregar</button>
     </div>
   </div>
 
-  <div class="bi-subnav" role="tablist" aria-label="Análise Comercial">
-    <button type="button" class="bi-subtab on" id="biSubAnalise" role="tab" aria-selected="true" onclick="_FAROL.mostrar('analise')">📊 Análise de vendas</button>
-    <button type="button" class="bi-subtab" id="biSubFarol" role="tab" aria-selected="false" onclick="_FAROL.mostrar('farol')">🚦 Faróis de pedidos <span class="bi-subtab-badge" id="biSubFarolBadge" style="display:none">0</span></button>
+  <div class="tabs bi-subnav" role="tablist" aria-label="Análise Comercial">
+    <button type="button" class="tab bi-subtab on" id="biSubAnalise" role="tab" aria-selected="true" onclick="_FAROL.mostrar('analise')">Análise de vendas</button>
+    <button type="button" class="tab bi-subtab" id="biSubFarol" role="tab" aria-selected="false" onclick="_FAROL.mostrar('farol')">Faróis de pedidos <span class="bi-subtab-badge" id="biSubFarolBadge" style="display:none">0</span></button>
   </div>
 
-  <div class="bi-filtros-toggle" id="biFiltrosToggle" onclick="_BI.toggleFiltros()">
-    <span class="bi-filtros-toggle-txt" id="biFiltrosResumo">🔍 Filtros</span>
-    <span class="bi-filtros-toggle-arrow" id="biFiltrosSeta">▴</span>
+  <div class="panel bi-fpanel" id="biFPanel">
+    <div class="panel-h bi-filtros-toggle" id="biFiltrosToggle" onclick="_BI.toggleFiltros()">
+      <span class="bi-ftoggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg><span class="bi-ftoggle-txt" id="biFiltrosResumo">Filtros</span></span>
+      <span class="bi-fseta" id="biFiltrosSeta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </div>
+    <div class="bi-filtros" id="biFiltros"></div>
   </div>
 
   <div class="bi-corpo" id="biCorpo">
@@ -5811,6 +5470,7 @@ body.has-tabs .tabs-bar{display:flex;}
   </div>
 
   <div class="fr-wrap" id="frWrap"><div id="frCorpo"></div></div>
+ </div>
 </div>
 
 <style>
@@ -27381,8 +27041,8 @@ const _BI = (function(){
   ];
   // Vendas com TOP só existem a partir desta data (era Sankhya).
   var TOP_DATA_MIN = '2026-05-01';
-  var PALETA = ['#8c1420','#2f6fb5','#2d8a4e','#d98520','#7d5ba6','#0d8a8a',
-                '#c0392b','#5a7a2d','#b5651d','#4a4a8a','#8a6d3b','#2d6a6a'];
+  var PALETA_TOK = ['--brand','--blue','--green','--orange','--purple','--teal',
+                    '--red','--gold','--text-secondary','--text-tertiary','--border-hover','--s4'];
 
   var _meta      = null;   // filtros disponíveis
   var _escopoRep = null;   // código BI do rep logado (null = vê tudo)
@@ -27630,10 +27290,7 @@ const _BI = (function(){
       + [5,10,15,20,30].map(function(n){ return '<option value="'+n+'"'+(_topN===n?' selected':'')+'>Top '+n+'</option>'; }).join('')
       + '</select></div>';
 
-    h += '<div class="bi-fg bi-fg-acoes">'
-      + '<button class="btn btn-secondary" onclick="_BI.limpar()">Limpar</button>'
-      + '<button class="btn btn-primary" onclick="_BI.atualizar()">Aplicar</button>'
-      + '</div></div>';
+    h += '</div>';
 
     h += '<div class="bi-frow dims">';
     if(!_escopoRep){
@@ -27646,10 +27303,14 @@ const _BI = (function(){
     h += _msHtml('produtos','Produto',  _meta.produtos||[],  _f.produtos,  false);
     h += _msHtml('tops','TOP',          _meta.tops||[],      _f.tops,      true);
 
-    h += '<div class="bi-fg bi-fg-acoes">'
-      + '<button class="bi-btn" onclick="_BI.atualizar()">Aplicar</button>'
-      + '<button class="bi-btn sec" onclick="_BI.limpar()">Limpar filtros</button>'
-      + '</div>';
+    h += '</div>';
+
+    h += '<div class="bi-ffoot">'
+      + '<span class="bi-fhint">Os filtros de período e de dimensão valem para todos os gráficos e para o detalhamento.</span>'
+      + '<div class="bi-fg-acoes">'
+      + '<button type="button" class="btn btn-secondary btn-sm" onclick="_BI.limpar()">Limpar filtros</button>'
+      + '<button type="button" class="btn btn-primary btn-sm" onclick="_BI.atualizar()">Aplicar</button>'
+      + '</div></div>';
 
     el.innerHTML = h;
     ['reps','clientes','secoes','grupos','subgrupos','produtos','tops'].forEach(function(id){ _msLista(id,''); });
@@ -27892,11 +27553,11 @@ const _BI = (function(){
     // Aviso: TOP só existe a partir de 05/2026 (histórico do Milenio não tem operação)
     var topNaTela = (_f.tops.length > 0) || _dim === 'top';
     if(topNaTela && _f.ini < TOP_DATA_MIN){
-      h += '<div class="bi-aviso-top">⚠️ <b>Dados por TOP disponíveis somente a partir de '+_fmtData(TOP_DATA_MIN)+'.</b> '
+      h += '<div class="bi-aviso-top">'+_ico('alert',16)+'<div><b>Dados por TOP disponíveis somente a partir de '+_fmtData(TOP_DATA_MIN)+'.</b> '
         + 'O período selecionado começa em '+_fmtData(_f.ini)+'; os valores '
         + (_f.tops.length ? 'desta análise' : 'da aba TOP')
         + ' consideram apenas '+_fmtData(TOP_DATA_MIN)+' a '+_fmtData(_f.fim)+'. '
-        + 'O histórico anterior (sistema Milenio) não possui a informação de operação.</div>';
+        + 'O histórico anterior (sistema Milenio) não possui a informação de operação.</div></div>';
     }
 
     // KPIs
@@ -28131,13 +27792,19 @@ const _BI = (function(){
     var podeDrill = (_dim!=='rep') || !_escopoRep;
     var campoDrill = {cliente:'clientes',secao:'secoes',grupo:'grupos',subgrupo:'subgrupos',produto:'produtos',rep:'reps',top:'tops'}[_dim];
 
-    var h = '<div class="bi-tab-wrap"><table class="bi-t"><thead><tr>'
-      + '<th style="min-width:230px">'+_esc(dimLbl)+'</th>'
-      + '<th class="num" style="width:130px">Faturamento</th>'
-      + '<th class="num" style="width:95px">Part. %</th>'
-      + '<th class="num" style="width:110px">Volume</th>'
-      + '<th class="num" style="width:110px">Preço médio</th>'
-      + (_dim!=='cliente' ? '<th class="num" style="width:85px">Clientes</th>' : '')
+    var temCli = _dim!=='cliente';
+    function th(k, lbl, cls){
+      var at = _sort.k===k;
+      return '<th class="bi-th'+(cls?' '+cls:'')+'" onclick="_BI.sortBy(\''+k+'\')" title="Ordenar por '+_esc(lbl)+'"><span class="srt">'+(at ? (_sort.dir<0?'▾':'▴') : '')+'</span>'+_esc(lbl)+'</th>';
+    }
+    var h = '<div class="dt-wrap bi-tab-wrap"><table class="dt"><thead><tr>'
+      + '<th class="rk">#</th>'
+      + th('rotulo', dimLbl, '')
+      + th('valor', 'Faturamento', 'num')
+      + th('pct', 'Part. %', 'num')
+      + th('quantidade', 'Volume', 'num')
+      + th('preco', 'Preço médio', 'num')
+      + (temCli ? th('clientes', 'Clientes', 'num') : '')
       + '</tr></thead><tbody>';
 
     _ordenados().forEach(function(x,idx){
@@ -28472,7 +28139,9 @@ window._BI = _BI;
 const _FAROL = (function(){
   'use strict';
 
-  var CORES  = { vermelho:'#c0392b', ausente:'#3a3330', amarelo:'#e0a422', verde:'#2d8a4e', cinza:'#b9aea4' };
+  var CORES  = { vermelho:'var(--red)', ausente:'var(--fr-ausente)', amarelo:'var(--fr-amarelo)', verde:'var(--green)', cinza:'var(--text-tertiary)' };
+  var BADGE  = { vermelho:'b-err', ausente:'fr-b-aus', amarelo:'b-warn', verde:'b-ok', cinza:'' };
+  function _ico(n,sz){ return window.pnxIco ? window.pnxIco(n,sz) : ''; }
   var ROTULO = { vermelho:'Abaixo da média', ausente:'Sem pedido', amarelo:'Na média', verde:'Acima da média', cinza:'Sem histórico' };
   var ORDEM_LUZ = ['vermelho','ausente','amarelo','verde','cinza'];
   var ORDEM  = { vermelho:0, ausente:1, amarelo:2, verde:3, cinza:4 };
@@ -28611,7 +28280,7 @@ const _FAROL = (function(){
     var mod=_el('mod-bi'); if(!mod) return;
     var completo=_temBI();
     mod.classList.toggle('so-farol', !completo);
-    _titulo(completo ? null : '🚦 Faróis de Pedidos');
+    _titulo(completo ? null : 'Faróis de pedidos');
     var d=_dataPend; _dataPend=null;
     abrir(d);
   }
@@ -28628,13 +28297,13 @@ const _FAROL = (function(){
     if(_carregando) return;
     _carregando = true;
     var corpo=_el('frCorpo');
-    if(corpo && !_dados) corpo.innerHTML='<div class="fr-msg">⏳ Carregando faróis de pedidos…</div>';
+    if(corpo && !_dados) corpo.innerHTML='<div class="fr-msg"><span class="bi-spin"></span>Carregando faróis de pedidos…</div>';
     try{
       await _resolverEscopo();
       if(_semAcesso){
-        corpo.innerHTML='<div class="fr-msg"><b>Representante não vinculado</b>'
-          +'Seu usuário ainda não está associado a um código de representante, então não há clientes para mostrar. '
-          +'Peça à gestão comercial para vincular seu login.</div>';
+        corpo.innerHTML='<div class="panel"><div class="fr-msg empty">'+_ico('link',36)+'<b>Representante não vinculado</b>'
+          +'<span>Seu usuário ainda não está associado a um código de representante, então não há clientes para mostrar. '
+          +'Peça à gestão comercial para vincular seu login.</span></div></div>';
         return;
       }
       var alvo = data || (_dados && _dados.data) || null;
@@ -28643,8 +28312,9 @@ const _FAROL = (function(){
       _render();
       _carregarAlertas();
     }catch(e){
-      if(corpo) corpo.innerHTML='<div class="fr-msg"><b>Não foi possível carregar os faróis</b>'+_esc(e.message||e)
-        +'<div style="margin-top:12px"><button class="fr-bt pri" onclick="_FAROL.carregar()">Tentar novamente</button></div></div>';
+      if(corpo) corpo.innerHTML='<div class="panel"><div class="fr-msg empty">'+_ico('alert',36)+'<b>Não foi possível carregar os faróis</b>'
+        +'<span>'+_esc(e.message||e)+'</span>'
+        +'<button type="button" class="btn btn-primary btn-sm" onclick="_FAROL.carregar()">Tentar novamente</button></div></div>';
     }finally{ _carregando = false; }
   }
 
@@ -28676,40 +28346,43 @@ const _FAROL = (function(){
     var repOpts=Object.keys(reps).sort(function(a,b){ return String(reps[a]).localeCompare(String(reps[b])); });
     if(_filtroRep && !reps[_filtroRep]) _filtroRep='';
 
-    var h='';
-    h+='<div class="fr-cab"><div class="fr-titulo">Pedidos de '+_esc(_dtLonga(d.data))
-      +'<small>O volume de cada pedido é comparado com a média dos '+(cfg.n_base||4)+' últimos pedidos do cliente no mesmo dia da semana: '
-      +'terça com terça, sexta com sexta. Assim o pedido semanal é comparado com as últimas semanas, o quinzenal com as últimas quinzenas '
-      +'e o mensal com os últimos meses. Na média = entre −'+_num(cfg.limite_baixa,0)+'% e +'+_num(cfg.limite_alta,0)+'%.</small>'
-      +(_escopo?'<span class="fr-escopo">Mostrando apenas os seus clientes</span>':'')+'</div>'
-      +'<div class="fr-upd">'+(d.ultima_execucao?'Calculado em '+_esc(_dtHora(d.ultima_execucao)):'')+'</div></div>';
+    var h='<div class="stack fr-stack">';
+    h+='<div class="pg-head fr-cab"><div class="fr-cab-t"><h2 class="pg-title">Pedidos de '+_esc(_dtLonga(d.data))+'</h2>'
+      +'<div class="pg-sub">Cada pedido é comparado com a média dos '+(cfg.n_base||4)+' últimos pedidos do cliente no mesmo dia da semana (terça com terça, sexta com sexta). '
+      +'Na média = entre −'+_num(cfg.limite_baixa,0)+'% e +'+_num(cfg.limite_alta,0)+'%.</div></div>'
+      +'<div class="pg-actions">'
+      +(_escopo?'<span class="badge b-info">'+_ico('user',12)+' Apenas os seus clientes</span>':'')
+      +(d.ultima_execucao?'<span class="fr-upd">'+_ico('clock',13)+' Calculado em '+_esc(_dtHora(d.ultima_execucao))+'</span>':'');
+    if(_isGestor()){
+      h+='<button type="button" class="btn btn-secondary btn-sm" onclick="_FAROL.abrirAjustes()">'+_ico('settings',14)+' Ajustar faróis</button>'
+        +'<button type="button" class="btn btn-primary btn-sm" id="frBtRecalc" onclick="_FAROL.recalcular()">Recalcular agora</button>';
+    }
+    h+='</div></div>';
 
-    h+='<div class="fr-barra">';
+    h+='<div class="pg-bar fr-barra">';
     h+='<div class="fr-data">'
-      +'<button type="button" onclick="_FAROL.navegar(1)" '+(idx<0||idx>=datas.length-1?'disabled':'')+' aria-label="Dia anterior">‹</button>'
+      +'<button type="button" onclick="_FAROL.navegar(1)" '+(idx<0||idx>=datas.length-1?'disabled':'')+' aria-label="Dia anterior">'+_ico('chevronL',15)+'</button>'
       +'<select onchange="_FAROL.irData(this.value)" aria-label="Dia dos pedidos">'
       + datas.map(function(x){ return '<option value="'+x+'"'+(x===d.data?' selected':'')+'>'+DIA_C[_dow(x)]+' '+_dt(x)+'</option>'; }).join('')
       +'</select>'
-      +'<button type="button" onclick="_FAROL.navegar(-1)" '+(idx<=0?'disabled':'')+' aria-label="Dia seguinte">›</button></div>';
+      +'<button type="button" onclick="_FAROL.navegar(-1)" '+(idx<=0?'disabled':'')+' aria-label="Dia seguinte">'+_ico('chevronR',15)+'</button></div>';
     if(!_escopo && repOpts.length){
       h+='<select class="fr-in" onchange="_FAROL.setRep(this.value)" aria-label="Representante">'
         +'<option value="">Todos os representantes</option>'
         + repOpts.map(function(r){ return '<option value="'+_esc(r)+'"'+(r===_filtroRep?' selected':'')+'>'+_esc(reps[r])+'</option>'; }).join('')
         +'</select>';
     }
-    h+='<input class="fr-in fr-busca" type="search" placeholder="Buscar cliente ou código" value="'+_esc(_busca)+'" oninput="_FAROL.setBusca(this.value)" aria-label="Buscar cliente">';
-    if(_isGestor()){
-      h+='<button type="button" class="fr-bt" onclick="_FAROL.abrirAjustes()">Ajustar faróis</button>'
-        +'<button type="button" class="fr-bt" id="frBtRecalc" onclick="_FAROL.recalcular()">Recalcular agora</button>';
-    }
+    h+='<div class="fr-busca-w"><input class="fr-in fr-busca" type="search" placeholder="Buscar cliente ou código" value="'+_esc(_busca)+'" oninput="_FAROL.setBusca(this.value)" aria-label="Buscar cliente"></div>';
     h+='</div>';
 
     h+='<div id="frSem"></div>';
     h+='<div id="frPend"></div>';
     h+='<div id="frLista"></div>';
-    h+='<div class="fr-legenda">Clique em um pedido para ver o histórico do cliente no mesmo dia da semana e os produtos que caíram. '
-      +'⚫ Sem pedido = o cliente pede neste dia da semana toda semana (6 das últimas 8) ou a cada 15 dias, o pedido era esperado hoje e não veio, nem na véspera nem no dia seguinte. '
-      +'⚪ Sem histórico = o cliente não tem pelo menos 2 pedidos anteriores neste dia da semana; pela regra, ele não é comparado com pedidos de outros dias.</div>';
+    h+='<div class="fr-legenda">'
+      +'<span><i class="fr-lamp acesa sm" style="--c:'+CORES.ausente+'"></i><b>Sem pedido</b>: o cliente pede neste dia da semana toda semana (6 das últimas 8) ou a cada 15 dias, o pedido era esperado hoje e não veio, nem na véspera nem no dia seguinte.</span>'
+      +'<span><i class="fr-lamp acesa sm" style="--c:'+CORES.cinza+'"></i><b>Sem histórico</b>: o cliente não tem pelo menos 2 pedidos anteriores neste dia da semana; pela regra, ele não é comparado com pedidos de outros dias.</span>'
+      +'<span class="fr-dica">'+_ico('info',13)+' Clique em um pedido para ver o histórico do cliente no mesmo dia da semana e os produtos que caíram.</span></div>';
+    h+='</div>';
     h+='<div class="fr-ov" id="frOv" onclick="if(event.target===this)_FAROL.fechar()"></div>';
 
     corpo.innerHTML=h;
@@ -28734,7 +28407,7 @@ const _FAROL = (function(){
     ORDEM_LUZ.forEach(function(k){ cont[k]=0; soma[k]=0; });
     base.forEach(function(it){ var l=_luz(it); if(cont[l]!=null){ cont[l]++; soma[l]+=_impacto(it); } });
     var tot=base.length||1;
-    var h='<div class="fr-sem" role="group" aria-label="Filtrar por farol">';
+    var h='<div class="panel fr-sem-p"><div class="fr-sem" role="group" aria-label="Filtrar por farol">';
     ORDEM_LUZ.forEach(function(k){
       var sub='';
       if(k==='vermelho' && cont[k]) sub=_numSin(soma[k])+' vol. vs. média';
@@ -28743,11 +28416,11 @@ const _FAROL = (function(){
       else if(cont[k]) sub=Math.round(cont[k]*100/tot)+'% dos pedidos';
       h+='<button type="button" class="fr-luz'+(_filtroLuz===k?' on':'')+'" onclick="_FAROL.setLuz(\''+k+'\')" aria-pressed="'+(_filtroLuz===k)+'">'
         +'<span class="fr-lamp'+(cont[k]?' acesa':'')+'" style="--c:'+CORES[k]+'"></span>'
-        +'<span><div class="n">'+cont[k]+'</div><div class="l">'+ROTULO[k]+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'</span></button>';
+        +'<span class="fr-luz-t"><span class="n">'+cont[k]+'</span><span class="l">'+ROTULO[k]+'</span>'+(sub?'<span class="s">'+sub+'</span>':'')+'</span></button>';
     });
     h+='</div><div class="fr-prop" aria-hidden="true">';
     ORDEM_LUZ.forEach(function(k){ if(cont[k]) h+='<i style="width:'+(cont[k]*100/tot)+'%;background:'+CORES[k]+'"></i>'; });
-    h+='</div>';
+    h+='</div></div>';
     box.innerHTML=h;
   }
 
@@ -28756,9 +28429,9 @@ const _FAROL = (function(){
     var dias=(_alertas && _alertas.por_dia || []).filter(function(x){ return (x.vermelhos||0)+(x.ausentes||0)>0; });
     if(!dias.length){ box.innerHTML=''; return; }
     var cur=_dados && _dados.data;
-    box.innerHTML='<div class="fr-pend"><span>Alertas dos últimos 7 dias:</span>'
+    box.innerHTML='<div class="fr-pend">'+_ico('bell',14)+'<span class="fr-pend-t">Alertas dos últimos 7 dias</span>'
       + dias.map(function(x){
-          return '<button type="button" class="fr-chip'+(x.data===cur?' on':'')+'" onclick="_FAROL.irData(\''+x.data+'\')">'
+          return '<button type="button" class="fr-chip'+(x.data===cur?' on':'')+'" onclick="_FAROL.irData(\''+x.data+'\')" title="'+(x.vermelhos||0)+' abaixo da média · '+(x.ausentes||0)+' sem pedido">'
             + DIA_C[_dow(x.data)]+' '+_dt(x.data)+' <b>'+((x.vermelhos||0)+(x.ausentes||0))+'</b></button>';
         }).join('')+'</div>';
   }
@@ -28774,30 +28447,34 @@ const _FAROL = (function(){
       return _impacto(a)-_impacto(b);       // maior perda primeiro
     });
     if(!lista.length){
-      box.innerHTML='<div class="fr-lista"><div class="fr-vazio">'
+      box.innerHTML='<div class="panel"><div class="fr-vazio empty">'+_ico('inbox',36)
         +((_dados.itens||[]).length ? 'Nenhum pedido com esses filtros.' : 'Nenhum pedido registrado neste dia.')+'</div></div>';
       return;
     }
-    var h='<div class="fr-lista" role="list">';
-    h+='<div class="fr-row th" aria-hidden="true"><span></span><span>Cliente</span><span>Métrica do cliente</span>'
-      +'<span style="text-align:right">Pedido</span><span style="text-align:right">Média</span>'
-      +'<span style="text-align:right">Variação</span><span style="text-align:right">Diferença</span></div>';
+    var totPed=0, totMed=0, alertas=0;
+    var h='<div class="panel fr-lista"><div class="dt-wrap"><table class="dt fr-dt"><thead><tr>'
+      +'<th>Cliente</th><th class="c-cad">Métrica do cliente</th><th>Situação</th>'
+      +'<th class="num">Pedido</th><th class="num c-med">Média</th><th class="num c-var">Variação</th><th class="num c-imp">Diferença</th></tr></thead><tbody>';
     lista.forEach(function(it){
       var luz=_luz(it), v=_var(it), imp=_impacto(it);
-      h+='<div class="fr-row item" role="listitem" tabindex="0" onclick="_FAROL.detalhe(\''+_esc(it.cd_cliente)+'\')" '
+      totPed+=Number(it.qtd)||0; totMed+=Number(it.media_qtd)||0; if(_alerta(luz)) alertas++;
+      h+='<tr class="fr-row item" tabindex="0" onclick="_FAROL.detalhe(\''+_esc(it.cd_cliente)+'\')" '
         +'onkeydown="if(event.key===\'Enter\')_FAROL.detalhe(\''+_esc(it.cd_cliente)+'\')" title="'+ROTULO[luz]+'">'
-        +'<span class="c-dot" style="background:'+CORES[luz]+'"></span>'
-        +'<div class="c-cli"><div class="fr-nome">'+_esc(it.nm_cliente)+'</div><div class="fr-sub">'+_esc(it.cd_cliente)+' · '+_esc(it.nm_rep||'sem representante')+'</div></div>'
-        +'<div class="c-cad"><div>'+_esc(_metricaTxt(it))+'</div><div class="fr-sub">'+_esc(_comparacao(it))+'</div></div>'
-        +'<div class="c-ped"><div class="fr-v">'+(luz==='ausente'?'Não pediu':_fmtMet(_ped(it)))+'</div>'
-          +'<div class="fr-sub">'+(luz==='ausente'?'esperado '+_fmtMet(_med(it)):(it.itens||0)+' produtos')+'</div></div>'
-        +'<div class="c-med"><div class="fr-v">'+(it.n_base?_fmtMet(_med(it)):'—')+'</div>'
-          +'<div class="fr-sub">'+(it.n_base?it.n_base+' pedidos':'')+'</div></div>'
-        +'<div class="c-var" style="color:'+(luz==='amarelo'?'#8a5a00':CORES[luz])+'">'+(luz==='ausente'?'−100%':_pct(v))+'</div>'
-        +'<div class="c-imp '+(!it.n_base?'':(imp<0?'fr-neg':(imp>0?'fr-pos':'')))+'">'+(it.n_base?_numSin(imp):'—')+'</div>'
-        +'</div>';
+        +'<td class="c-cli"><div class="fr-cli"><span class="fr-lamp acesa sm" style="--c:'+CORES[luz]+'"></span>'
+          +'<div class="fr-cli-t"><div class="fr-nome">'+_esc(it.nm_cliente)+'</div><div class="fr-sub">'+_esc(it.cd_cliente)+' · '+_esc(it.nm_rep||'sem representante')+'</div></div></div></td>'
+        +'<td class="c-cad"><div>'+_esc(_metricaTxt(it))+'</div><div class="fr-sub">'+_esc(_comparacao(it))+'</div></td>'
+        +'<td><span class="badge '+BADGE[luz]+'">'+ROTULO[luz]+'</span></td>'
+        +'<td class="num c-ped"><div class="fr-v">'+(luz==='ausente'?'Não pediu':_fmtMet(_ped(it)))+'</div>'
+          +'<div class="fr-sub">'+(luz==='ausente'?'esperado '+_fmtMet(_med(it)):(it.itens||0)+' produtos')+'</div></td>'
+        +'<td class="num c-med"><div class="fr-v">'+(it.n_base?_fmtMet(_med(it)):'—')+'</div>'
+          +'<div class="fr-sub">'+(it.n_base?it.n_base+' pedidos':'')+'</div></td>'
+        +'<td class="num c-var fr-var-'+luz+'">'+(luz==='ausente'?'−100%':_pct(v))+'</td>'
+        +'<td class="num c-imp '+(!it.n_base?'':(imp<0?'fr-neg':(imp>0?'fr-pos':'')))+'">'+(it.n_base?_numSin(imp):'—')+'</td>'
+        +'</tr>';
     });
-    h+='</div>';
+    h+='</tbody></table></div>'
+      +'<div class="dt-foot"><span><b>'+lista.length+'</b> '+(lista.length===1?'cliente':'clientes')+' · <b>'+alertas+'</b> em alerta</span>'
+      +'<span>Volume do dia <b>'+_num(totPed)+'</b> · média de comparação <b>'+_num(totMed)+'</b></span></div></div>';
     box.innerHTML=h;
   }
 
@@ -28829,15 +28506,15 @@ const _FAROL = (function(){
     var it=(_dados.itens||[]).find(function(x){ return x.cd_cliente===cli; });
     if(!it) return;
     var ov=_el('frOv'); if(!ov) return;
-    ov.innerHTML='<div class="fr-modal" role="dialog" aria-modal="true" aria-label="Detalhe do pedido"><div class="fr-m-body"><div class="fr-msg">⏳ Carregando o histórico de '+_esc(it.nm_cliente)+'…</div></div></div>';
+    ov.innerHTML='<div class="fr-modal" role="dialog" aria-modal="true" aria-label="Detalhe do pedido"><div class="fr-m-body"><div class="fr-msg"><span class="bi-spin"></span>Carregando o histórico de '+_esc(it.nm_cliente)+'…</div></div></div>';
     ov.classList.add('aberto');
     try{
       var d=_um(await _rpc('farol_detalhe',{ p_cliente:cli, p_data:_dados.data }));
       _det={ cli:cli, data:_dados.data, it:it, d:d||{} };
       _renderDetalhe();
     }catch(e){
-      ov.innerHTML='<div class="fr-modal"><div class="fr-m-body"><div class="fr-msg"><b>Não foi possível abrir o pedido</b>'+_esc(e.message||e)
-        +'<div style="margin-top:12px"><button class="fr-bt" onclick="_FAROL.fechar()">Fechar</button></div></div></div></div>';
+      ov.innerHTML='<div class="fr-modal"><div class="fr-m-body"><div class="fr-msg empty">'+_ico('alert',32)+'<b>Não foi possível abrir o pedido</b><span>'+_esc(e.message||e)
+        +'</span><button type="button" class="btn btn-secondary btn-sm" onclick="_FAROL.fechar()">Fechar</button></div></div></div>';
     }
   }
 
@@ -28877,32 +28554,32 @@ const _FAROL = (function(){
     var base={}; (it.datas_base||[]).forEach(function(x){ base[x]=1; });
     var corLuz=CORES[_luz(it)];
     var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histórico de pedidos do cliente">';
-    s+='<line x1="'+left+'" y1="'+(H-bot)+'" x2="'+(W-right)+'" y2="'+(H-bot)+'" stroke="#e7ddd2"/>';
+    s+='<line x1="'+left+'" y1="'+(H-bot)+'" x2="'+(W-right)+'" y2="'+(H-bot)+'" class="fr-ax"/>';
     pts.forEach(function(p,i){
       var val=Number(p[key])||0, h=(H-top-bot)*val/max;
       var x=left+slot*i+(slot-bw)/2, y=H-bot-h;
       var atual=p.data===it.data, ehBase=!!base[p.data];
-      var cor= atual ? corLuz : (ehBase ? '#6e0f18' : '#ddd0c3');
-      if(p.ghost) s+='<rect x="'+x+'" y="'+(H-bot-(H-top-bot)*media/max)+'" width="'+bw+'" height="'+((H-top-bot)*media/max)+'" fill="none" stroke="'+corLuz+'" stroke-dasharray="3 3" rx="2"/>';
-      else s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,1)+'" fill="'+cor+'" rx="2"><title>'
+      var cor= atual ? corLuz : (ehBase ? 'var(--brand)' : 'var(--border-hover)');
+      if(p.ghost) s+='<rect x="'+x+'" y="'+(H-bot-(H-top-bot)*media/max)+'" width="'+bw+'" height="'+((H-top-bot)*media/max)+'" style="fill:none;stroke:'+corLuz+'" stroke-dasharray="3 3" rx="2"/>';
+      else s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,1)+'" style="fill:'+cor+'" rx="2"><title>'
         +DIA_C[_dow(p.data)]+' '+_dt(p.data)+': '+_num(val)+' vol.</title></rect>';
       if(true)
-        s+='<text x="'+(x+bw/2)+'" y="'+(H-bot+13)+'" font-size="9.5" text-anchor="middle" fill="'+(atual?'#2b2320':'#8a7a6d')+'" font-weight="'+(atual?'700':'400')+'">'+_dt(p.data)+'</text>'
-          +'<text x="'+(x+bw/2)+'" y="'+(H-bot+25)+'" font-size="9" text-anchor="middle" fill="#a0948a">'+DIA_C[_dow(p.data)]+'</text>';
+        s+='<text x="'+(x+bw/2)+'" y="'+(H-bot+13)+'" font-size="9.5" text-anchor="middle" style="fill:'+(atual?'var(--text)':'var(--text-tertiary)')+'" font-weight="'+(atual?'700':'400')+'">'+_dt(p.data)+'</text>'
+          +'<text x="'+(x+bw/2)+'" y="'+(H-bot+25)+'" font-size="9" text-anchor="middle" style="fill:var(--text-tertiary)">'+DIA_C[_dow(p.data)]+'</text>';
     });
     if(media>0){
       var ym=H-bot-(H-top-bot)*media/max;
-      s+='<line x1="'+left+'" y1="'+ym+'" x2="'+(W-right+4)+'" y2="'+ym+'" stroke="#2b2320" stroke-dasharray="5 4" stroke-width="1"/>'
-        +'<text x="'+(W-right+8)+'" y="'+(ym-3)+'" font-size="10" fill="#2b2320" font-weight="700">média</text>'
-        +'<text x="'+(W-right+8)+'" y="'+(ym+10)+'" font-size="10" fill="#2b2320">'+_num(media)+'</text>';
+      s+='<line x1="'+left+'" y1="'+ym+'" x2="'+(W-right+4)+'" y2="'+ym+'" style="stroke:var(--text)" stroke-dasharray="5 4" stroke-width="1"/>'
+        +'<text x="'+(W-right+8)+'" y="'+(ym-3)+'" font-size="10" style="fill:var(--text)" font-weight="700">média</text>'
+        +'<text x="'+(W-right+8)+'" y="'+(ym+10)+'" font-size="10" style="fill:var(--text)">'+_num(media)+'</text>';
     }
     return s+'</svg>';
   }
 
   function _tabelaProdutos(prods){
     if(!prods || !prods.length) return '<div class="fr-vazio">Sem itens para comparar.</div>';
-    var grupos=['saiu','caiu','novo','subiu','estavel'], h='<table><thead><tr><th>Produto</th><th class="n">Neste pedido</th>'
-      +'<th class="n">Média por pedido</th><th class="n">Diferença</th></tr></thead><tbody>';
+    var grupos=['saiu','caiu','novo','subiu','estavel'], h='<table class="dt"><thead><tr><th>Produto</th><th class="num">Neste pedido</th>'
+      +'<th class="num">Média por pedido</th><th class="num">Diferença</th></tr></thead><tbody>';
     grupos.forEach(function(g){
       var linhas=prods.filter(function(p){ return p.situacao===g; });
       if(!linhas.length) return;
@@ -28912,8 +28589,8 @@ const _FAROL = (function(){
       linhas.forEach(function(p){
         var dq=Number(p.dif_qtd)||0;
         h+='<tr><td><div class="pn">'+_esc(p.nm_produto)+'</div><div class="ps">'+_esc(p.referencia)+' · '+_esc(p.nm_secao)+'</div></td>'
-          +'<td class="n">'+_num(p.qtd_atual)+'</td><td class="n">'+_num(p.media_qtd)+'</td>'
-          +'<td class="n '+(dq<0?'fr-neg':(dq>0?'fr-pos':''))+'">'+_numSin(dq)+'</td></tr>';
+          +'<td class="num">'+_num(p.qtd_atual)+'</td><td class="num">'+_num(p.media_qtd)+'</td>'
+          +'<td class="num '+(dq<0?'fr-neg':(dq>0?'fr-pos':''))+'">'+_numSin(dq)+'</td></tr>';
       });
     });
     return h+'</tbody></table>';
@@ -28924,30 +28601,32 @@ const _FAROL = (function(){
     var it=_det.it, d=_det.d, luz=_luz(it);
     var imp=_impacto(it);
     var h='<div class="fr-modal" role="dialog" aria-modal="true" aria-labelledby="frMTit">';
-    h+='<div class="fr-m-hdr"><span class="fr-lamp acesa" style="--c:'+CORES[luz]+';width:36px;height:36px"></span>'
-      +'<div><h3 id="frMTit">'+_esc(it.nm_cliente)+'</h3><div class="fr-sub">'+_esc(it.cd_cliente)+' · '+_esc(it.nm_rep||'sem representante')
-      +' · '+_esc(_metricaTxt(it))+' · '+ROTULO[luz]+'</div></div>'
-      +'<button type="button" class="fr-m-x" onclick="_FAROL.fechar()" aria-label="Fechar">×</button></div>';
+    h+='<div class="fr-m-hdr"><span class="fr-lamp acesa lg" style="--c:'+CORES[luz]+'"></span>'
+      +'<div class="fr-m-ht"><h3 id="frMTit">'+_esc(it.nm_cliente)+'</h3><div class="fr-sub">'+_esc(it.cd_cliente)+' · '+_esc(it.nm_rep||'sem representante')
+      +' · '+_esc(_metricaTxt(it))+'</div></div>'
+      +'<span class="badge '+BADGE[luz]+'">'+ROTULO[luz]+'</span>'
+      +'<button type="button" class="btn-icon fr-m-x" onclick="_FAROL.fechar()" aria-label="Fechar">'+_ico('x',16)+'</button></div>';
     h+='<div class="fr-m-body">';
     h+='<p class="fr-frase">'+_esc(_frase(it))+'</p>';
-    h+='<div class="fr-cmp">'
-      +'<div><div class="t">Volume deste pedido</div><div class="v">'+(luz==='ausente'?'Não pediu':_num(it.qtd))+'</div>'
-        +'<div class="s">'+(it.itens||0)+' produtos</div></div>'
-      +'<div><div class="t">Média de comparação</div><div class="v">'+(it.n_base?_num(it.media_qtd):'—')+'</div>'
-        +'<div class="s">'+(it.n_base?it.n_base+' pedidos':'sem histórico')+'</div></div>'
-      +'<div><div class="t">Diferença</div><div class="v '+(!it.n_base?'':(imp<0?'fr-neg':(imp>0?'fr-pos':'')))+'">'+(it.n_base?_numSin(imp):'—')+'</div>'
-        +'<div class="s">'+(!it.n_base?'sem média para comparar':(luz==='ausente'?'−100%':_pct(it.var_qtd))+' em volume')+'</div></div>'
+    h+='<div class="kpis fr-cmp">'
+      +'<div class="kpi"><div class="kpi-l">Volume deste pedido</div><div class="kpi-v">'+(luz==='ausente'?'Não pediu':_num(it.qtd))+'</div>'
+        +'<div class="kpi-d">'+(it.itens||0)+' produtos</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Média de comparação</div><div class="kpi-v">'+(it.n_base?_num(it.media_qtd):'—')+'</div>'
+        +'<div class="kpi-d">'+(it.n_base?it.n_base+' pedidos':'sem histórico')+'</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Diferença</div><div class="kpi-v '+(!it.n_base?'':(imp<0?'fr-neg':(imp>0?'fr-pos':'')))+'">'+(it.n_base?_numSin(imp):'—')+'</div>'
+        +'<div class="kpi-d">'+(!it.n_base?'sem média para comparar':(luz==='ausente'?'−100%':_pct(it.var_qtd))+' em volume')+'</div></div>'
       +'</div>';
-    h+='<div class="fr-h4">Pedidos de '+DIA_PL[it.dia_semana]+' deste cliente</div>';
-    h+='<div class="fr-graf">'+_grafico(d.historico, it)+'</div>';
-    h+='<div class="fr-leg"><span><i style="background:'+CORES[luz]+'"></i>Pedido analisado</span>'
-      +'<span><i style="background:#6e0f18"></i>Usados na média</span><span><i style="background:#ddd0c3"></i>'+(DIA_PL[it.dia_semana].charAt(0).toUpperCase()+DIA_PL[it.dia_semana].slice(1))+' mais antig'+((it.dia_semana>=1&&it.dia_semana<=5)?'as':'os')+'</span></div>';
-    h+='<div class="fr-h4">Produtos comparados com a média</div>';
-    h+='<div class="fr-prod">'+_tabelaProdutos(d.produtos)+'</div>';
+    h+='<div class="panel"><div class="panel-h"><h4 class="panel-t">Pedidos de '+DIA_PL[it.dia_semana]+' deste cliente</h4>'
+      +'<div class="fr-leg"><span><i style="background:'+CORES[luz]+'"></i>Pedido analisado</span>'
+      +'<span><i style="background:var(--brand)"></i>Usados na média</span><span><i style="background:var(--border-hover)"></i>'+(DIA_PL[it.dia_semana].charAt(0).toUpperCase()+DIA_PL[it.dia_semana].slice(1))+' mais antig'+((it.dia_semana>=1&&it.dia_semana<=5)?'as':'os')+'</span></div></div>'
+      +'<div class="panel-b fr-graf">'+_grafico(d.historico, it)+'</div></div>';
+    h+='<div class="panel"><div class="panel-h"><h4 class="panel-t">Produtos comparados com a média</h4></div>'
+      +'<div class="fr-prod">'+_tabelaProdutos(d.produtos)+'</div></div>';
     var podeCons=false; try{ podeCons=(typeof canEdit==='function' && canEdit('consultoria')) || _tipo()==='gestor'; }catch(e){}
-    if(podeCons) h+='<div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px">'
-      +'<button type="button" class="fr-bt pri" onclick="_FAROL.consultoria()">🩺 Iniciar visita de consultoria</button></div>';
-    h+='</div></div>';
+    h+='</div>';
+    h+='<div class="form-bar fr-m-foot"><button type="button" class="btn btn-secondary" onclick="_FAROL.fechar()">Fechar</button>'
+      +(podeCons?'<button type="button" class="btn btn-primary" onclick="_FAROL.consultoria()">Iniciar visita de consultoria</button>':'')+'</div>';
+    h+='</div>';
     ov.innerHTML=h;
     var x=ov.querySelector('.fr-m-x'); if(x) x.focus();
   }
@@ -28967,20 +28646,20 @@ const _FAROL = (function(){
     if(!_isGestor()||!_dados) return;
     var c=_dados.config||{}, ov=_el('frOv'); if(!ov) return;
     ov.innerHTML='<div class="fr-modal peq" role="dialog" aria-modal="true" aria-labelledby="frCfgTit">'
-      +'<div class="fr-m-hdr"><div><h3 id="frCfgTit">Ajustar faróis</h3><div class="fr-sub">Vale para todos os usuários. Os últimos 140 dias são recalculados ao salvar.</div></div>'
-      +'<button type="button" class="fr-m-x" onclick="_FAROL.fechar()" aria-label="Fechar">×</button></div>'
+      +'<div class="fr-m-hdr"><div class="fr-m-ht"><h3 id="frCfgTit">Ajustar faróis</h3><div class="fr-sub">Vale para todos os usuários. Os últimos 140 dias são recalculados ao salvar.</div></div>'
+      +'<button type="button" class="btn-icon fr-m-x" onclick="_FAROL.fechar()" aria-label="Fechar">'+_ico('x',16)+'</button></div>'
       +'<div class="fr-m-body">'
-      +'<div class="fr-form-g">'
-      +'<div class="fr-form-row"><label for="frCfgBaixa">Vermelho abaixo de (%)</label><input class="fr-in" id="frCfgBaixa" type="number" min="1" max="100" step="1" value="'+_esc(c.limite_baixa)+'"></div>'
-      +'<div class="fr-form-row"><label for="frCfgAlta">Verde acima de (%)</label><input class="fr-in" id="frCfgAlta" type="number" min="1" max="200" step="1" value="'+_esc(c.limite_alta)+'"></div>'
-      +'</div>'
-      +'<div class="fr-form-row"><label for="frCfgN">Pedidos usados na média</label><input class="fr-in" id="frCfgN" type="number" min="2" max="12" step="1" value="'+_esc(c.n_base)+'">'
-        +'<div class="dica">Padrão: 4 (ex.: as 4 últimas terças de um cliente que compra terça e quinta).</div></div>'
-      +'<div class="fr-form-row"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="frCfgAus"'+(c.ausencia_ativa?' checked':'')+'> Alertar clientes que não fizeram o pedido esperado</label></div>'
-      +'<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">'
-        +'<button type="button" class="fr-bt" onclick="_FAROL.fechar()">Cancelar</button>'
-        +'<button type="button" class="fr-bt pri" id="frBtCfg" onclick="_FAROL.salvarAjustes()">Salvar e recalcular</button></div>'
-      +'</div></div>';
+      +'<div class="form-grid c2">'
+      +'<div class="field"><label for="frCfgBaixa">Vermelho abaixo de (%)</label><input class="fr-in" id="frCfgBaixa" type="number" min="1" max="100" step="1" value="'+_esc(c.limite_baixa)+'"></div>'
+      +'<div class="field"><label for="frCfgAlta">Verde acima de (%)</label><input class="fr-in" id="frCfgAlta" type="number" min="1" max="200" step="1" value="'+_esc(c.limite_alta)+'"></div>'
+      +'<div class="field s2"><label for="frCfgN">Pedidos usados na média</label><input class="fr-in" id="frCfgN" type="number" min="2" max="12" step="1" value="'+_esc(c.n_base)+'">'
+        +'<div class="hint">Padrão: 4 (ex.: as 4 últimas terças de um cliente que compra terça e quinta).</div></div>'
+      +'<div class="field s2"><label class="fr-chk"><input type="checkbox" id="frCfgAus"'+(c.ausencia_ativa?' checked':'')+'> Alertar clientes que não fizeram o pedido esperado</label></div>'
+      +'</div></div>'
+      +'<div class="form-bar">'
+        +'<button type="button" class="btn btn-secondary" onclick="_FAROL.fechar()">Cancelar</button>'
+        +'<button type="button" class="btn btn-primary" id="frBtCfg" onclick="_FAROL.salvarAjustes()">Salvar e recalcular</button></div>'
+      +'</div>';
     ov.classList.add('aberto');
   }
 
