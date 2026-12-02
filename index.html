@@ -4988,110 +4988,21 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- ── VITRINES MODULE (Gerador de Layout de Vitrine, integrado) ── -->
   <div class="sys-module" id="mod-vitrines">
-    <style>
-      #mod-vitrines{
-        --vl-bg:#F4EFE4; --vl-panel:#FFFFFF; --vl-ink:#2C2118; --vl-muted:#8A7A66;
-        --vl-line:#E1D6C4; --vl-accent:#9C3E20; --vl-accent-ink:#FFFFFF; --vl-accent-soft:#F3E3D8;
-        --vl-danger:#B23A2E; --vl-radius:10px;
-      }
-      #mod-vitrines .vl-serif{font-family:'Fraunces','Syne',serif;}
-      #mod-vitrines .vl-app{display:flex;flex-direction:row;width:100%;height:100%;min-height:0;min-width:0;background:var(--vl-bg);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
-      #mod-vitrines .vl-sidebar{width:250px;flex:0 0 250px;flex-shrink:0;background:#FBF8F2;border-right:1px solid var(--vl-line);display:flex;flex-direction:column;overflow:hidden;}
-      #mod-vitrines .vl-sidebar-section{padding:12px 12px 4px;}
-      #mod-vitrines .vl-sidebar-section h2{font-size:11px;letter-spacing:.2px;color:var(--vl-muted);margin:0 0 6px;font-weight:700;}
-      #mod-vitrines .vl-page-list{flex:1;overflow-y:auto;padding:0 8px;}
-      #mod-vitrines .vl-page-item{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent;cursor:pointer;}
-      #mod-vitrines .vl-page-item:hover{background:#F1E9DB;}
-      #mod-vitrines .vl-page-item.active{background:var(--vl-accent-soft);border-color:var(--vl-accent);}
-      #mod-vitrines .vl-page-item .vl-pnum{width:20px;height:20px;border-radius:5px;background:var(--vl-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none;}
-      #mod-vitrines .vl-page-item.active .vl-pnum{background:var(--vl-accent);}
-      #mod-vitrines .vl-page-item .vl-ptitle{flex:1;min-width:0;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--vl-ink);}
-      #mod-vitrines .vl-page-item .vl-ptitle b{display:block;font-size:12px;}
-      #mod-vitrines .vl-page-item .vl-ptitle span{display:block;color:var(--vl-muted);font-size:10.5px;}
-      #mod-vitrines .vl-btn{border:1px solid var(--vl-line);background:#fff;color:var(--vl-ink);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
-      #mod-vitrines .vl-btn:hover{border-color:var(--vl-accent);}
-      #mod-vitrines .vl-btn.vl-primary{background:var(--vl-accent);color:var(--vl-accent-ink);border-color:var(--vl-accent);}
-      #mod-vitrines .vl-btn.vl-primary:hover{background:#82311a;}
-      #mod-vitrines .vl-btn.vl-ghost{background:transparent;}
-      #mod-vitrines .vl-btn.vl-danger{color:var(--vl-danger);border-color:#ecd3ce;}
-      #mod-vitrines .vl-btn.vl-danger:hover{background:#FBEAE6;}
-      #mod-vitrines .vl-btn.vl-block{width:100%;}
-      #mod-vitrines .vl-btn:disabled{opacity:.4;cursor:not-allowed;}
-      #mod-vitrines .vl-sidebar-footer{padding:10px 12px 12px;border-top:1px solid var(--vl-line);display:flex;flex-direction:column;gap:7px;}
-      #mod-vitrines .vl-row2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-      #mod-vitrines .vl-stage-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
-      #mod-vitrines .vl-toolbar{background:var(--vl-panel);border-bottom:1px solid var(--vl-line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;}
-      #mod-vitrines .vl-field{display:flex;flex-direction:column;gap:3px;}
-      #mod-vitrines .vl-field label{font-size:10px;font-weight:700;color:var(--vl-muted);}
-      #mod-vitrines .vl-field input[type=text]{border:1px solid var(--vl-line);border-radius:7px;padding:6px 8px;font-size:12.5px;min-width:170px;background:#FBF9F5;color:var(--vl-ink);}
-      #mod-vitrines .vl-field select{border:1px solid var(--vl-line);border-radius:7px;padding:6px 8px;font-size:12.5px;background:#FBF9F5;color:var(--vl-ink);}
-      #mod-vitrines .vl-toolbar .vl-spacer{flex:1;}
-      #mod-vitrines .vl-file-btn{position:relative;overflow:hidden;}
-      #mod-vitrines .vl-file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
-      #mod-vitrines .vl-stage-scroll{flex:1;overflow:auto;display:flex;justify-content:flex-start;align-items:flex-start;padding:14px;background:radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0) 0 0/16px 16px, var(--vl-bg);}
-      #mod-vitrines .vl-stage-frame{box-shadow:0 10px 30px rgba(30,20,10,.18), 0 0 0 1px rgba(30,20,10,.06);background:#fff;width:100%;}
-      /* Wrapper fluido: ocupa 100% da largura da coluna central e mantém a
-         proporção A4 (1000x1414). O template interno (tamanho fixo de projeto)
-         é escalado por container-query, então acompanha QUALQUER nível de zoom
-         sem depender de recálculo em JavaScript. */
-      #mod-vitrines .vl-page-fluid{position:relative;width:100%;aspect-ratio:1000/1414;overflow:hidden;container-type:inline-size;background:#fff;}
-      #mod-vitrines .vl-page-fluid > .vl-page-template{position:absolute;top:0;left:0;transform-origin:top left;transform:scale(calc(100cqw / 1000px));}
-      #mod-vitrines .vl-hint-empty{margin:60px auto;text-align:center;color:var(--vl-muted);max-width:280px;font-size:13px;}
-      #mod-vitrines .vl-legend-panel{width:290px;flex:0 0 290px;flex-shrink:0;background:#FBF8F2;border-left:1px solid var(--vl-line);display:flex;flex-direction:column;overflow:hidden;}
-      #mod-vitrines .vl-legend-head{padding:12px 12px 8px;border-bottom:1px solid var(--vl-line);}
-      #mod-vitrines .vl-legend-head h2{font-size:13px;margin:0 0 3px;font-weight:700;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-head p{margin:0;font-size:11px;color:var(--vl-muted);line-height:1.4;}
-      #mod-vitrines .vl-legend-list{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:6px;}
-      #mod-vitrines .vl-legend-row{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--vl-line);border-radius:8px;padding:5px 5px 5px 7px;}
-      #mod-vitrines .vl-legend-row .vl-badge{width:20px;height:20px;border-radius:5px;border:2px solid var(--vl-ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none;background:#fff;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row input{flex:1;min-width:0;border:none;outline:none;font-size:12px;padding:3px 2px;background:transparent;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row .vl-mini{border:none;background:transparent;color:var(--vl-muted);padding:2px 4px;font-size:11px;border-radius:5px;cursor:pointer;}
-      #mod-vitrines .vl-legend-row .vl-mini:hover{background:#F1E9DB;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row .vl-mini.vl-del:hover{background:#FBEAE6;color:var(--vl-danger);}
-      #mod-vitrines .vl-legend-empty{color:var(--vl-muted);font-size:12px;text-align:center;padding:20px 8px;line-height:1.5;}
-      #mod-vitrines .vl-legend-foot{padding:10px 12px 12px;border-top:1px solid var(--vl-line);display:flex;flex-direction:column;gap:7px;}
-      #mod-vitrines .vl-page-template{width:1000px;height:1414px;position:relative;background:#fff;overflow:hidden;font-family:'Fraunces',serif;color:#111;}
-      #mod-vitrines .vl-page-template .vl-bg-layer{position:absolute;inset:0;background-repeat:repeat;background-size:300px 300px;pointer-events:none;}
-      #mod-vitrines .vl-page-template .vl-title-block{position:relative;text-align:center;padding-top:56px;padding-bottom:8px;}
-      #mod-vitrines .vl-page-template .vl-title-block .vl-t1, #mod-vitrines .vl-page-template .vl-title-block .vl-t2{font-size:34px;font-weight:600;letter-spacing:.3px;line-height:1.25;}
-      #mod-vitrines .vl-page-template .vl-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:10px 0 0;}
-      #mod-vitrines .vl-img-box{width:660px;height:300px;border:2px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
-      /* Par de imagens lado a lado (para fotos verticais): duas colunas estreitas e altas */
-      #mod-vitrines .vl-img-pair{display:flex;flex-direction:row;gap:22px;justify-content:center;align-items:flex-start;width:100%;}
-      #mod-vitrines .vl-img-pair .vl-img-box{width:430px;height:680px;}
-      #mod-vitrines .vl-img-box img{display:block;position:absolute;}
-      #mod-vitrines .vl-img-box.vl-placeholder{color:#B8A98F;font-family:'Inter',sans-serif;font-size:13px;text-align:center;padding:20px;cursor:pointer;}
-      #mod-vitrines .vl-bw-box{cursor:crosshair;}
-      #mod-vitrines .vl-marker{position:absolute;width:26px;height:26px;background:#fff;border:2px solid #111;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:'Inter',sans-serif;transform:translate(-50%,-50%);user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.25);touch-action:none;}
-      #mod-vitrines .vl-marker:hover{cursor:grab;border-color:var(--vl-accent);}
-      #mod-vitrines .vl-marker.vl-dragging{cursor:grabbing;z-index:5;}
-      #mod-vitrines .vl-legend-box-print{width:840px;border:2px solid #111;padding:16px 22px;font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;box-sizing:border-box;}
-      #mod-vitrines .vl-legend-box-print.vl-cols-2{column-count:2;column-gap:34px;}
-      #mod-vitrines .vl-legend-box-print .vl-li{break-inside:avoid;display:flex;gap:5px;}
-      #mod-vitrines .vl-legend-box-print .vl-li b{font-weight:700;white-space:nowrap;}
-      #mod-vitrines #vl-exportHost{position:fixed;left:-10000px;top:0;pointer-events:none;}
-      #mod-vitrines .vl-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--vl-ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:999;}
-      #mod-vitrines .vl-toast.vl-show{opacity:1;}
-      #mod-vitrines .vl-proj-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
-      #mod-vitrines .vl-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;}
-      @media (max-width:980px){
-        #mod-vitrines .vl-app{flex-direction:column;height:auto;}
-        #mod-vitrines .vl-sidebar, #mod-vitrines .vl-legend-panel{width:auto;}
-        #mod-vitrines .vl-stage-scroll{padding:14px;}
-      }
-    </style>
-    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;height:100%;">
-      <!-- Header com sub-abas -->
-      <div style="flex-shrink:0;padding:14px 16px 0;border-bottom:1px solid var(--border);background:var(--s1);">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
-          <h1 style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin:0;">🪟 Gerador de Layout de Vitrine</h1>
-          <span style="font-size:11px;color:var(--muted);">Monte, numere e exporte os quadros de exposição em PDF</span>
-          <div style="flex:1;"></div>
-          <button onclick="_VITRINES.novoLayout()" style="background:var(--gold);color:#000;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">+ Novo Layout</button>
+    <div class="vl-shell">
+      <!-- Cabeçalho da tela: título, abas e ação primária -->
+      <div class="vl-head">
+        <div class="vl-head-row">
+          <div class="vl-head-t">
+            <h1 class="pg-title">Layout de vitrines</h1>
+            <p class="pg-sub">Monte, numere os itens e exporte os quadros de exposição em PDF.</p>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-primary" onclick="_VITRINES.novoLayout()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Novo layout</button>
+          </div>
         </div>
-        <div style="display:flex;gap:4px;">
-          <button class="vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')" style="background:transparent;border:none;padding:8px 14px;font-size:12px;font-weight:700;color:var(--gold);cursor:pointer;border-bottom:2px solid var(--gold);">📋 Meus Layouts</button>
-          <button class="vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')" style="background:transparent;border:none;padding:8px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;">✏️ Editor</button>
+        <div class="tabs">
+          <button class="tab vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')">Meus layouts</button>
+          <button class="tab vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')">Editor</button>
         </div>
       </div>
 
@@ -5099,12 +5010,6 @@ body.has-tabs .tabs-bar{display:flex;}
       <div class="vl-body" id="vit-body">
         <!-- LISTA -->
         <div class="vit-page active" id="vit-page-lista"><div class="pg">
-          <div class="pg-head">
-            <div>
-              <h2 class="pg-title">Meus layouts</h2>
-              <p class="pg-sub">Quadros de exposição por loja: monte, numere os itens e exporte em PDF.</p>
-            </div>
-          </div>
           <div class="pg-bar">
             <div class="vl-search grow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -24865,6 +24770,7 @@ async function _carregarProjetos(){
   }catch(e){ console.warn('layout-vitrine: carregar projetos', e); _projects = []; }
 }
 
+// Dados mínimos da 1a página para a miniatura do cartão (usado quando o projeto em memória é só o resumo)
 function _thumbOf(p){
   const pg = p && p.pages && p.pages[0];
   return pg ? {title1:pg.title1, colorImg:pg.colorImg||null, markers:(pg.markers||[]).map(function(m){ return {x:m.x,y:m.y}; })} : null;
@@ -24878,6 +24784,7 @@ async function _salvarProjetoResumo(p){
   const resumo = {id:p.id, cliente:p.cliente, nome:p.nome, updatedAt:p.updatedAt, totalPaginas:(p.pages||[]).length, thumbPage:_thumbOf(p)};
   if(idx>=0) _projects[idx] = resumo; else _projects.push(resumo);
 }
+
 function _dataUrlToRawBase64(dataUrl){
   if(!dataUrl || typeof dataUrl!=='string') return null;
   const idx = dataUrl.indexOf(',');
@@ -24989,6 +24896,7 @@ function tab(name){
   if(body) body.style.overflowY = (name==='editor') ? 'hidden' : 'auto';
   if(name==='editor') setTimeout(renderStage, 30);
 }
+
 /* =================================================================
    LISTA DE PROJETOS
 ================================================================= */
@@ -24997,13 +24905,13 @@ function _fmtDataProj(ts){
   try{ return new Date(ts).toLocaleDateString('pt-BR'); }catch(e){ return '—'; }
 }
 
-// Miniatura da primeira página: folha branca com título, foto, marcadores e legenda
+// Miniatura da 1a página: folha branca com título, foto, imagem P&B com os marcadores e legenda
 function _thumbHtml(p){
   const pg = (p.pages && p.pages[0]) || p.thumbPage || null;
   if(!pg){
     return '<div class="vl-thumb-empty">'+(window.pnxIco?window.pnxIco('grid',28):'')+'</div>';
   }
-  const dots = (pg.markers||[]).slice(0,40).map(function(m,i){
+  const dots = (pg.markers||[]).slice(0,40).map(function(m){
     return '<i class="vl-th-dot" style="left:'+m.x+'%;top:'+m.y+'%;"></i>';
   }).join('');
   const photo = pg.colorImg ? '<div class="vl-th-box vl-th-photo"><img src="'+escapeHtml(pg.colorImg)+'" alt=""></div>' : '<div class="vl-th-box vl-th-photo vl-th-ph"></div>';
@@ -25027,25 +24935,28 @@ function _renderLista(filtro){
   const cnt = document.getElementById('vit-lista-count');
   if(cnt) cnt.textContent = lista.length + ' layout' + (lista.length!==1?'s':'') + (lista.length<_projects.length ? ' de '+_projects.length : '');
 
+  const ico = function(n,sz){ return window.pnxIco ? window.pnxIco(n,sz||14) : ''; };
   if(!lista.length){
-    grid.innerHTML = '<div class="panel" style="grid-column:1/-1;"><div class="empty">'+(window.pnxIco?window.pnxIco('grid',36):'')
+    grid.innerHTML = '<div class="panel" style="grid-column:1/-1;"><div class="empty">'+ico('grid',36)
       +'<div>'+(_projects.length ? 'Nenhum layout encontrado para a busca.' : 'Nenhum layout ainda. Use <strong>Novo layout</strong> para começar.')+'</div></div></div>';
     return;
   }
-
-  const ico = function(n,sz){ return window.pnxIco ? window.pnxIco(n,sz) : ''; };
   grid.innerHTML = lista.map(function(p){
-    return '<div class="vl-proj-card">'
-      +'<div style="display:flex;align-items:flex-start;gap:6px;">'
-      +  '<div style="flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--text);word-break:break-word;">'+escapeHtml(p.nome||p.cliente||'Sem nome')+'</div>'
-      +  '<button onclick="_VITRINES.renomear(\''+p.id+'\')" title="Renomear layout" style="flex:none;background:transparent;border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:12px;line-height:1.4;cursor:pointer;color:var(--muted);">✎</button>'
+    const np = (p.totalPaginas!=null ? p.totalPaginas : (p.pages||[]).length);
+    return '<div class="vl-card">'
+      +'<div class="vl-card-thumb" onclick="_VITRINES.abrir(\''+p.id+'\')" title="Abrir layout">'+_thumbHtml(p)+'</div>'
+      +'<div class="vl-card-body">'
+      +  '<div class="vl-card-name" title="'+escapeHtml(p.nome||p.cliente||'Sem nome')+'">'+escapeHtml(p.nome||p.cliente||'Sem nome')+'</div>'
+      +  '<div class="vl-card-loja">'+ico('map',13)+'<span>'+escapeHtml(p.cliente||'Sem loja')+'</span></div>'
+      +  '<div class="vl-card-meta"><span class="badge b-info">'+np+' página'+(np!==1?'s':'')+'</span><span class="muted">'+ico('clock',12)+' '+_fmtDataProj(p.updatedAt)+'</span></div>'
       +'</div>'
-      +'<div style="font-size:11px;color:var(--muted);">'+escapeHtml(p.cliente||'')+' · '+(p.totalPaginas!=null ? p.totalPaginas : (p.pages||[]).length)+' página(s)</div>'
-      +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">'
-      +'<button onclick="_VITRINES.abrir(\''+p.id+'\')" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:6px;font-size:11px;cursor:pointer;color:var(--text);font-weight:600;">✏️ Abrir</button>'
-      +'<button onclick="_VITRINES.duplicar(\''+p.id+'\')" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:6px;font-size:11px;cursor:pointer;color:var(--text);font-weight:600;">⧉ Copiar</button>'
-      +'<button onclick="_VITRINES.excluir(\''+p.id+'\')" style="background:rgba(255,92,92,.06);border:1px solid rgba(255,92,92,.2);border-radius:7px;padding:6px 10px;font-size:11px;cursor:pointer;color:var(--red);font-weight:600;">✕</button>'
-      +'</div></div>';
+      +'<div class="vl-card-act">'
+      +  '<button class="btn btn-primary btn-sm grow" onclick="_VITRINES.abrir(\''+p.id+'\')">'+ico('edit',13)+' Abrir</button>'
+      +  '<button class="btn-icon" onclick="_VITRINES.renomear(\''+p.id+'\')" title="Renomear layout">'+ico('settings',14)+'</button>'
+      +  '<button class="btn-icon" onclick="_VITRINES.duplicar(\''+p.id+'\')" title="Duplicar layout">'+ico('copy',14)+'</button>'
+      +  '<button class="btn-icon danger" onclick="_VITRINES.excluir(\''+p.id+'\')" title="Excluir layout">'+ico('trash',14)+'</button>'
+      +'</div>'
+      +'</div>';
   }).join('');
 }
 function _filtrarLista(){
@@ -25189,35 +25100,34 @@ let _vlResizeTimer = null;
 
 function _skeletonHtml(){
   const I = function(n,sz){ return window.pnxIco ? window.pnxIco(n,sz||14) : ''; };
+  const rot = function(n,deg){ return I(n,14).replace('<svg ','<svg style="transform:rotate('+deg+'deg)" '); };
   return ''
   +'<div class="vl-app">'
-    // ── Esquerda: paleta de itens (marcadores numerados da página)
+    // ── Esquerda: itens da vitrine / legenda (marcadores numerados da página)
     +'<aside class="vl-palette">'
-      +'<div class="vl-pane-h"><span>Itens da vitrine</span><span class="badge" id="vlItemCount">0</span></div>'
-      +'<div class="vl-pane-hint">Clique na imagem em preto e branco para posicionar um item numerado. Arraste para mover; duplo clique remove.</div>'
+      +'<div class="vl-pane-h"><span>Itens e legenda</span><span class="badge" id="vlItemCount">0</span></div>'
+      +'<div class="vl-pane-hint">Clique na imagem em preto e branco para posicionar um item numerado. Arraste o marcador para mover; duplo clique remove.</div>'
       +'<div class="vl-legend-list" id="vlLegendList"></div>'
       +'<div class="vl-pane-f"><button class="btn btn-secondary btn-sm vl-btn-danger vl-block" id="vlBtnClearMarkers">Limpar marcadores desta página</button></div>'
     +'</aside>'
-    // ── Centro: tela de edição
+    // ── Centro: barra do layout, faixa de páginas e folha
     +'<div class="vl-stage-wrap">'
-      +'<div class="vl-toolbar" id="vlToolbar">'
-        +'<div class="vl-field"><label>Título — linha 1</label><input type="text" id="vlInputTitle1" placeholder="LAYOUT VITRINE PÃES"></div>'
-        +'<div class="vl-field"><label>Título — linha 2</label><input type="text" id="vlInputTitle2" placeholder="NOME DA LOJA"></div>'
-        +'<label class="vl-btn vl-file-btn">Carregar imagem<input type="file" id="vlInputImage" accept="image/*"></label>'
-        +'<div class="vl-field"><label>Colunas da legenda</label><select id="vlSelectCols"><option value="auto">Automático</option><option value="1">1 coluna</option><option value="2">2 colunas</option></select></div>'
-        +'<div class="vl-field"><label>Disposição das imagens</label><select id="vlSelectImgLayout"><option value="empilhado">Empilhadas (uma abaixo da outra)</option><option value="lado">Lado a lado (para fotos verticais)</option></select></div>'
-        +'<div class="vl-spacer"></div>'
-        +'<button class="vl-btn" id="vlBtnMoveUp" title="Mover página para cima">↑</button>'
-        +'<button class="vl-btn" id="vlBtnMoveDown" title="Mover página para baixo">↓</button>'
-        +'<button class="vl-btn" id="vlBtnDuplicatePage">Duplicar página</button>'
-        +'<button class="vl-btn vl-danger" id="vlBtnDeletePage">Excluir página</button>'
+      +'<div class="vl-stage-bar">'
+        +'<button class="btn btn-secondary btn-sm" id="vlBtnVoltarLista">'+rot('chevronL',0)+' Layouts</button>'
+        +'<div class="vl-stage-name"><b id="vlLayoutName">Layout</b><span id="vl-save-status">—</span></div>'
+        +'<div class="grow"></div>'
+        +'<button class="btn btn-primary btn-sm" id="vlBtnExportPdf">'+I('download',14)+' Baixar PDF (todas as páginas)</button>'
+      +'</div>'
+      +'<div class="vl-pages-strip">'
+        +'<div class="vl-page-list" id="vlPageList"></div>'
+        +'<button class="btn btn-secondary btn-sm" id="vlBtnAddPage">'+I('plus',14)+' Nova página</button>'
       +'</div>'
       +'<div class="vl-stage-scroll" id="vlStageScroll">'
         +'<div id="vlStageEmpty" class="vl-hint-empty">Nenhuma página ainda. Clique em "Nova página" para começar.</div>'
         +'<div class="vl-stage-frame" id="vlStageFrame" style="display:none;"><div class="vl-page-fluid" id="vlPageFluid"></div></div>'
       +'</div>'
     +'</div>'
-    // ── Direita: propriedades
+    // ── Direita: propriedades da página e do documento
     +'<aside class="vl-props">'
       +'<div class="vl-pane-h"><span>Propriedades</span></div>'
       +'<div class="vl-props-body">'
@@ -25227,15 +25137,16 @@ function _skeletonHtml(){
             +'<div class="field"><label for="vlInputTitle1">Título, linha 1</label><input type="text" id="vlInputTitle1" placeholder="LAYOUT VITRINE PÃES"></div>'
             +'<div class="field"><label for="vlInputTitle2">Título, linha 2</label><input type="text" id="vlInputTitle2" placeholder="NOME DA LOJA"></div>'
             +'<div class="field"><label for="vlSelectCols">Colunas da legenda</label><select id="vlSelectCols"><option value="auto">Automático</option><option value="1">1 coluna</option><option value="2">2 colunas</option></select></div>'
-            +'<label class="btn btn-secondary btn-sm vl-file-btn vl-block">'+I('upload')+' Carregar imagem<input type="file" id="vlInputImage" accept="image/*"></label>'
+            +'<div class="field"><label for="vlSelectImgLayout">Disposição das imagens</label><select id="vlSelectImgLayout"><option value="empilhado">Empilhadas (uma abaixo da outra)</option><option value="lado">Lado a lado (para fotos verticais)</option></select></div>'
+            +'<label class="btn btn-secondary btn-sm vl-file-btn vl-block">'+I('upload',14)+' Carregar imagem<input type="file" id="vlInputImage" accept="image/*"></label>'
           +'</div>'
           +'<div class="vl-sec">'
             +'<div class="vl-sec-t">Ordem e ações da página</div>'
             +'<div class="vl-btn-row">'
-              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveUp" title="Mover página para cima">'+I('chevronL',14).replace('<svg ','<svg style="transform:rotate(90deg)" ')+'</button>'
-              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveDown" title="Mover página para baixo">'+I('chevronL',14).replace('<svg ','<svg style="transform:rotate(-90deg)" ')+'</button>'
-              +'<button class="btn btn-secondary btn-sm grow" id="vlBtnDuplicatePage">Duplicar</button>'
-              +'<button class="btn btn-secondary btn-sm grow vl-btn-danger" id="vlBtnDeletePage">Excluir</button>'
+              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveUp" title="Mover página para cima">'+rot('chevronL',90)+'</button>'
+              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveDown" title="Mover página para baixo">'+rot('chevronL',-90)+'</button>'
+              +'<button class="btn btn-secondary btn-sm grow" id="vlBtnDuplicatePage">Duplicar página</button>'
+              +'<button class="btn btn-secondary btn-sm grow vl-btn-danger" id="vlBtnDeletePage">Excluir página</button>'
             +'</div>'
           +'</div>'
         +'</div>'
@@ -25253,6 +25164,7 @@ function _skeletonHtml(){
   +'<div id="vl-exportHost"></div>'
   +'<div class="vl-toast" id="vlToast"></div>';
 }
+
 function _wireSkeletonEvents(){
   const root = document.getElementById('vit-editor-wrap');
   root.querySelector('#vlBtnAddPage').addEventListener('click', function(){
@@ -25621,7 +25533,6 @@ function renderStage(){
   const frame = root.querySelector('#vlStageFrame');
   const empty = root.querySelector('#vlStageEmpty');
   const fluid = root.querySelector('#vlPageFluid');
-  if(!frame||!empty||!fluid) return;
   if(!p){ frame.style.display='none'; empty.style.display='block'; return; }
   empty.style.display='none'; frame.style.display='block';
   // A folha é montada em tamanho de projeto fixo (1000x1414) e o CSS
@@ -25646,7 +25557,7 @@ function renderLegendPanel(){
   if(cnt) cnt.textContent = p ? p.markers.length : 0;
   if(!p || p.markers.length===0){
     const d = document.createElement('div'); d.className = 'vl-legend-empty';
-    d.textContent = p ? 'Nenhum item ainda. Clique na imagem em preto e branco, no centro da tela, para adicionar o primeiro produto.' : 'Selecione ou crie uma página para começar.';
+    d.textContent = p ? 'Nenhum marcador ainda. Clique na imagem em preto e branco, no centro da tela, para adicionar o primeiro produto.' : 'Selecione ou crie uma página para começar.';
     list.appendChild(d); return;
   }
   const I = function(n){ return window.pnxIco ? window.pnxIco(n,13) : ''; };
@@ -25675,6 +25586,7 @@ function renderLegendPanel(){
     list.appendChild(row);
   });
 }
+
 function updatePrintLegendOnly(p){
   const root = document.getElementById('vit-editor-wrap');
   const items = root.querySelectorAll('#vlStageFrame .vl-legend-box-print .vl-li span');
@@ -25687,6 +25599,7 @@ function renderAll(){
   if(nm) nm.textContent = _state.nome || _state.cliente || 'Layout';
   renderPageList(); renderToolbar(); renderStage(); renderLegendPanel();
 }
+
 /* =================================================================
    EXPORTAR PDF
 ================================================================= */
@@ -25695,7 +25608,7 @@ async function exportarPDF(){
   const root = document.getElementById('vit-editor-wrap');
   const btn = root.querySelector('#vlBtnExportPdf');
   btn.disabled = true;
-  const originalText = btn.textContent;
+  const originalHtml = btn.innerHTML;
   const host = root.querySelector('#vl-exportHost');
   try{
     if(typeof window.jspdf==='undefined' || typeof window.html2canvas==='undefined'){
@@ -25721,7 +25634,7 @@ async function exportarPDF(){
   }catch(err){
     console.error(err); showToast('Ocorreu um erro ao gerar o PDF.');
   }finally{
-    host.innerHTML = ''; btn.disabled = false; btn.textContent = originalText;
+    host.innerHTML = ''; btn.disabled = false; btn.innerHTML = originalHtml;
   }
 }
 

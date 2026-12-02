@@ -4,8 +4,9 @@
 
 #mod-vitrines{overflow:hidden;}
 #mod-vitrines .vl-shell{flex:1;min-height:0;display:flex;flex-direction:column;height:100%;}
-#mod-vitrines .vl-head{flex:none;background:var(--s1);border-bottom:1px solid var(--border);padding:0 20px;}
-#mod-vitrines .vl-head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#mod-vitrines .vl-head{flex:none;background:var(--s1);border-bottom:1px solid var(--border);padding:12px 20px 0;}
+#mod-vitrines .vl-head-t{min-width:0;}
+#mod-vitrines .vl-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
 #mod-vitrines .vl-head .tabs{border-bottom:0;}
 #mod-vitrines .vl-head .tabs .tab{background:transparent;}
 #mod-vitrines .vl-body{flex:1;min-height:0;overflow-y:auto;background:var(--bg);}
