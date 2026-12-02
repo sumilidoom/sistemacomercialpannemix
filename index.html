@@ -5067,468 +5067,6 @@ body.has-tabs .tabs-bar{display:flex;}
 }
 
 /* ══════════════════════════════════════════
-   ATIVIDADES — ENTERPRISE DESIGN
-══════════════════════════════════════════ */
-
-/* ── Variáveis locais do módulo ── */
-#mgr-tarefas {
-  --act-border: var(--border);
-  --act-surface: var(--s1);
-  --act-surface-2: var(--s2);
-  --act-text: var(--text);
-  --act-muted: var(--muted);
-  --act-accent: var(--gold);
-  --act-radius: 6px;
-}
-
-/* ── Topbar ── */
-.gcal-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0 20px 0;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.gcal-topbar-left  { display: flex; align-items: center; gap: 4px; }
-.gcal-topbar-right { display: flex; align-items: center; gap: 8px; }
-
-.gcal-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-  padding: 0 12px;
-  letter-spacing: -.3px;
-}
-
-.gcal-nav-btn {
-  width: 32px; height: 32px;
-  border-radius: 4px; border: none;
-  background: none; cursor: pointer;
-  font-size: 18px; line-height: 1;
-  color: var(--muted);
-  display: flex; align-items: center; justify-content: center;
-  transition: background .1s, color .1s;
-}
-.gcal-nav-btn:hover { background: var(--s3); color: var(--text); }
-
-.gcal-today-btn {
-  height: 32px; padding: 0 14px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: none; cursor: pointer;
-  font-size: 12px; font-weight: 600;
-  color: var(--text-secondary);
-  transition: all .1s;
-}
-.gcal-today-btn:hover { background: var(--s2); color: var(--text); }
-
-.gcal-view-toggle {
-  display: flex;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.gcal-vtab {
-  padding: 0 14px; height: 32px; border: none;
-  background: none; cursor: pointer;
-  font-size: 12px; font-weight: 600;
-  color: var(--muted);
-  transition: all .1s;
-  border-right: 1px solid var(--border);
-}
-.gcal-vtab:last-child { border-right: none; }
-.gcal-vtab:hover:not(.active) { background: var(--s2); color: var(--text); }
-.gcal-vtab.active {
-  background: var(--s2);
-  color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--gold);
-}
-
-.gcal-filter-btn {
-  width: 32px; height: 32px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: none; cursor: pointer;
-  font-size: 15px; color: var(--muted);
-  display: flex; align-items: center; justify-content: center;
-  transition: all .1s;
-}
-.gcal-filter-btn:hover,
-.gcal-filter-btn.active {
-  background: var(--s2);
-  color: var(--text);
-  border-color: var(--gold);
-}
-
-.gcal-add-btn {
-  height: 32px; padding: 0 16px;
-  border-radius: 4px; border: none;
-  background: var(--gold); color: #000;
-  font-size: 12px; font-weight: 700;
-  cursor: pointer; font-family: 'Inter', sans-serif;
-  transition: opacity .1s;
-  white-space: nowrap;
-}
-.gcal-add-btn:hover { opacity: .88; }
-
-/* ── Filtros colapsáveis ── */
-.gcal-filters {
-  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-  padding: 10px 14px;
-  background: var(--s2);
-  border: 1px solid var(--border);
-  border-radius: var(--act-radius);
-  margin-bottom: 16px;
-}
-.gcal-filter-sel {
-  background: var(--s1);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 5px 10px;
-  color: var(--text);
-  font-size: 12px;
-  cursor: pointer; outline: none;
-  min-width: 130px;
-}
-.gcal-filter-clear {
-  background: none; border: none;
-  color: var(--muted); font-size: 12px;
-  cursor: pointer; padding: 4px 8px;
-  border-radius: 4px;
-}
-.gcal-filter-clear:hover { color: var(--text); background: var(--s3); }
-
-/* ── KPI row — chips minimalistas ── */
-.gcal-kpi-row {
-  display: flex; gap: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--act-radius);
-  overflow: hidden;
-  margin-bottom: 18px;
-  background: var(--border);
-}
-.gcal-kpi-chip {
-  display: flex; align-items: center; gap: 8px;
-  padding: 10px 16px;
-  background: var(--s1);
-  border: none; border-right: 1px solid var(--border);
-  flex: 1; white-space: nowrap;
-  min-width: 0;
-}
-.gcal-kpi-chip:last-child { border-right: none; }
-.gcal-kpi-chip-num {
-  font-family: 'Inter', sans-serif;
-  font-size: 20px; font-weight:700;
-  color: var(--text);
-  line-height: 1;
-}
-.gcal-kpi-chip-label {
-  font-size: 11px; font-weight: 600;
-  color: var(--muted);
-  letter-spacing: .2px;
-}
-.gcal-kpi-chip-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-/* ── Calendário mensal ── */
-.gcal-view { animation: act-fade .15s ease; }
-@keyframes act-fade { from { opacity: 0; } to { opacity: 1; } }
-
-.gcal-grid {
-  border: 1px solid var(--border);
-  border-radius: var(--act-radius);
-  overflow: hidden;
-  display: grid;
-  gap: 0;
-  background: var(--border);
-}
-.gcal-grid-7 { grid-template-columns: repeat(7, 1fr); }
-
-.gcal-grid-header-cell {
-  background: var(--s2);
-  padding: 8px 6px;
-  text-align: center;
-  font-size: 11px; font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .6px;
-  border-bottom: 1px solid var(--border);
-}
-
-.gcal-day-cell {
-  background: var(--s1);
-  padding: 6px;
-  min-height: 88px;
-  cursor: pointer;
-  transition: background .1s;
-  overflow: hidden;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.gcal-day-cell:hover { background: var(--s2); }
-.gcal-day-cell.other-month { background: var(--s0); }
-.gcal-day-cell.other-month .gcal-day-num { color: var(--s4); }
-.gcal-day-num {
-  font-size: 12px; font-weight: 500;
-  color: var(--text-secondary);
-  text-align: right;
-  margin-bottom: 3px;
-  padding: 2px 4px;
-  display: flex; justify-content: flex-end;
-}
-.gcal-day-cell.is-today .gcal-day-num span {
-  background: var(--gold);
-  color: #000;
-  border-radius: 50%;
-  width: 24px; height: 24px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight:700;
-  font-size: 12px;
-}
-.gcal-day-cell.is-selected {
-  background: var(--s2);
-  outline: 2px solid var(--gold);
-  outline-offset: -2px;
-}
-
-.gcal-event-pill {
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 3px;
-  margin-bottom: 2px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 500;
-  display: block;
-  color: var(--text);
-  background: var(--s2);
-  border-left: 2px solid var(--muted);
-}
-.gcal-more-link {
-  font-size: 10px;
-  color: var(--muted);
-  padding: 1px 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-.gcal-more-link:hover { color: var(--text); }
-
-/* ── Visão Semana ── */
-.gcal-week-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  border: 1px solid var(--border);
-  border-radius: var(--act-radius);
-  overflow: hidden;
-  background: var(--border);
-  gap: 0;
-}
-.gcal-week-day {
-  background: var(--s1);
-  padding: 10px 8px;
-  min-height: 200px;
-  cursor: pointer;
-  border-right: 1px solid var(--border);
-  transition: background .1s;
-}
-.gcal-week-day:last-child { border-right: none; }
-.gcal-week-day:hover { background: var(--s2); }
-.gcal-week-day.is-today { background: var(--s2); }
-.gcal-week-day-hdr { text-align: center; margin-bottom: 10px; }
-.gcal-week-day-name {
-  font-size: 10px; letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--muted); font-weight: 600;
-}
-.gcal-week-day-num {
-  font-size: 18px; font-weight: 700;
-  color: var(--text);
-  width: 32px; height: 32px;
-  display: flex; align-items: center; justify-content: center;
-  margin: 3px auto 0;
-  border-radius: 50%;
-}
-.gcal-week-day.is-today .gcal-week-day-num {
-  background: var(--gold);
-  color: #000;
-}
-.gcal-week-day.is-selected .gcal-week-day-num {
-  outline: 2px solid var(--gold);
-}
-
-/* ── Kanban ── */
-.gcal-kanban {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
-}
-.gcal-kanban-col {
-  background: var(--s2);
-  border-radius: var(--act-radius);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-.gcal-kanban-hdr {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--s1);
-}
-.gcal-kanban-title {
-  font-size: 12px; font-weight: 700;
-  color: var(--text);
-  display: flex; align-items: center; gap: 6px;
-}
-.gcal-kanban-indicator {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-}
-.gcal-kanban-count {
-  font-size: 11px; font-weight: 700;
-  color: var(--muted);
-  background: var(--s3);
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-.gcal-kanban-body { padding: 10px; }
-
-/* ── Task card — Enterprise ── */
-.gcal-task-card {
-  display: flex; gap: 10px; align-items: center;
-  padding: 9px 12px 9px 10px;
-  border-radius: var(--act-radius);
-  margin-bottom: 4px;
-  background: var(--s1);
-  border: 1px solid var(--border);
-  border-left-width: 3px;
-  cursor: pointer;
-  transition: background .1s;
-}
-.gcal-task-card:hover { background: var(--s2); }
-
-.gcal-task-check {
-  width: 18px; height: 18px;
-  min-width: 18px; min-height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; align-self: center;
-  transition: all .1s; padding: 0; box-sizing: content-box;
-}
-.gcal-task-check:hover { border-color: var(--gold); }
-.gcal-task-check.done {}
-
-.gcal-task-body { flex: 1; min-width: 0; }
-.gcal-task-title {
-  font-size: 13px; font-weight: 500;
-  color: var(--text);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  line-height: 1.4; margin-bottom: 2px;
-}
-.gcal-task-title.done { opacity: .35; text-decoration: line-through; }
-
-.gcal-task-meta-line {
-  font-size: 11px; color: var(--muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.gcal-meta-sep { margin: 0 4px; opacity: .4; }
-
-.gcal-task-right {
-  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-}
-.gcal-status-dot {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-  opacity: .7;
-}
-.gcal-task-edit {
-  width: 20px; height: 20px; border: none;
-  border-radius: 3px; background: none;
-  color: var(--muted); cursor: pointer; font-size: 12px;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; transition: opacity .1s;
-}
-.gcal-task-card:hover .gcal-task-edit { opacity: 1; }
-.gcal-task-edit:hover { background: var(--s3); color: var(--text); }
-
-/* ── Day panel ── */
-.gcal-day-panel-hdr {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--act-radius) var(--act-radius) 0 0;
-  background: var(--s2);
-  margin-top: 20px;
-  border-bottom: none;
-}
-.gcal-day-panel-date {
-  font-size: 13px; font-weight: 700; color: var(--text);
-}
-.gcal-day-panel-count { font-size: 12px; color: var(--muted); }
-
-/* ── Section divider ── */
-.gcal-section-hdr {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 11px; font-weight: 600;
-  letter-spacing: .4px; text-transform: uppercase;
-  color: var(--muted); padding: 4px 0;
-  margin: 16px 0 8px;
-}
-.gcal-section-hdr::after {
-  content: ''; flex: 1; height: 1px; background: var(--border);
-}
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-  /* Topbar: empilha em 2 linhas compactas */
-  .gcal-topbar { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 12px; }
-  .gcal-topbar-left { width: 100%; display: flex; align-items: center; gap: 4px; }
-  .gcal-topbar-right { width: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-  .gcal-title { font-size: 14px; padding: 0 6px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gcal-view-toggle { flex: 1; min-width: 0; }
-  .gcal-vtab { flex: 1; padding: 0 4px; font-size: 11px; }
-  .gcal-today-btn { padding: 0 8px; font-size: 11px; white-space: nowrap; }
-  .gcal-add-btn { padding: 0 10px; font-size: 11px; white-space: nowrap; }
-  .gcal-filter-btn { width: 30px; height: 30px; }
-
-  /* KPI: scroll horizontal limpo, sem cortar */
-  .gcal-kpi-row {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    border-radius: var(--act-radius);
-    margin-bottom: 12px;
-  }
-  .gcal-kpi-row::-webkit-scrollbar { display: none; }
-  .gcal-kpi-chip { padding: 8px 10px; min-width: 68px; flex-shrink: 0; }
-  .gcal-kpi-chip-num { font-size: 16px; }
-  .gcal-kpi-chip-label { font-size: 10px; }
-
-  /* Calendário mensal */
-  .gcal-day-cell { min-height: 44px; padding: 3px; }
-  .gcal-grid-header-cell { padding: 5px 2px; font-size: 10px; }
-  .gcal-event-pill { display: none; }
-  .gcal-day-cell.has-tasks::after {
-    content: ''; width: 5px; height: 5px; border-radius: 50%;
-    background: var(--gold); display: block; margin: 2px auto 0;
-  }
-
-  /* Kanban: 1 coluna */
-  .gcal-kanban { grid-template-columns: 1fr; }
-
-  /* Filtros */
-  .gcal-filters { flex-direction: column; }
-  .gcal-filter-sel { width: 100%; }
-}
-
-
-
-/* ══════════════════════════════════════════
    MOBILE — MÓDULO DE RECEITAS & HISTÓRICO
 ══════════════════════════════════════════ */
 @media (max-width: 768px) {
@@ -6694,67 +6232,101 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- Atividades do Time -->
   <div class="mgr-page" id="mgr-tarefas">
+   <div class="pg atv">
 
-    <!-- ── Barra superior estilo Google Agenda ── -->
-    <div class="gcal-topbar">
-      <div class="gcal-topbar-left">
-        <button class="gcal-nav-btn" onclick="taskNavMes(-1)" title="Anterior">‹</button>
-        <button class="gcal-nav-btn" onclick="taskNavMes(1)" title="Próximo">›</button>
-        <button class="gcal-today-btn" onclick="taskHoje()">Hoje</button>
-        <span id="taskCalTitle" class="gcal-title"></span>
+    <!-- ── Cabeçalho da tela ── -->
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Atividades do time</h1>
+        <p class="pg-sub" id="taskSubline">Planejamento, acompanhamento e delegação de tarefas</p>
       </div>
-      <div class="gcal-topbar-right">
-        <div class="gcal-view-toggle">
-          <button class="gcal-vtab active" data-view="mes" onclick="taskSetView('mes',this)">Mês</button>
-          <button class="gcal-vtab" data-view="semana" onclick="taskSetView('semana',this)">Semana</button>
-          <button class="gcal-vtab" data-view="kanban" onclick="taskSetView('kanban',this)">Kanban</button>
-          <button class="gcal-vtab" data-view="grafo" onclick="taskSetView('grafo',this)">Grafo</button>
+      <div class="pg-actions">
+        <button class="btn btn-secondary btn-sm" onclick="exportarTarefasPDF()" title="Exportar PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Exportar PDF</button>
+        <button class="btn btn-primary btn-sm" onclick="abrirModalTarefa()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Nova tarefa</button>
+      </div>
+    </div>
+
+    <!-- ── Navegação de período e visão ── -->
+    <div class="pg-bar atv-nav" id="taskNav">
+      <div class="atv-nav-l" id="taskNavL">
+       <div class="atv-nav-btns" id="taskNavBtns">
+        <button class="btn-icon atv-navbtn" onclick="taskNavMes(-1)" title="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="btn-icon atv-navbtn" onclick="taskNavMes(1)" title="Próximo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="btn btn-secondary btn-sm" onclick="taskHoje()">Hoje</button>
+       </div>
+        <span id="taskCalTitle" class="atv-title"></span>
+      </div>
+      <div class="grow"></div>
+      <div class="seg atv-views">
+        <button class="atv-vtab on" data-view="mes" onclick="taskSetView('mes',this)">Mês</button>
+        <button class="atv-vtab" data-view="semana" onclick="taskSetView('semana',this)">Semana</button>
+        <button class="atv-vtab" data-view="kanban" onclick="taskSetView('kanban',this)">Kanban</button>
+        <button class="atv-vtab" data-view="grafo" onclick="taskSetView('grafo',this)">Grafo</button>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="taskToggleFilters()" id="taskFilterBtn" title="Mostrar ou ocultar filtros"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg> Filtros</button>
+    </div>
+
+    <!-- ── Filtros ── -->
+    <div id="taskFiltersBar" class="pg-bar atv-filters" style="display:flex;">
+      <div class="atv-search">
+        <input type="text" class="form-input" id="taskBusca" placeholder="Buscar tarefas" oninput="renderTarefas()" autocomplete="off">
+      </div>
+      <label class="lbl" for="taskFiltResp">Responsável</label>
+      <select id="taskFiltResp" onchange="renderTarefas()">
+        <option value="">Todos os responsáveis</option>
+        <option value="__minhas__">Minhas tarefas</option>
+        <option value="__geral__">Gerais</option>
+      </select>
+      <label class="lbl" for="taskFiltStatus">Status</label>
+      <select id="taskFiltStatus" onchange="renderTarefas()">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="em_andamento">Em andamento</option>
+        <option value="concluida">Concluída</option>
+        <option value="atrasada">Atrasada</option>
+      </select>
+      <label class="lbl" for="taskFiltPrior">Prioridade</label>
+      <select id="taskFiltPrior" onchange="renderTarefas()">
+        <option value="">Todas as prioridades</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+      <label class="lbl" for="taskFiltSetor">Setor</label>
+      <select id="taskFiltSetor" onchange="renderTarefas()">
+        <option value="">Todos os setores</option>
+        <option value="comercial">Comercial</option>
+        <option value="representantes">Representantes</option>
+        <option value="producao">Produção</option>
+        <option value="qualidade">Qualidade</option>
+        <option value="administrativo">Administrativo</option>
+        <option value="logistica">Logística</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="taskLimparFiltros()">Limpar filtros</button>
+    </div>
+
+    <!-- ── KPIs ── -->
+    <div id="taskKpis" class="kpis atv-kpis"></div>
+
+    <!-- ── Visões + agenda lateral ── -->
+    <div class="atv-body" id="taskBody">
+      <div class="atv-main">
+        <div id="taskViewMes" class="atv-view"></div>
+        <div id="taskViewSemana" style="display:none;" class="atv-view"></div>
+        <div id="taskViewKanban" style="display:none;" class="atv-view"></div>
+        <div id="taskViewGrafo" style="display:none;" class="atv-view"></div>
+      </div>
+      <aside class="panel atv-side" id="taskSide">
+        <div class="panel-h">
+          <h3 class="panel-t" id="taskSideTitle">Agenda</h3>
+          <span class="panel-s" id="taskSideCount"></span>
         </div>
-        <button class="gcal-filter-btn" onclick="taskToggleFilters()" id="taskFilterBtn" title="Filtros">⚙</button>
-        <button class="gcal-today-btn" onclick="exportarTarefasPDF()" title="Exportar PDF" style="display:flex;align-items:center;gap:5px;">📄 PDF</button>
-        <button class="gcal-add-btn" onclick="abrirModalTarefa()">+ Nova</button>
-      </div>
+        <div id="taskDayTitle" style="display:none;"></div>
+        <div id="taskTimeline" class="atv-timeline"></div>
+      </aside>
     </div>
 
-    <!-- ── Filtros (colapsável) ── -->
-    <div id="taskFiltersBar" class="gcal-filters" style="display:none;">
-      <select class="gcal-filter-sel" id="taskFiltSetor" onchange="renderTarefas()">
-        <option value="">Todos setores</option>
-        <option value="comercial">🟡 Comercial</option>
-        <option value="representantes">🟠 Representantes Comerciais</option>
-        <option value="producao">🟢 Produção</option>
-        <option value="qualidade">🔬 Qualidade</option>
-        <option value="administrativo">🔵 Administrativo</option>
-        <option value="logistica">🟣 Logística</option>
-      </select>
-      <select class="gcal-filter-sel" id="taskFiltResp" onchange="renderTarefas()">
-        <option value="">Todos</option>
-        <option value="__minhas__">👤 Minhas</option>
-        <option value="__geral__">📢 Gerais</option>
-      </select>
-      <select class="gcal-filter-sel" id="taskFiltStatus" onchange="renderTarefas()">
-        <option value="">Todos status</option>
-        <option value="pendente">⏳ Pendente</option>
-        <option value="em_andamento">🔄 Em andamento</option>
-        <option value="concluida">✅ Concluída</option>
-        <option value="atrasada">🔴 Atrasada</option>
-      </select>
-      <button class="gcal-filter-clear" onclick="taskLimparFiltros()">✕ Limpar</button>
-    </div>
-
-    <!-- ── Chips de KPI ── -->
-    <div id="taskKpis" class="gcal-kpi-row"></div>
-
-    <!-- ── Views ── -->
-    <div id="taskViewMes" class="gcal-view"></div>
-    <div id="taskViewSemana" style="display:none;" class="gcal-view"></div>
-    <div id="taskViewKanban" style="display:none;" class="gcal-view"></div>
-    <div id="taskViewGrafo" style="display:none;" class="gcal-view"></div>
-
-    <!-- ── Painel lateral de tarefas do dia ── -->
-    <div id="taskDayTitle" style="display:none;"></div>
-    <div id="taskTimeline" style="margin-top:16px;"></div>
-
+   </div>
   </div>
 
   <!-- Histórico de Atividades -->
@@ -18553,35 +18125,150 @@ var _taskCalDate=new Date();
 var _taskSelectedDay=null;
 var _taskView='mes';
 var _taskSubTemp=[];
-var SETOR_COLORS={comercial:'#CB6527',representantes:'#f97316',producao:'#3E9A6A',qualidade:'#3E9A6A',administrativo:'#3A78A8',logistica:'#8b5cf6'};
-var PRIOR_COLORS={alta:'#C2453F',media:'',baixa:'#A9A19A'};
+var SETOR_COLORS={comercial:'var(--brand)',representantes:'var(--orange)',producao:'var(--green)',qualidade:'var(--teal)',administrativo:'var(--blue)',logistica:'var(--purple)'};
+var SETOR_LABELS={comercial:'Comercial',representantes:'Representantes',producao:'Produção',qualidade:'Qualidade',administrativo:'Administrativo',logistica:'Logística'};
+var PRIOR_COLORS={alta:'var(--red)',media:'var(--orange)',baixa:'var(--text-tertiary)'};
+var _ATV_ST={
+  pendente:{l:'Pendente',c:'var(--orange)',b:'b-warn',v:'--orange'},
+  em_andamento:{l:'Em andamento',c:'var(--blue)',b:'b-info',v:'--blue'},
+  atrasada:{l:'Atrasada',c:'var(--red)',b:'b-err',v:'--red'},
+  concluida:{l:'Concluída',c:'var(--green)',b:'b-ok',v:'--green'}
+};
+var _ATV_PR={alta:{l:'Alta',b:'b-err'},media:{l:'Média',b:'b-warn'},baixa:{l:'Baixa',b:''}};
+var _atvDragId=null;
 
+// ── Utilitários de apresentação ─────────────────────────
+function _atvEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function _atvIco(n,sz){return (window.pnxIco?window.pnxIco(n,sz||14):'');}
+function _atvDK(d){d=(d instanceof Date)?d:new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function _atvIni(nome){
+  var p=String(nome||'?').trim().split(/\s+/).filter(Boolean);
+  if(!p.length)return '?';
+  return (p[0].charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
+}
+function _atvFmtDia(ts,curto){
+  if(!ts)return 'Sem data';
+  var d=new Date(ts);
+  var meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var hoje=_atvDK(new Date());
+  if(_atvDK(d)===hoje)return 'Hoje';
+  var amanha=new Date();amanha.setDate(amanha.getDate()+1);
+  if(_atvDK(d)===_atvDK(amanha))return 'Amanhã';
+  return String(d.getDate()).padStart(2,'0')+' '+meses[d.getMonth()]+(curto?'':' '+d.getFullYear());
+}
+function _atvCanEdit(t){return _tipoUsuario==='gestor'||_isComercial()||t.responsavel===loginTarget||t.criadoPor===loginTarget;}
+function _atvCss(v){try{return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';}catch(e){return '#888';}}
+function _atvSubInfo(t){
+  var subs=t.subtarefas||[];
+  var done=subs.filter(function(s){return s.done;}).length;
+  return {done:done,total:subs.length,pct:subs.length?Math.round(done/subs.length*100):0};
+}
+function _atvAvatar(nome,cls){
+  return '<span class="avatar atv-av'+(cls?' '+cls:'')+'" title="'+_atvEsc(nome||'Sem responsável')+'">'+_atvIni(nome)+'</span>';
+}
+function _atvPrioBadge(t){
+  var p=_ATV_PR[t.prioridade]||_ATV_PR.media;
+  return '<span class="badge '+p.b+'">'+p.l+'</span>';
+}
+function _atvStatusBadge(t){
+  var s=_ATV_ST[t.status]||_ATV_ST.pendente;
+  return '<span class="badge '+s.b+'"><span class="dot"></span>'+s.l+'</span>';
+}
+
+// ── Visões ──────────────────────────────────────────────
 function taskSetView(v,btn){
   _taskView=v;
-  document.querySelectorAll('.gcal-vtab').forEach(function(b){b.classList.remove('active');});
-  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.atv-vtab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-view')===v);});
   var views={mes:'taskViewMes',semana:'taskViewSemana',kanban:'taskViewKanban',grafo:'taskViewGrafo'};
   Object.keys(views).forEach(function(k){
     var el=document.getElementById(views[k]);
     if(el) el.style.display=k===v?'':'none';
   });
-  var tl=document.getElementById('taskTimeline');
   var dt=document.getElementById('taskDayTitle');
   var kpis=document.getElementById('taskKpis');
-  var nav=document.querySelector('.gcal-topbar-left');
-  if(tl) tl.style.display=(v==='kanban'||v==='grafo')?'none':'';
   if(dt) dt.style.display='none';
   if(kpis) kpis.style.display=v==='grafo'?'none':'';
-  if(nav) nav.style.visibility=(v==='grafo')?'hidden':'visible';
   renderTarefas();
 }
 function taskNavMes(dir){
   if(_taskView==='semana'){_taskCalDate.setDate(_taskCalDate.getDate()+(dir*7));}
-  else{_taskCalDate.setMonth(_taskCalDate.getMonth()+dir);}
+  else{_taskCalDate.setDate(1);_taskCalDate.setMonth(_taskCalDate.getMonth()+dir);}
   _taskSelectedDay=null;renderTarefas();
 }
-function taskHoje(){_taskCalDate=new Date();_taskSelectedDay=new Date().toISOString().split('T')[0];renderTarefas();}
+function taskHoje(){_taskCalDate=new Date();_taskSelectedDay=_atvDK(new Date());renderTarefas();}
 function taskSelectDay(ds){_taskSelectedDay=(_taskSelectedDay===ds)?null:ds;renderTarefas();}
+function taskKpiFiltro(st){
+  var el=document.getElementById('taskFiltStatus');if(!el)return;
+  el.value=(el.value===st)?'':st;
+  renderTarefas();
+}
+
+// ── Arrastar e soltar ───────────────────────────────────
+function taskDragStart(ev,id){
+  _atvDragId=id;
+  try{ev.dataTransfer.setData('text/plain',id);ev.dataTransfer.effectAllowed='move';}catch(e){}
+  ev.currentTarget.classList.add('dragging');
+  document.body.classList.add('atv-dragging');
+}
+function taskDragEnd(ev){
+  _atvDragId=null;
+  if(ev&&ev.currentTarget)ev.currentTarget.classList.remove('dragging');
+  document.body.classList.remove('atv-dragging');
+  document.querySelectorAll('.atv-over').forEach(function(el){el.classList.remove('atv-over');});
+}
+function taskDragOver(ev){
+  if(!_atvDragId)return;
+  ev.preventDefault();
+  try{ev.dataTransfer.dropEffect='move';}catch(e){}
+  ev.currentTarget.classList.add('atv-over');
+}
+function taskDragLeave(ev){ev.currentTarget.classList.remove('atv-over');}
+async function _atvPersistir(t,rollback){
+  try{
+    var sr=await apiPostFast({action:'write',sheet:'cpanel_tasks',key:t.id,value:JSON.stringify(t)});
+    if(!sr||!sr.ok)throw new Error(sr?sr.error:'Erro desconhecido');
+  }catch(e){
+    console.warn('[Pannemix] tarefa:',e);
+    if(rollback)rollback();
+    renderTarefas();
+    toast('Erro ao salvar. Tente novamente.','err',3000);
+  }
+}
+function taskDropStatus(ev,st){
+  ev.preventDefault();taskDragEnd(ev);
+  var id=_atvDragId||(ev.dataTransfer&&ev.dataTransfer.getData('text/plain'));
+  _atvDragId=null;
+  if(id)taskMoverStatus(id,st);
+}
+function taskMoverStatus(id,st){
+  var t=_tasks.find(function(x){return x.id===id;});if(!t||t.status===st)return;
+  if(!_atvCanEdit(t)){toast('Sem permissão para alterar esta tarefa','err',2000);return;}
+  if(st==='atrasada'){toast('O status Atrasada é definido pelo prazo da tarefa','info',2500);return;}
+  if(st==='concluida'){concluirTarefa(id);return;}
+  var old=t.status,oldC=t.concluidoEm;
+  t.status=st;delete t.concluidoEm;
+  renderTarefas();
+  logActivity('Moveu tarefa para '+(_ATV_ST[st]||{}).l,t.titulo,'TAREFAS');
+  _atvPersistir(t,function(){t.status=old;if(oldC)t.concluidoEm=oldC;});
+}
+function taskDropDia(ev,ds){
+  ev.preventDefault();taskDragEnd(ev);
+  var id=_atvDragId||(ev.dataTransfer&&ev.dataTransfer.getData('text/plain'));
+  _atvDragId=null;
+  if(id)taskMoverData(id,ds);
+}
+function taskMoverData(id,ds){
+  var t=_tasks.find(function(x){return x.id===id;});if(!t)return;
+  if(t.dataVenc&&_atvDK(t.dataVenc)===ds)return;
+  if(!_atvCanEdit(t)){toast('Sem permissão para alterar esta tarefa','err',2000);return;}
+  var oldV=t.dataVenc,oldS=t.status;
+  t.dataVenc=new Date(ds+'T'+(t.horaVenc||'09:00')+':00').getTime();
+  if(t.status==='atrasada'&&t.dataVenc>=Date.now())t.status='pendente';
+  renderTarefas();
+  toast('Tarefa reagendada para '+_atvFmtDia(t.dataVenc),'save',1800);
+  logActivity('Reagendou tarefa',t.titulo,'TAREFAS');
+  _atvPersistir(t,function(){t.dataVenc=oldV;t.status=oldS;});
+}
 
 async function _loadTasks(){
   try{
@@ -18614,6 +18301,8 @@ function _getFilteredTasks(){
   var setor=(document.getElementById('taskFiltSetor')||{}).value||'';
   var resp=(document.getElementById('taskFiltResp')||{}).value||'';
   var status=(document.getElementById('taskFiltStatus')||{}).value||'';
+  var prior=(document.getElementById('taskFiltPrior')||{}).value||'';
+  var busca=((document.getElementById('taskBusca')||{}).value||'').toLowerCase().trim();
   var userId=loginTarget||'';
   var ue=_usersCache&&_usersCache.users?_usersCache.users.find(function(u){return u.id===userId;}):null;
   var userSetor=ue?ue.setor||'comercial':'comercial';
@@ -18622,6 +18311,8 @@ function _getFilteredTasks(){
     // Filtros de UI (setor, status, responsável) — aplicados a todos
     if(setor&&t.setor!==setor)return false;
     if(status&&t.status!==status)return false;
+    if(prior&&(t.prioridade||'media')!==prior)return false;
+    if(busca&&((t.titulo||'')+' '+(t.descricao||'')+' '+(t.responsavelNome||'')).toLowerCase().indexOf(busca)<0)return false;
     if(resp==='__minhas__'&&t.responsavel!==userId)return false;
     if(resp==='__geral__'&&!t.isGeral)return false;
     if(resp&&resp!=='__minhas__'&&resp!=='__geral__'&&t.responsavel!==resp)return false;
@@ -18681,11 +18372,11 @@ function taskToggleFilters(){
   var btn=document.getElementById('taskFilterBtn');
   var open=bar&&bar.style.display!=='none';
   if(bar)bar.style.display=open?'none':'flex';
-  if(btn)btn.classList.toggle('active',!open);
+  if(btn)btn.classList.toggle('on',!open);
 }
 
 function taskLimparFiltros(){
-  ['taskFiltSetor','taskFiltResp','taskFiltStatus'].forEach(function(id){
+  ['taskFiltSetor','taskFiltResp','taskFiltStatus','taskFiltPrior','taskBusca'].forEach(function(id){
     var el=document.getElementById(id);if(el)el.value='';
   });
   renderTarefas();
@@ -18697,15 +18388,15 @@ function renderTarefas(){
   // Popula o filtro de responsável — preserva a seleção atual
   if(selR&&_usersCache&&_usersCache.users){
     var currentResp=selR.value; // salva antes de reconstruir
-    var opts='<option value="">Todos</option><option value="__minhas__">Minhas tarefas</option><option value="__geral__">Gerais</option>';
+    var opts='<option value="">Todos os responsáveis</option><option value="__minhas__">Minhas tarefas</option><option value="__geral__">Gerais</option>';
     if(_tipoUsuario==='gestor'||_tipoUsuario==='supervisor_comercial'){
       _usersCache.users.forEach(function(u){
-        opts+='<option value="'+u.id+'">'+u.name+'</option>';
+        opts+='<option value="'+u.id+'">'+_atvEsc(u.name)+'</option>';
       });
     } else if(isComercial){
       _usersCache.users.forEach(function(u){
         var uIsComercial=u.setor==='comercial'||u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||!u.setor;
-        if(uIsComercial) opts+='<option value="'+u.id+'">'+u.name+'</option>';
+        if(uIsComercial) opts+='<option value="'+u.id+'">'+_atvEsc(u.name)+'</option>';
       });
     }
     selR.innerHTML=opts;
@@ -18713,56 +18404,85 @@ function renderTarefas(){
   }
   var items=_getFilteredTasks();
   // Garante visibilidade correta das views
-  var viewIds={mes:'taskViewMes',semana:'taskViewSemana',kanban:'taskViewKanban'};
+  var viewIds={mes:'taskViewMes',semana:'taskViewSemana',kanban:'taskViewKanban',grafo:'taskViewGrafo'};
   Object.keys(viewIds).forEach(function(v){
     var el=document.getElementById(viewIds[v]);
     if(el)el.style.display=v===_taskView?'':'none';
   });
-  var tl=document.getElementById('taskTimeline');
-  if(tl)tl.style.display=_taskView==='kanban'?'none':'';
+  // A agenda lateral só acompanha mês e semana
+  var full=(_taskView==='kanban'||_taskView==='grafo');
+  var side=document.getElementById('taskSide');
+  var body=document.getElementById('taskBody');
+  if(side)side.style.display=full?'none':'';
+  if(body)body.classList.toggle('full',full);
+  var nb=document.getElementById('taskNavBtns');
+  if(nb)nb.style.display=full?'none':'';
   _renderTaskKpis(items);
   if(_taskView==='mes')_renderCalGrid(items);
   if(_taskView==='semana')_renderWeekView(items);
-  if(_taskView==='kanban')_renderKanban(items);
-  if(_taskView==='grafo')_renderGrafo(items);
-  if(_taskView!=='kanban'&&_taskView!=='grafo')_renderTaskList(items);
+  if(_taskView==='kanban'){_renderKanban(items);var ct=document.getElementById('taskCalTitle');if(ct)ct.textContent='Quadro por status';}
+  if(_taskView==='grafo'){_renderGrafo(items);var ct2=document.getElementById('taskCalTitle');if(ct2)ct2.textContent='Relações entre tarefas';}
+  if(!full)_renderTaskList(items);
+  var sub=document.getElementById('taskSubline');
+  if(sub){
+    var atr=items.filter(function(t){return t.status==='atrasada';}).length;
+    sub.textContent=items.length+' tarefa'+(items.length!==1?'s':'')+' no filtro atual'+(atr?' · '+atr+' atrasada'+(atr!==1?'s':''):'');
+  }
 }
 
-
+// Cartão de tarefa. compact=true → cartão rico do kanban; false → linha da agenda
 function _taskCardHtml(t,compact){
-  var sc=SETOR_COLORS[t.setor]||'#A9A19A';
+  var sc=SETOR_COLORS[t.setor]||'var(--text-tertiary)';
   var done=t.status==='concluida';
   var late=t.status==='atrasada';
-  var prog=t.status==='em_andamento';
-  var canEd=_tipoUsuario==='gestor'||_isComercial()||t.responsavel===loginTarget||t.criadoPor===loginTarget;
-  var subDone=(t.subtarefas||[]).filter(function(s){return s.done;}).length;
-  var subTotal=(t.subtarefas||[]).length;
-  var alta=t.prioridade==='alta';
-  var statusDot=done?'#3E9A6A':late?'#C2453F':prog?'#3A78A8':'#A9A19A';
-  var statusLabel=done?'Conclu\u00edda':late?'Atrasada':prog?'Em andamento':'Pendente';
-  var metaParts=[];
-  if(t.horaVenc) metaParts.push(t.horaVenc);
-  if(t.setor) metaParts.push(t.setor.charAt(0).toUpperCase()+t.setor.slice(1));
-  if(t.responsavelNome) metaParts.push(t.responsavelNome.split(' ')[0]);
-  if(t.isGeral) metaParts.push('Geral');
-  if(subTotal) metaParts.push(subDone+'/'+subTotal);
-  if(t.lembrete&&t.lembrete.ts) metaParts.push(_lembreteLabel(t.lembrete));
-  var meta=metaParts.join(' \u00b7 ');
-  var urgTag='';
-  var borderStyle='border-left-color:'+sc+';';
-  if(alta) borderStyle='border-left-color:#C2453F;border-left-width:4px;';
-  var chk='<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="'+(done?'#fff':'transparent')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return '<div class="gcal-task-card" style="'+borderStyle+'" onclick="abrirModalTarefa(\''+t.id+'\')">'+
-    '<button class="gcal-task-check'+(done?' done':'')+'" style="border-color:'+statusDot+';background:'+(done?statusDot:'none')+';" onclick="event.stopPropagation();concluirTarefa(\''+t.id+'\')">'+chk+'</button>'+
-    '<div class="gcal-task-body">'+
-      '<div class="gcal-task-title'+(done?' done':'')+'">'+urgTag+(t.titulo||'Sem t\u00edtulo')+'</div>'+
-      (meta?'<div class="gcal-task-meta-line">'+meta+'</div>':'')+
-    '</div>'+
-    '<div class="gcal-task-right">'+
-      '<span style="font-size:10px;font-weight:600;color:'+statusDot+';white-space:nowrap;opacity:.85;">'+statusLabel+'</span>'+
-      (canEd?'<button class="gcal-task-edit" onclick="event.stopPropagation();abrirModalTarefa(\''+t.id+'\')">\u270e</button>':'')+
-    '</div>'+
-  '</div>';
+  var canEd=_atvCanEdit(t);
+  var si=_atvSubInfo(t);
+  var st=_ATV_ST[t.status]||_ATV_ST.pendente;
+  var id=_atvEsc(t.id);
+  var titulo=_atvEsc(t.titulo||'Sem título');
+  var check='<button class="atv-check'+(done?' done':'')+'" title="'+(done?'Concluída':'Concluir tarefa')+'" onclick="event.stopPropagation();concluirTarefa(\''+id+'\')">'+(done?_atvIco('check',12):'')+'</button>';
+  var due='';
+  if(t.dataVenc){
+    due='<span class="atv-due'+(late?' late':'')+'" title="Prazo">'+_atvIco('calendar',12)+_atvFmtDia(t.dataVenc,true)+(t.horaVenc?' '+_atvEsc(t.horaVenc):'')+'</span>';
+  } else {
+    due='<span class="atv-due muted">Sem prazo</span>';
+  }
+  var sub=si.total?'<span class="atv-subs" title="Subtarefas">'+_atvIco('list',12)+si.done+'/'+si.total+'</span>':'';
+  var lemb=(t.lembrete&&t.lembrete.ts)?'<span class="atv-due muted" title="Lembrete">'+_atvIco('bell',12)+'</span>':'';
+  var drag=canEd?' draggable="true" ondragstart="taskDragStart(event,\''+id+'\')" ondragend="taskDragEnd(event)"':'';
+
+  if(compact){
+    return '<div class="atv-card k'+(done?' is-done':'')+(late?' is-late':'')+'" data-taskid="'+id+'" style="--sc:'+sc+';" onclick="abrirModalTarefa(\''+id+'\')"'+drag+'>'
+      +'<div class="atv-card-top">'
+        +_atvPrioBadge(t)
+        +'<span class="atv-setor"><i></i>'+_atvEsc(SETOR_LABELS[t.setor]||'Geral')+'</span>'
+        +'<span class="grow"></span>'+check
+      +'</div>'
+      +'<div class="atv-card-title'+(done?' done':'')+'">'+titulo+'</div>'
+      +(si.total?'<div class="atv-prog"><span class="atv-prog-bar"><i style="width:'+si.pct+'%"></i></span><span class="atv-prog-t">'+si.done+'/'+si.total+' subtarefas</span></div>':'')
+      +'<div class="atv-card-foot">'
+        +_atvAvatar(t.responsavelNome)
+        +'<span class="atv-resp">'+_atvEsc((t.responsavelNome||'Sem responsável').split(' ')[0])+(t.isGeral?' · Geral':'')+'</span>'
+        +'<span class="grow"></span>'+lemb+due
+      +'</div>'
+    +'</div>';
+  }
+  return '<div class="atv-row'+(done?' is-done':'')+(late?' is-late':'')+'" data-taskid="'+id+'" style="--sc:'+sc+';" onclick="abrirModalTarefa(\''+id+'\')"'+drag+'>'
+    +check
+    +'<div class="atv-row-body">'
+      +'<div class="atv-row-title'+(done?' done':'')+'">'+titulo+'</div>'
+      +'<div class="atv-row-meta">'
+        +_atvAvatar(t.responsavelNome,'sm')
+        +'<span>'+_atvEsc((t.responsavelNome||'Sem responsável').split(' ')[0])+'</span>'
+        +'<span class="atv-setor"><i></i>'+_atvEsc(SETOR_LABELS[t.setor]||'Geral')+'</span>'
+        +sub+lemb
+      +'</div>'
+    +'</div>'
+    +'<div class="atv-row-side">'
+      +due
+      +'<span class="atv-prio-dot" title="Prioridade '+(_ATV_PR[t.prioridade]||_ATV_PR.media).l.toLowerCase()+'" style="background:'+(PRIOR_COLORS[t.prioridade]||PRIOR_COLORS.media)+';"></span>'
+    +'</div>'
+  +'</div>';
 }
 
 function _renderCalGrid(items){
@@ -18773,288 +18493,179 @@ function _renderCalGrid(items){
   if(titleEl)titleEl.textContent=meses[month]+' '+year;
   var firstDay=new Date(year,month,1).getDay();
   var daysInMonth=new Date(year,month+1,0).getDate();
-  var today=new Date();today.setHours(0,0,0,0);
-  var todayStr=today.toISOString().split('T')[0];
+  var todayStr=_atvDK(new Date());
   var tasksByDay={};
+  var noMes=0;
   items.forEach(function(t){
     if(!t.dataVenc)return;
     var d=new Date(t.dataVenc);
-    if(d.getMonth()===month&&d.getFullYear()===year){
-      var dk=d.toISOString().split('T')[0];
-      if(!tasksByDay[dk])tasksByDay[dk]=[];
-      tasksByDay[dk].push(t);
-    }
+    var dk=_atvDK(d);
+    if(!tasksByDay[dk])tasksByDay[dk]=[];
+    tasksByDay[dk].push(t);
+    if(d.getMonth()===month&&d.getFullYear()===year)noMes++;
+  });
+  Object.keys(tasksByDay).forEach(function(k){
+    tasksByDay[k].sort(function(a,b){return (a.horaVenc||'00:00').localeCompare(b.horaVenc||'00:00');});
   });
   var dias=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  var h='<div class="gcal-grid gcal-grid-7">';
-  dias.forEach(function(d){h+='<div class="gcal-grid-header-cell">'+d+'</div>';});
-  for(var i=0;i<firstDay;i++) h+='<div class="gcal-day-cell other-month"></div>';
-  for(var d=1;d<=daysInMonth;d++){
-    var ds=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  var total=Math.ceil((firstDay+daysInMonth)/7)*7;
+  var h='<div class="panel atv-cal">'
+    +'<div class="panel-h"><h3 class="panel-t">'+meses[month]+' '+year+'</h3><span class="panel-s">'+noMes+' tarefa'+(noMes!==1?'s':'')+' no mês · arraste uma tarefa para reagendar</span></div>'
+    +'<div class="atv-cal-grid">';
+  dias.forEach(function(d,i){h+='<div class="atv-cal-dow'+((i===0||i===6)?' we':'')+'">'+d+'</div>';});
+  for(var i=0;i<total;i++){
+    var dt=new Date(year,month,1-firstDay+i);
+    var ds=_atvDK(dt);
+    var other=dt.getMonth()!==month;
     var isT=ds===todayStr, isS=ds===_taskSelectedDay;
     var dayTasks=tasksByDay[ds]||[];
-    var hasTasks=dayTasks.length>0;
-    var cls='gcal-day-cell'+(isT?' is-today':'')+(isS?' is-selected':'')+(hasTasks?' has-tasks':'');
-    h+='<div class="'+cls+'" onclick="taskSelectDay(\''+ds+'\')">'
-      +'<div class="gcal-day-num"><span>'+d+'</span></div>';
+    var we=dt.getDay()===0||dt.getDay()===6;
+    var late=dayTasks.some(function(t){return t.status==='atrasada';});
+    var cls='atv-cal-cell'+(other?' other':'')+(we?' we':'')+(isT?' today':'')+(isS?' sel':'');
+    h+='<div class="'+cls+'" onclick="taskSelectDay(\''+ds+'\')" ondragover="taskDragOver(event)" ondragleave="taskDragLeave(event)" ondrop="taskDropDia(event,\''+ds+'\')">'
+      +'<div class="atv-cal-head"><span class="atv-cal-num">'+dt.getDate()+'</span>'
+      +(dayTasks.length?'<span class="atv-cal-cnt'+(late?' late':'')+'">'+dayTasks.length+'</span>':'')
+      +'</div>';
     dayTasks.slice(0,3).forEach(function(t){
-      var sc=SETOR_COLORS[t.setor]||'#7A716B';
+      var sc=SETOR_COLORS[t.setor]||'var(--text-tertiary)';
+      var st=_ATV_ST[t.status]||_ATV_ST.pendente;
       var done=t.status==='concluida';
-      h+='<div class="gcal-event-pill" style="border-left-color:'+sc+';'+(done?'opacity:.4;text-decoration:line-through':'')+'" title="'+(t.titulo||'')+'">'
-        +(t.horaVenc?t.horaVenc+' ':'')+(t.titulo||'')+'</div>';
+      var drag=_atvCanEdit(t)?' draggable="true" ondragstart="event.stopPropagation();taskDragStart(event,\''+_atvEsc(t.id)+'\')" ondragend="taskDragEnd(event)"':'';
+      h+='<div class="atv-pill'+(done?' is-done':'')+(t.status==='atrasada'?' is-late':'')+'" data-taskid="'+_atvEsc(t.id)+'" style="--sc:'+sc+';" title="'+_atvEsc(t.titulo||'')+' · '+st.l+'" onclick="event.stopPropagation();abrirModalTarefa(\''+_atvEsc(t.id)+'\')"'+drag+'>'
+        +(t.prioridade==='alta'?'<b class="atv-pill-p"></b>':'')
+        +(t.horaVenc?'<span class="atv-pill-h">'+_atvEsc(t.horaVenc)+'</span>':'')
+        +'<span class="atv-pill-t">'+_atvEsc(t.titulo||'')+'</span>'
+      +'</div>';
     });
-    if(dayTasks.length>3) h+='<div class="gcal-more-link">+'+(dayTasks.length-3)+'</div>';
+    if(dayTasks.length>3) h+='<div class="atv-more">+'+(dayTasks.length-3)+' mais</div>';
     h+='</div>';
   }
-  var rem=(firstDay+daysInMonth)%7;
-  if(rem) for(var i=0;i<7-rem;i++) h+='<div class="gcal-day-cell other-month"></div>';
-  h+='</div>';
+  h+='</div></div>';
   el.innerHTML=h;
 }
 
 function _renderWeekView(items){
   var el=document.getElementById('taskViewSemana');
   var titleEl=document.getElementById('taskCalTitle');if(!el)return;
-  var d=new Date(_taskCalDate);d.setDate(d.getDate()-d.getDay());
+  var d=new Date(_taskCalDate);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());
   var weekDays=[];
   for(var i=0;i<7;i++){var dd=new Date(d);dd.setDate(d.getDate()+i);weekDays.push(dd);}
   var startStr=weekDays[0].toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
   var endStr=weekDays[6].toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
-  if(titleEl)titleEl.textContent=startStr+' — '+endStr;
-  var todayStr=new Date().toISOString().split('T')[0];
+  if(titleEl)titleEl.textContent=startStr+' – '+endStr;
+  var todayStr=_atvDK(new Date());
   var diasNomes=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  var diasFull=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  var diasFull=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 
-  // Agrupar tarefas por dia
-  var byDay={};
+  var byDay={},semana=[];
   weekDays.forEach(function(wd){
-    var ds=wd.toISOString().split('T')[0];
-    byDay[ds]=items.filter(function(t){
-      return t.dataVenc&&new Date(t.dataVenc).toISOString().split('T')[0]===ds;
-    }).sort(function(a,b){
+    var ds=_atvDK(wd);
+    byDay[ds]=items.filter(function(t){return t.dataVenc&&_atvDK(t.dataVenc)===ds;}).sort(function(a,b){
       return (a.horaVenc||'00:00').localeCompare(b.horaVenc||'00:00');
     });
+    semana=semana.concat(byDay[ds]);
   });
-
-  // Totais da semana
-  var totalSemana=items.length;
-  var concSemana=items.filter(function(t){return t.status==='concluida';}).length;
+  var totalSemana=semana.length;
+  var concSemana=semana.filter(function(t){return t.status==='concluida';}).length;
+  var atrSemana=semana.filter(function(t){return t.status==='atrasada';}).length;
   var pct=totalSemana?Math.round(concSemana/totalSemana*100):0;
 
-  var stColor={pendente:'#D9AD4F',em_andamento:'#3A78A8',concluida:'#3E9A6A',atrasada:'#C2453F'};
-
-  // Header da semana com resumo
-  var h='<div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'
-    +'<div style="display:flex;align-items:center;gap:16px;">'
-      +'<span style="font-size:12px;color:var(--muted);">'+totalSemana+' tarefa'+(totalSemana!==1?'s':'')+'</span>'
-      +'<div style="display:flex;align-items:center;gap:6px;">'
-        +'<div style="width:80px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;">'
-          +'<div style="height:100%;width:'+pct+'%;background:#3E9A6A;border-radius:2px;transition:width .3s;"></div>'
-        +'</div>'
-        +'<span style="font-size:11px;color:#3E9A6A;font-weight:600;">'+pct+'% concluído</span>'
+  var h='<div class="panel atv-week">'
+    +'<div class="panel-h">'
+      +'<h3 class="panel-t">Semana de '+startStr+'</h3>'
+      +'<div class="atv-week-sum">'
+        +'<span class="panel-s">'+totalSemana+' tarefa'+(totalSemana!==1?'s':'')+(atrSemana?' · '+atrSemana+' atrasada'+(atrSemana!==1?'s':''):'')+'</span>'
+        +'<span class="atv-prog-bar wide"><i style="width:'+pct+'%"></i></span>'
+        +'<span class="atv-pct">'+pct+'% concluído</span>'
       +'</div>'
     +'</div>'
-    +'<button onclick="abrirModalTarefa()" class="gcal-add-btn" style="height:28px;font-size:11px;padding:0 12px;">+ Nova</button>'
-  +'</div>';
-
-  var isMobile=window.innerWidth<=768;
-  if(isMobile){
-    // Mobile: lista vertical — muito mais legível
-    h+='<div style="display:flex;flex-direction:column;gap:8px;">';
-    weekDays.forEach(function(wd,idx_m){
-      var ds_m=wd.toISOString().split('T')[0];
-      var isT_m=ds_m===todayStr;
-      var dt_m=byDay[ds_m]||[];
-      var dfull=['Domingo','Segunda','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-      if(!dt_m.length&&!isT_m)return;
-      h+='<div style="border-radius:8px;border:1px solid '+(isT_m?'var(--gold)':'var(--border)')+';overflow:hidden;">'
-        +'<div ' + 'onclick="taskSelectDay(\''+ds_m+'\')" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:'+(isT_m?'rgba(203,101,39,.08)':'var(--s2)')+';cursor:pointer;border-bottom:1px solid var(--border);">'
-          +'<div style="width:34px;height:34px;border-radius:50%;background:'+(isT_m?'var(--gold)':'var(--s3)')+';color:'+(isT_m?'#000':'var(--text)')+';display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0;">'+wd.getDate()+'</div>'
-          +'<div style="flex:1;">'
-            +'<div style="font-size:13px;font-weight:700;color:'+(isT_m?'var(--gold)':'var(--text)')+';">'+dfull[idx_m]+'</div>'
-            +'<div style="font-size:10px;color:var(--muted);">'+wd.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+'</div>'
-          +'</div>'
-          +(dt_m.length?'<span style="font-size:11px;font-weight:700;background:var(--s3);color:var(--muted);padding:3px 9px;border-radius:8px;">'+dt_m.length+'</span>':'')
-        +'</div>'
-        +(dt_m.length?'<div style="padding:6px 8px;">'
-          +dt_m.map(function(tm){
-            var sc_m=SETOR_COLORS[tm.setor]||'#A9A19A';
-            var done_m=tm.status==='concluida';
-            var sd_m=stColor[tm.status]||'#A9A19A';
-            return '<div onclick="abrirModalTarefa(\''+tm.id+'\')" style="display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:4px;border-radius:6px;background:var(--s1);border-left:3px solid '+sc_m+';'+(done_m?'opacity:.5;':'')+'cursor:pointer;">'
-              +'<div style="flex:1;min-width:0;">'
-                +'<div style="font-size:13px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(done_m?'text-decoration:line-through;':'')+'">'+( tm.prioridade==='alta'?'<span style=\"color:#C2453F;font-size:9px;margin-right:3px;\">▲</span>':'')+(tm.titulo||'—')+'</div>'
-                +'<div style="font-size:10px;color:var(--muted);margin-top:2px;">'+(tm.horaVenc?tm.horaVenc+' · ':'')+(tm.responsavelNome?tm.responsavelNome.split(' ')[0]:'')+'</div>'
-              +'</div>'
-              +'<span style="width:7px;height:7px;border-radius:50%;background:'+sd_m+';flex-shrink:0;"></span>'
-            +'</div>';
-          }).join('')
-        +'</div>':'')
-      +'</div>';
-    });
-    h+='</div>';
-  } else {
-  // Grid dos 7 dias
-  h+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;">';
+    +'<div class="atv-week-grid">';
 
   weekDays.forEach(function(wd,i){
-    var ds=wd.toISOString().split('T')[0];
-    var isT=ds===todayStr;
-    var isS=ds===_taskSelectedDay;
+    var ds=_atvDK(wd);
+    var isT=ds===todayStr,isS=ds===_taskSelectedDay;
     var dayTasks=byDay[ds]||[];
-    var isWeekend=i===0||i===6;
-
-    // Card do dia
-    h+='<div style="'
-      +'border-radius:8px;'
-      +'border:1px solid '+(isT?'var(--gold)':isS?'rgba(203,101,39,.4)':'var(--border)')+';'
-      +'background:'+(isT?'rgba(203,101,39,.04)':isWeekend?'var(--s0)':'var(--s1)')+';'
-      +'overflow:hidden;'
-      +'cursor:pointer;'
-      +'transition:border-color .15s,box-shadow .15s;'
-      +'" onclick="taskSelectDay(\''+ds+'\')" '
-      +'onmouseenter="this.style.boxShadow=\'0 2px 8px rgba(0,0,0,.1)\'" '
-      +'onmouseleave="this.style.boxShadow=\'\'">'
-
-      // Header do dia
-      +'<div style="'
-        +'padding:8px;'
-        +'text-align:center;'
-        +'border-bottom:1px solid '+(isT?'rgba(203,101,39,.2)':'var(--border)')+';'
-        +'background:'+(isT?'rgba(203,101,39,.08)':isWeekend?'var(--s1)':'var(--s2)')+';'
-      +'">'
-        +'<div style="font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:'+(isT?'var(--gold)':isWeekend?'var(--muted)':'var(--muted)')+';margin-bottom:4px;">'+diasNomes[i]+'</div>'
-        +'<div style="'
-          +'width:30px;height:30px;border-radius:50%;'
-          +'background:'+(isT?'var(--gold)':'transparent')+';'
-          +'color:'+(isT?'#000':'var(--text)')+';'
-          +'font-size:15px;font-weight:'+(isT?'800':'600')+';'
-          +'display:flex;align-items:center;justify-content:center;'
-          +'margin:0 auto;'
-        +'">'+wd.getDate()+'</div>'
-        +(dayTasks.length?'<div style="font-size:10px;color:var(--muted);margin-top:3px;">'+dayTasks.length+' tarefa'+(dayTasks.length!==1?'s':'')+'</div>':'')
+    var we=i===0||i===6;
+    h+='<div class="atv-wd'+(isT?' today':'')+(isS?' sel':'')+(we?' we':'')+'" ondragover="taskDragOver(event)" ondragleave="taskDragLeave(event)" ondrop="taskDropDia(event,\''+ds+'\')">'
+      +'<div class="atv-wd-head" onclick="taskSelectDay(\''+ds+'\')">'
+        +'<span class="atv-wd-dow">'+diasNomes[i]+'</span>'
+        +'<span class="atv-wd-num">'+wd.getDate()+'</span>'
+        +'<span class="atv-wd-cnt">'+(dayTasks.length?dayTasks.length+' tarefa'+(dayTasks.length!==1?'s':''):'Livre')+'</span>'
       +'</div>'
-
-      // Tarefas do dia
-      +'<div style="padding:6px;min-height:120px;">';
-
+      +'<div class="atv-wd-body">';
     if(!dayTasks.length){
-      h+='<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:20px 0;">'
-        +'<span style="font-size:11px;color:var(--muted);opacity:.5;">—</span>'
-      +'</div>';
+      h+='<div class="atv-wd-empty">Sem tarefas</div>';
     } else {
-      dayTasks.slice(0,6).forEach(function(t){
-        var sc=SETOR_COLORS[t.setor]||'#A9A19A';
+      dayTasks.slice(0,7).forEach(function(t){
+        var sc=SETOR_COLORS[t.setor]||'var(--text-tertiary)';
         var done=t.status==='concluida';
-        var late=t.status==='atrasada';
-        var stDot=stColor[t.status]||'#A9A19A';
-        var alta=t.prioridade==='alta';
-
-        h+='<div onclick="event.stopPropagation();abrirModalTarefa(\''+t.id+'\')" style="'
-          +'padding:5px 7px;'
-          +'margin-bottom:4px;'
-          +'border-radius:4px;'
-          +'background:var(--s2);'
-          +'border-left:2px solid '+sc+';'
-          +'cursor:pointer;'
-          +'transition:background .1s;'
-          +(done?'opacity:.45;':'')
-          +'" onmouseenter="this.style.background=\'var(--s3)\'" onmouseleave="this.style.background=\'var(--s2)\'">'
-
-          // Linha 1: hora + status dot
-          +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">'
-            +(t.horaVenc?'<span style="font-size:9px;font-weight:700;color:var(--muted);font-family:\'Inter\',sans-serif;">'+t.horaVenc+'</span>':'<span></span>')
-            +'<span style="width:5px;height:5px;border-radius:50%;background:'+stDot+';flex-shrink:0;"></span>'
+        var st=_ATV_ST[t.status]||_ATV_ST.pendente;
+        var drag=_atvCanEdit(t)?' draggable="true" ondragstart="taskDragStart(event,\''+_atvEsc(t.id)+'\')" ondragend="taskDragEnd(event)"':'';
+        h+='<div class="atv-wcard'+(done?' is-done':'')+(t.status==='atrasada'?' is-late':'')+'" data-taskid="'+_atvEsc(t.id)+'" style="--sc:'+sc+';" onclick="abrirModalTarefa(\''+_atvEsc(t.id)+'\')"'+drag+'>'
+          +'<div class="atv-wcard-top">'
+            +'<span class="atv-wcard-h">'+_atvEsc(t.horaVenc||'--:--')+'</span>'
+            +'<span class="atv-st-dot" title="'+st.l+'" style="background:'+st.c+';"></span>'
           +'</div>'
-
-          // Linha 2: título
-          +'<div style="font-size:11px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'+(done?'text-decoration:line-through;':'')+(alta?'':'')+'">'+
-            (alta?'<span style="color:#C2453F;font-size:8px;font-weight:700;margin-right:2px;">▲</span>':'')+
-            (t.titulo||'—')
-          +'</div>'
-
-          // Linha 3: responsável (se houver e não for o próprio usuário)
-          +(t.responsavelNome&&t.responsavelNome!==(_nomeUsuario||'')
-            ?'<div style="font-size:9px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+t.responsavelNome.split(' ')[0]+'</div>'
-            :'')
-
+          +'<div class="atv-wcard-t">'+(t.prioridade==='alta'?'<b class="atv-pill-p"></b>':'')+_atvEsc(t.titulo||'—')+'</div>'
+          +(t.responsavelNome?'<div class="atv-wcard-r">'+_atvAvatar(t.responsavelNome,'xs')+'<span>'+_atvEsc(t.responsavelNome.split(' ')[0])+'</span></div>':'')
         +'</div>';
       });
-
-      if(dayTasks.length>6){
-        h+='<div onclick="event.stopPropagation();taskSelectDay(\''+ds+'\')" style="'
-          +'text-align:center;font-size:10px;color:var(--muted);'
-          +'padding:4px;cursor:pointer;border-radius:4px;'
-          +'" onmouseenter="this.style.background=\'var(--s3)\'" onmouseleave="this.style.background=\'transparent\'">'
-          +'+'+(dayTasks.length-6)+' mais'
-        +'</div>';
-      }
+      if(dayTasks.length>7)h+='<div class="atv-more" onclick="taskSelectDay(\''+ds+'\')">+'+(dayTasks.length-7)+' mais</div>';
     }
-
     h+='</div></div>';
   });
-
   h+='</div>';
-  } // end desktop else
+
+  // Versão compacta (celular): lista vertical por dia
+  h+='<div class="atv-week-list">';
+  weekDays.forEach(function(wd,i){
+    var ds=_atvDK(wd);
+    var dt=byDay[ds]||[];
+    var isT=ds===todayStr;
+    if(!dt.length&&!isT)return;
+    h+='<div class="atv-wl-day'+(isT?' today':'')+'">'
+      +'<div class="atv-wl-head" onclick="taskSelectDay(\''+ds+'\')"><span class="atv-wd-num">'+wd.getDate()+'</span><span class="atv-wl-name">'+diasFull[i]+'</span><span class="badge">'+dt.length+'</span></div>'
+      +dt.map(function(t){return _taskCardHtml(t,false);}).join('')
+    +'</div>';
+  });
+  h+='</div></div>';
   el.innerHTML=h;
 }
-
 
 function _renderKanban(items){
   var el=document.getElementById('taskViewKanban');if(!el)return;
   var total=items.length;
   var conc=items.filter(function(t){return t.status==='concluida';}).length;
   var pct=total?Math.round(conc/total*100):0;
-  var cols=[
-    {id:'pendente',    label:'Pendente',    dot:'#D9AD4F', items:items.filter(function(t){return t.status==='pendente';})},
-    {id:'em_andamento',label:'Em Andamento',dot:'#3A78A8', items:items.filter(function(t){return t.status==='em_andamento';})},
-    {id:'atrasada',    label:'Atrasada',    dot:'#C2453F', items:items.filter(function(t){return t.status==='atrasada';})},
-    {id:'concluida',   label:'Concluída',   dot:'#3E9A6A', items:items.filter(function(t){return t.status==='concluida';})}
-  ];
-
-  // Barra de progresso global
-  var progress='<div style="margin-bottom:16px;padding:12px 16px;background:var(--s2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:16px;">'
-    +'<div style="flex:1;">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">'
-        +'<span style="font-size:12px;font-weight:600;color:var(--text);">Progresso geral</span>'
-        +'<span style="font-size:13px;font-weight:700;color:#3E9A6A;font-family:\'Inter\',sans-serif;">'+pct+'%</span>'
-      +'</div>'
-      +'<div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;">'
-        +'<div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#3E9A6A,#16a34a);border-radius:3px;transition:width .4s ease;"></div>'
-      +'</div>'
-      +'<div style="display:flex;justify-content:space-between;margin-top:5px;">'
-        +'<span style="font-size:10px;color:var(--muted);">'+conc+' de '+total+' concluída'+(conc!==1?'s':'')+'</span>'
-        +(pct===100?'<span style="font-size:10px;color:#3E9A6A;font-weight:600;">✓ Tudo concluído!</span>':pct>=75?'<span style="font-size:10px;color:#3E9A6A;">Quase lá!</span>':'')
-      +'</div>'
+  var cols=['pendente','em_andamento','atrasada','concluida'].map(function(id){
+    return {id:id,label:_ATV_ST[id].l,dot:_ATV_ST[id].c,items:items.filter(function(t){return (t.status||'pendente')===id;})};
+  });
+  var h='<div class="atv-kb-bar">'
+      +'<div class="atv-kb-prog"><span class="atv-kb-lbl">Progresso geral</span>'
+      +'<span class="atv-prog-bar wide"><i style="width:'+pct+'%"></i></span>'
+      +'<span class="atv-pct">'+pct+'%</span><span class="panel-s">'+conc+' de '+total+' concluída'+(conc!==1?'s':'')+'</span></div>'
+      +'<span class="panel-s">Arraste os cartões entre as colunas para mudar o status</span>'
     +'</div>'
-  +'</div>';
-
-  var h=progress+'<div class="gcal-kanban">';
+    +'<div class="atv-kanban">';
   cols.forEach(function(col){
     var colPct=total?Math.round(col.items.length/total*100):0;
-    h+='<div class="gcal-kanban-col">'
-      +'<div class="gcal-kanban-hdr">'
-        +'<span class="gcal-kanban-title">'
-          +'<span class="gcal-kanban-indicator" style="background:'+col.dot+';"></span>'
-          +col.label
-        +'</span>'
-        +'<span class="gcal-kanban-count">'+col.items.length+'</span>'
-      +'</div>'
-      // Mini barra por coluna
-      +(total?'<div style="height:3px;background:var(--border);margin:0;">'
-        +'<div style="height:100%;width:'+colPct+'%;background:'+col.dot+';opacity:.6;transition:width .3s;"></div>'
-      +'</div>':'')
-      +'<div class="gcal-kanban-body">';
+    h+='<section class="atv-col" data-status="'+col.id+'" ondragover="taskDragOver(event)" ondragleave="taskDragLeave(event)" ondrop="taskDropStatus(event,\''+col.id+'\')">'
+      +'<header class="atv-col-h">'
+        +'<span class="atv-col-t"><i style="background:'+col.dot+';"></i>'+col.label+'</span>'
+        +'<span class="atv-col-n">'+col.items.length+'</span>'
+      +'</header>'
+      +'<div class="atv-col-bar"><i style="width:'+colPct+'%;background:'+col.dot+';"></i></div>'
+      +'<div class="atv-col-body">';
     col.items.forEach(function(t){h+=_taskCardHtml(t,true);});
-    if(!col.items.length) h+='<div style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">Nenhuma tarefa</div>';
-    h+='</div></div>';
+    if(!col.items.length) h+='<div class="atv-col-empty">Nenhuma tarefa</div>';
+    h+='</div></section>';
   });
   h+='</div>';
   el.innerHTML=h;
 }
 
 function _renderTaskKpis(items){
-  var total=items.length,pend=0,prog=0,done=0,late=0,hj=0;
+  var total=items.length,pend=0,prog=0,done=0,late=0,hj=0,subT=0,subD=0;
   var hoje=new Date();hoje.setHours(0,0,0,0);
   items.forEach(function(t){
     if(t.status==='pendente')pend++;
@@ -19062,78 +18673,89 @@ function _renderTaskKpis(items){
     if(t.status==='concluida')done++;
     if(t.status==='atrasada')late++;
     if(t.dataVenc&&t.dataVenc>=hoje.getTime()&&t.dataVenc<hoje.getTime()+86400000&&t.status!=='concluida')hj++;
+    var si=_atvSubInfo(t);subT+=si.total;subD+=si.done;
   });
   var el=document.getElementById('taskKpis');if(!el)return;
-  var chips=[
-    {n:total, l:'Total',      dot:'#7A716B'},
-    {n:hj,    l:'Hoje',       dot:'#3A78A8'},
-    {n:pend,  l:'Pendente',   dot:'#D9AD4F'},
-    {n:prog,  l:'Andamento',  dot:'#3A78A8'},
-    {n:late,  l:'Atrasada',   dot:'#C2453F'},
-    {n:done,  l:'Concluída',  dot:'#3E9A6A'},
+  var pct=total?Math.round(done/total*100):0;
+  var atv=(document.getElementById('taskFiltStatus')||{}).value||'';
+  var cards=[
+    {l:'Total de tarefas',v:total,d:subT?subD+'/'+subT+' subtarefas feitas':'No filtro atual',dot:'var(--text-tertiary)',acc:true},
+    {l:'Vencem hoje',v:hj,d:hj?'Em aberto para hoje':'Nada para hoje',dot:'var(--blue)'},
+    {l:'Pendentes',v:pend,d:'Aguardando início',dot:'var(--orange)',st:'pendente'},
+    {l:'Em andamento',v:prog,d:'Em execução',dot:'var(--blue)',st:'em_andamento'},
+    {l:'Atrasadas',v:late,d:late?'Exigem atenção':'Tudo em dia',dot:'var(--red)',st:'atrasada',dn:late>0},
+    {l:'Concluídas',v:done,d:pct+'% de conclusão',dot:'var(--green)',st:'concluida',up:done>0}
   ];
-  el.innerHTML='<div class="gcal-kpi-row">'
-    +chips.map(function(c){
-      return '<div class="gcal-kpi-chip">'
-        +'<div class="gcal-kpi-chip-dot" style="background:'+c.dot+';"></div>'
-        +'<div>'
-          +'<div class="gcal-kpi-chip-num">'+c.n+'</div>'
-          +'<div class="gcal-kpi-chip-label">'+c.l+'</div>'
-        +'</div>'
-      +'</div>';
-    }).join('')
-  +'</div>';
+  el.innerHTML=cards.map(function(c){
+    var click=c.st?' onclick="taskKpiFiltro(\''+c.st+'\')" role="button" title="Filtrar por este status"':'';
+    return '<div class="kpi atv-kpi'+(c.acc?' accent':'')+(c.st?' clickable':'')+(c.st&&atv===c.st?' active':'')+'"'+click+'>'
+      +'<div class="kpi-l"><span class="kpi-dot" style="background:'+c.dot+';"></span>'+c.l+'</div>'
+      +'<div class="kpi-v">'+c.v+'</div>'
+      +'<div class="kpi-d'+(c.up?' up':'')+(c.dn?' down':'')+'">'+c.d+'</div>'
+    +'</div>';
+  }).join('');
 }
 
 function _renderTaskList(items){
   var el=document.getElementById('taskTimeline');
-  var dayTitleEl=document.getElementById('taskDayTitle');if(!el)return;
+  var dayTitleEl=document.getElementById('taskDayTitle');
+  var titleEl=document.getElementById('taskSideTitle');
+  var cntEl=document.getElementById('taskSideCount');if(!el)return;
   var filtered=items;
   if(_taskSelectedDay){
     var ss=new Date(_taskSelectedDay+'T00:00:00').getTime(),se=ss+86400000;
     filtered=items.filter(function(t){return t.dataVenc&&t.dataVenc>=ss&&t.dataVenc<se;});
     var dp=_taskSelectedDay.split('-');
+    if(titleEl)titleEl.textContent='Dia '+dp[2]+'/'+dp[1]+'/'+dp[0];
     if(dayTitleEl){
       dayTitleEl.style.display='block';
-      dayTitleEl.innerHTML='<div class="gcal-day-panel-hdr">'
-        +'<span class="gcal-day-panel-date">📅 '+dp[2]+'/'+dp[1]+'/'+dp[0]+'</span>'
-        +'<div style="display:flex;align-items:center;gap:8px;">'
-          +'<span class="gcal-day-panel-count">'+filtered.length+' tarefa(s)</span>'
-          +'<button onclick="abrirModalTarefa()" class="gcal-add-btn" style="height:30px;font-size:12px;padding:0 14px;">+ Nova</button>'
-          +'<button onclick="_taskSelectedDay=null;document.getElementById(\'taskDayTitle\').style.display=\'none\';document.getElementById(\'taskTimeline\').innerHTML=\'\';renderTarefas();" style="background:var(--s3);border:none;border-radius:6px;padding:5px 10px;color:var(--muted);cursor:pointer;font-size:12px;">✕</button>'
-        +'</div>'
+      dayTitleEl.innerHTML='<div class="atv-day-bar">'
+        +'<span>'+filtered.length+' tarefa'+(filtered.length!==1?'s':'')+' neste dia</span>'
+        +'<span class="grow"></span>'
+        +'<button class="btn btn-primary btn-sm" onclick="abrirModalTarefa()">'+_atvIco('plus',13)+' Nova</button>'
+        +'<button class="btn btn-secondary btn-sm" onclick="taskSelectDay(_taskSelectedDay)">Ver todas</button>'
       +'</div>';
     }
-  }else{if(dayTitleEl)dayTitleEl.style.display='none';}
+  }else{
+    if(titleEl)titleEl.textContent='Agenda';
+    if(dayTitleEl)dayTitleEl.style.display='none';
+  }
+  if(cntEl)cntEl.textContent=filtered.length+' tarefa'+(filtered.length!==1?'s':'');
   if(!filtered.length){
-    el.innerHTML='<div style="text-align:center;padding:48px 20px;color:var(--muted);">'
-      +'<div style="font-size:40px;margin-bottom:12px;opacity:.3;">📋</div>'
-      +'<div style="font-size:14px;font-weight:600;margin-bottom:6px;">'+(_taskSelectedDay?'Nenhuma tarefa neste dia.':'Nenhuma tarefa encontrada.')+'</div>'
-      +((!_taskSelectedDay)?'<button onclick="abrirModalTarefa()" class="gcal-add-btn" style="height:36px;font-size:13px;padding:0 20px;margin-top:12px;">+ Nova Tarefa</button>':'')
+    el.innerHTML='<div class="empty">'+_atvIco('calendar',36)
+      +'<div>'+(_taskSelectedDay?'Nenhuma tarefa neste dia.':'Nenhuma tarefa encontrada.')+'</div>'
+      +(!_taskSelectedDay?'<button onclick="abrirModalTarefa()" class="btn btn-primary btn-sm">'+_atvIco('plus',13)+' Nova tarefa</button>':'')
     +'</div>';
     return;
   }
-  var byDate={};
-  filtered.forEach(function(t){
-    var d=t.dataVenc?new Date(t.dataVenc).toLocaleDateString('pt-BR'):'Sem data';
-    if(!byDate[d])byDate[d]=[];byDate[d].push(t);
-  });
-  var todayStr=new Date().toLocaleDateString('pt-BR');
   var h='';
-  for(var date in byDate){
-    var isToday=date===todayStr;
-    h+='<div style="margin-bottom:20px;">'
-      +'<div class="gcal-section-hdr" style="color:'+(isToday?'var(--gold)':'var(--muted)')+'">'
-        +(isToday?'<span style="background:var(--gold);color:#000;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:700;">HOJE</span>':'')
-        +date
-        +'<span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);">'+byDate[date].length+' tarefa(s)</span>'
-      +'</div>';
-    byDate[date].forEach(function(t){h+=_taskCardHtml(t,false);});
-    h+='</div>';
+  function grupo(titulo,arr,tom){
+    if(!arr.length)return;
+    h+='<div class="atv-grp'+(tom?' '+tom:'')+'"><div class="atv-grp-h"><span>'+titulo+'</span><span class="badge">'+arr.length+'</span></div>'
+      +arr.map(function(t){return _taskCardHtml(t,false);}).join('')+'</div>';
+  }
+  if(_taskSelectedDay){
+    grupo('Tarefas do dia',filtered.slice().sort(function(a,b){return (a.horaVenc||'').localeCompare(b.horaVenc||'');}));
+  } else {
+    var h0=new Date();h0.setHours(0,0,0,0);
+    var ini=h0.getTime(),fim=ini+86400000;
+    var abertas=filtered.filter(function(t){return t.status!=='concluida';});
+    var porData=function(a,b){return (a.dataVenc||0)-(b.dataVenc||0);};
+    var atrasadas=abertas.filter(function(t){return t.status==='atrasada'||(t.dataVenc&&t.dataVenc<ini);}).sort(porData);
+    var idsAtr={};atrasadas.forEach(function(t){idsAtr[t.id]=1;});
+    var hoje=abertas.filter(function(t){return !idsAtr[t.id]&&t.dataVenc&&t.dataVenc>=ini&&t.dataVenc<fim;}).sort(porData);
+    var prox=abertas.filter(function(t){return !idsAtr[t.id]&&t.dataVenc&&t.dataVenc>=fim;}).sort(porData);
+    var semData=abertas.filter(function(t){return !t.dataVenc;});
+    var concl=filtered.filter(function(t){return t.status==='concluida';}).sort(function(a,b){return (b.dataVenc||0)-(a.dataVenc||0);});
+    grupo('Atrasadas',atrasadas,'late');
+    grupo('Hoje',hoje,'today');
+    grupo('Próximas',prox);
+    grupo('Sem data',semData);
+    grupo('Concluídas',concl.slice(0,8),'done');
+    if(concl.length>8)h+='<div class="atv-more-note">+ '+(concl.length-8)+' concluídas não exibidas. Use o filtro de status para ver todas.</div>';
   }
   el.innerHTML=h;
 }
-
 
 // ── D3.js lazy load ──────────────────────────────────────
 function _loadD3(){
@@ -19150,7 +18772,7 @@ function _loadD3(){
 function _extrairKeywords(txt){
   var stop=new Set(['para','com','uma','que','por','mas','seu','sua','sao','foi','ser','ter','pelo','pela','mais','nao','como','quando','onde','quem','qual','este','esta','esse','essa','muito','bem','aqui','ali','hoje','agora','ainda','isso','este','esta','aquele','aquela','esse','essa','minha','meu','nos','vos','eles','elas','nosso','nossa','voce','fazer','feito','feita','tem','teve','era','eram','como','aqui','ali','onde','pois','caso','deve','deve','todo','toda','todos','todas']);
   return (txt||'').toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .normalize('NFD').replace(/[̀-ͯ]/g,'')
     .replace(/[^a-z0-9\s]/g,' ')
     .split(/\s+/)
     .filter(function(w){return w.length>=4 && !stop.has(w);});
@@ -19175,79 +18797,95 @@ function _grafoMoveTooltip(e){
   }
 }
 
-// Painel lateral de detalhes do nó
+// Painel lateral de detalhes do nó (sempre visível ao lado do grafo)
+function _grafoVazio(){
+  var panel=document.getElementById('grafo-panel');if(!panel)return;
+  panel.innerHTML='<div class="panel-h"><h3 class="panel-t">Detalhes da tarefa</h3></div>'
+    +'<div class="empty">'+_atvIco('link',32)+'<div>Clique em um nó do grafo para ver a tarefa e suas conexões.</div></div>';
+}
 function _grafoShowPanel(d,links){
   var panel=document.getElementById('grafo-panel');
   if(!panel) return;
-  var stColor={pendente:'#D9AD4F',em_andamento:'#3A78A8',concluida:'#3E9A6A',atrasada:'#C2453F'};
-  var stLabel={pendente:'Pendente',em_andamento:'Em andamento',concluida:'Concluída',atrasada:'Atrasada'};
-  var sc=stColor[d.status]||'#A9A19A';
+  var st=_ATV_ST[d.status]||_ATV_ST.pendente;
+  var pr=_ATV_PR[d.prioridade]||_ATV_PR.media;
   var connIds=[];
   links.forEach(function(l){
-    if(l.source.id===d.id && connIds.indexOf(l.target.id)<0) connIds.push({id:l.target.id,titulo:l.target.titulo,kw:l.kw});
-    if(l.target.id===d.id && connIds.indexOf(l.source.id)<0) connIds.push({id:l.source.id,titulo:l.source.titulo,kw:l.kw});
+    if(l.source.id===d.id&&!connIds.find(function(c){return c.id===l.target.id;})) connIds.push({id:l.target.id,titulo:l.target.titulo,kw:l.kw});
+    if(l.target.id===d.id&&!connIds.find(function(c){return c.id===l.source.id;})) connIds.push({id:l.source.id,titulo:l.source.titulo,kw:l.kw});
   });
   panel.innerHTML=
-    '<div style="padding:16px;border-bottom:1px solid rgba(255,255,255,.06);">'
-      +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">'
-        +'<span style="width:10px;height:10px;border-radius:50%;background:'+sc+';box-shadow:0 0 8px '+sc+';flex-shrink:0;display:inline-block;"></span>'
-        +'<span style="font-size:11px;font-weight:600;color:'+sc+';">'+stLabel[d.status]+'</span>'
-      +'</div>'
-      +'<div style="font-size:14px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:8px;">'+d.titulo+'</div>'
-      +(d.responsavelNome?'<div style="font-size:11px;color:rgba(255,255,255,.4);">👤 '+d.responsavelNome+'</div>':'')
-      +(d.setor?'<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">🏢 '+d.setor.charAt(0).toUpperCase()+d.setor.slice(1)+'</div>':'')
-      +'<button onclick="abrirModalTarefa(\''+d.id+'\')" style="margin-top:12px;width:100%;padding:7px;background:rgba(203,101,39,.15);border:1px solid rgba(203,101,39,.3);border-radius:6px;color:#CB6527;font-size:12px;font-weight:600;cursor:pointer;">✏️ Abrir tarefa</button>'
+    '<div class="panel-h"><h3 class="panel-t">Detalhes da tarefa</h3>'
+      +'<button class="btn-icon" title="Fechar" onclick="_grafoVazio()">'+_atvIco('x',14)+'</button></div>'
+    +'<div class="panel-b stack" style="gap:12px">'
+      +'<div class="atv-g-title">'+_atvEsc(d.titulo)+'</div>'
+      +'<div class="row" style="gap:6px"><span class="badge '+st.b+'"><span class="dot"></span>'+st.l+'</span><span class="badge '+pr.b+'">Prioridade '+pr.l.toLowerCase()+'</span></div>'
+      +'<dl class="kv" style="grid-template-columns:90px 1fr">'
+        +'<dt>Responsável</dt><dd>'+_atvEsc(d.responsavelNome||'—')+'</dd>'
+        +'<dt>Setor</dt><dd>'+_atvEsc(SETOR_LABELS[d.setor]||'—')+'</dd>'
+      +'</dl>'
+      +'<button class="btn btn-primary btn-sm" onclick="abrirModalTarefa(\''+_atvEsc(d.id)+'\')">'+_atvIco('edit',13)+' Abrir tarefa</button>'
     +'</div>'
-    +'<div style="padding:12px 16px;">'
-      +'<div style="font-size:10px;font-weight:700;letter-spacing:.8px;color:rgba(255,255,255,.25);text-transform:uppercase;margin-bottom:10px;">'+connIds.length+' Conexão'+(connIds.length!==1?'ões':'')+'</div>'
+    +'<div class="panel-h" style="border-top:1px solid var(--border)"><h3 class="panel-t">Conexões</h3><span class="panel-s">'+connIds.length+'</span></div>'
+    +'<div class="list">'
       +(connIds.length
         ? connIds.slice(0,8).map(function(c){
-            return '<div onclick="abrirModalTarefa(\''+c.id+'\')" style="display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:4px;border-radius:6px;background:rgba(255,255,255,.04);cursor:pointer;transition:background .1s;" onmouseenter="this.style.background=\'rgba(255,255,255,.08)\'" onmouseleave="this.style.background=\'rgba(255,255,255,.04)\'">'
-              +'<span style="width:6px;height:6px;border-radius:50%;background:rgba(203,101,39,.6);flex-shrink:0;"></span>'
-              +'<span style="font-size:11px;color:rgba(255,255,255,.65);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">'+c.titulo+'</span>'
-              +'<span style="font-size:9px;color:rgba(255,255,255,.2);font-family:monospace;flex-shrink:0;">'+c.kw+'</span>'
-            +'</div>';
+            return '<div class="list-row" onclick="abrirModalTarefa(\''+_atvEsc(c.id)+'\')"><span class="grow atv-g-conn">'+_atvEsc(c.titulo)+'</span><span class="badge">'+_atvEsc(c.kw)+'</span></div>';
           }).join('')
-        :'<div style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding:12px 0;">Nenhuma conexão</div>')
-      +(d.keywords.length?'<div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.05);">'
-        +'<div style="font-size:10px;color:rgba(255,255,255,.2);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase;">Keywords</div>'
-        +'<div style="display:flex;flex-wrap:wrap;gap:4px;">'+d.keywords.slice(0,8).map(function(k){
-          return '<span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);">'+k+'</span>';
-        }).join('')+'</div>'
-      +'</div>':'')
-    +'</div>';
-  panel.style.display='block';
+        :'<div class="empty" style="padding:20px">Nenhuma conexão</div>')
+    +'</div>'
+    +(d.keywords.length?'<div class="panel-b"><div class="panel-s" style="margin-bottom:6px">Palavras-chave</div>'
+        +'<div class="row" style="gap:4px">'+d.keywords.slice(0,10).map(function(k){return '<span class="badge">'+_atvEsc(k)+'</span>';}).join('')+'</div></div>':'');
 }
 
+function _grafoMatch(d,q){
+  return (d.titulo||'').toLowerCase().includes(q)||d.keywords.some(function(k){return k.includes(q);});
+}
 function _grafoFilterNode(q){
   if(!window._grafoNodes||!window._grafoAllLinks) return;
   q=(q||'').toLowerCase().trim();
   window._grafoNodes.selectAll('circle.main-circle').attr('opacity',function(d){
     if(!q) return 1;
-    return (d.titulo||'').toLowerCase().includes(q)||d.keywords.some(function(k){return k.includes(q);})?1:0.06;
+    return _grafoMatch(d,q)?1:0.12;
   });
   window._grafoNodes.selectAll('text').attr('opacity',function(d){
-    if(!q) return 0.7;
-    return (d.titulo||'').toLowerCase().includes(q)||d.keywords.some(function(k){return k.includes(q);})?1:0.03;
+    if(!q) return 0.9;
+    return _grafoMatch(d,q)?1:0.1;
   });
-  window._grafoAllLinks.attr('stroke',function(l){
-    if(!q) return null; // keeps current
+  window._grafoAllLinks.attr('stroke-opacity',function(l){
+    if(!q) return 0.55;
     var ok=(l.source.titulo||'').toLowerCase().includes(q)||(l.target.titulo||'').toLowerCase().includes(q)||l.kw.includes(q);
-    return ok?'rgba(203,101,39,0.5)':'rgba(255,255,255,0.01)';
+    return ok?0.9:0.08;
   });
+}
+
+function _grafoLegenda(mode){
+  var leg=document.getElementById('grafo-legend');if(!leg) return;
+  var dot=function(c,l){return '<span class="atv-lg"><i style="background:'+c+'"></i>'+l+'</span>';};
+  if(mode==='setor'){
+    leg.innerHTML=Object.keys(SETOR_COLORS).map(function(s){return dot(SETOR_COLORS[s],SETOR_LABELS[s]);}).join('');
+  } else if(mode==='prioridade'){
+    leg.innerHTML=['alta','media','baixa'].map(function(p){return dot(PRIOR_COLORS[p],_ATV_PR[p].l);}).join('');
+  } else {
+    leg.innerHTML=['pendente','em_andamento','atrasada','concluida'].map(function(s){return dot(_ATV_ST[s].c,_ATV_ST[s].l);}).join('');
+  }
+}
+function _grafoCor(d,mode){
+  if(mode==='setor') return _atvCss({comercial:'--brand',representantes:'--orange',producao:'--green',qualidade:'--teal',administrativo:'--blue',logistica:'--purple'}[d.setor]||'--text-tertiary');
+  if(mode==='prioridade') return _atvCss({alta:'--red',media:'--orange',baixa:'--text-tertiary'}[d.prioridade]||'--orange');
+  return _atvCss((_ATV_ST[d.status]||_ATV_ST.pendente).v);
 }
 
 async function _renderGrafo(items){
   var el=document.getElementById('taskViewGrafo');
   if(!el) return;
   var isMobile=window.innerWidth<=768;
-  el.innerHTML='<div style="text-align:center;padding:48px;color:rgba(255,255,255,.2);font-size:12px;background:#080810;border-radius:8px;letter-spacing:.05em;">⬡ CONSTRUINDO GRAFO...</div>';
-  await _loadD3();
+  el.innerHTML='<div class="panel"><div class="empty">'+_atvIco('refresh',32)+'<div>Construindo grafo...</div></div></div>';
+  try{await _loadD3();}catch(e){
+    el.innerHTML='<div class="panel"><div class="empty">'+_atvIco('alert',32)+'<div>Não foi possível carregar a biblioteca do grafo. Verifique a conexão.</div></div></div>';
+    return;
+  }
 
-  var stColor={pendente:'#D9AD4F',em_andamento:'#3A78A8',concluida:'#3E9A6A',atrasada:'#C2453F'};
-  var stLabel={pendente:'Pendente',em_andamento:'Andamento',concluida:'Concluída',atrasada:'Atrasada'};
-  var setorColor={comercial:'#CB6527',producao:'#3E9A6A',administrativo:'#3A78A8',logistica:'#8b5cf6'};
-
+  var cLink=_atvCss('--border-hover'),cBrand=_atvCss('--brand'),cText=_atvCss('--text-secondary'),cAlta=_atvCss('--red'),cHalo=_atvCss('--text-tertiary'),cBg=_atvCss('--s1');
   var nodes=items.map(function(t){
     return {id:t.id,titulo:t.titulo||'—',status:t.status||'pendente',
       setor:t.setor||'',prioridade:t.prioridade||'media',
@@ -19270,110 +18908,52 @@ async function _renderGrafo(items){
   links.forEach(function(l){connCount[l.source]=(connCount[l.source]||0)+1;connCount[l.target]=(connCount[l.target]||0)+1;});
 
   el.innerHTML='';
-  var W=el.offsetWidth||window.innerWidth||400;
-  var H=isMobile?Math.round(window.innerHeight*0.6):Math.max(560,Math.round(window.innerHeight*0.68));
+  var H=isMobile?Math.round(window.innerHeight*0.6):Math.max(520,Math.round(window.innerHeight*0.64));
 
-  // Wrapper principal
-  var wrap=document.createElement('div');
-  wrap.style.cssText='position:relative;width:100%;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#080810;';
-  el.appendChild(wrap);
-
-  // Canvas touch-friendly
-  var canvasWrap=document.createElement('div');
-  canvasWrap.style.cssText='position:relative;width:100%;height:'+H+'px;touch-action:none;';
-  wrap.appendChild(canvasWrap);
-
-  // Painel de detalhes — bottom sheet em mobile, lateral em desktop
-  var panel=document.createElement('div');
-  panel.id='grafo-panel';
-  if(isMobile){
-    panel.style.cssText='display:none;position:absolute;bottom:0;left:0;right:0;z-index:20;background:#0c0c16;border-top:1px solid rgba(255,255,255,.1);border-radius:12px 12px 0 0;max-height:55%;overflow-y:auto;font-size:12px;transition:transform .3s;';
-  } else {
-    panel.style.cssText='display:none;position:absolute;top:0;right:0;bottom:0;width:240px;z-index:20;background:#0c0c16;border-left:1px solid rgba(255,255,255,.06);overflow-y:auto;font-size:12px;';
-  }
-  wrap.appendChild(panel);
-
-  // Controles top — compactos em mobile
-  var ctrl=document.createElement('div');
-  if(isMobile){
-    ctrl.style.cssText='position:absolute;top:8px;left:8px;right:8px;z-index:10;display:flex;gap:6px;align-items:center;';
-    ctrl.innerHTML=
-      '<input id="grafoSearch" placeholder="⌕ Buscar..." oninput="_grafoFilterNode(this.value)" style="flex:1;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 10px;font-size:13px;color:#fff;outline:none;-webkit-appearance:none;">'
-      +'<select id="grafoColorMode" onchange="_grafoChangeColor(this.value)" style="background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 6px;font-size:11px;color:rgba(255,255,255,.6);outline:none;-webkit-appearance:none;cursor:pointer;">'
-        +'<option value="status">Status</option><option value="setor">Setor</option><option value="prioridade">Prior.</option>'
-      +'</select>'
-      +'<div style="display:flex;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;">'
-        +'<button id="grafo-zoom-in" style="padding:8px 11px;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:16px;-webkit-tap-highlight-color:transparent;">+</button>'
-        +'<button id="grafo-reset" style="padding:8px 11px;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:13px;-webkit-tap-highlight-color:transparent;">⊙</button>'
-        +'<button id="grafo-zoom-out" style="padding:8px 11px;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:16px;-webkit-tap-highlight-color:transparent;">−</button>'
-      +'</div>';
-  } else {
-    ctrl.style.cssText='position:absolute;top:12px;left:12px;right:12px;z-index:10;display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
-    ctrl.innerHTML=
-      '<input id="grafoSearch" placeholder="⌕ Buscar tarefa ou keyword..." oninput="_grafoFilterNode(this.value)" style="flex:1;min-width:180px;background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 12px;font-size:12px;color:#fff;outline:none;">'
-      +'<div style="background:rgba(0,0,0,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:6px 12px;font-size:10px;color:rgba(255,255,255,.35);white-space:nowrap;font-family:monospace;">'+nodes.length+' nós · '+links.length+' links</div>'
-      +'<select id="grafoColorMode" onchange="_grafoChangeColor(this.value)" style="background:rgba(0,0,0,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;outline:none;">'
-        +'<option value="status">Cor: Status</option><option value="setor">Cor: Setor</option><option value="prioridade">Cor: Prioridade</option>'
-      +'</select>'
-      +'<div style="display:flex;gap:2px;background:rgba(0,0,0,.6);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06);border-radius:8px;overflow:hidden;">'
-        +'<button id="grafo-zoom-in" style="padding:6px 10px;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:14px;">+</button>'
-        +'<button id="grafo-zoom-out" style="padding:6px 10px;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:14px;">−</button>'
-        +'<button id="grafo-reset" style="padding:6px 10px;background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:11px;">⊙</button>'
-      +'</div>';
-  }
-  canvasWrap.appendChild(ctrl);
-
-  // Legenda — oculta em mobile pequeno
-  var leg=document.createElement('div');
-  leg.id='grafo-legend';
-  leg.style.cssText='position:absolute;bottom:8px;left:8px;z-index:10;display:flex;gap:'+(isMobile?'8':'12')+'px;flex-wrap:wrap;';
-  leg.innerHTML=Object.keys(stColor).map(function(s){
-    return '<div style="display:flex;align-items:center;gap:4px;">'
-      +'<span style="width:7px;height:7px;border-radius:50%;background:'+stColor[s]+';box-shadow:0 0 5px '+stColor[s]+'90;display:inline-block;"></span>'
-      +'<span style="font-size:'+(isMobile?'9':'10')+'px;color:rgba(255,255,255,.3);">'+stLabel[s]+'</span>'
+  // Estrutura: barra de ferramentas + (canvas | detalhes)
+  var shell=document.createElement('div');
+  shell.className='panel atv-graph-shell';
+  shell.innerHTML=
+    '<div class="panel-h atv-g-tools">'
+      +'<div class="atv-search">'
+        +'<input class="form-input" id="grafoSearch" type="text" placeholder="Buscar tarefa ou palavra-chave" oninput="_grafoFilterNode(this.value)" autocomplete="off"></div>'
+      +'<span class="panel-s">'+nodes.length+' nós · '+links.length+' conexões</span>'
+      +'<span class="grow"></span>'
+      +'<label class="lbl panel-s" for="grafoColorMode">Colorir por</label>'
+      +'<select id="grafoColorMode" onchange="_grafoChangeColor(this.value)"><option value="status">Status</option><option value="setor">Setor</option><option value="prioridade">Prioridade</option></select>'
+      +'<div class="seg"><button id="grafo-zoom-out" title="Reduzir">−</button><button id="grafo-reset" title="Centralizar">Centralizar</button><button id="grafo-zoom-in" title="Ampliar">+</button></div>'
+    +'</div>'
+    +'<div class="atv-graph">'
+      +'<div class="atv-g-canvas" id="grafo-canvas" style="height:'+H+'px;"></div>'
+      +'<aside class="atv-g-side" id="grafo-panel" style="max-height:'+H+'px;"></aside>'
     +'</div>';
-  }).join('');
+  el.appendChild(shell);
+  _grafoVazio();
+  var canvasWrap=document.getElementById('grafo-canvas');
+
+  var leg=document.createElement('div');
+  leg.id='grafo-legend';leg.className='atv-g-legend';
   canvasWrap.appendChild(leg);
+  _grafoLegenda('status');
+  var hint=document.createElement('div');
+  hint.className='atv-g-hint';
+  hint.textContent=isMobile?'Toque em um nó para ver detalhes':'Arraste os nós · Scroll para zoom · Clique para detalhes';
+  canvasWrap.appendChild(hint);
 
-  if(!isMobile){
-    var hint=document.createElement('div');
-    hint.style.cssText='position:absolute;bottom:8px;right:12px;font-size:10px;color:rgba(255,255,255,.15);letter-spacing:.3px;';
-    hint.textContent='Arraste · Scroll = zoom · Clique = detalhes';
-    canvasWrap.appendChild(hint);
-  }
-
-  // Fundo grid pontilhado
-  var dotPat=document.createElement('div');
-  dotPat.style.cssText='position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;';
-  canvasWrap.appendChild(dotPat);
+  var cW=canvasWrap.offsetWidth||el.offsetWidth||window.innerWidth||400;
 
   var svg=d3.select(canvasWrap).append('svg')
     .attr('width','100%').attr('height',H)
     .style('display','block').style('position','absolute').style('top',0).style('left',0);
 
-  var defs=svg.append('defs');
-  Object.keys(stColor).forEach(function(s){
-    var f=defs.append('filter').attr('id','gf-'+s).attr('x','-100%').attr('y','-100%').attr('width','300%').attr('height','300%');
-    f.append('feGaussianBlur').attr('in','SourceGraphic').attr('stdDeviation',isMobile?3:4).attr('result','blur');
-    var m=f.append('feMerge');m.append('feMergeNode').attr('in','blur');m.append('feMergeNode').attr('in','SourceGraphic');
-  });
-
   var g=svg.append('g');
-  var cW=canvasWrap.offsetWidth||W;
-  var initialScale=isMobile?0.65:0.85;
+  var initialScale=isMobile?0.65:0.75;
 
   var zoomBehavior=d3.zoom().scaleExtent([0.05,6]).on('zoom',function(ev){g.attr('transform',ev.transform);});
   svg.call(zoomBehavior).style('cursor','grab').on('dblclick.zoom',null);
-  // Centrar com offset para mobile (sem painel)
   svg.call(zoomBehavior.transform,d3.zoomIdentity.translate(cW/2,H/2).scale(initialScale).translate(-cW/2,-H/2));
   window._grafoZoom=zoomBehavior;window._grafoSvg=svg;
 
-  function nodeColor(d,mode){
-    mode=mode||'status';
-    if(mode==='setor') return setorColor[d.setor]||'#7A716B';
-    if(mode==='prioridade') return {alta:'#C2453F',media:'#A9A19A',baixa:'#475569'}[d.prioridade]||'#A9A19A';
-    return stColor[d.status]||'#A9A19A';
-  }
   function nodeRadius(d){return isMobile?Math.max(9,Math.min(20,9+(connCount[d.id]||0)*2)):_grafoRadius(d,connCount);}
 
   var sim=d3.forceSimulation(nodes)
@@ -19386,80 +18966,70 @@ async function _renderGrafo(items){
     .alphaDecay(0.025);
 
   var link=g.append('g').selectAll('line').data(links).enter().append('line')
-    .attr('stroke','rgba(255,255,255,0.08)')
+    .attr('stroke',cLink).attr('stroke-opacity',0.55)
     .attr('stroke-width',function(l){return Math.min(1+l.weight*0.5,3);})
     .attr('stroke-linecap','round');
   window._grafoAllLinks=link;
 
   var linkLabel=g.append('g').selectAll('text').data(links).enter().append('text')
-    .attr('font-size',9).attr('fill','rgba(255,255,255,0)').attr('text-anchor','middle')
-    .attr('font-family','monospace').attr('pointer-events','none').text(function(l){return l.kw;});
+    .attr('font-size',9).attr('fill',cBrand).attr('opacity',0).attr('text-anchor','middle')
+    .attr('font-family','Inter,system-ui,sans-serif').attr('pointer-events','none').text(function(l){return l.kw;});
 
   var node=g.append('g').selectAll('g').data(nodes).enter().append('g').style('cursor','pointer');
   window._grafoNodes=node;window._grafoData=nodes;window._grafoLinks=links;
 
-  // Drag — suporta touch via D3
   node.call(d3.drag()
     .on('start',function(ev,d){if(!ev.active)sim.alphaTarget(0.3).restart();d.fx=d.x;d.fy=d.y;})
     .on('drag',function(ev,d){d.fx=ev.x;d.fy=ev.y;})
     .on('end',function(ev,d){if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null;}));
 
-  // Halo para nós com muitas conexões
   node.filter(function(d){return (connCount[d.id]||0)>=2;}).append('circle')
     .attr('class','halo')
     .attr('r',function(d){return nodeRadius(d)+6;})
     .attr('fill','none')
-    .attr('stroke',function(d){return nodeColor(d,'status');})
-    .attr('stroke-opacity',0.15).attr('stroke-width',1.5).attr('stroke-dasharray','3,4');
+    .attr('stroke',cHalo)
+    .attr('stroke-opacity',0.35).attr('stroke-width',1).attr('stroke-dasharray','3,4');
 
   node.append('circle').attr('class','main-circle')
     .attr('r',nodeRadius)
-    .attr('fill',function(d){return nodeColor(d,'status');})
-    .attr('fill-opacity',0.88)
-    .attr('stroke',function(d){return d.prioridade==='alta'?'#C2453F':'rgba(255,255,255,0.12)';})
-    .attr('stroke-width',function(d){return d.prioridade==='alta'?2:1;})
-    .attr('filter',function(d){return 'url(#gf-'+(d.status||'pendente')+')';});
+    .attr('fill',function(d){return _grafoCor(d,'status');})
+    .attr('fill-opacity',0.92)
+    .attr('stroke',function(d){return d.prioridade==='alta'?cAlta:cBg;})
+    .attr('stroke-width',function(d){return d.prioridade==='alta'?2.5:1.5;});
 
   var maxTitleLen=isMobile?18:26;
   node.append('text')
-    .attr('y',function(d){return nodeRadius(d)+12;})
+    .attr('y',function(d){return nodeRadius(d)+13;})
     .attr('text-anchor','middle')
-    .attr('font-size',isMobile?9:10)
-    .attr('fill','rgba(255,255,255,0.6)')
+    .attr('font-size',isMobile?9:10.5)
+    .attr('fill',cText)
     .attr('font-family','Inter,system-ui,sans-serif')
-    .attr('opacity',0.7).style('pointer-events','none')
+    .attr('opacity',0.9).style('pointer-events','none')
     .text(function(d){var t=d.titulo;return t.length>maxTitleLen?t.slice(0,maxTitleLen-2)+'…':t;});
 
-  // Interação hover (desktop) / tap (mobile)
+  function qAtual(){return (document.getElementById('grafoSearch')?.value||'').toLowerCase().trim();}
   if(!isMobile){
     node.on('mouseenter',function(ev,d){
       var r=nodeRadius(d);
       var connSet=new Set();
       links.forEach(function(l){if(l.source.id===d.id)connSet.add(l.target.id);if(l.target.id===d.id)connSet.add(l.source.id);});
-      link.attr('stroke',function(l){return(l.source.id===d.id||l.target.id===d.id)?'rgba(203,101,39,0.7)':'rgba(255,255,255,0.02)';})
+      link.attr('stroke',function(l){return(l.source.id===d.id||l.target.id===d.id)?cBrand:cLink;})
+          .attr('stroke-opacity',function(l){return(l.source.id===d.id||l.target.id===d.id)?1:0.08;})
           .attr('stroke-width',function(l){return(l.source.id===d.id||l.target.id===d.id)?Math.max(2,Math.min(1+l.weight*.5,3)):1;});
-      linkLabel.attr('fill',function(l){return(l.source.id===d.id||l.target.id===d.id)?'rgba(203,101,39,0.6)':'rgba(255,255,255,0)';});
-      var q=(document.getElementById('grafoSearch')?.value||'').toLowerCase().trim();
-      node.selectAll('.main-circle').attr('opacity',function(n){
-        if(n.id===d.id||connSet.has(n.id)) return 1;
-        if(q&&!((n.titulo||'').toLowerCase().includes(q)||n.keywords.some(function(k){return k.includes(q);}))) return 0.04;
-        return 0.08;
-      });
-      node.selectAll('text').attr('opacity',function(n){return n.id===d.id||connSet.has(n.id)?1:0.04;});
-      node.selectAll('.halo').attr('stroke-opacity',function(n){return n.id===d.id||connSet.has(n.id)?0.3:0.02;});
+      linkLabel.attr('opacity',function(l){return(l.source.id===d.id||l.target.id===d.id)?1:0;});
+      node.selectAll('.main-circle').attr('opacity',function(n){return n.id===d.id||connSet.has(n.id)?1:0.15;});
+      node.selectAll('text').attr('opacity',function(n){return n.id===d.id||connSet.has(n.id)?1:0.12;});
+      node.selectAll('.halo').attr('stroke-opacity',function(n){return n.id===d.id||connSet.has(n.id)?0.6:0.05;});
       d3.select(this).select('.main-circle').transition().duration(180).attr('r',r*1.25);
       var tt=document.getElementById('grafo-tt');
-      if(!tt){tt=document.createElement('div');tt.id='grafo-tt';document.body.appendChild(tt);}
-      var sc=stColor[d.status]||'#A9A19A';
-      tt.style.cssText='position:fixed;background:rgba(6,6,16,0.97);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-size:12px;color:#fff;pointer-events:none;z-index:99999;max-width:220px;box-shadow:0 16px 48px rgba(0,0,0,.8);';
-      tt.innerHTML='<div style="font-weight:700;margin-bottom:4px;">'+d.titulo+'</div>'
-        +'<div style="display:flex;align-items:center;gap:5px;margin-bottom:4px;">'
-          +'<span style="width:7px;height:7px;border-radius:50%;background:'+sc+';"></span>'
-          +'<span style="color:rgba(255,255,255,.45);font-size:10px;">'+stLabel[d.status]+'</span>'
-        +'</div>'
-        +(d.responsavelNome?'<div style="font-size:10px;color:rgba(255,255,255,.3);">👤 '+d.responsavelNome+'</div>':'')
-        +'<div style="margin-top:6px;font-size:10px;color:rgba(203,101,39,.6);">🔗 '+connSet.size+' conexão'+(connSet.size!==1?'ões':'')+'</div>';
+      if(!tt){tt=document.createElement('div');tt.id='grafo-tt';tt.className='atv-g-tt';document.body.appendChild(tt);}
+      var st=_ATV_ST[d.status]||_ATV_ST.pendente;
+      tt.innerHTML='<div class="atv-g-tt-t">'+_atvEsc(d.titulo)+'</div>'
+        +'<div class="atv-g-tt-r"><span class="atv-st-dot" style="background:'+st.c+'"></span>'+st.l+'</div>'
+        +(d.responsavelNome?'<div class="atv-g-tt-r">'+_atvEsc(d.responsavelNome)+'</div>':'')
+        +'<div class="atv-g-tt-r">'+connSet.size+' conexão'+(connSet.size!==1?'ões':'')+'</div>';
       tt.style.display='block';
+      _grafoMoveTooltip(ev);
       document.addEventListener('mousemove',_grafoMoveTooltip);
     }).on('mouseleave',function(ev,d){
       var r=nodeRadius(d);
@@ -19467,23 +19037,13 @@ async function _renderGrafo(items){
       var tt=document.getElementById('grafo-tt');
       if(tt) tt.style.display='none';
       document.removeEventListener('mousemove',_grafoMoveTooltip);
-      var q=(document.getElementById('grafoSearch')?.value||'').toLowerCase().trim();
-      if(q){
-        node.selectAll('.main-circle').attr('opacity',function(n){return (n.titulo||'').toLowerCase().includes(q)||n.keywords.some(function(k){return k.includes(q);})?1:0.06;});
-        node.selectAll('text').attr('opacity',function(n){return (n.titulo||'').toLowerCase().includes(q)||n.keywords.some(function(k){return k.includes(q);})?1:0.03;});
-        node.selectAll('.halo').attr('stroke-opacity',function(n){return (n.titulo||'').toLowerCase().includes(q)||n.keywords.some(function(k){return k.includes(q);})?0.15:0.03;});
-        link.attr('stroke',function(l){var ok=(l.source.titulo||'').toLowerCase().includes(q)||(l.target.titulo||'').toLowerCase().includes(q)||l.kw.includes(q);return ok?'rgba(203,101,39,0.5)':'rgba(255,255,255,0.01)';}).attr('stroke-width',function(l){return Math.min(1+l.weight*0.5,3);});
-      } else {
-        node.selectAll('.main-circle').attr('opacity',1);
-        node.selectAll('text').attr('opacity',0.7);
-        node.selectAll('.halo').attr('stroke-opacity',0.15);
-        link.attr('stroke','rgba(255,255,255,0.08)').attr('stroke-width',function(l){return Math.min(1+l.weight*0.5,3);});
-      }
-      linkLabel.attr('fill','rgba(255,255,255,0)');
+      link.attr('stroke',cLink).attr('stroke-width',function(l){return Math.min(1+l.weight*0.5,3);});
+      linkLabel.attr('opacity',0);
+      node.selectAll('.halo').attr('stroke-opacity',0.35);
+      _grafoFilterNode(qAtual());
     });
   }
 
-  // Click / tap — abre painel
   node.on('click',function(ev,d){
     ev.stopPropagation();
     var r=nodeRadius(d);
@@ -19498,119 +19058,111 @@ async function _renderGrafo(items){
     node.attr('transform',function(d){return 'translate('+d.x+','+d.y+')';});
   });
 
-  // Zoom controls
   document.getElementById('grafo-zoom-in').onclick=function(){svg.transition().duration(280).call(zoomBehavior.scaleBy,1.5);};
   document.getElementById('grafo-zoom-out').onclick=function(){svg.transition().duration(280).call(zoomBehavior.scaleBy,0.67);};
   document.getElementById('grafo-reset').onclick=function(){svg.transition().duration(450).call(zoomBehavior.transform,d3.zoomIdentity.translate(cW/2,H/2).scale(initialScale).translate(-cW/2,-H/2));};
 
-  // Toca no fundo fecha painel
-  svg.on('click',function(){
-    var p=document.getElementById('grafo-panel');if(p) p.style.display='none';
-  });
-}
-
-function _grafoShowPanel(d,links,isMobile){
-  var panel=document.getElementById('grafo-panel');
-  if(!panel) return;
-  var stColor={pendente:'#D9AD4F',em_andamento:'#3A78A8',concluida:'#3E9A6A',atrasada:'#C2453F'};
-  var stLabel={pendente:'Pendente',em_andamento:'Em andamento',concluida:'Concluída',atrasada:'Atrasada'};
-  var sc=stColor[d.status]||'#A9A19A';
-  var connIds=[];
-  links.forEach(function(l){
-    if(l.source.id===d.id&&!connIds.find(function(c){return c.id===l.target.id;})) connIds.push({id:l.target.id,titulo:l.target.titulo,kw:l.kw});
-    if(l.target.id===d.id&&!connIds.find(function(c){return c.id===l.source.id;})) connIds.push({id:l.source.id,titulo:l.source.titulo,kw:l.kw});
-  });
-  panel.innerHTML=
-    // Handle visual mobile
-    (isMobile?'<div style="width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin:10px auto 0;"></div>':'')
-    +'<div style="padding:'+(isMobile?'12px 16px':'16px')+';border-bottom:1px solid rgba(255,255,255,.06);">'
-      +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">'
-        +'<div style="display:flex;align-items:center;gap:8px;">'
-          +'<span style="width:9px;height:9px;border-radius:50%;background:'+sc+';box-shadow:0 0 6px '+sc+';display:inline-block;"></span>'
-          +'<span style="font-size:11px;font-weight:600;color:'+sc+';">'+stLabel[d.status]+'</span>'
-        +'</div>'
-        +'<button onclick="document.getElementById(\'grafo-panel\').style.display=\'none\'" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:0;line-height:1;">✕</button>'
-      +'</div>'
-      +'<div style="font-size:'+(isMobile?'15':'14')+'px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:8px;">'+d.titulo+'</div>'
-      +(d.responsavelNome?'<div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:3px;">👤 '+d.responsavelNome+'</div>':'')
-      +(d.setor?'<div style="font-size:11px;color:rgba(255,255,255,.4);">🏢 '+d.setor.charAt(0).toUpperCase()+d.setor.slice(1)+'</div>':'')
-      +'<button onclick="abrirModalTarefa(\''+d.id+'\');document.getElementById(\'grafo-panel\').style.display=\'none\'" style="margin-top:12px;width:100%;padding:9px;background:rgba(203,101,39,.15);border:1px solid rgba(203,101,39,.3);border-radius:7px;color:#CB6527;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;">✏️ Abrir tarefa</button>'
-    +'</div>'
-    +'<div style="padding:12px 16px;">'
-      +'<div style="font-size:10px;font-weight:700;letter-spacing:.8px;color:rgba(255,255,255,.2);text-transform:uppercase;margin-bottom:10px;">'+connIds.length+' Conexão'+(connIds.length!==1?'ões':'')+'</div>'
-      +(connIds.length
-        ? connIds.slice(0,isMobile?5:8).map(function(c){
-            return '<div onclick="abrirModalTarefa(\''+c.id+'\')" style="display:flex;align-items:center;gap:8px;padding:7px 10px;margin-bottom:4px;border-radius:7px;background:rgba(255,255,255,.04);cursor:pointer;-webkit-tap-highlight-color:transparent;">'
-              +'<span style="width:5px;height:5px;border-radius:50%;background:rgba(203,101,39,.5);flex-shrink:0;"></span>'
-              +'<span style="font-size:12px;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">'+c.titulo+'</span>'
-              +'<span style="font-size:9px;color:rgba(255,255,255,.2);font-family:monospace;flex-shrink:0;">'+c.kw+'</span>'
-            +'</div>';
-          }).join('')
-        :'<div style="font-size:11px;color:rgba(255,255,255,.2);text-align:center;padding:12px 0;">Nenhuma conexão</div>')
-      +(d.keywords.length?'<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.05);">'
-        +'<div style="font-size:10px;color:rgba(255,255,255,.2);margin-bottom:6px;letter-spacing:.4px;text-transform:uppercase;">Keywords</div>'
-        +'<div style="display:flex;flex-wrap:wrap;gap:4px;">'+d.keywords.slice(0,8).map(function(k){
-          return '<span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);">'+k+'</span>';
-        }).join('')+'</div>'
-      +'</div>':'')
-    +'</div>';
-  panel.style.display='block';
+  svg.on('click',function(){_grafoVazio();});
 }
 
 function _grafoChangeColor(mode){
   if(!window._grafoNodes) return;
-  var stColor={pendente:'#D9AD4F',em_andamento:'#3A78A8',concluida:'#3E9A6A',atrasada:'#C2453F'};
-  var setorColor={comercial:'#CB6527',producao:'#3E9A6A',administrativo:'#3A78A8',logistica:'#8b5cf6'};
-  var priorColor={alta:'#C2453F',media:'#A9A19A',baixa:'#475569'};
-  window._grafoNodes.selectAll('.main-circle').transition().duration(400).attr('fill',function(d){
-    if(mode==='setor') return setorColor[d.setor]||'#7A716B';
-    if(mode==='prioridade') return priorColor[d.prioridade]||'#A9A19A';
-    return stColor[d.status]||'#A9A19A';
-  });
-  var leg=document.getElementById('grafo-legend');if(!leg) return;
-  if(mode==='setor'){
-    leg.innerHTML=Object.keys(setorColor).map(function(s){
-      return '<div style="display:flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:'+setorColor[s]+';display:inline-block;"></span><span style="font-size:9px;color:rgba(255,255,255,.3);">'+s.charAt(0).toUpperCase()+s.slice(1)+'</span></div>';
-    }).join('');
-  } else if(mode==='prioridade'){
-    leg.innerHTML='<div style="display:flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:#C2453F;display:inline-block;"></span><span style="font-size:9px;color:rgba(255,255,255,.3);">Alta</span></div>'
-      +'<div style="display:flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:#A9A19A;display:inline-block;"></span><span style="font-size:9px;color:rgba(255,255,255,.3);">Média</span></div>'
-      +'<div style="display:flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:#475569;display:inline-block;"></span><span style="font-size:9px;color:rgba(255,255,255,.3);">Baixa</span></div>';
-  } else {
-    var stLabel={pendente:'Pendente',em_andamento:'Andamento',concluida:'Concluída',atrasada:'Atrasada'};
-    leg.innerHTML=Object.keys(stColor).map(function(s){
-      return '<div style="display:flex;align-items:center;gap:4px;"><span style="width:7px;height:7px;border-radius:50%;background:'+stColor[s]+';box-shadow:0 0 5px '+stColor[s]+'90;display:inline-block;"></span><span style="font-size:9px;color:rgba(255,255,255,.3);">'+stLabel[s]+'</span></div>';
-    }).join('');
-  }
+  window._grafoNodes.selectAll('.main-circle').transition().duration(400).attr('fill',function(d){return _grafoCor(d,mode);});
+  _grafoLegenda(mode);
 }
+
+var _taskAnexTemp=[];
+var _taskComTemp=[];
 
 function addSubtarefa(){
   var inp=document.getElementById('taskSubInput');
   var txt=(inp?inp.value:'').trim();if(!txt)return;
   _taskSubTemp.push({texto:txt,done:false});
   inp.value='';_renderSubList();
+  inp.focus();
 }
 function removeSubtarefa(i){_taskSubTemp.splice(i,1);_renderSubList();}
 function toggleSubDone(i){_taskSubTemp[i].done=!_taskSubTemp[i].done;_renderSubList();}
 function _renderSubList(){
   var el=document.getElementById('taskSubList');if(!el)return;
-  if(!_taskSubTemp.length){el.innerHTML='<div style="text-align:center;color:var(--text-secondary);font-size:13px;padding:20px;font-style:italic;">Nenhuma subtarefa adicionada</div>';return;}
+  var cnt=document.getElementById('taskSubCount');
+  var prog=document.getElementById('taskSubProg');
+  var done=_taskSubTemp.filter(function(s){return s.done;}).length;
+  if(cnt)cnt.textContent=_taskSubTemp.length?done+' de '+_taskSubTemp.length:'';
+  if(prog){
+    if(_taskSubTemp.length){
+      var pct=Math.round(done/_taskSubTemp.length*100);
+      prog.style.display='';
+      prog.innerHTML='<span class="atv-prog-bar wide"><i style="width:'+pct+'%"></i></span><span class="atv-prog-t">'+pct+'%</span>';
+    } else prog.style.display='none';
+  }
+  if(!_taskSubTemp.length){el.innerHTML='<div class="atv-none">Nenhuma subtarefa adicionada</div>';return;}
   el.innerHTML=_taskSubTemp.map(function(s,i){
-    return '<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:var(--radius-md);font-size:14px;border:1px solid var(--border);transition:all .2s ease;'+((s.done)?'opacity:.6;background:rgba(62,154,106,.05);':'')+'" onmouseenter="this.style.transform=\'translateX(4px)\'" onmouseleave="this.style.transform=\'\'">'
-      +'<input type="checkbox" '+(s.done?'checked':'')+' onchange="toggleSubDone('+i+')" style="width:18px;height:18px;accent-color:var(--success);cursor:pointer;flex-shrink:0;">'
-      +'<span style="flex:1;'+(s.done?'text-decoration:line-through;color:var(--text-secondary)':'color:var(--text)')+'">'+s.texto+'</span>'
-      +'<button onclick="removeSubtarefa('+i+')" style="background:var(--surface);border:none;width:28px;height:28px;border-radius:var(--radius-md);color:var(--danger);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s ease;" title="Remover" onmouseenter="this.style.backgroundColor=\'var(--danger)\';this.style.color=\'#fff\'" onmouseleave="this.style.backgroundColor=\'var(--surface)\';this.style.color=\'var(--danger)\'">\u2715</button>'
-      +'</div>';
+    return '<div class="atv-sub'+(s.done?' done':'')+'">'
+      +'<input type="checkbox" '+(s.done?'checked':'')+' onchange="toggleSubDone('+i+')">'
+      +'<span class="atv-sub-t">'+_atvEsc(s.texto)+'</span>'
+      +'<button type="button" class="btn-icon danger" onclick="removeSubtarefa('+i+')" title="Remover">'+_atvIco('x',13)+'</button>'
+    +'</div>';
   }).join('');
 }
 
+// Anexos (links) e comentários da tarefa
+function addAnexo(){
+  var n=document.getElementById('taskAnexNome'),u=document.getElementById('taskAnexUrl');
+  var url=(u?u.value:'').trim();if(!url)return;
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  var nome=(n&&n.value.trim())||url.replace(/^https?:\/\//i,'').split('/')[0];
+  _taskAnexTemp.push({nome:nome,url:url});
+  if(n)n.value='';if(u)u.value='';
+  _renderAnexList();
+}
+function removeAnexo(i){_taskAnexTemp.splice(i,1);_renderAnexList();}
+function _renderAnexList(){
+  var el=document.getElementById('taskAnexList');if(!el)return;
+  if(!_taskAnexTemp.length){el.innerHTML='<div class="atv-none">Nenhum anexo</div>';return;}
+  el.innerHTML=_taskAnexTemp.map(function(a,i){
+    return '<div class="atv-sub">'
+      +'<span class="atv-ico">'+_atvIco('link',14)+'</span>'
+      +'<a class="atv-sub-t" href="'+_atvEsc(a.url)+'" target="_blank" rel="noopener">'+_atvEsc(a.nome)+'</a>'
+      +'<button type="button" class="btn-icon danger" onclick="removeAnexo('+i+')" title="Remover">'+_atvIco('x',13)+'</button>'
+    +'</div>';
+  }).join('');
+}
+function addComentario(){
+  var inp=document.getElementById('taskComInput');
+  var txt=(inp?inp.value:'').trim();if(!txt)return;
+  _taskComTemp.push({autor:loginTarget||'',autorNome:(typeof _nomeUsuario!=='undefined'&&_nomeUsuario)||'Usuário',texto:txt,ts:Date.now()});
+  inp.value='';_renderComList();
+}
+function _renderComList(){
+  var el=document.getElementById('taskComList');if(!el)return;
+  var cnt=document.getElementById('taskComCount');
+  if(cnt)cnt.textContent=_taskComTemp.length?String(_taskComTemp.length):'';
+  if(!_taskComTemp.length){el.innerHTML='<div class="atv-none">Nenhum comentário</div>';return;}
+  el.innerHTML=_taskComTemp.map(function(c){
+    var d=new Date(c.ts);
+    return '<div class="atv-com">'
+      +_atvAvatar(c.autorNome,'sm')
+      +'<div class="atv-com-b"><div class="atv-com-h"><b>'+_atvEsc(c.autorNome)+'</b><span>'+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span></div>'
+      +'<div class="atv-com-t">'+_atvEsc(c.texto)+'</div></div>'
+    +'</div>';
+  }).join('');
+}
+
+async function taskExcluirDoModal(){
+  var id=document.getElementById('taskEditId').value;if(!id)return;
+  await excluirTarefa(id);
+  if(!_tasks.find(function(x){return x.id===id;}))fecharModal('modalTarefa');
+}
 
 function abrirModalTarefa(id){
   document.getElementById('taskEditId').value=id||'';
-  document.getElementById('taskModalTitle').textContent=id?'Editar Tarefa':'Nova Tarefa';
+  document.getElementById('taskModalTitle').textContent=id?'Editar tarefa':'Nova tarefa';
+  var subEl=document.getElementById('taskModalSub');if(subEl)subEl.textContent=id?'Atualize os dados, subtarefas e comentários':'Preencha os dados da atividade';
+  var btnEx=document.getElementById('taskBtnExcluir');if(btnEx)btnEx.style.display='none';
   document.getElementById('taskTitulo').value='';
   document.getElementById('taskDesc').value='';
-  document.getElementById('taskData').value=_taskSelectedDay||new Date().toISOString().split('T')[0];
+  document.getElementById('taskData').value=_taskSelectedDay||_atvDK(new Date());
   document.getElementById('taskHora').value='09:00';
   document.getElementById('taskGeral').checked=false;
   document.getElementById('taskSetor').value='comercial';
@@ -19618,7 +19170,8 @@ function abrirModalTarefa(id){
   document.getElementById('taskStatusSel').value='pendente';
   // Reset lembrete
   _resetLembrete();
-  _taskSubTemp=[];
+  _taskSubTemp=[];_taskAnexTemp=[];_taskComTemp=[];
+  ['taskSubInput','taskAnexNome','taskAnexUrl','taskComInput'].forEach(function(k){var e=document.getElementById(k);if(e)e.value='';});
 
   var sel=document.getElementById('taskResp');
   var canDelegate=_canDelegateTask();
@@ -19629,20 +19182,20 @@ function abrirModalTarefa(id){
     _usersCache.users.forEach(function(u){
       if(_tipoUsuario==='gestor'||_tipoUsuario==='supervisor_comercial'){
         // Gestor e supervisor comercial: veem todos
-        sel.innerHTML+='<option value="'+u.id+'">'+u.name+'</option>';
+        sel.innerHTML+='<option value="'+u.id+'">'+_atvEsc(u.name)+'</option>';
       } else if(_ehLiderEquipe()){
         // Líder de equipe: vê a si mesmo + membros da própria equipe
         var equipeIds=_minhaEquipeIds();
         if(u.id===loginTarget||equipeIds.indexOf(u.id)>=0){
-          sel.innerHTML+='<option value="'+u.id+'">'+u.name+(u.id===loginTarget?' (eu)':'')+'</option>';
+          sel.innerHTML+='<option value="'+u.id+'">'+_atvEsc(u.name)+(u.id===loginTarget?' (eu)':'')+'</option>';
         }
       } else if(_isComercial()){
         // Membros do comercial: veem outros do comercial
         var uIsComercial=u.setor==='comercial'||u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||!u.setor;
-        if(uIsComercial) sel.innerHTML+='<option value="'+u.id+'">'+u.name+'</option>';
+        if(uIsComercial) sel.innerHTML+='<option value="'+u.id+'">'+_atvEsc(u.name)+'</option>';
       } else {
         // Outros: só a si mesmos
-        if(u.id===loginTarget) sel.innerHTML+='<option value="'+u.id+'">'+u.name+' (eu)</option>';
+        if(u.id===loginTarget) sel.innerHTML+='<option value="'+u.id+'">'+_atvEsc(u.name)+' (eu)</option>';
       }
     });
   }
@@ -19658,7 +19211,7 @@ function abrirModalTarefa(id){
       if(!canEdit){toast('Sem permissão para editar esta tarefa','err',2000);return;}
       document.getElementById('taskTitulo').value=t.titulo||'';
       document.getElementById('taskDesc').value=t.descricao||'';
-      document.getElementById('taskData').value=t.dataVenc?new Date(t.dataVenc).toISOString().split('T')[0]:'';
+      document.getElementById('taskData').value=t.dataVenc?_atvDK(t.dataVenc):'';
       document.getElementById('taskHora').value=t.horaVenc||'09:00';
       document.getElementById('taskResp').value=t.responsavel||'';
       document.getElementById('taskSetor').value=t.setor||'comercial';
@@ -19666,11 +19219,14 @@ function abrirModalTarefa(id){
       document.getElementById('taskStatusSel').value=t.status==='atrasada'?'pendente':(t.status||'pendente');
       document.getElementById('taskGeral').checked=!!t.isGeral;
       _taskSubTemp=(t.subtarefas||[]).map(function(s){return{texto:s.texto,done:s.done};});
+      _taskAnexTemp=(t.anexos||[]).map(function(a){return{nome:a.nome,url:a.url};});
+      _taskComTemp=(t.comentarios||[]).map(function(c){return{autor:c.autor,autorNome:c.autorNome,texto:c.texto,ts:c.ts};});
+      if(btnEx)btnEx.style.display='';
       // Carrega lembrete
       _carregarLembrete(t.lembrete);
     }
   }
-  _renderSubList();
+  _renderSubList();_renderAnexList();_renderComList();
   abrirModal('modalTarefa');
 }
 
@@ -19680,10 +19236,7 @@ function _lembModo(modo){
   document.getElementById('lembRowBefore').style.display=modo==='before'?'':'none';
   document.getElementById('lembRowCustom').style.display=modo==='custom'?'':'none';
   document.querySelectorAll('.lembr-mode-btn').forEach(function(b){
-    var isActive=b.dataset.mode===modo;
-    b.style.background=isActive?'var(--s1)':'transparent';
-    b.style.color=isActive?'var(--text)':'var(--muted)';
-    b.style.boxShadow=isActive?'0 1px 4px rgba(0,0,0,.15)':'none';
+    b.classList.toggle('on',b.dataset.mode===modo);
   });
   if(modo==='before') _lembPreview();
 }
@@ -19698,7 +19251,7 @@ function _lembPreview(){
   var d=new Date(ts);
   var fmt=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})
     +' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  preview.textContent='🔔 Lembrete: '+fmt;
+  preview.textContent='Lembrete: '+fmt;
   preview.style.display='';
 }
 
@@ -19876,6 +19429,8 @@ async function salvarTarefa(){
     isGeral:document.getElementById('taskGeral').checked,
     status:document.getElementById('taskStatusSel').value||'pendente',
     subtarefas:_taskSubTemp.slice(),
+    anexos:_taskAnexTemp.slice(),
+    comentarios:_taskComTemp.slice(),
     criadoPor:loginTarget,
     criadoEm:editId?(_tasks.find(function(x){return x.id===editId;})||{}).criadoEm||Date.now():Date.now(),
     lembrete:_buildLembrete(data)
@@ -24684,108 +24239,127 @@ init();
 
 <!-- Modal Usuário -->
 <div class="modal-backdrop" id="modalTarefa">
-  <div class="modal" style="max-width:520px">
-    <div class="modal-title" id="taskModalTitle">Nova Tarefa</div>
+  <div class="modal atv-modal">
     <input type="hidden" id="taskEditId">
-    <div class="form-row"><label class="form-label">Título *</label><input class="form-input" id="taskTitulo" placeholder="Ex: Visitar cliente Exito"></div>
-    <div class="form-row"><label class="form-label">Descrição</label><textarea class="form-input" id="taskDesc" placeholder="Detalhes da atividade..." rows="2" style="resize:vertical"></textarea></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="form-row"><label class="form-label">Data *</label><input class="form-input" id="taskData" type="date" oninput="_lembPreview()"></div>
-      <div class="form-row"><label class="form-label">Hora</label><input class="form-input" id="taskHora" type="time" value="09:00"></div>
+    <div class="atv-m-head">
+      <div>
+        <div class="atv-m-title" id="taskModalTitle">Nova tarefa</div>
+        <div class="atv-m-sub" id="taskModalSub">Preencha os dados da atividade</div>
+      </div>
+      <button type="button" class="btn-icon" onclick="fecharModal('modalTarefa')" title="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="form-row"><label class="form-label">Responsável *</label>
-        <select class="form-select" id="taskResp"><option value="">Selecione...</option></select>
-      </div>
-      <div class="form-row"><label class="form-label">Prioridade</label>
-        <select class="form-select" id="taskPrior">
-          <option value="media">🟡 Média</option>
-          <option value="alta">🔴 Alta</option>
-          <option value="baixa">🟢 Baixa</option>
-        </select>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="form-row"><label class="form-label">Setor</label>
-        <select class="form-select" id="taskSetor">
-          <option value="comercial">🟡 Comercial</option><option value="representantes">🟠 Representantes Comerciais</option><option value="producao">🟢 Produção</option>
-          <option value="qualidade">🔬 Qualidade</option><option value="administrativo">🔵 Administrativo</option><option value="logistica">🟣 Logística</option>
-        </select>
-      </div>
-      <div class="form-row"><label class="form-label">Status</label>
-        <select class="form-select" id="taskStatusSel">
-          <option value="pendente">⏳ Pendente</option>
-          <option value="em_andamento">🔄 Em andamento</option>
-          <option value="concluida">✅ Concluída</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row" style="display:flex;align-items:center;gap:8px">
-      <input type="checkbox" id="taskGeral" style="width:16px;height:16px;accent-color:var(--gold)">
-      <label for="taskGeral" class="form-label" style="margin:0;cursor:pointer;font-size:11px">📢 Tarefa geral (visível para todos do setor)</label>
-    </div>
-    <!-- Lembrete -->
-    <div class="form-row">
-      <label class="form-label">🔔 Lembrete</label>
-      <!-- Modo de lembrete -->
-      <div style="display:flex;gap:6px;margin-bottom:8px;background:var(--s2);border-radius:8px;padding:3px;">
-        <button type="button" class="lembr-mode-btn active" data-mode="off"    onclick="_lembModo('off')"    style="flex:1;padding:6px 4px;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;background:var(--s1);color:var(--text);transition:all .15s;">Sem lembrete</button>
-        <button type="button" class="lembr-mode-btn"        data-mode="before" onclick="_lembModo('before')" style="flex:1;padding:6px 4px;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;">Antes da data</button>
-        <button type="button" class="lembr-mode-btn"        data-mode="custom" onclick="_lembModo('custom')" style="flex:1;padding:6px 4px;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .15s;">Data/hora livre</button>
-      </div>
-      <input type="hidden" id="taskLembreModo" value="off">
-
-      <!-- Modo: Antes da data -->
-      <div id="lembRowBefore" style="display:none;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <!-- Quantidade -->
-          <div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Quanto antes</div>
-            <div style="display:flex;gap:4px;align-items:center;">
-              <input class="form-input" type="number" id="taskLembrQtd" min="0" max="365" value="1" style="width:70px;text-align:center;font-size:16px;font-weight:700;" oninput="_lembPreview()">
-              <select class="form-select" id="taskLembrUnidade" onchange="_lembPreview()" style="flex:1;">
-                <option value="minutos">minutos</option>
-                <option value="horas">horas</option>
-                <option value="dias" selected>dias</option>
-                <option value="semanas">semanas</option>
-              </select>
+    <div class="atv-m-body">
+      <div class="atv-m-main">
+        <div class="fieldset">
+          <div class="legend">Identificação</div>
+          <div class="fs-body">
+            <div class="form-grid c2">
+              <div class="field full"><label for="taskTitulo">Título *</label><input class="form-input" id="taskTitulo" placeholder="Ex.: Visitar cliente Exito"></div>
+              <div class="field full"><label for="taskDesc">Descrição</label><textarea class="form-input" id="taskDesc" placeholder="Detalhes da atividade..." rows="3" style="resize:vertical"></textarea></div>
             </div>
           </div>
-          <!-- Hora -->
-          <div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Hora do lembrete</div>
-            <input class="form-input" type="time" id="taskLembrHoraBefore" value="09:00" oninput="_lembPreview()">
+        </div>
+        <div class="fieldset">
+          <div class="legend">Prazo e responsabilidade</div>
+          <div class="fs-body">
+            <div class="form-grid c2">
+              <div class="field"><label for="taskData">Data *</label><input class="form-input" id="taskData" type="date" oninput="_lembPreview()"></div>
+              <div class="field"><label for="taskHora">Hora</label><input class="form-input" id="taskHora" type="time" value="09:00"></div>
+              <div class="field"><label for="taskResp">Responsável *</label><select id="taskResp"><option value="">Selecione...</option></select></div>
+              <div class="field"><label for="taskSetor">Setor</label>
+                <select id="taskSetor">
+                  <option value="comercial">Comercial</option><option value="representantes">Representantes comerciais</option><option value="producao">Produção</option>
+                  <option value="qualidade">Qualidade</option><option value="administrativo">Administrativo</option><option value="logistica">Logística</option>
+                </select>
+              </div>
+              <div class="field"><label for="taskPrior">Prioridade</label>
+                <select id="taskPrior"><option value="media">Média</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select>
+              </div>
+              <div class="field"><label for="taskStatusSel">Status</label>
+                <select id="taskStatusSel"><option value="pendente">Pendente</option><option value="em_andamento">Em andamento</option><option value="concluida">Concluída</option></select>
+              </div>
+              <label class="field full atv-check-row" for="taskGeral">
+                <input type="checkbox" id="taskGeral">
+                <span>Tarefa geral <span class="hint">(visível para todos do setor)</span></span>
+              </label>
+            </div>
           </div>
         </div>
-        <div id="lembPreview" style="font-size:11px;color:var(--gold);padding:6px 10px;background:rgba(203,101,39,.08);border-radius:6px;border:1px solid rgba(203,101,39,.2);display:none;"></div>
+        <div class="fieldset">
+          <div class="legend">Lembrete</div>
+          <div class="fs-body">
+            <div class="seg atv-lemb-seg">
+              <button type="button" class="lembr-mode-btn on" data-mode="off" onclick="_lembModo('off')">Sem lembrete</button>
+              <button type="button" class="lembr-mode-btn" data-mode="before" onclick="_lembModo('before')">Antes da data</button>
+              <button type="button" class="lembr-mode-btn" data-mode="custom" onclick="_lembModo('custom')">Data e hora livres</button>
+            </div>
+            <input type="hidden" id="taskLembreModo" value="off">
+            <div id="lembRowBefore" style="display:none;margin-top:12px;">
+              <div class="form-grid c2">
+                <div class="field"><label for="taskLembrQtd">Quanto antes</label>
+                  <div class="row" style="gap:6px;flex-wrap:nowrap">
+                    <input type="number" class="form-input" id="taskLembrQtd" min="0" max="365" value="1" style="width:80px;text-align:center" oninput="_lembPreview()">
+                    <select id="taskLembrUnidade" onchange="_lembPreview()" style="flex:1">
+                      <option value="minutos">minutos</option><option value="horas">horas</option><option value="dias" selected>dias</option><option value="semanas">semanas</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label for="taskLembrHoraBefore">Hora do lembrete</label><input type="time" class="form-input" id="taskLembrHoraBefore" value="09:00" oninput="_lembPreview()"></div>
+              </div>
+              <div id="lembPreview" class="atv-lemb-prev" style="display:none;"></div>
+            </div>
+            <div id="lembRowCustom" style="display:none;margin-top:12px;">
+              <div class="form-grid c2">
+                <div class="field"><label for="taskLembrDataCustom">Data</label><input type="date" class="form-input" id="taskLembrDataCustom"></div>
+                <div class="field"><label for="taskLembrHoraCustom">Hora</label><input type="time" class="form-input" id="taskLembrHoraCustom" value="09:00"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Modo: Data/hora livre -->
-      <div id="lembRowCustom" style="display:none;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Data</div>
-            <input class="form-input" type="date" id="taskLembrDataCustom">
+      <div class="atv-m-aside">
+        <div class="fieldset">
+          <div class="legend atv-leg-row"><span>Subtarefas</span><span class="panel-s" id="taskSubCount"></span></div>
+          <div class="fs-body">
+            <div class="atv-prog" id="taskSubProg" style="display:none;margin-bottom:10px"></div>
+            <div id="taskSubList" class="atv-sublist"></div>
+            <div class="row atv-add" style="flex-wrap:nowrap">
+              <input class="form-input" id="taskSubInput" placeholder="Adicionar subtarefa..." style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();addSubtarefa();}">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addSubtarefa()">Adicionar</button>
+            </div>
           </div>
-          <div>
-            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Hora</div>
-            <input class="form-input" type="time" id="taskLembrHoraCustom" value="09:00">
+        </div>
+        <div class="fieldset">
+          <div class="legend atv-leg-row"><span>Anexos</span><span class="panel-s">Links e documentos</span></div>
+          <div class="fs-body">
+            <div id="taskAnexList" class="atv-sublist"></div>
+            <div class="stack" style="gap:6px">
+              <input class="form-input" id="taskAnexNome" placeholder="Nome do anexo">
+              <div class="row atv-add" style="flex-wrap:nowrap">
+                <input class="form-input" id="taskAnexUrl" placeholder="https://..." style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();addAnexo();}">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addAnexo()">Anexar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fieldset">
+          <div class="legend atv-leg-row"><span>Comentários</span><span class="panel-s" id="taskComCount"></span></div>
+          <div class="fs-body">
+            <div id="taskComList" class="atv-comlist"></div>
+            <div class="stack" style="gap:6px">
+              <textarea class="form-input" id="taskComInput" rows="2" placeholder="Escreva um comentário..." style="resize:vertical"></textarea>
+              <div class="row" style="justify-content:flex-end"><button type="button" class="btn btn-secondary btn-sm" onclick="addComentario()">Comentar</button></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <!-- Subtarefas -->
-    <div class="form-row">
-      <label class="form-label">📋 Subtarefas / Checklist</label>
-      <div id="taskSubList" style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px"></div>
-      <div style="display:flex;gap:4px">
-        <input class="form-input" id="taskSubInput" placeholder="Adicionar subtarefa..." style="flex:1;font-size:11px;padding:6px 8px" onkeydown="if(event.key==='Enter'){event.preventDefault();addSubtarefa();}">
-        <button class="action-btn sec" onclick="addSubtarefa()" style="font-size:10px;padding:4px 8px">+</button>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="action-btn sec" onclick="fecharModal('modalTarefa')">Cancelar</button>
-      <button class="action-btn" onclick="salvarTarefa()">💾 Salvar</button>
+    <div class="atv-m-foot">
+      <button type="button" class="btn btn-secondary" id="taskBtnExcluir" style="display:none;color:var(--red)" onclick="taskExcluirDoModal()">Excluir</button>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-secondary" onclick="fecharModal('modalTarefa')">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="salvarTarefa()">Salvar tarefa</button>
     </div>
   </div>
 </div>
