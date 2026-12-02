@@ -1,1 +1,242 @@
-/* Estilos do módulo: clientes. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Clientes & Contratos (#mod-clientes, #sc-form, #ctVendModal)
+   Layout ERP: abas, dashboard, grade de contratos, detalhe em duas colunas,
+   formulários em fieldsets. Usa os primitivos de pnx-ui.css; tudo prefixado.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Estrutura do módulo ─────────────────────────────────────────────────── */
+#mod-clientes .ic{flex:none;vertical-align:-3px;}
+#mod-clientes .ctx-tabs{display:flex;gap:2px;flex:none;overflow-x:auto;scrollbar-width:none;padding:0 16px;background:var(--s1);border-bottom:1px solid var(--border);}
+#mod-clientes .ctx-tabs::-webkit-scrollbar{display:none;}
+#mod-clientes .ctx-tabs .sys-tab{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;font-size:13px;font-weight:500;color:var(--text-secondary);background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;}
+#mod-clientes .ctx-tabs .sys-tab:hover{color:var(--text);}
+#mod-clientes .ctx-tabs .sys-tab.active{color:var(--gold-dark);border-bottom-color:var(--brand);font-weight:600;}
+#mod-clientes .ctx-pane{flex:1;min-height:0;overflow-y:auto;padding:0 !important;background:var(--bg);-webkit-overflow-scrolling:touch;}
+#mod-clientes #ct-config{max-height:none !important;}
+#mod-clientes .pg-title{font-family:var(--font);}
+#mod-clientes .panel-h .btn-sm{min-height:26px !important;}
+#mod-clientes .ctx-sm{font-size:11.5px;line-height:1.35;}
+#mod-clientes .ctx-num{font-variant-numeric:tabular-nums;font-weight:600;}
+
+/* Filtros na barra */
+#mod-clientes .ctx-filters .filter-sel{min-width:150px;max-width:230px;width:auto;}
+#mod-clientes .ctx-filters .ctx-search{flex:1 1 280px;max-width:420px;min-width:200px;}
+#mod-clientes .ctx-filters .lbl{margin-right:-2px;}
+
+#mod-clientes .dt thead th,#mod-clientes .badge{text-transform:none;letter-spacing:0;}
+
+/* ── Status (cores semânticas em tokens) ─────────────────────────────────── */
+.ctx-s-pendente{--ctx-c:var(--orange);}
+.ctx-s-analise{--ctx-c:var(--purple);}
+.ctx-s-analiseok{--ctx-c:var(--teal);}
+.ctx-s-formulado{--ctx-c:var(--blue);}
+.ctx-s-validado{--ctx-c:var(--brand);}
+.ctx-s-assinado{--ctx-c:var(--green);}
+.ctx-s-cadastrado{--ctx-c:var(--green);}
+.badge.ctx-st{text-transform:none;letter-spacing:0;background:color-mix(in srgb,var(--ctx-c,var(--text-tertiary)) 15%,transparent);color:var(--ctx-c,var(--text-secondary));font-weight:600;}
+.badge.ctx-st .dot{background:var(--ctx-c,currentColor);}
+[data-theme="light"] .badge.ctx-st{color:color-mix(in srgb,var(--ctx-c,var(--text-secondary)) 82%,#000);}
+.ctx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ctx-c,var(--gold));flex:none;}
+
+/* ── Dashboard ───────────────────────────────────────────────────────────── */
+#mod-clientes .ctx-kpis{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;}
+#mod-clientes .ctx-kpi{cursor:pointer;transition:border-color .12s,background .12s;padding:11px 13px;}
+#mod-clientes .ctx-kpi:hover{border-color:var(--border-hover);}
+#mod-clientes .ctx-kpi.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,var(--s1));box-shadow:inset 0 0 0 1px var(--brand);}
+#mod-clientes .ctx-kpi .kpi-v{font-size:24px;}
+#mod-clientes .ctx-kpi .kpi-l{white-space:nowrap;}
+#mod-clientes .ctx-dash-split{grid-template-columns:minmax(0,1fr) minmax(280px,340px);}
+#mod-clientes .ctx-donut{display:flex;justify-content:center;margin-bottom:12px;}
+#mod-clientes #ctDonutCanvas{width:180px !important;height:180px !important;max-width:100% !important;display:block;margin:0;}
+.ctx-legend{display:flex;flex-direction:column;gap:2px;}
+.ctx-leg-row{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--s3);}
+.ctx-leg-row:last-child{border-bottom:0;}
+.ctx-leg-l{flex:1;color:var(--text-secondary);}
+.ctx-leg-row b{font-variant-numeric:tabular-nums;}
+.ctx-leg-p{width:36px;text-align:right;font-size:11.5px;}
+.ctx-bar{margin-bottom:11px;}
+.ctx-bar:last-child{margin-bottom:0;}
+.ctx-bar-h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:4px;color:var(--text-secondary);}
+.ctx-bar-h b{color:var(--text);font-variant-numeric:tabular-nums;}
+.ctx-bar-t{height:6px;border-radius:3px;background:var(--s3);overflow:hidden;}
+.ctx-bar-t i{display:block;height:100%;border-radius:3px;background:var(--brand);}
+
+/* ── Lista de contratos ──────────────────────────────────────────────────── */
+.ctx-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.ctx-chips .chip{font-family:var(--font);}
+.ctx-chips .chip b{font-variant-numeric:tabular-nums;color:var(--text);}
+.ctx-chips .chip.on b{color:inherit;}
+#mod-clientes .ctx-lista-panel{overflow:hidden;}
+#mod-clientes .ctx-dt-scroll{max-height:calc(100vh - 380px);min-height:240px;}
+#mod-clientes .ctx-dt-scroll .dt{min-width:900px;}
+#mod-clientes .ctx-dt-scroll .dt td{white-space:nowrap;}
+#mod-clientes .ctx-dt-scroll .dt td:nth-child(4){white-space:normal;min-width:150px;max-width:200px;line-height:1.3;}
+#mod-clientes .ctx-nm{max-width:300px;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── Detalhe do contrato ─────────────────────────────────────────────────── */
+#mod-clientes .ctx-dhead{display:flex;flex-direction:column;gap:2px;min-width:0;}
+#mod-clientes .ctx-back{align-self:flex-start;margin:0 0 4px -10px;padding-left:6px !important;}
+#mod-clientes .ctx-danger{color:var(--red) !important;}
+#mod-clientes .ctx-danger:hover{background:var(--red-glow) !important;border-color:var(--red) !important;}
+.ctx-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));}
+.ctx-cell{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-right:1px solid var(--border);min-width:0;}
+.ctx-cell:last-child{border-right:0;}
+.ctx-cell span{font-size:11.5px;color:var(--text-tertiary);}
+.ctx-cell b{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;word-break:break-word;}
+#mod-clientes .ctx-det-split{grid-template-columns:minmax(0,1fr) minmax(280px,330px);}
+#mod-clientes .ctx-main{overflow:hidden;}
+#mod-clientes .ctx-dtabs{padding:0 8px;background:var(--s2);border-radius:6px 6px 0 0;}
+#mod-clientes .ctx-dtabs .tab.ct-dtab{font-size:13px !important;font-weight:500;padding:10px 14px !important;min-height:0 !important;color:var(--text-secondary);font-family:var(--font);}
+#mod-clientes .ctx-dtabs .tab.ct-dtab:hover{color:var(--text);}
+#mod-clientes .ctx-dtabs .tab.ct-dtab.active{color:var(--gold-dark);border-bottom-color:var(--brand);font-weight:600;}
+.ctx-cnt{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--s3);color:var(--text-secondary);font-size:11px;font-weight:600;line-height:1.6;}
+.ctx-tabbody{padding:16px;}
+.ctx-sec{margin-bottom:20px;}
+.ctx-sec:last-child{margin-bottom:0;}
+.ctx-sh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--text);padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--border);min-height:30px;box-sizing:border-box;}
+.ctx-sh-s{font-size:12px;font-weight:400;color:var(--text-tertiary);margin-right:auto;margin-left:10px;}
+.ctx-sh .btn{margin-left:auto;}
+.ctx-fg{gap:12px 18px;}
+#mod-clientes .ct-field{background:transparent;border-radius:0;padding:0;min-width:0;}
+#mod-clientes .ct-field-lbl{font-size:11.5px !important;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-tertiary);margin-bottom:3px;font-family:var(--font);}
+#mod-clientes .ct-field-val{font-size:13px !important;font-weight:500;color:var(--text);word-break:break-word;min-height:18px;}
+#mod-clientes .ct-field-val .form-input,#mod-clientes .ct-field-val .form-select,#mod-clientes .ct-field-val textarea{width:100%;box-sizing:border-box;margin-top:2px !important;}
+#mod-clientes .ctx-wide{grid-column:1/-1;}
+#mod-clientes .ctx-gap{display:block;}
+#mod-clientes .ctx-vend .ct-field-lbl{margin-bottom:6px;}
+.ctx-note{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:16px;border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:4px;background:var(--s2);font-size:12.5px;color:var(--text-secondary);}
+.ctx-note svg{color:var(--orange);flex:none;}
+.ctx-av{width:26px;height:26px;font-size:11px;}
+.ctx-av-n{background:var(--s3);color:var(--text-secondary);}
+
+/* Andamento (passos de status) */
+.ctx-steps{display:flex;flex-direction:column;position:relative;}
+.ctx-step{display:flex;align-items:center;gap:10px;width:100%;padding:6px 8px;margin:0;border:0;border-radius:4px;background:transparent;color:var(--text-tertiary);font:500 13px var(--font);text-align:left;cursor:default;position:relative;}
+.ctx-step.can{cursor:pointer;}
+.ctx-step.can:hover{background:var(--s2);color:var(--text);}
+.ctx-step-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-hover);font-size:11px;font-weight:600;flex:none;background:var(--s1);}
+.ctx-step.done{color:var(--text-secondary);}
+.ctx-step.done .ctx-step-n{background:var(--green);border-color:var(--green);color:#fff;}
+.ctx-step.current{color:var(--text);font-weight:600;background:color-mix(in srgb,var(--brand) 9%,transparent);}
+.ctx-step.current .ctx-step-n{background:var(--brand);border-color:var(--brand);color:#fff;}
+.ctx-step:not(:last-child)::after{content:'';position:absolute;left:18px;top:30px;height:calc(100% - 22px);width:2px;background:var(--border);z-index:0;}
+.ctx-step.done:not(:last-child)::after{background:var(--green);}
+.ctx-step-n{position:relative;z-index:1;}
+
+/* Vendedor (barra lateral) */
+.ctx-vrow{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
+.ctx-vrow select{flex:1;min-width:0;width:0;}
+#ctVendModal .ctx-vrow select{width:auto;}
+
+/* Documentos */
+.ctx-acts{display:inline-flex;align-items:center;gap:2px;justify-content:flex-end;}
+.ctx-acts .btn-icon{text-decoration:none;}
+#mod-clientes .ctx-up{cursor:pointer;}
+.ctx-file-n{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ctx-files{display:flex;flex-direction:column;gap:6px;}
+.ctx-file{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:var(--s2);min-width:0;}
+.ctx-file-i{color:var(--green);display:flex;}
+.ctx-file-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ctx-file .btn-icon{text-decoration:none;}
+
+/* Comentários e histórico */
+.ctx-cms{display:flex;flex-direction:column;gap:12px;margin-bottom:14px;}
+.ctx-cm{display:flex;gap:10px;align-items:flex-start;}
+.ctx-cm-b{flex:1;min-width:0;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:8px 12px;}
+.ctx-cm-h{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:3px;}
+.ctx-cm-t{font-size:13px;line-height:1.5;color:var(--text);white-space:pre-wrap;word-break:break-word;}
+.ctx-cm-in{padding-top:12px;border-top:1px solid var(--border);}
+.ctx-ev-t{font-size:13px;color:var(--text);line-height:1.4;}
+
+/* Equipamentos */
+.ctx-stepper{display:inline-flex;align-items:center;gap:6px;}
+.ctx-stepper .btn-icon{width:26px;height:26px;border:1px solid var(--border);background:var(--s1);color:var(--text);font-size:16px;line-height:1;}
+.ctx-stepper .btn-icon:hover{border-color:var(--brand);color:var(--brand);}
+.ctx-qty{min-width:30px;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}
+#mod-clientes .ctx-val{width:110px !important;text-align:right;font-variant-numeric:tabular-nums;}
+.ctx-rs{margin-right:6px;font-size:12px;color:var(--text-tertiary);}
+.ctx-equip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;}
+.ctx-eq{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:4px;background:var(--s2);}
+.ctx-eq-n{font-size:12.5px;font-weight:500;color:var(--text);}
+
+/* Documentos do formulário (novo contrato / formulário público) */
+.ctx-doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;}
+.ctx-doc{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:4px;background:var(--s2);min-width:0;}
+.ctx-doc.up{border-color:color-mix(in srgb,var(--green) 55%,var(--border));background:color-mix(in srgb,var(--green) 6%,var(--s1));}
+.ctx-doc-i{color:var(--text-tertiary);display:flex;}
+.ctx-doc.up .ctx-doc-i{color:var(--green);}
+.ctx-doc-n{flex:1;min-width:0;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ctx-doc .badge{max-width:140px;overflow:hidden;text-overflow:ellipsis;}
+.ctx-doc .btn{cursor:pointer;}
+
+/* Formulário interno (ct-novo) */
+#mod-clientes .ctx-formpg{max-width:1180px;}
+#mod-clientes .ctx-formpg fieldset.fieldset{margin:0;padding:0;min-width:0;}
+.ctx-formbar{position:sticky;bottom:0;z-index:5;border:1px solid var(--border);border-radius:6px;box-shadow:0 -4px 14px rgba(31,24,21,.10);}
+
+/* ── Campos e padrões ────────────────────────────────────────────────────── */
+#mod-clientes .ctx-cfg-split{grid-template-columns:minmax(0,1fr) minmax(300px,420px);}
+#mod-clientes .ctx-cfg-split>.panel{overflow:hidden;}
+#mod-clientes #ctDocConfigList .list-row{padding:8px 14px;}
+#mod-clientes #ctDocConfigList .avatar{width:22px;height:22px;font-size:11px;}
+
+/* ── Modal editar vendedores ─────────────────────────────────────────────── */
+#ctVendModal .ctx-modal{width:100%;max-width:460px;box-shadow:var(--shadow-xl);overflow:hidden;}
+#ctVendModal .ctx-vrow{margin-bottom:8px;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Formulário de cliente / novo contrato (tela cheia #sc-form)
+   ═══════════════════════════════════════════════════════════════════════════ */
+#sc-form,#sc-form.active{align-items:stretch !important;justify-content:flex-start;padding:0 !important;background:var(--bg);}
+body.has-tabs #sc-form.active{padding-top:36px !important;}
+#sc-form .ctx-fc{max-width:1120px !important;width:100%;margin:0 auto;padding:0 20px 32px !important;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;}
+#sc-form .ctx-fhead{display:flex;align-items:center;gap:16px;padding:14px 0;position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--border);margin:0 -20px;padding-left:20px;padding-right:20px;}
+#sc-form .ctx-fhead-t{flex:1;min-width:0;}
+#sc-form .ctx-fhead .pg-title{font-size:18px;}
+#sc-form .ctx-logo{height:34px;width:auto;display:block;}
+[data-theme="dark"] #sc-form .ctx-logo{content:url("assets/logo-creme.png");}
+#sc-form .ctx-fform{display:flex;flex-direction:column;gap:14px;}
+#sc-form fieldset.fieldset{margin:0;padding:0;min-width:0;}
+#sc-form .field .hint{font-size:12px;}
+#sc-form .form-equip-row,#sc-form .ctx-eq{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:4px;background:var(--s2);}
+#sc-form .form-equip-row label{font-size:12.5px;font-weight:500;color:var(--text);flex:1;margin:0;}
+#sc-form .form-equip-row input{width:76px;text-align:center;padding:4px 8px;background:var(--s1);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:13px;font-weight:600;}
+#sc-form #fEquipGrid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;}
+#sc-form #fDocsGrid{display:grid !important;grid-template-columns:minmax(0,1fr);gap:8px;}
+#sc-form .ctx-docobs{align-items:start;}
+#sc-form .ctx-formbar{position:sticky;bottom:0;margin:0 -20px;padding:12px 20px;border:0;border-top:1px solid var(--border);border-radius:0;box-shadow:0 -6px 16px rgba(31,24,21,.08);background:var(--s1);}
+#sc-form .form-submit-btn{width:auto;margin:0;}
+#sc-form .form-success{max-width:520px;margin:40px auto;padding:36px 24px;text-align:center;}
+#sc-form .form-success-icon{font-size:0;color:var(--green);margin-bottom:10px;display:flex;justify-content:center;}
+#sc-form .form-success-title{font-size:18px;font-weight:600;color:var(--text);}
+#sc-form .form-success-sub{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+
+/* ═══════════════════ Responsivo ═══════════════════ */
+@media(max-width:1100px){
+  #mod-clientes .ctx-dash-split,#mod-clientes .ctx-det-split,#mod-clientes .ctx-cfg-split{grid-template-columns:minmax(0,1fr);}
+  .ctx-strip{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .ctx-cell:nth-child(3n){border-right:0;}
+  .ctx-cell:nth-child(-n+3){border-bottom:1px solid var(--border);}
+  #mod-clientes .ctx-dt-scroll{max-height:none;}
+}
+@media(max-width:768px){
+  #mod-clientes #ct-dash,#mod-clientes #ct-lista,#mod-clientes #ct-novo,#mod-clientes #ct-detalhe,#mod-clientes #ct-config{padding:0 !important;}
+  #mod-clientes .pg{padding:12px 12px 28px;}
+  #mod-clientes .ctx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #mod-clientes .ctx-filters .filter-sel,#mod-clientes .ctx-filters .ctx-search{max-width:none;flex:1 1 100%;}
+  #mod-clientes .ctx-dtabs .tab.ct-dtab{padding:10px 12px !important;}
+  .ctx-tabbody{padding:12px;}
+  .ctx-strip{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ctx-cell,.ctx-cell:nth-child(3n){border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .ctx-cell:nth-child(2n){border-right:0;}
+  #mod-clientes .ct-field-lbl{font-size:11.5px !important;}
+  #mod-clientes .ct-field-val{font-size:13px !important;}
+  body.has-tabs #sc-form.active{padding-top:0 !important;}
+  #sc-form .ctx-fc{padding:0 12px 24px !important;}
+  #sc-form .ctx-fhead{margin:0 -12px;padding-left:12px;padding-right:12px;flex-wrap:wrap;}
+  #sc-form .ctx-formbar{margin:0 -12px;padding:10px 12px;}
+  #sc-form .ctx-logo{display:none;}
+}
+
+#mod-clientes input.ctx-val{background:var(--s1);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:4px 8px;box-shadow:none;outline:0;}
+#mod-clientes input.ctx-val:focus{border-color:var(--brand);}

@@ -3668,75 +3668,76 @@ body.has-tabs .tabs-bar{display:flex;}
 
 <!-- ══════ FORMULÁRIO PÚBLICO ══════ -->
 <div class="screen" id="sc-form">
-  <div class="form-card" id="formCard">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-      <button onclick="_formOrigin==='contracts'?(showScreen('sc-app')):(showScreen('sc-login'))" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;color:var(--muted);font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">← Voltar</button>
-      <div style="flex:1"></div>
+  <div class="form-card ctx-fc" id="formCard">
+    <div class="ctx-fhead">
+      <button class="btn btn-secondary btn-sm" onclick="_formOrigin==='contracts'?(showScreen('sc-app')):(showScreen('sc-login'))"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Voltar</button>
+      <div class="ctx-fhead-t">
+        <h1 class="pg-title" id="formBannerTitle">Quero ser cliente Pannemix</h1>
+        <p class="pg-sub" id="formBannerSub">Preencha o formulário abaixo. Nossa equipe entrará em contato para finalizar seu cadastro.</p>
+      </div>
+      <img class="ctx-logo" src="assets/logo-terracota.png" alt="Pannemix" height="34">
     </div>
 
-    <div id="formFields">
-    <div style="text-align:center;margin-bottom:24px">
-      <img src="assets/logo-terracota.png" alt="Pannemix" width="180" style="display:block;margin:0 auto 12px;height:auto;max-width:60%">
-      <div id="formBannerTitle" style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:4px">👋 Quero ser cliente Pannemix</div>
-      <div id="formBannerSub" style="font-size:12px;color:var(--muted);line-height:1.7">Preencha o formulário abaixo. Nossa equipe entrará em contato para finalizar seu cadastro.</div>
-    </div>
+    <div id="formFields" class="ctx-fform">
 
     <!-- Dados da Empresa -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">🏢 Dados da Empresa</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Razão Social *</label><input class="form-input" id="fRazao" placeholder="Razão Social Ltda"></div>
-        <div class="form-row"><label class="form-label">CNPJ/CPF *</label><input class="form-input" id="fCnpj" placeholder="00.000.000/0001-00" oninput="this.value=mascaraCnpj(this.value)" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row"><label class="form-label">Nome Fantasia</label><input class="form-input" id="fFantasia" placeholder="Nome fantasia"></div>
-        <div class="form-row"><label class="form-label">Inscrição Estadual</label><input class="form-input" id="fIE" placeholder="ISENTO ou número"></div>
-        <div class="form-row"><label class="form-label">Segmento</label>
+    <fieldset class="fieldset">
+      <div class="legend">Dados da empresa</div>
+      <div class="fs-body"><div class="form-grid">
+        <div class="field s2"><label>Razão social *</label><input class="form-input" id="fRazao" placeholder="Razão Social Ltda"></div>
+        <div class="field"><label>CNPJ/CPF *</label><input class="form-input" id="fCnpj" placeholder="00.000.000/0001-00" oninput="this.value=mascaraCnpj(this.value)"></div>
+        <div class="field"><label>Inscrição estadual</label><input class="form-input" id="fIE" placeholder="ISENTO ou número"></div>
+        <div class="field s2"><label>Nome fantasia</label><input class="form-input" id="fFantasia" placeholder="Nome fantasia"></div>
+        <div class="field"><label>Segmento</label>
           <select class="form-select" id="fSegmento">
             <option value="">Selecione...</option>
             <option>Supermercado</option><option>Padaria</option><option>Restaurante</option>
             <option>Hotel</option><option>Buffet / Eventos</option><option>Atacado / Distribuidor</option><option>Outro</option>
           </select>
         </div>
-        <div class="form-row"><label class="form-label">CEP</label><input class="form-input" id="fCep" placeholder="00000-000" maxlength="9" oninput="buscarCepForm(this.value)" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">E-mail *</label><input class="form-input" id="fEmail" type="email" placeholder="contato@empresa.com"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">Endereço Completo</label><input class="form-input" id="fEndereco" placeholder="Rua, nº, bairro, cidade/UF"></div>
-      </div>
-    </div>
+        <div class="field"><label>CEP</label><input class="form-input" id="fCep" placeholder="00000-000" maxlength="9" oninput="buscarCepForm(this.value)"></div>
+        <div class="field s2"><label>E-mail *</label><input class="form-input" id="fEmail" type="email" placeholder="contato@empresa.com"></div>
+        <div class="field s2"><label>Endereço completo</label><input class="form-input" id="fEndereco" placeholder="Rua, nº, bairro, cidade/UF"></div>
+      </div></div>
+    </fieldset>
 
-    <!-- Contato Comercial -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">👤 Contato Comercial</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Responsável *</label><input class="form-input" id="fResponsavel" placeholder="Nome do responsável"></div>
-        <div class="form-row"><label class="form-label">Cargo</label><input class="form-input" id="fCargo" placeholder="Ex: Gerente Comercial"></div>
-        <div class="form-row"><label class="form-label">Telefone *</label><input class="form-input" id="fTelefone" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-      </div>
-    </div>
+    <div class="cols-2">
+      <!-- Contato Comercial -->
+      <fieldset class="fieldset">
+        <div class="legend">Contato comercial</div>
+        <div class="fs-body"><div class="form-grid c2">
+          <div class="field"><label>Responsável *</label><input class="form-input" id="fResponsavel" placeholder="Nome do responsável"></div>
+          <div class="field"><label>Cargo</label><input class="form-input" id="fCargo" placeholder="Ex: Gerente Comercial"></div>
+          <div class="field full"><label>Telefone *</label><input class="form-input" id="fTelefone" placeholder="(85) 99999-9999"></div>
+        </div></div>
+      </fieldset>
 
-    <!-- Contato Financeiro -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">💰 Contato Financeiro</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Nome</label><input class="form-input" id="fFinNome" placeholder="Nome do financeiro"></div>
-        <div class="form-row"><label class="form-label">Telefone</label><input class="form-input" id="fFinTel" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">E-mail Financeiro</label><input class="form-input" id="fFinEmail" type="email" placeholder="financeiro@empresa.com"></div>
-      </div>
+      <!-- Contato Financeiro -->
+      <fieldset class="fieldset">
+        <div class="legend">Contato financeiro</div>
+        <div class="fs-body"><div class="form-grid c2">
+          <div class="field"><label>Nome</label><input class="form-input" id="fFinNome" placeholder="Nome do financeiro"></div>
+          <div class="field"><label>Telefone</label><input class="form-input" id="fFinTel" placeholder="(85) 99999-9999"></div>
+          <div class="field full"><label>E-mail financeiro</label><input class="form-input" id="fFinEmail" type="email" placeholder="financeiro@empresa.com"></div>
+        </div></div>
+      </fieldset>
     </div>
 
     <!-- Sócio -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">🤝 Sócio / Representante Legal</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Nome do Sócio</label><input class="form-input" id="fSocioNome" placeholder="Nome completo"></div>
-        <div class="form-row"><label class="form-label">CPF do Sócio</label><input class="form-input" id="fSocioCpf" placeholder="000.000.000-00" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row"><label class="form-label">Telefone do Sócio</label><input class="form-input" id="fSocioTel" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-      </div>
-    </div>
+    <fieldset class="fieldset">
+      <div class="legend">Sócio / representante legal</div>
+      <div class="fs-body"><div class="form-grid c3">
+        <div class="field"><label>Nome do sócio</label><input class="form-input" id="fSocioNome" placeholder="Nome completo"></div>
+        <div class="field"><label>CPF do sócio</label><input class="form-input" id="fSocioCpf" placeholder="000.000.000-00"></div>
+        <div class="field"><label>Telefone do sócio</label><input class="form-input" id="fSocioTel" placeholder="(85) 99999-9999"></div>
+      </div></div>
+    </fieldset>
 
     <!-- Tipo de Contrato (só gestor) -->
-    <div class="ct-form-section" id="fTipoSection">
-      <div class="ct-form-section-title">📄 Tipo de Contrato</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Tipo de Contrato *</label>
+    <fieldset class="fieldset" id="fTipoSection">
+      <div class="legend">Condições do contrato</div>
+      <div class="fs-body"><div class="form-grid">
+        <div class="field s2"><label>Tipo de contrato *</label>
           <select class="form-select" id="fTipo" onchange="toggleEquipForm()">
             <option value="">Selecione...</option>
             <option>Fornecimento à Vista</option>
@@ -3745,10 +3746,10 @@ body.has-tabs .tabs-bar{display:flex;}
             <option>À Prazo com Comodato</option>
           </select>
         </div>
-        <div class="form-row"><label class="form-label">Prazo de Pagamento</label><input class="form-input" id="fPrazo" placeholder="Ex: 30 dias"></div>
-        <div class="form-row"><label class="form-label">Tabela de Preços</label><input class="form-input" id="fTabela" placeholder="Ex: Tabela Capital"></div>
-        <div class="form-row"><label class="form-label">Interesse / Produtos</label><input class="form-input" id="fInteresse" placeholder="Produtos de interesse"></div>
-        <div class="form-row"><label class="form-label">Volume Estimado</label>
+        <div class="field"><label>Prazo de pagamento</label><input class="form-input" id="fPrazo" placeholder="Ex: 30 dias"></div>
+        <div class="field"><label>Tabela de preços</label><input class="form-input" id="fTabela" placeholder="Ex: Tabela Capital"></div>
+        <div class="field s2"><label>Interesse / produtos</label><input class="form-input" id="fInteresse" placeholder="Produtos de interesse"></div>
+        <div class="field s2"><label>Volume estimado</label>
           <select class="form-select" id="fVolume">
             <option value="">Selecione...</option>
             <option>Até R$ 1.000/mês</option>
@@ -3757,40 +3758,49 @@ body.has-tabs .tabs-bar{display:flex;}
             <option>Acima de R$ 15.000/mês</option>
           </select>
         </div>
-      </div>
-    </div>
+      </div></div>
+    </fieldset>
 
     <!-- Equipamentos (comodato) -->
-    <div class="ct-form-section" id="fEquipSection" style="display:none">
-      <div class="ct-form-section-title">🧊 Equipamentos em Comodato</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Informe a quantidade desejada de cada equipamento.</div>
-      <div id="fEquipGrid" style="display:flex;flex-direction:column;gap:8px"></div>
+    <fieldset class="fieldset" id="fEquipSection" style="display:none">
+      <div class="legend">Equipamentos em comodato</div>
+      <div class="fs-body">
+        <div class="field"><span class="hint">Informe a quantidade desejada de cada equipamento.</span></div>
+        <div id="fEquipGrid" class="ctx-equip-grid"></div>
+      </div>
+    </fieldset>
+
+    <div class="cols-2 ctx-docobs">
+      <!-- Documentos -->
+      <fieldset class="fieldset">
+        <div class="legend">Documentos</div>
+        <div class="fs-body">
+          <div class="field"><span class="hint">Anexe os documentos necessários (opcional, pode enviar depois). Até <b>20 MB</b> por arquivo.</span></div>
+          <div id="fDocsGrid" class="ctx-doc-grid"></div>
+          <div id="fDocsTotal" class="hint" style="margin-top:8px;display:none"></div>
+        </div>
+      </fieldset>
+
+      <!-- Observações -->
+      <fieldset class="fieldset">
+        <div class="legend">Observações</div>
+        <div class="fs-body"><div class="field"><textarea class="form-textarea" id="fObs" rows="6" placeholder="Observações adicionais, preferências, horários de entrega..."></textarea></div></div>
+      </fieldset>
     </div>
 
-    <!-- Documentos -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">📎 Documentos</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Anexe os documentos necessários (opcional, pode enviar depois). Cada arquivo pode ter até <strong style="color:var(--gold)">20 MB</strong>.</div>
-      <div id="fDocsGrid" style="display:flex;flex-direction:column;gap:8px"></div>
-      <div id="fDocsTotal" style="font-size:10px;color:var(--muted);margin-top:8px;display:none"></div>
+    <!-- Barra de ações -->
+    <div class="form-bar ctx-formbar">
+      <button class="btn btn-secondary" onclick="_formOrigin==='contracts'?(showScreen('sc-app')):(showScreen('sc-login'))">Cancelar</button>
+      <button class="btn btn-primary form-submit-btn" id="fSubmitBtn" onclick="enviarFormulario()">Enviar cadastro</button>
     </div>
-
-    <!-- Observações -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">📝 Observações</div>
-      <div class="form-row"><textarea class="form-textarea" id="fObs" placeholder="Observações adicionais, preferências, horários de entrega..."></textarea></div>
-    </div>
-
-    <!-- Botão Enviar -->
-    <button class="form-submit-btn" id="fSubmitBtn" onclick="enviarFormulario()">📨 Enviar Cadastro</button>
     </div><!-- /formFields -->
 
     <!-- Sucesso (oculto por padrão) -->
-    <div id="formSuccess" class="form-success" style="display:none">
-      <div class="form-success-icon">✅</div>
+    <div id="formSuccess" class="form-success panel" style="display:none">
+      <div class="form-success-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
       <div class="form-success-title" id="formSuccessTitle">Cadastro enviado com sucesso!</div>
       <div class="form-success-sub" id="formSuccessSub">Nossa equipe entrará em contato em breve.</div>
-      <button onclick="initFormularioPublico();showScreen('sc-login')" class="action-btn sec" style="margin-top:20px">← Voltar ao início</button>
+      <button onclick="initFormularioPublico();showScreen('sc-login')" class="btn btn-secondary" style="margin-top:20px">Voltar ao início</button>
     </div>
 
   </div>
@@ -5088,145 +5098,169 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- ── CLIENTES MODULE (representante) ── -->
   <div class="sys-module" id="mod-clientes">
-  <div style="display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;padding:0 12px">
-    <button class="sys-tab active" id="ctab-dash"   onclick="ctTab('dash',this)">&#128202; Dashboard</button>
-    <button class="sys-tab"        id="ctab-lista"  onclick="ctTab('lista',this)">&#128203; Contratos</button>
-    <button class="sys-tab"        id="ctab-novo"   onclick="ctTab('novo',this)">&#10133; Novo</button>
-    <button class="sys-tab"        id="ctab-config" onclick="ctTab('config',this)">&#9881; Campos</button>
+  <div class="ctx-tabs" role="tablist">
+    <button class="sys-tab active" id="ctab-dash"   onclick="ctTab('dash',this)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>Dashboard</button>
+    <button class="sys-tab"        id="ctab-lista"  onclick="ctTab('lista',this)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Contratos</button>
+    <button class="sys-tab"        id="ctab-novo"   onclick="ctTab('novo',this)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo contrato</button>
+    <button class="sys-tab"        id="ctab-config" onclick="ctTab('config',this)"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Campos</button>
   </div>
-  <div id="ct-dash" style="padding:14px 12px;overflow-y:auto">
 
-    <!-- Header boas-vindas -->
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+  <!-- ═══ DASHBOARD ═══ -->
+  <div id="ct-dash" class="ctx-pane">
+   <div class="pg">
+    <div class="pg-head">
       <div>
-        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--text)" id="ctDashWelcome">Bem-vindo!</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px">Visão geral de todos os contratos</div>
+        <h1 class="pg-title" id="ctDashWelcome">Bem-vindo!</h1>
+        <p class="pg-sub">Visão geral do funil de contratos de clientes</p>
       </div>
-      <button class="action-btn" onclick="ctTab('novo',document.getElementById('ctab-novo'))" style="gap:6px">
-        📄 Novo Contrato
-      </button>
-    </div>
-
-    <!-- Filtros -->
-    <div style="background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">🔍 Filtros</div>
-      <div class="ct-filtros-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px">
-        <div>
-          <div style="font-size:10px;color:var(--muted);margin-bottom:5px">Vendedor</div>
-          <select class="filter-sel" id="ctFiltVendedor" onchange="renderCtDash()" style="width:100%"><option value="">Todos os vendedores</option></select>
-        </div>
-        <div>
-          <div style="font-size:10px;color:var(--muted);margin-bottom:5px">Status</div>
-          <select class="filter-sel" id="ctFiltStatus" onchange="renderCtDash()" style="width:100%">
-            <option value="">Todos os Status</option><option>Pendente</option><option>Em Análise</option>
-            <option>Análise OK</option><option>Formulado</option><option>Validado</option>
-            <option>Assinado</option><option>Cadastrado OK</option>
-          </select>
-        </div>
-        <div>
-          <div style="font-size:10px;color:var(--muted);margin-bottom:5px">Tipo de Contrato</div>
-          <select class="filter-sel" id="ctFiltTipo" onchange="renderCtDash()" style="width:100%">
-            <option value="">Todos os Tipos</option><option>Fornecimento à Vista</option>
-            <option>À Vista com Comodato</option><option>Fornecimento à Prazo</option>
-            <option>À Prazo com Comodato</option>
-          </select>
-        </div>
+      <div class="pg-actions">
+        <button class="btn btn-secondary" onclick="exportarCtCSV()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Exportar CSV</button>
+        <button class="btn btn-primary" onclick="ctTab('novo',document.getElementById('ctab-novo'))"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo contrato</button>
       </div>
     </div>
 
-    <!-- KPI cards por status -->
-    <div id="ctKpiRow" class="ct-kpi-row" style="margin-bottom:20px"></div>
-
-    <!-- Recentes + Gráfico -->
-    <div style="display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start" id="ctDashGrid" class="ct-dash-grid">
-      <div>
-        <div class="st">Contratos Recentes</div>
-        <div id="ctRecentList"><div class="no-data">Carregando...</div></div>
-      </div>
-      <div style="background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px">
-        <div class="st" style="margin-bottom:12px">Distribuição por Status</div>
-        <canvas id="ctDonutCanvas" width="220" height="220" style="display:block;margin:0 auto 12px"></canvas>
-        <div id="ctDonutLeg" style="display:flex;flex-direction:column;gap:6px"></div>
-      </div>
+    <div class="pg-bar ctx-filters">
+      <svg class="ic muted" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg>
+      <label class="lbl" for="ctFiltVendedor">Vendedor</label>
+      <select class="filter-sel" id="ctFiltVendedor" onchange="renderCtDash()"><option value="">Todos os vendedores</option></select>
+      <label class="lbl" for="ctFiltStatus">Status</label>
+      <select class="filter-sel" id="ctFiltStatus" onchange="renderCtDash()">
+        <option value="">Todos os status</option><option>Pendente</option><option>Em Análise</option>
+        <option>Análise OK</option><option>Formulado</option><option>Validado</option>
+        <option>Assinado</option><option>Cadastrado OK</option>
+      </select>
+      <label class="lbl" for="ctFiltTipo">Tipo</label>
+      <select class="filter-sel" id="ctFiltTipo" onchange="renderCtDash()">
+        <option value="">Todos os tipos</option><option>Fornecimento à Vista</option>
+        <option>À Vista com Comodato</option><option>Fornecimento à Prazo</option>
+        <option>À Prazo com Comodato</option>
+      </select>
+      <span class="grow"></span>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('ctFiltVendedor').value='';document.getElementById('ctFiltStatus').value='';document.getElementById('ctFiltTipo').value='';renderCtDash()">Limpar filtros</button>
     </div>
 
+    <div id="ctKpiRow" class="kpis ctx-kpis"></div>
+
+    <div class="split r ctx-dash-split">
+      <div class="panel">
+        <div class="panel-h">
+          <h2 class="panel-t">Contratos recentes</h2>
+          <button class="btn btn-ghost btn-sm" onclick="ctTab('lista',document.getElementById('ctab-lista'))">Ver todos<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <div class="panel-b flush" id="ctRecentList"><div class="empty">Carregando...</div></div>
+      </div>
+      <div class="stack">
+        <div class="panel">
+          <div class="panel-h"><h2 class="panel-t">Distribuição por status</h2></div>
+          <div class="panel-b">
+            <div class="ctx-donut"><canvas id="ctDonutCanvas" width="220" height="220"></canvas></div>
+            <div id="ctDonutLeg" class="ctx-legend"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-h"><h2 class="panel-t">Por tipo de contrato</h2></div>
+          <div class="panel-b" id="ctTipoBars"></div>
+        </div>
+      </div>
+    </div>
+   </div>
   </div>
-  <div id="ct-lista" style="padding:14px 12px;overflow-y:auto;display:none">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-      <input class="search-input" id="ctSearch" placeholder="Buscar..." oninput="renderCtLista()" style="flex:1;min-width:180px">
+
+  <!-- ═══ LISTA DE CONTRATOS ═══ -->
+  <div id="ct-lista" class="ctx-pane" style="display:none">
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Contratos</h1>
+        <p class="pg-sub" id="ctListaSub">Todos os contratos de clientes</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-secondary" onclick="exportarCtCSV()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>CSV</button>
+        <button class="btn btn-primary" onclick="ctTab('novo',document.getElementById('ctab-novo'))"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Novo contrato</button>
+      </div>
+    </div>
+
+    <div class="pg-bar ctx-filters">
+      <input class="search-input ctx-search" id="ctSearch" placeholder="Buscar por razão social, CNPJ ou nº" oninput="renderCtLista()">
       <select class="filter-sel" id="ctListaStatus" onchange="renderCtLista()">
-        <option value="">Todos os Status</option><option>Pendente</option><option>Em An&#225;lise</option>
+        <option value="">Todos os status</option><option>Pendente</option><option>Em An&#225;lise</option>
         <option>An&#225;lise OK</option><option>Formulado</option><option>Validado</option>
         <option>Assinado</option><option>Cadastrado OK</option>
       </select>
-      <select class="filter-sel" id="ctListaVend" onchange="renderCtLista()"><option value="">Todos Vendedores</option></select>
-      <button class="action-btn sec" onclick="exportarCtCSV()">&#128229; CSV</button>
+      <select class="filter-sel" id="ctListaVend" onchange="renderCtLista()"><option value="">Todos os vendedores</option></select>
+      <span class="grow"></span>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ctSearch').value='';document.getElementById('ctListaStatus').value='';document.getElementById('ctListaVend').value='';renderCtLista()">Limpar</button>
     </div>
-    <div id="ctListaBody"><div class="no-data">Nenhum contrato.</div></div>
+
+    <div class="ctx-chips" id="ctListaResumo"></div>
+
+    <div class="panel ctx-lista-panel">
+      <div class="panel-b flush" id="ctListaBody"><div class="empty">Nenhum contrato.</div></div>
+    </div>
+   </div>
   </div>
-  <div id="ct-novo" style="padding:14px 12px;overflow-y:auto;display:none">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+
+  <!-- ═══ NOVO CONTRATO (formulário interno) ═══ -->
+  <div id="ct-novo" class="ctx-pane" style="display:none">
+   <div class="pg ctx-formpg">
+    <div class="pg-head">
       <div>
-        <div style="font-family:'Inter',sans-serif;font-size:18px;font-weight:700" id="ctNovoTitle">📋 Novo Contrato</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px">Preencha os dados do cliente e do contrato</div>
+        <h1 class="pg-title" id="ctNovoTitle">Novo contrato</h1>
+        <p class="pg-sub">Preencha os dados do cliente e as condições do contrato</p>
       </div>
     </div>
 
-    <!-- Dados da Empresa -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">🏢 Dados da Empresa</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Razão Social *</label><input class="form-input" id="ctRazao" placeholder="Razão Social Ltda"></div>
-        <div class="form-row"><label class="form-label">CNPJ/CPF *</label><input class="form-input" id="ctCpfCnpj" placeholder="00.000.000/0001-00" oninput="this.value=mascaraCnpj(this.value)" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row"><label class="form-label">Nome Fantasia</label><input class="form-input" id="ctFantasia" placeholder="Nome fantasia"></div>
-        <div class="form-row"><label class="form-label">Inscrição Estadual</label><input class="form-input" id="ctIE" placeholder="ISENTO ou número"></div>
-        <div class="form-row"><label class="form-label">Segmento</label>
+    <fieldset class="fieldset">
+      <div class="legend">Dados da empresa</div>
+      <div class="fs-body"><div class="form-grid">
+        <div class="field s2"><label>Razão social *</label><input class="form-input" id="ctRazao" placeholder="Razão Social Ltda"></div>
+        <div class="field"><label>CNPJ/CPF *</label><input class="form-input" id="ctCpfCnpj" placeholder="00.000.000/0001-00" oninput="this.value=mascaraCnpj(this.value)"></div>
+        <div class="field"><label>Inscrição estadual</label><input class="form-input" id="ctIE" placeholder="ISENTO ou número"></div>
+        <div class="field s2"><label>Nome fantasia</label><input class="form-input" id="ctFantasia" placeholder="Nome fantasia"></div>
+        <div class="field"><label>Segmento</label>
           <select class="form-select" id="ctSegmento">
             <option value="">Selecione...</option>
             <option>Supermercado</option><option>Padaria</option><option>Restaurante</option>
             <option>Hotel</option><option>Buffet / Eventos</option><option>Atacado / Distribuidor</option><option>Outro</option>
           </select>
         </div>
-        <div class="form-row"><label class="form-label">CEP</label><input class="form-input" id="ctCep" placeholder="00000-000" maxlength="9" oninput="buscarCepCt(this.value)" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">E-mail *</label><input class="form-input" id="ctEmail" type="email" placeholder="contato@empresa.com"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">Endereço Completo</label><input class="form-input" id="ctEndereco" placeholder="Rua, nº, bairro, cidade/UF"></div>
-      </div>
+        <div class="field"><label>CEP</label><input class="form-input" id="ctCep" placeholder="00000-000" maxlength="9" oninput="buscarCepCt(this.value)"></div>
+        <div class="field s2"><label>E-mail *</label><input class="form-input" id="ctEmail" type="email" placeholder="contato@empresa.com"></div>
+        <div class="field s2"><label>Endereço completo</label><input class="form-input" id="ctEndereco" placeholder="Rua, nº, bairro, cidade/UF"></div>
+      </div></div>
+    </fieldset>
+
+    <div class="cols-2">
+      <fieldset class="fieldset">
+        <div class="legend">Contato comercial</div>
+        <div class="fs-body"><div class="form-grid c2">
+          <div class="field"><label>Nome para contato</label><input class="form-input" id="ctContatoNome" placeholder="Responsável"></div>
+          <div class="field"><label>Telefone</label><input class="form-input" id="ctContatoTel" placeholder="(85) 99999-9999"></div>
+        </div></div>
+      </fieldset>
+      <fieldset class="fieldset">
+        <div class="legend">Contato financeiro</div>
+        <div class="fs-body"><div class="form-grid c2">
+          <div class="field"><label>Nome</label><input class="form-input" id="ctFinNome" placeholder="Nome"></div>
+          <div class="field"><label>Telefone</label><input class="form-input" id="ctFinTel" placeholder="(85) 99999-9999"></div>
+          <div class="field full"><label>E-mail financeiro</label><input class="form-input" id="ctFinEmail" type="email" placeholder="financeiro@empresa.com"></div>
+        </div></div>
+      </fieldset>
     </div>
 
-    <!-- Contato Comercial -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">👤 Contato Comercial</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Nome para Contato</label><input class="form-input" id="ctContatoNome" placeholder="Responsável"></div>
-        <div class="form-row"><label class="form-label">Telefone</label><input class="form-input" id="ctContatoTel" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-      </div>
-    </div>
+    <fieldset class="fieldset">
+      <div class="legend">Sócio administrador</div>
+      <div class="fs-body"><div class="form-grid c3">
+        <div class="field"><label>Nome completo</label><input class="form-input" id="fSocioNome" placeholder="Nome completo do sócio administrador"></div>
+        <div class="field"><label>CPF do sócio</label><input class="form-input" id="fSocioCpf" placeholder="000.000.000-00" oninput="this.value=maskCpf(this.value)"></div>
+        <div class="field"><label>Telefone do sócio</label><input class="form-input" id="fSocioTel" placeholder="(85) 99999-9999"></div>
+      </div></div>
+    </fieldset>
 
-    <!-- Contato Financeiro -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">💰 Contato Financeiro</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Nome</label><input class="form-input" id="ctFinNome" placeholder="Nome"></div>
-        <div class="form-row"><label class="form-label">Telefone</label><input class="form-input" id="ctFinTel" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">E-mail Financeiro</label><input class="form-input" id="ctFinEmail" type="email" placeholder="financeiro@empresa.com"></div>
-      </div>
-    </div>
-
-    <!-- Sócio Administrador -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">🪪 Dados do Sócio Administrador</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">Nome Completo</label><input class="form-input" id="fSocioNome" placeholder="Nome completo do sócio administrador"></div>
-        <div class="form-row"><label class="form-label">CPF do Sócio</label><input class="form-input" id="fSocioCpf" placeholder="000.000.000-00" oninput="this.value=maskCpf(this.value)" style="font-family:'Inter',sans-serif"></div>
-        <div class="form-row"><label class="form-label">Telefone do Sócio</label><input class="form-input" id="fSocioTel" placeholder="(85) 99999-9999" style="font-family:'Inter',sans-serif"></div>
-      </div>
-    </div>
-
-    <!-- Detalhes do Contrato -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">📄 Detalhes do Contrato</div>
-      <div class="g2" style="gap:10px">
-        <div class="form-row"><label class="form-label">Tipo de Contrato *</label>
+    <fieldset class="fieldset">
+      <div class="legend">Condições do contrato</div>
+      <div class="fs-body"><div class="form-grid">
+        <div class="field s2"><label>Tipo de contrato *</label>
           <select class="form-select" id="ctTipo" onchange="toggleEquipCt()">
             <option value="">Selecione...</option>
             <option>FORNECIMENTO À VISTA</option>
@@ -5235,52 +5269,68 @@ body.has-tabs .tabs-bar{display:flex;}
             <option>FORNECIMENTO À PRAZO COM COMODATO</option>
           </select>
         </div>
-        <div class="form-row"><label class="form-label">Prazo de Pagamento</label><input class="form-input" id="ctPrazo" placeholder="Ex: 28 dias"></div>
-        <div class="form-row"><label class="form-label">Tabela de Preço</label><select class="form-select" id="ctTabela"><option value="">Selecione...</option></select></div>
-        <div class="form-row"><label class="form-label">Vendedor Responsável</label><select class="form-select" id="ctVendedor"><option value="">Selecione...</option></select></div>
-        <div class="form-row" style="grid-column:1/-1"><label class="form-label">Observações</label><textarea class="form-textarea" id="ctObs" rows="3" placeholder="Observações..."></textarea></div>
+        <div class="field"><label>Prazo de pagamento</label><input class="form-input" id="ctPrazo" placeholder="Ex: 28 dias"></div>
+        <div class="field"><label>Vendedor responsável</label><select class="form-select" id="ctVendedor"><option value="">Selecione...</option></select></div>
+        <div class="field s2"><label>Tabela de preço</label><select class="form-select" id="ctTabela"><option value="">Selecione...</option></select></div>
+        <div class="field s2"><label>Observações</label><textarea class="form-textarea" id="ctObs" rows="2" placeholder="Observações..."></textarea></div>
+      </div></div>
+    </fieldset>
+
+    <fieldset class="fieldset" id="ctEquipSection" style="display:none">
+      <div class="legend">Equipamentos em comodato</div>
+      <div class="fs-body"><div id="ctEquipGrid" class="ctx-equip-grid"></div></div>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <div class="legend">Documentos obrigatórios</div>
+      <div class="fs-body">
+        <div class="ctx-doc-grid" id="ctDocsForm"></div>
+        <div class="field"><span class="hint">PDF, JPG ou PNG · máx. 10 MB por arquivo</span></div>
       </div>
-    </div>
+    </fieldset>
 
-    <!-- Equipamentos em Comodato -->
-    <div class="ct-form-section" id="ctEquipSection" style="display:none">
-      <div class="ct-form-section-title">🧊 Equipamentos em Comodato</div>
-      <div id="ctEquipGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px"></div>
+    <div class="form-bar ctx-formbar">
+      <button class="btn btn-secondary" onclick="ctTab('lista',document.getElementById('ctab-lista'))">Cancelar</button>
+      <button class="btn btn-primary" id="ctSalvarBtn" onclick="salvarContrato()">Criar contrato</button>
     </div>
-
-    <!-- Documentos Obrigatórios -->
-    <div class="ct-form-section">
-      <div class="ct-form-section-title">📎 Documentos Obrigatórios</div>
-      <div class="ct-doc-list" id="ctDocsForm"></div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px">PDF, JPG, PNG · Máx 10 MB</div>
-    </div>
-
-    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;padding-bottom:20px">
-      <button class="action-btn sec" onclick="ctTab('lista',document.getElementById('ctab-lista'))">Cancelar</button>
-      <button class="action-btn" id="ctSalvarBtn" onclick="salvarContrato()">💾 Criar Contrato</button>
-    </div>
+   </div>
   </div>
 
-  <div id="ct-detalhe" style="padding:14px 12px;overflow-y:auto;display:none"><div id="ctDetalheBody"></div></div>
-  <div id="ct-config" style="padding:14px 12px;overflow-y:auto;display:none;padding-bottom:80px">
-    <div class="st">Documentos Obrigat&#243;rios</div>
-    <div class="card" style="margin-bottom:14px">
-      <div id="ctDocConfigList" style="margin-bottom:10px"></div>
-      <div style="display:flex;gap:8px">
-        <input class="search-input" id="ctNovoDoc" placeholder="Nome do documento..." style="flex:1">
-        <button class="action-btn sec" onclick="addDocConfig()">+ Adicionar</button>
+  <!-- ═══ DETALHE DO CONTRATO ═══ -->
+  <div id="ct-detalhe" class="ctx-pane" style="display:none"><div id="ctDetalheBody"></div></div>
+
+  <!-- ═══ CAMPOS / CONFIGURAÇÃO ═══ -->
+  <div id="ct-config" class="ctx-pane" style="display:none">
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Campos e padrões</h1>
+        <p class="pg-sub">Documentos exigidos no cadastro e valores padrão de equipamentos em comodato</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-primary" onclick="salvarConfigCt()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salvar alterações</button>
       </div>
     </div>
 
-    <div class="st" style="margin-top:18px">Valores Padrão de Equipamentos (Comodato)</div>
-    <div class="card" style="margin-bottom:14px">
-      <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px;line-height:1.5">
-        Defina o valor unitário padrão de cada equipamento. Ao emitir o contrato de comodato, estes valores serão preenchidos automaticamente na tabela.
+    <div class="split r ctx-cfg-split">
+      <div class="panel">
+        <div class="panel-h">
+          <div><h2 class="panel-t">Valores padrão de equipamentos</h2><div class="panel-s">Preenchidos automaticamente na tabela do contrato de comodato</div></div>
+        </div>
+        <div class="panel-b flush" id="ctEquipValoresList"></div>
       </div>
-      <div id="ctEquipValoresList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="panel">
+        <div class="panel-h">
+          <div><h2 class="panel-t">Documentos obrigatórios</h2><div class="panel-s">Exigidos no cadastro do cliente</div></div>
+        </div>
+        <div class="panel-b flush" id="ctDocConfigList"></div>
+        <div class="panel-f">
+          <input class="search-input" id="ctNovoDoc" placeholder="Nome do novo documento" style="flex:1" onkeydown="if(event.key==='Enter')addDocConfig()">
+          <button class="btn btn-secondary btn-sm" onclick="addDocConfig()"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button>
+        </div>
+      </div>
     </div>
-
-    <div style="text-align:right"><button class="action-btn" onclick="salvarConfigCt()">&#128190; Salvar</button></div>
+   </div>
   </div>
 </div>
 
@@ -18759,131 +18809,201 @@ function preencherCtFiltros(){
     el.innerHTML=h;
   }
 }
+/* ── Helpers visuais do módulo (layout ERP) ── */
+function _ctEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function ctStBadge(st){
+  st=st||'Pendente';
+  var cl=(CT_STATUS_CLASS[st]||'st-pendente').replace('st-','ctx-s-');
+  return '<span class="badge ctx-st '+cl+'"><span class="dot"></span>'+_ctEsc(st)+'</span>';
+}
+function _ctStCls(st){return (CT_STATUS_CLASS[st]||'st-pendente').replace('st-','ctx-s-');}
+function _ctVendNames(ct){
+  if(ct.vendedores&&ct.vendedores.length)return ct.vendedores.map(function(v){return v.nome;}).filter(Boolean);
+  return ct.vendedor?[ct.vendedor]:[];
+}
+function _ctTipoLbl(t){
+  t=String(t||'').trim();if(!t)return 'Não definido';
+  t=t.toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);
+}
+function _ctFmtData(ts){return ts?new Date(ts).toLocaleDateString('pt-BR'):'—';}
+function _ctIsMine(c){
+  if(!(_tipoUsuario==='rep'||_tipoUsuario==='lider_equipe'))return true;
+  var myNames=[_nomeUsuario,(_nomeUsuario||'').toLowerCase()];
+  var cVend=[c.vendedor,c.vendedorNome,c.vendedorId].filter(Boolean);
+  return cVend.some(function(v){return myNames.indexOf(v)>=0||myNames.indexOf((v||'').toLowerCase())>=0;})
+    ||(c.vendedores&&c.vendedores.some(function(v){return v.id===loginTarget||myNames.indexOf(v.nome)>=0||myNames.indexOf((v.nome||'').toLowerCase())>=0;}));
+}
+function _ctInitials(n){n=String(n||'?').trim();var p=n.split(/\s+/);return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();}
+
 function renderCtDash(){
   var vf=(document.getElementById('ctFiltVendedor')||{value:''}).value;
   var sf=(document.getElementById('ctFiltStatus')||{value:''}).value;
   var tf=(document.getElementById('ctFiltTipo')||{value:''}).value;
-  var cts=[];
+  var base=[];
   for(var i=0;i<_contratos.length;i++){
     var c=_contratos[i];
-    if(vf){var _vMatch=c.vendedor===vf||(c.vendedores&&c.vendedores.some(function(v){return v.id===vf||v.nome===vf;}));if(!_vMatch)continue;}if(sf&&c.status!==sf)continue;if(tf&&c.tipo!==tf)continue;
-    if((_tipoUsuario==='rep'||_tipoUsuario==='lider_equipe')){
-      var myNames=[_nomeUsuario,(_nomeUsuario||'').toLowerCase()];
-      var cVend=[c.vendedor,c.vendedorNome,c.vendedorId].filter(Boolean);
-      var isMyContract=cVend.some(function(v){return myNames.indexOf(v)>=0||myNames.indexOf((v||'').toLowerCase())>=0;})
-        ||(c.vendedores&&c.vendedores.some(function(v){return v.id===loginTarget||myNames.indexOf(v.nome)>=0||myNames.indexOf((v.nome||'').toLowerCase())>=0;}));
-      if(!isMyContract)continue;
-    }
-    cts.push(c);
+    if(vf){var _vMatch=c.vendedor===vf||(c.vendedores&&c.vendedores.some(function(v){return v.id===vf||v.nome===vf;}));if(!_vMatch)continue;}
+    if(tf&&String(c.tipo||'').toLowerCase()!==tf.toLowerCase())continue;
+    if(!_ctIsMine(c))continue;
+    base.push(c);
   }
+  var cts=sf?base.filter(function(c){return c.status===sf;}):base;
 
-  // ── KPI cards ──
+  // ── KPIs por status (funil completo, destaca o filtro ativo) ──
   var kr=document.getElementById('ctKpiRow');
   if(kr){
     var parts=[];
-    parts.push('<div class="ct-kpi" onclick="ctFiltrarStatus(\"\")">'
-      +'<div class="ct-kpi-dot" style="background:var(--gold)"></div>'
-      +'<div class="ct-kpi-n">'+cts.length+'</div>'
-      +'<div class="ct-kpi-l">Total</div></div>');
+    parts.push('<div class="kpi ctx-kpi accent'+(sf===''?' on':'')+'" onclick="ctFiltrarStatus(\'\')">'
+      +'<div class="kpi-l">Total de contratos</div>'
+      +'<div class="kpi-v">'+base.length+'</div>'
+      +'<div class="kpi-d">'+(sf?'Filtro: '+_ctEsc(sf):'Todos os status')+'</div></div>');
     for(var s=0;s<CT_STATUS.length;s++){
-      var n=0;for(var x=0;x<cts.length;x++){if(cts[x].status===CT_STATUS[s])n++;}
-      var st=CT_STATUS[s];
-      parts.push('<div class="ct-kpi" onclick="ctFiltrarStatus(\"'+st+'\")">'
-        +'<div class="ct-kpi-dot" style="background:'+CT_STATUS_COLORS[st]+'"></div>'
-        +'<div class="ct-kpi-n" style="color:'+CT_STATUS_COLORS[st]+'">'+n+'</div>'
-        +'<div class="ct-kpi-l">'+st+'</div></div>');
+      var st=CT_STATUS[s],n=0;
+      for(var x=0;x<base.length;x++){if(base[x].status===st)n++;}
+      var pct=base.length?Math.round(n/base.length*100):0;
+      parts.push('<div class="kpi ctx-kpi'+(sf===st?' on':'')+'" onclick="ctFiltrarStatus(\''+st+'\')">'
+        +'<div class="kpi-l"><span class="ctx-dot '+_ctStCls(st)+'"></span>'+st+'</div>'
+        +'<div class="kpi-v">'+n+'</div>'
+        +'<div class="kpi-d">'+pct+'% do total</div></div>');
     }
     kr.innerHTML=parts.join('');
   }
 
-  // ── Contratos recentes ──
+  // ── Contratos recentes (grade compacta) ──
   var sorted=cts.slice().sort(function(a,b){return(b.criadoEm||0)-(a.criadoEm||0);});
   var rl=document.getElementById('ctRecentList');
-  if(rl)rl.innerHTML=sorted.length?sorted.slice(0,8).map(ctCardHTML).join(''):'<div class="no-data">Nenhum contrato ainda.</div>';
+  if(rl){
+    if(!sorted.length){
+      rl.innerHTML='<div class="empty">'+window.pnxIco('inbox',36)+'<div>Nenhum contrato encontrado.</div></div>';
+    }else{
+      var rows=sorted.slice(0,8).map(function(ct){
+        return '<tr style="cursor:pointer" onclick="abrirDetalheContrato(\''+ct.id+'\')">'
+          +'<td><div class="strong">'+_ctEsc(ct.razaoSocial||ct.nomeFantasia||'—')+'</div>'
+          +'<div class="mut ctx-sm">'+_ctEsc(ct.numero||'')+(ct.numero&&ct.tipo?' · ':'')+_ctEsc(_ctTipoLbl(ct.tipo))+'</div></td>'
+          +'<td>'+_ctEsc(_ctVendNames(ct).join(', ')||'—')+'</td>'
+          +'<td>'+ctStBadge(ct.status)+'</td>'
+          +'<td class="num mut">'+_ctFmtData(ct.criadoEm)+'</td></tr>';
+      }).join('');
+      rl.innerHTML='<div class="dt-wrap"><table class="dt"><thead><tr><th>Cliente</th><th>Vendedor</th><th>Status</th><th class="num">Criado em</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +'<div class="dt-foot"><span>Exibindo <b>'+Math.min(8,sorted.length)+'</b> de <b>'+sorted.length+'</b> contratos</span></div>';
+    }
+  }
 
-  // ── Donut chart ──
+  // ── Por tipo de contrato ──
+  var tb=document.getElementById('ctTipoBars');
+  if(tb){
+    var tipos={};
+    cts.forEach(function(c){var k=_ctTipoLbl(c.tipo);tipos[k]=(tipos[k]||0)+1;});
+    var tk=Object.keys(tipos).sort(function(a,b){return tipos[b]-tipos[a];});
+    tb.innerHTML=tk.length?tk.map(function(k){
+      var pc=Math.round(tipos[k]/cts.length*100);
+      return '<div class="ctx-bar"><div class="ctx-bar-h"><span>'+_ctEsc(k)+'</span><b>'+tipos[k]+'</b></div>'
+        +'<div class="ctx-bar-t"><i style="width:'+pc+'%"></i></div></div>';
+    }).join(''):'<div class="muted">Sem dados.</div>';
+  }
+
+  // ── Donut por status ──
   setTimeout(function(){
     var canvas=document.getElementById('ctDonutCanvas');
-    if(!canvas||!cts.length)return;
+    var leg=document.getElementById('ctDonutLeg');
+    if(!canvas)return;
+    var dpr=2,SZ=220;
+    canvas.width=SZ*dpr;canvas.height=SZ*dpr;
     var ctx=canvas.getContext('2d');
-    var W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,R=Math.min(W,H)/2-8,ri=R*0.55;
-    ctx.clearRect(0,0,W,H);
-    // Count by status
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,SZ,SZ);
+    var cs=getComputedStyle(document.documentElement);
+    var cText=(cs.getPropertyValue('--text')||'#222').trim(),cSub=(cs.getPropertyValue('--text-tertiary')||'#888').trim(),cTrack=(cs.getPropertyValue('--s3')||'#ddd').trim();
+    var cx=SZ/2,cy=SZ/2,R=SZ/2-14,LW=22;
     var counts={};
     for(var i=0;i<CT_STATUS.length;i++)counts[CT_STATUS[i]]=0;
-    for(var i=0;i<cts.length;i++){var st=cts[i].status||'Pendente';if(counts[st]!==undefined)counts[st]++;}
+    for(var j=0;j<cts.length;j++){var st=cts[j].status||'Pendente';if(counts[st]!==undefined)counts[st]++;}
     var entries=CT_STATUS.filter(function(s){return counts[s]>0;}).map(function(s){return{label:s,n:counts[s],color:CT_STATUS_COLORS[s]};});
-    var total=entries.reduce(function(a,e){return a+e.n;},0)||1;
-    var ang=-Math.PI/2;
-    for(var i=0;i<entries.length;i++){
-      var slice=(entries[i].n/total)*2*Math.PI;
-      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,ang,ang+slice);ctx.fillStyle=entries[i].color;ctx.fill();
-      ang+=slice;
+    var total=entries.reduce(function(a,e){return a+e.n;},0);
+    ctx.lineWidth=LW;ctx.lineCap='butt';
+    if(!total){
+      ctx.strokeStyle=cTrack;ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.stroke();
+    }else{
+      var ang=-Math.PI/2,gap=entries.length>1?0.025:0;
+      for(var k=0;k<entries.length;k++){
+        var slice=(entries[k].n/total)*2*Math.PI;
+        ctx.strokeStyle=entries[k].color;ctx.beginPath();ctx.arc(cx,cy,R,ang+gap,ang+slice-gap);ctx.stroke();
+        ang+=slice;
+      }
     }
-    // Hole
-    ctx.beginPath();ctx.arc(cx,cy,ri,0,2*Math.PI);ctx.fillStyle='var(--s0, #141110)';ctx.fill();
-    // Center text
-    ctx.fillStyle='#dde3f0';ctx.font='bold 18px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(cts.length,cx,cy-6);ctx.font='10px Inter,sans-serif';ctx.fillStyle='#7A716B';ctx.fillText('contratos',cx,cy+10);
-    // Legend
-    var leg=document.getElementById('ctDonutLeg');
-    if(leg)leg.innerHTML=entries.map(function(e){
-      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px">'
-        +'<div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;border-radius:50%;background:'+e.color+';flex-shrink:0"></div>'
-        +'<span style="color:var(--dim)">'+e.label+'</span></div>'
-        +'<span style="font-family:Inter,sans-serif;font-weight:700;color:'+e.color+'">'+e.n+'</span></div>';
-    }).join('');
+    ctx.fillStyle=cText;ctx.font='600 30px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(String(cts.length),cx,cy-6);
+    ctx.font='12px Inter,sans-serif';ctx.fillStyle=cSub;ctx.fillText('contratos',cx,cy+18);
+    if(leg)leg.innerHTML=entries.length?entries.map(function(e){
+      return '<div class="ctx-leg-row"><span class="ctx-dot '+_ctStCls(e.label)+'"></span><span class="ctx-leg-l">'+e.label+'</span>'
+        +'<b>'+e.n+'</b><span class="mut ctx-leg-p">'+Math.round(e.n/total*100)+'%</span></div>';
+    }).join(''):'<div class="muted" style="text-align:center">Sem contratos para exibir.</div>';
   },80);
 }
 function ctFiltrarStatus(st){var el=document.getElementById('ctFiltStatus');if(el)el.value=st;renderCtDash();}
+
 function renderCtLista(){
   var q=((document.getElementById('ctSearch')||{value:''}).value||'').toLowerCase();
   var st=(document.getElementById('ctListaStatus')||{value:''}).value;
   var vd=(document.getElementById('ctListaVend')||{value:''}).value;
-  var cts=[];
+  var base=[];
   for(var i=0;i<_contratos.length;i++){
     var c=_contratos[i];
-    if((_tipoUsuario==='rep'||_tipoUsuario==='lider_equipe')){
-      var myNames=[_nomeUsuario,(_nomeUsuario||'').toLowerCase()];
-      var cVend=[c.vendedor,c.vendedorNome,c.vendedorId].filter(Boolean);
-      var isMyContract=cVend.some(function(v){return myNames.indexOf(v)>=0||myNames.indexOf((v||'').toLowerCase())>=0;})
-        ||(c.vendedores&&c.vendedores.some(function(v){return v.id===loginTarget||myNames.indexOf(v.nome)>=0||myNames.indexOf((v.nome||'').toLowerCase())>=0;}));
-      if(!isMyContract)continue;
-    }
-    if(st&&c.status!==st)continue;if(vd&&c.vendedor!==vd)continue;
+    if(!_ctIsMine(c))continue;
+    if(vd&&c.vendedor!==vd)continue;
     if(q){var hay=((c.razaoSocial||'')+(c.nomeFantasia||'')+(c.cpfCnpj||'')+(c.numero||'')).toLowerCase();if(hay.indexOf(q)<0)continue;}
-    cts.push(c);
+    base.push(c);
   }
+  var cts=st?base.filter(function(c){return c.status===st;}):base.slice();
   cts.sort(function(a,b){return(b.criadoEm||0)-(a.criadoEm||0);});
-  var el=document.getElementById('ctListaBody');
-  if(el)el.innerHTML=cts.length?cts.map(ctCardHTML).join(''):'<div class="no-data">Nenhum contrato encontrado.</div>';
-}
 
+  var sub=document.getElementById('ctListaSub');
+  if(sub)sub.textContent=cts.length+(cts.length===1?' contrato':' contratos')+(st||vd||q?' (filtrado)':'');
+
+  var el=document.getElementById('ctListaBody');
+  if(el){
+    if(!cts.length){
+      el.innerHTML='<div class="empty">'+window.pnxIco('inbox',36)+'<div>Nenhum contrato encontrado.</div></div>';
+    }else{
+      var rows=cts.map(function(ct){
+        var isNew=(_tipoUsuario!=='gestor'&&ct.vendedor===_nomeUsuario&&(ct.historico&&ct.historico.length&&ct.historico[ct.historico.length-1].ts>(_ctLastSeen[ct.id]||0)));
+        return '<tr style="cursor:pointer" onclick="abrirDetalheContrato(\''+ct.id+'\')">'
+          +'<td class="mut nowrap">'+_ctEsc(ct.numero||'—')+'</td>'
+          +'<td><div class="strong ctx-nm">'+_ctEsc(ct.razaoSocial||ct.nomeFantasia||'—')+(isNew?' <span class="badge b-err">Novo</span>':'')+'</div>'
+          +(ct._editBy?'<div class="mut ctx-sm">Editado por '+_ctEsc(ct._editBy)+'</div>':(ct.nomeFantasia&&ct.nomeFantasia!==ct.razaoSocial?'<div class="mut ctx-sm">'+_ctEsc(ct.nomeFantasia)+'</div>':''))+'</td>'
+          +'<td class="nowrap">'+_ctEsc(ct.cpfCnpj||'—')+'</td>'
+          +'<td>'+_ctEsc(_ctTipoLbl(ct.tipo))+'</td>'
+          +'<td>'+_ctEsc(_ctVendNames(ct).join(', ')||'—')+'</td>'
+          +'<td>'+ctStBadge(ct.status)+'</td>'
+          +'<td class="num mut nowrap">'+_ctFmtData(ct.criadoEm)+'</td>'
+          +'<td class="act"><button class="btn-icon" title="Abrir contrato" onclick="event.stopPropagation();abrirDetalheContrato(\''+ct.id+'\')">'+window.pnxIco('eye',16)+'</button></td></tr>';
+      }).join('');
+      var comod=cts.filter(function(c){return String(c.tipo||'').toLowerCase().indexOf('comodato')>=0;}).length;
+      el.innerHTML='<div class="dt-wrap ctx-dt-scroll"><table class="dt"><thead><tr>'
+        +'<th>Nº</th><th>Razão social</th><th>CNPJ/CPF</th><th>Tipo</th><th>Vendedor</th><th>Status</th><th class="num">Criado em</th><th class="act"></th>'
+        +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +'<div class="dt-foot"><span><b>'+cts.length+'</b> '+(cts.length===1?'contrato':'contratos')+' de '+_contratos.length+'</span>'
+        +'<span>Com comodato: <b>'+comod+'</b> · Sem comodato: <b>'+(cts.length-comod)+'</b></span></div>';
+    }
+  }
+
+  // ── Resumo por status (faixa de filtros rápidos acima da grade) ──
+  var rs=document.getElementById('ctListaResumo');
+  if(rs){
+    var byS={};CT_STATUS.forEach(function(s){byS[s]=0;});
+    base.forEach(function(c){var k=c.status||'Pendente';if(byS[k]!==undefined)byS[k]++;});
+    var sh='<button type="button" class="chip'+(st===''?' on':'')+'" onclick="ctListaFiltraStatus(\'\')">Todos <b>'+base.length+'</b></button>';
+    CT_STATUS.forEach(function(s){
+      sh+='<button type="button" class="chip'+(st===s?' on':'')+'" onclick="ctListaFiltraStatus(\''+s+'\')"><span class="ctx-dot '+_ctStCls(s)+'"></span>'+s+' <b>'+byS[s]+'</b></button>';
+    });
+    rs.innerHTML=sh;
+  }
+}
+function ctListaFiltraStatus(st){var el=document.getElementById('ctListaStatus');if(el)el.value=st;renderCtLista();}
+
+// Mantida por compatibilidade: linha em formato de cartão (não usada pelo novo layout em grade)
 function ctCardHTML(ct){
-  var sc=CT_STATUS_CLASS[ct.status]||'st-pendente';
-  var dt=ct.criadoEm?new Date(ct.criadoEm).toLocaleDateString('pt-BR'):'';
-  var isNew=(_tipoUsuario!=='gestor'&&ct.vendedor===_nomeUsuario&&(ct.historico&&ct.historico.length&&ct.historico[ct.historico.length-1].ts>(_ctLastSeen[ct.id]||0)));
-  return '<div class="ct-card" style="cursor:pointer" onclick="abrirDetalheContrato(\''+ct.id+'\')">'
-    +'<div class="ct-card-left">'
-      +'<div class="ct-card-num">'+(ct.tipo||'')+(ct.numero?' · #'+ct.numero:'')+' · '+dt+'</div>'
-      +'<div class="ct-card-name">'+(ct.razaoSocial||ct.nomeFantasia||'—')+'</div>'
-      +'<div class="ct-card-meta">'
-        +(ct.vendedores&&ct.vendedores.length?'<span>Vendedor: '+ct.vendedores.map(function(v){return v.nome;}).join(', ')+'</span>':(ct.vendedor?'<span>Vendedor: '+ct.vendedor+'</span>':''))
-        +(ct.cpfCnpj?'<span>'+ct.cpfCnpj+'</span>':'')
-      +'</div>'
-      +editBadge(ct)
-    +'</div>'
-    +'<div style="display:flex;align-items:center;gap:10px;flex-shrink:0">'
-      +(isNew?'<span style="background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:2px 6px">🔔 NOVO</span>':'')
-      +'<span class="ct-card-status '+sc+'">'+(ct.status||'Pendente')+'</span>'
-      +'<button onclick="event.stopPropagation();abrirDetalheContrato(\''+ct.id+'\')" '
-        +'style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--s2);border:1px solid var(--border);border-radius:10px;'
-        +'color:var(--muted);cursor:pointer;font-size:17px;transition:all .2s;flex-shrink:0" '
-        +'onmouseover="this.style.borderColor=\'var(--gold)\';this.style.color=\'var(--gold)\'" '
-        +'onmouseout="this.style.borderColor=\'var(--border)\';this.style.color=\'var(--muted)\'" '
-        +'title="Ver detalhes">👁</button>'
-    +'</div>'
-  +'</div>';
+  return '<div class="ctx-row" onclick="abrirDetalheContrato(\''+ct.id+'\')">'+_ctEsc(ct.razaoSocial||ct.nomeFantasia||'—')+' '+ctStBadge(ct.status)+'</div>';
 }
 
 function abrirDetalheContrato(id){
@@ -18902,295 +19022,281 @@ function abrirDetalheContrato(id){
   renderDetalheContrato(ct);
 }
 
+function _ctEquipSecHTML(ct,editavel){
+  return '<div class="ctx-sec"><div class="ctx-sh">Equipamentos em comodato'
+    +(editavel?'<span class="ctx-sh-s">Edição ativa · as alterações são salvas automaticamente</span>':'')+'</div>'
+    +_buildEquipH(ct,editavel)+'</div>';
+}
 function _buildEquipH(ct, editavel){
   if(!ct.tipo||ct.tipo.toLowerCase().indexOf('comodato')<0){
-    return '<div class="no-data">Este contrato não é do tipo Comodato.</div>';
+    return '<div class="empty">'+window.pnxIco('box',36)+'<div>Este contrato não é do tipo comodato.</div></div>';
   }
-
-  // Monta mapa de quantidades e valores atuais (com fallback para padrão)
+  var ico=window.pnxIco;
   var qtyMap={}, valMap={};
   (ct.equipamentos||[]).forEach(function(e){
     qtyMap[e.nome]=(e.qty||0);
-    // Usar valor salvo no contrato, ou fallback do padrão global
     valMap[e.nome]=e.valor!==undefined&&e.valor!==''?e.valor:(_EQUIP_VALORES_PADRAO[e.nome]||'');
   });
-
+  var fmt=function(v){return 'R$ '+parseFloat(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
   var h='';
 
   if(editavel){
-    h+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px;margin-bottom:12px">';
+    h+='<div class="dt-wrap"><table class="dt"><thead><tr><th>Equipamento</th><th class="ctr">Quantidade</th><th class="num">Valor unitário (R$)</th></tr></thead><tbody>';
     _FORM_EQUIP.forEach(function(nome){
       var qty=qtyMap[nome]||0;
       var val=valMap[nome]||'';
       var sid=nome.replace(/[^a-zA-Z0-9]/g,'_');
-      h+='<div style="background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px">'
-        +'<div style="font-size:11px;font-weight:700;color:var(--dim);margin-bottom:8px">'+nome+'</div>'
-        +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'
-          +'<button onclick="ajustarEquipNamed(\''+ct.id+'\',\''+nome+'\',-1,this)" '
-            +'style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--s0);color:var(--text);cursor:pointer;font-size:18px;font-weight:700;flex-shrink:0">−</button>'
-          +'<span id="eqn_qty_'+ct.id+'_'+sid+'" style="font-family:\'Inter\',sans-serif;font-size:20px;font-weight:700;color:'+(qty>0?'var(--gold)':'var(--muted)')+';flex:1;text-align:center">'+qty+'</span>'
-          +'<button onclick="ajustarEquipNamed(\''+ct.id+'\',\''+nome+'\',1,this)" '
-            +'style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--s0);color:var(--text);cursor:pointer;font-size:18px;font-weight:700;flex-shrink:0">+</button>'
-        +'</div>'
-        // Campo de valor unitário
-        +'<div style="display:flex;align-items:center;gap:6px">'
-          +'<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);white-space:nowrap">R$ Unit.</span>'
-          +'<input id="eqn_val_'+ct.id+'_'+sid+'" type="number" step="0.01" min="0" placeholder="0,00"'
-            +' value="'+val+'"'
-            +' oninput="salvarValorEquip(\''+ct.id+'\',\''+nome+'\',this.value)"'
-            +' style="flex:1;background:var(--s0);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:\'Inter\',sans-serif;font-size:12px;font-weight:700;width:0;outline:none">'
-        +'</div>'
-        +'</div>';
+      h+='<tr><td class="strong">'+_ctEsc(nome)+'</td>'
+        +'<td class="ctr"><div class="ctx-stepper">'
+          +'<button class="btn-icon" onclick="ajustarEquipNamed(\''+ct.id+'\',\''+nome+'\',-1,this)" title="Diminuir">&minus;</button>'
+          +'<span id="eqn_qty_'+ct.id+'_'+sid+'" class="ctx-qty" style="color:'+(qty>0?'var(--brand)':'var(--text-tertiary)')+'">'+qty+'</span>'
+          +'<button class="btn-icon" onclick="ajustarEquipNamed(\''+ct.id+'\',\''+nome+'\',1,this)" title="Aumentar">+</button>'
+        +'</div></td>'
+        +'<td class="num"><input id="eqn_val_'+ct.id+'_'+sid+'" class="ctx-val" type="number" step="0.01" min="0" placeholder="0,00" value="'+val+'"'
+          +' oninput="salvarValorEquip(\''+ct.id+'\',\''+nome+'\',this.value)"></td></tr>';
     });
-    h+='</div>';
-    h+='<div style="display:flex;justify-content:flex-end"><span id="equip_save_status_'+ct.id+'" style="display:none;font-size:12px;font-weight:700"></span></div>';
+    h+='</tbody></table></div>';
+    h+='<div class="dt-foot"><span class="muted">Ajuste as quantidades e os valores unitários</span><span id="equip_save_status_'+ct.id+'" style="display:none;font-size:12px;font-weight:600"></span></div>';
   } else {
-    // Leitura: só mostra equipamentos com qty > 0
     var ativos=(ct.equipamentos||[]).filter(function(e){return e.qty>0;});
     if(!ativos.length){
-      h='<div class="no-data">Nenhum equipamento selecionado.</div>';
+      h='<div class="empty">'+ico('box',36)+'<div>Nenhum equipamento selecionado.</div></div>';
     } else {
-      h='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px">';
+      var totQ=0,totV=0;
+      h='<div class="dt-wrap"><table class="dt"><thead><tr><th class="num" style="width:70px">Qtd.</th><th>Equipamento</th><th class="num">Valor unitário</th><th class="num">Subtotal</th></tr></thead><tbody>';
       ativos.forEach(function(e){
-        var valorFmt=e.valor?'R$ '+parseFloat(e.valor).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
-        h+='<div class="ct-equip-row" style="flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px">'
-          +'<div style="display:flex;align-items:center;gap:8px;width:100%">'
-            +'<span class="ct-equip-qty">'+e.qty+'x</span>'
-            +'<span class="ct-equip-name" style="flex:1">'+e.nome+'</span>'
-          +'</div>'
-          +'<div style="font-size:11px;font-family:\'Inter\',sans-serif;color:'+(e.valor?'var(--gold)':'var(--muted)')+'">Unit.: '+valorFmt+'</div>'
-          +'</div>';
+        var v=e.valor?parseFloat(e.valor):0;
+        totQ+=e.qty;totV+=v*e.qty;
+        h+='<tr><td class="num strong">'+e.qty+'x</td><td>'+_ctEsc(e.nome)+'</td>'
+          +'<td class="num'+(e.valor?'':' mut')+'">'+(e.valor?fmt(e.valor):'—')+'</td>'
+          +'<td class="num'+(e.valor?'':' mut')+'">'+(e.valor?fmt(v*e.qty):'—')+'</td></tr>';
       });
-      h+='</div>';
+      h+='</tbody></table></div>';
+      h+='<div class="dt-foot"><span><b>'+ativos.length+'</b> '+(ativos.length===1?'item':'itens')+' · <b>'+totQ+'</b> '+(totQ===1?'unidade':'unidades')+'</span><span>Valor total em comodato: <b>'+fmt(totV)+'</b></span></div>';
     }
   }
   return h;
 }
 
-
+function _ctVendLineHTML(ctId,i,total,lista){
+  var allRepsV=(_usersCache&&_usersCache.users)
+    ?_usersCache.users.filter(function(u){return u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||u.setor==='representantes'||u.setor==='comercial';})
+    :REPS;
+  var v=lista[i]||{id:'',nome:''};
+  var opts='<option value="">— Selecione —</option>'
+    +allRepsV.map(function(r){var sel=r.id===v.id||r.name===v.nome||r.id===v.nome;return '<option value="'+r.id+'"'+(sel?' selected':'')+'>'+r.name+'</option>';}).join('');
+  return '<div class="ctx-vrow">'
+    +'<select class="filter-sel" data-vendline="'+i+'">'+opts+'</select>'
+    +(total>1?'<button class="btn-icon danger" onclick="_rmVendLine(\''+ctId+'\','+i+')" title="Remover">'+window.pnxIco('x',14)+'</button>':'')
+    +'</div>';
+}
 
 function renderDetalheContrato(ct){
-  var sc=CT_STATUS_CLASS[ct.status]||'st-pendente';
   var statusIdx=CT_STATUS.indexOf(ct.status||'Pendente');
   var temPermissao=_tipoUsuario==='gestor'||_tipoUsuario==='supervisor_comercial'||canEdit('clientes');
-  var isComumUser=_tipoUsuario==='comum';
   var podeEditar=temPermissao; // docs: gestor ou quem tem permissão de edição
   var podeEditarDados=temPermissao&&(ct.status==='Pendente'); // dados: edição + Pendente
+  var ico=window.pnxIco;
+  var comodato=!!(ct.tipo&&ct.tipo.toLowerCase().indexOf('comodato')>=0);
 
+  // ── Andamento (status) ──
   var sBtns='';
   for(var i=0;i<CT_STATUS.length;i++){
     var s=CT_STATUS[i],isCur=s===ct.status,isDone=i<statusIdx;
-    var cls=isCur?'current':isDone?'done-st':'';
+    var cls=isCur?'current':isDone?'done':'';
     var oc=(!isCur&&(_tipoUsuario==='gestor'||(_tipoUsuario==='comum'&&canEdit('clientes'))||canEdit('clientes')))?'onclick="mudarStatusCt(\''+ct.id+'\',\''+s+'\')"':'';
-    sBtns+='<button class="ct-status-btn '+cls+'" '+oc+'>'+(isDone?'✓ ':isCur?'● ':'')+s+'</button>';
+    sBtns+='<button class="ctx-step '+cls+(oc?' can':'')+'" '+oc+'><span class="ctx-step-n">'+(isDone?ico('check',12):(i+1))+'</span><span class="ctx-step-t">'+s+'</span></button>';
   }
 
-    // Multi-vendor widget inline no sidebar
+  // ── Vendedores (barra lateral) ──
   var _ctVendsCur=ct.vendedores&&ct.vendedores.length
     ?ct.vendedores
     :(ct.vendedor?[{id:ct.vendedorId||'',nome:ct.vendedor}]:[]);
-
   var vendHTML='';
   if(temPermissao){
-    var allRepsV=(_usersCache&&_usersCache.users)
-      ?_usersCache.users.filter(function(u){return u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||u.setor==='representantes'||u.setor==='comercial';})
-      :REPS;
-
-    var _mkVendOpts=function(selId){
-      return '<option value="">— Selecione —</option>'
-        +allRepsV.map(function(r){
-          return '<option value="'+r.id+'"'+(r.id===selId||r.name===selId?' selected':'')+'>'+r.name+'</option>';
-        }).join('');
-    };
-
-    var _mkVendLines=function(lista){
-      if(!lista||lista.length===0) lista=[{id:'',nome:''}];
-      return lista.map(function(v,i){
-        return '<div style="display:flex;gap:5px;align-items:center;margin-bottom:6px;overflow:hidden;">'
-          +'<select class="filter-sel" data-vendline="'+i+'" style="flex:1;min-width:0;width:0;font-size:12px;box-sizing:border-box;">'
-          +_mkVendOpts(v.id||v.nome)
-          +'</select>'
-          +(lista.length>1
-            ?'<button onclick="_rmVendLine(\''+ct.id+'\','+i+')" title="Remover" '
-              +'style="width:24px;height:24px;flex-shrink:0;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0;line-height:1;display:flex;align-items:center;justify-content:center">×</button>'
-            :'')
-          +'</div>';
-      }).join('');
-    };
-
+    var _lst=_ctVendsCur.length?_ctVendsCur:[{id:'',nome:''}];
     vendHTML='<div id="vendWidget_'+ct.id+'">'
       +'<div id="vendLines_'+ct.id+'">'
-      +_mkVendLines(_ctVendsCur)
+      +_lst.map(function(v,i){return _ctVendLineHTML(ct.id,i,_lst.length,_lst);}).join('')
       +'</div>'
-      +'<button onclick="_addVendLine(\''+ct.id+'\')" '
-        +'style="width:100%;background:none;border:1px dashed var(--border);border-radius:8px;padding:5px;font-size:11px;color:var(--muted);cursor:pointer;margin-top:2px;margin-bottom:6px;">＋ Adicionar vendedor</button>'
-      +'<button onclick="_salvarVendedoresSidebar(\''+ct.id+'\')" id="btnSaveVend_'+ct.id+'" '
-        +'style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">💾 Salvar Vendedor</button>'
-      +'<div id="vendFeedback_'+ct.id+'" style="display:none;font-size:11px;font-weight:700;text-align:center;padding:4px 0;margin-top:4px;"></div>'
+      +'<div class="row" style="margin-top:6px">'
+      +'<button class="btn btn-ghost btn-sm" onclick="_addVendLine(\''+ct.id+'\')">'+ico('plus',14)+'Adicionar vendedor</button>'
+      +'<span class="grow"></span>'
+      +'<button class="btn btn-secondary btn-sm" onclick="_salvarVendedoresSidebar(\''+ct.id+'\')" id="btnSaveVend_'+ct.id+'">Salvar vendedor</button>'
+      +'</div>'
+      +'<div id="vendFeedback_'+ct.id+'" style="display:none;font-size:12px;font-weight:600;margin-top:6px"></div>'
       +'</div>';
-    } else {
-    vendHTML='<div style="display:flex;flex-direction:column;gap:4px;">'
-      +(_ctVendsCur.length
-        ?_ctVendsCur.map(function(v){return '<span style="font-size:13px;font-weight:600;color:var(--text);">👤 '+v.nome+'</span>';}).join('')
-        :'<span style="font-size:13px;color:var(--muted);">—</span>')
-      +'</div>';
+  } else {
+    vendHTML=_ctVendsCur.length
+      ?'<div class="stack" style="gap:8px">'+_ctVendsCur.map(function(v){return '<div class="row" style="gap:8px"><span class="avatar ctx-av">'+_ctInitials(v.nome)+'</span><span class="strong">'+_ctEsc(v.nome)+'</span></div>';}).join('')+'</div>'
+      :'<span class="muted">—</span>';
   }
 
-    var docsH='';
+  // ── Documentos obrigatórios (grade) ──
+  var docsRows='',docsOk=0;
   for(var d=0;d<_ctDocConfig.length;d++){
     var dn=_ctDocConfig[d],tem=(ct.documentos||{})[dn];
-    docsH+='<div class="ct-doc-item '+(tem?'uploaded':'missing')+'">'
-      +'<span style="font-size:16px">'+(tem?'📄':'📋')+'</span>'
-      +'<div style="flex:1;min-width:0">'
-      +'<div class="ct-doc-name">'+dn+'</div>'
-      +(tem?'<div style="font-size:10px;color:var(--muted);font-family:monospace">'+((tem.nome||'').substring(0,30))+'</div>':'')
-      +'</div>'
-      +'<span class="ct-doc-badge '+(tem?'ct-doc-ok':'ct-doc-pend')+'">'+(tem?'✓ Enviado':'Pendente')+'</span>'
-      +(tem?(function(){
-        var url=tem.driveUrl||'';
-        if(!url){
-          // Documento foi enviado mas sem link Drive — mostrar botão para enviar ao Drive
-          return '<button onclick="reuploadDocCt(\''+ct.id+'\',\''+dn+'\')" style="font-size:9px;flex-shrink:0;padding:3px 8px;border:1px solid var(--orange);border-radius:5px;background:rgba(203,101,39,.06);color:var(--orange);cursor:pointer;font-family:Instrument Sans,sans-serif">📤 Enviar ao Drive</button>';
-        }
-        var btns='';
-        btns+='<a href="'+url+'" target="_blank" title="Visualizar" style="font-size:14px;flex-shrink:0;padding:4px 8px;border:1px solid var(--border);border-radius:6px;text-decoration:none;background:var(--s0);color:var(--muted);display:inline-flex;align-items:center;justify-content:center">👁</a>';
-        btns+='<a href="'+url+'" target="_blank" title="Baixar" style="font-size:14px;flex-shrink:0;padding:4px 8px;border:1px solid var(--green);border-radius:6px;text-decoration:none;background:rgba(62,154,106,.08);color:var(--green);display:inline-flex;align-items:center;justify-content:center">⬇</a>';
-        return btns;
-      })():'')
-      +(tem&&podeEditar?'<button onclick="excluirDocCt(\''+ct.id+'\',\''+dn+'\')" title="Excluir documento" style="font-size:14px;flex-shrink:0;padding:4px 8px;border:1px solid rgba(194,69,63,.3);border-radius:6px;background:rgba(194,69,63,.06);color:var(--red);cursor:pointer">🗑</button>':'')
-      +(podeEditar?'<label style="cursor:pointer;flex-shrink:0;background:var(--s0);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap">'+(tem?'🔄':'📎 Enviar')+'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocCt(\''+ct.id+'\',\''+dn+'\',this)"></label>':'')
-      +'</div>';
+    if(tem)docsOk++;
+    var acts='';
+    if(tem){
+      var url=tem.driveUrl||'';
+      if(!url){
+        acts+='<button class="btn btn-secondary btn-sm" onclick="reuploadDocCt(\''+ct.id+'\',\''+dn+'\')">'+ico('upload',14)+'Enviar ao Drive</button>';
+      }else{
+        acts+='<a class="btn-icon" href="'+url+'" target="_blank" title="Visualizar">'+ico('eye',16)+'</a>'
+          +'<a class="btn-icon" href="'+url+'" target="_blank" title="Baixar">'+ico('download',16)+'</a>';
+      }
+      if(podeEditar)acts+='<button class="btn-icon danger" onclick="excluirDocCt(\''+ct.id+'\',\''+dn+'\')" title="Excluir documento">'+ico('trash',16)+'</button>';
+    }
+    if(podeEditar)acts+='<label class="btn btn-secondary btn-sm ctx-up" title="'+(tem?'Substituir arquivo':'Enviar arquivo')+'">'+ico('upload',14)+(tem?'Substituir':'Enviar')
+      +'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocCt(\''+ct.id+'\',\''+dn+'\',this)"></label>';
+    docsRows+='<tr><td class="strong">'+_ctEsc(dn)+'</td>'
+      +'<td>'+(tem?'<span class="badge b-ok"><span class="dot"></span>Enviado</span>':'<span class="badge b-warn"><span class="dot"></span>Pendente</span>')+'</td>'
+      +'<td class="mut ctx-file-n">'+(tem?_ctEsc((tem.nome||'').substring(0,40)):'—')+'</td>'
+      +'<td class="act"><div class="ctx-acts">'+acts+'</div></td></tr>';
   }
+  var docsTable=_ctDocConfig.length
+    ?'<div class="dt-wrap"><table class="dt"><thead><tr><th>Documento</th><th>Situação</th><th>Arquivo</th><th class="act"></th></tr></thead><tbody>'+docsRows+'</tbody></table></div>'
+    :'<div class="empty">'+ico('file',36)+'<div>Nenhum documento obrigatório configurado.</div></div>';
+  var upBtn=function(tipo,lbl){
+    return podeEditar?'<label class="btn btn-secondary btn-sm">'+ico('upload',14)+lbl
+      +'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" onchange="uploadExtraDoc(event,\''+ct.id+'\',\''+tipo+'\')"></label>':'';
+  };
 
-  // Equipamentos — exibição + edição inline
-
-  var equipH=_buildEquipH(ct, podeEditarDados&&_ctEditMode);
+  // ── Comentários e histórico ──
   var comentH='';
-  if(ct.comentarios&&ct.comentarios.length){ct.comentarios.forEach(function(c){comentH+='<div class="ct-comment"><div class="ct-comment-hdr"><div class="ct-comment-av" style="background:var(--gold)">'+(c.autor||'?')[0].toUpperCase()+'</div><div><div class="ct-comment-name">'+(c.autor||'')+'</div><div class="ct-comment-time">'+new Date(c.ts||0).toLocaleString('pt-BR')+'</div></div></div><div class="ct-comment-body">'+c.texto+'</div></div>';});}
-  else comentH='<div class="no-data">Sem comentários.</div>';
+  if(ct.comentarios&&ct.comentarios.length){
+    ct.comentarios.forEach(function(c){
+      comentH+='<div class="ctx-cm"><span class="avatar ctx-av">'+_ctInitials(c.autor)+'</span>'
+        +'<div class="ctx-cm-b"><div class="ctx-cm-h"><b>'+_ctEsc(c.autor||'')+'</b><span class="mut">'+new Date(c.ts||0).toLocaleString('pt-BR')+'</span></div>'
+        +'<div class="ctx-cm-t">'+_ctEsc(c.texto)+'</div></div></div>';
+    });
+  } else comentH='<div class="empty">'+ico('inbox',36)+'<div>Sem comentários.</div></div>';
 
-  var histH='';
-  if(ct.historico&&ct.historico.length){var hist=ct.historico.slice().reverse();hist.forEach(function(h){histH+='<div class="ct-hist-item"><div class="ct-hist-dot"></div><div><div class="ct-hist-body">'+h.acao+'</div><div class="ct-hist-time">'+new Date(h.ts||0).toLocaleString('pt-BR')+' · '+(h.usuario||'')+'</div></div></div>';});}
-  else histH='<div class="no-data">Sem histórico.</div>';
+  var histArr=(ct.historico||[]).slice().reverse();
+  var histItem=function(h){return '<div class="ev"><div class="ctx-ev-t">'+_ctEsc(h.acao)+'</div><div class="mut ctx-sm">'+new Date(h.ts||0).toLocaleString('pt-BR')+(h.usuario?' · '+_ctEsc(h.usuario):'')+'</div></div>';};
+  var histH=histArr.length?'<div class="timeline">'+histArr.map(histItem).join('')+'</div>':'<div class="empty">'+ico('clock',36)+'<div>Sem histórico.</div></div>';
+  var recentH=histArr.length?'<div class="timeline">'+histArr.slice(0,4).map(histItem).join('')+'</div>':'<div class="muted">Sem atividade registrada.</div>';
 
-  var h='';
-  h+='<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap">';
-  h+='<div><button class="hdr-btn" onclick="ctTab(\'lista\',document.getElementById(\'ctab-lista\'))" style="margin-bottom:10px">← Voltar</button>';
-  h+='<div style="font-family:\'Inter\',sans-serif;font-size:20px;font-weight:700;line-height:1.2">'+(ct.razaoSocial||ct.nomeFantasia||'—')+'</div>';
-  h+='<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="ct-card-status '+sc+'">'+(ct.status||'')+'</span><span style="font-family:\'Inter\',sans-serif;font-size:11px;color:var(--muted)">'+(ct.numero||'')+'</span></div></div>';
-  if(_tipoUsuario==='gestor')h+='<button onclick="excluirContrato(\''+ct.id+'\')" style="background:rgba(194,69,63,.07);border:1px solid rgba(194,69,63,.3);border-radius:10px;padding:8px 14px;color:var(--red);cursor:pointer;font-size:12px;font-weight:600;font-family:Instrument Sans,sans-serif">🗑 Excluir</button> ';
-  if(podeEditarDados)h+='<button class="action-btn sec" onclick="editarContrato(\''+ct.id+'\')">✏️ Editar</button>';
-  h+='</div>';
-
-  h+='<div class="ct-detail-tabs"><button class="ct-dtab active" onclick="ctDTab(\'info\',this)">📋 Informações</button><button class="ct-dtab" onclick="ctDTab(\'docs\',this)">📎 Documentos</button>';
-  h+='<button class="ct-dtab" id="ctab-equip" onclick="ctDTab(\'equip\',this)" style="'+(ct.tipo&&ct.tipo.toLowerCase().indexOf('comodato')>=0?'':'display:none')+'">🧊 Equipamentos</button>';
-  h+='<button class="ct-dtab" onclick="ctDTab(\'coment\',this)">💬 Comentários</button><button class="ct-dtab" onclick="ctDTab(\'hist\',this)">🕐 Histórico</button></div>';
-
-  h+='<div style="display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:start" id="ctDetGrid">';
-
-  // Main
-  h+='<div>';
-  h+='<div id="ctd-info">';
-  if(temPermissao&&!podeEditarDados)h+='<div style="background:rgba(203,101,39,.08);border:1px solid rgba(203,101,39,.2);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--gold)">🔒 Edição de dados disponível apenas quando o contrato está <strong>Pendente</strong>. Status atual: <strong>'+(ct.status||'—')+'</strong></div>';
-  h+='<div class="ct-form-section"><div class="ct-form-section-title">🏢 Dados da Empresa</div><div class="ct-field-grid">';
-  h+='<div class="ct-field" data-key="cpfCnpj"><div class="ct-field-lbl">CPF/CNPJ</div><div class="ct-field-val">'+(ct.cpfCnpj||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="ie"><div class="ct-field-lbl">Insc. Estadual</div><div class="ct-field-val">'+(ct.ie||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="razaoSocial"><div class="ct-field-lbl">Razão Social</div><div class="ct-field-val">'+(ct.razaoSocial||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="nomeFantasia"><div class="ct-field-lbl">Nome Fantasia</div><div class="ct-field-val">'+(ct.nomeFantasia||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="email"><div class="ct-field-lbl">E-mail</div><div class="ct-field-val">'+(ct.email||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="cep"><div class="ct-field-lbl">CEP</div><div class="ct-field-val">'+(ct.cep||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="endereco" style="grid-column:1/-1"><div class="ct-field-lbl">Endereço</div><div class="ct-field-val">'+(ct.endereco||'—')+'</div></div>';
-  h+='</div></div>';
-  h+='<div class="ct-form-section"><div class="ct-form-section-title">👤 Contato Comercial</div><div class="ct-field-grid">';
-  h+='<div class="ct-field" data-key="contatoNome"><div class="ct-field-lbl">Nome</div><div class="ct-field-val">'+(ct.contatoNome||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="contatoTel"><div class="ct-field-lbl">Telefone</div><div class="ct-field-val">'+(ct.contatoTel||'—')+'</div></div>';
-  h+='</div></div>';
-  h+='<div class="ct-form-section"><div class="ct-form-section-title">💰 Contato Financeiro</div><div class="ct-field-grid">';
-  h+='<div class="ct-field" data-key="finNome"><div class="ct-field-lbl">Nome</div><div class="ct-field-val">'+(ct.finNome||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="finTel"><div class="ct-field-lbl">Telefone</div><div class="ct-field-val">'+(ct.finTel||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="finEmail"><div class="ct-field-lbl">E-mail</div><div class="ct-field-val">'+(ct.finEmail||'—')+'</div></div>';
-  h+='</div></div>';
-  // Sócio — sempre mostra a seção para permitir edição
-  h+='<div class="ct-form-section"><div class="ct-form-section-title">🪪 Sócio Administrador</div><div class="ct-field-grid">';
-  h+='<div class="ct-field" data-key="socioNome"><div class="ct-field-lbl">Nome</div><div class="ct-field-val">'+(ct.socioNome||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="socioCpf"><div class="ct-field-lbl">CPF</div><div class="ct-field-val">'+(ct.socioCpf||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="socioTel"><div class="ct-field-lbl">Telefone</div><div class="ct-field-val">'+(ct.socioTel||'—')+'</div></div>';
-  h+='</div></div>';
-  h+='<div class="ct-form-section"><div class="ct-form-section-title">📄 Detalhes do Contrato</div><div class="ct-field-grid">';
-  h+='<div class="ct-field" data-key="tipo"><div class="ct-field-lbl">Tipo</div><div class="ct-field-val">'+(ct.tipo||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="prazo"><div class="ct-field-lbl">Prazo</div><div class="ct-field-val">'+(ct.prazo||'—')+'</div></div>';
-  h+='<div class="ct-field" data-key="tabela"><div class="ct-field-lbl">Tabela de Preço</div><div class="ct-field-val">'+(function(){
+  // ── Campo (modo leitura/edição usa .ct-field + data-key) ──
+  var F=function(key,lbl,val,wide){return '<div class="ct-field'+(wide?' ctx-wide':'')+'" data-key="'+key+'"><div class="ct-field-lbl">'+lbl+'</div><div class="ct-field-val">'+(val==null||val===''?'—':_ctEsc(val))+'</div></div>';};
+  var tabelaVal=(function(){
     var nome=ct.tabela||'—';
-    if(nome==='—') return nome;
+    if(nome==='—') return '—';
     var tab=(_tabelasPreco||[]).find(function(t){return t.nome===nome||(ct.tabelaPrecoId&&t.id===ct.tabelaPrecoId);});
     var badge=tab&&tab.status==='inativa'
-      ?'<span style="font-size:9px;background:rgba(194,69,63,.15);color:var(--red);border-radius:4px;padding:1px 6px;margin-left:5px;font-weight:700">INATIVA</span>'
-      :tab?'<span style="font-size:9px;background:rgba(62,154,106,.15);color:var(--green);border-radius:4px;padding:1px 6px;margin-left:5px;font-weight:700">ATIVA</span>':'';
+      ?' <span class="badge b-err">Inativa</span>'
+      :tab?' <span class="badge b-ok">Ativa</span>':'';
     var qtd=tab?(tab.itens||[]).length:0;
-    return nome+badge+(tab?'<div style="font-size:10px;color:var(--muted);margin-top:2px">'+qtd+' itens</div>':'');
-  })()+'</div></div>';
-  // Vendedores — campo especial com edição independente do status
-  var _ctVends=ct.vendedores&&ct.vendedores.length?ct.vendedores:(ct.vendedor?[{id:ct.vendedorId||'',nome:ct.vendedor}]:[]);
-  var _ctVendDisplay=_ctVends.length?_ctVends.map(function(v){return'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(203,101,39,.08);border:1px solid rgba(203,101,39,.2);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--gold);font-weight:600;margin-right:4px;margin-bottom:4px">👤 '+v.nome+'</span>';}).join(''):'<span style="color:var(--muted)">—</span>';
-  h+='<div class="ct-field" style="grid-column:1/-1;padding:12px 0 4px;">'
-    +'<div class="ct-field-lbl" style="margin-bottom:6px;">Vendedores</div>'
-    +'<div id="ctVendDisplay_'+ct.id+'" style="display:flex;flex-wrap:wrap;align-items:center;min-height:28px;">'+_ctVendDisplay+'</div>'
-    +(temPermissao?'<button onclick="abrirEditVendedores(\''+ct.id+'\')" class="action-btn sec" style="margin-top:8px;font-size:11px;padding:5px 12px;">✏️ Editar Vendedores</button>':'')
-    +'</div>';
-  h+='</div><div class="ct-field" data-key="obs" style="margin-top:8px;grid-column:1/-1"><div class="ct-field-lbl">Observações</div><div class="ct-field-val">'+(ct.obs||'—')+'</div></div></div>';
+    return _ctEsc(nome)+badge+(tab?'<div class="mut ctx-sm">'+qtd+' itens</div>':'');
+  })();
+  var _ctVends=_ctVendsCur;
+  var vendChips=_ctVends.length?_ctVends.map(function(v){return '<span class="badge b-brand">'+_ctEsc(v.nome)+'</span>';}).join(' '):'<span class="muted">—</span>';
+
+  var h='';
+  // ── Cabeçalho ──
+  h+='<div class="pg">';
+  h+='<div class="pg-head">';
+  h+='<div class="ctx-dhead">';
+  h+='<button class="btn btn-ghost btn-sm ctx-back" onclick="ctTab(\'lista\',document.getElementById(\'ctab-lista\'))">'+ico('chevronL',14)+'Contratos</button>';
+  h+='<div class="row" style="gap:10px"><h1 class="pg-title">'+_ctEsc(ct.razaoSocial||ct.nomeFantasia||'—')+'</h1>'+ctStBadge(ct.status)+'</div>';
+  h+='<p class="pg-sub">'+(ct.numero?_ctEsc(ct.numero)+' · ':'')+_ctEsc(_ctTipoLbl(ct.tipo))+' · criado em '+_ctFmtData(ct.criadoEm)+(ct._editBy?' · editado por '+_ctEsc(ct._editBy):'')+'</p>';
   h+='</div>';
-  h+='<div id="ctd-docs" style="display:none">'
-  // Documentos obrigatórios
-  +'<div class="ct-form-section"><div class="ct-form-section-title">📎 Documentos Obrigatórios</div>'
-  +'<div style="display:flex;flex-direction:column;gap:8px">'+docsH+'</div>'
-  +'<div style="font-size:11px;color:var(--muted);margin-top:10px">PDF, JPG, PNG · Máx 10 MB · Google Drive</div>'
-  +'</div>'
-  // Contratos assinados
-  +'<div class="ct-form-section"><div class="ct-form-section-title">✍️ Contratos Assinados</div>'
-  +'<div id="ctDocsAssinados_'+ct.id+'" style="display:flex;flex-direction:column;gap:8px">'+buildExtraDocs(ct,'assinados')+'</div>'
-  +(podeEditar?'<label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:10px;'
-    +'background:var(--s0);border:1px solid var(--border);border-radius:8px;padding:7px 14px;'
-    +'font-size:12px;font-weight:600;color:var(--dim)">'
-    +'📎 Adicionar Contrato Assinado'
-    +'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" '
-    +'onchange="uploadExtraDoc(event,\''+ct.id+'\',\'assinados\')"></label>':'')
-  +'</div>'
-  // Documentos adicionais
-  +'<div class="ct-form-section"><div class="ct-form-section-title">📁 Documentos Adicionais</div>'
-  +'<div id="ctDocsAdicionais_'+ct.id+'" style="display:flex;flex-direction:column;gap:8px">'+buildExtraDocs(ct,'adicionais')+'</div>'
-  +(podeEditar?'<label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:10px;'
-    +'background:var(--s0);border:1px solid var(--border);border-radius:8px;padding:7px 14px;'
-    +'font-size:12px;font-weight:600;color:var(--dim)">'
-    +'📎 Adicionar Documento'
-    +'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" '
-    +'onchange="uploadExtraDoc(event,\''+ct.id+'\',\'adicionais\')"></label>':'')
-  +'</div>'
-  +'</div>';
-  h+='<div id="ctd-equip" style="display:none"><div class="ct-form-section"><div class="ct-form-section-title">🧊 Equipamentos em Comodato</div>'+equipH+'</div></div>';
-  h+='<div id="ctd-coment" style="display:none"><div class="ct-form-section"><div class="ct-form-section-title">💬 Comentários</div>'+comentH+'<div style="display:flex;gap:8px;margin-top:12px"><input class="search-input" id="ctNovoComent" placeholder="Adicionar comentário..." style="flex:1"><button class="action-btn sec" onclick="addComentCt(\''+ct.id+'\')">Enviar</button></div></div></div>';
-  h+='<div id="ctd-hist" style="display:none"><div class="ct-form-section"><div class="ct-form-section-title">🕐 Histórico</div>'+histH+'</div></div>';
+  h+='<div class="pg-actions">';
+  if(_tipoUsuario==='gestor')h+='<button class="btn btn-secondary ctx-danger" onclick="excluirContrato(\''+ct.id+'\')">'+ico('trash',15)+'Excluir</button>';
+  if(podeEditarDados)h+='<button class="btn btn-secondary" onclick="editarContrato(\''+ct.id+'\')">'+ico('edit',15)+'Editar</button>';
+  h+='</div></div>';
+
+  // ── Faixa de resumo ──
+  h+='<div class="panel ctx-strip">'
+    +'<div class="ctx-cell"><span>CNPJ/CPF</span><b>'+_ctEsc(ct.cpfCnpj||'—')+'</b></div>'
+    +'<div class="ctx-cell"><span>Tipo de contrato</span><b>'+_ctEsc(_ctTipoLbl(ct.tipo))+'</b></div>'
+    +'<div class="ctx-cell"><span>Tabela de preço</span><b>'+_ctEsc(ct.tabela||'—')+'</b></div>'
+    +'<div class="ctx-cell"><span>Prazo</span><b>'+_ctEsc(ct.prazo||'—')+'</b></div>'
+    +'<div class="ctx-cell"><span>Vendedor(es)</span><b>'+_ctEsc(_ctVendNames(ct).join(', ')||'—')+'</b></div>'
+    +'<div class="ctx-cell"><span>Criado em</span><b>'+_ctFmtData(ct.criadoEm)+'</b></div>'
+    +'</div>';
+
+  h+='<div class="split r ctx-det-split">';
+
+  // ── Coluna principal (abas) ──
+  h+='<div class="panel ctx-main">';
+  h+='<div class="tabs ctx-dtabs">'
+    +'<button class="tab ct-dtab active" onclick="ctDTab(\'info\',this)">Informações</button>'
+    +'<button class="tab ct-dtab" id="ctdt-docs" onclick="ctDTab(\'docs\',this)">Documentos<span class="ctx-cnt">'+docsOk+'/'+_ctDocConfig.length+'</span></button>'
+    +'<button class="tab ct-dtab" id="ctab-equip" onclick="ctDTab(\'equip\',this)" style="'+(comodato?'':'display:none')+'">Equipamentos</button>'
+    +'<button class="tab ct-dtab" id="ctdt-coment" onclick="ctDTab(\'coment\',this)">Comentários'+(ct.comentarios&&ct.comentarios.length?'<span class="ctx-cnt">'+ct.comentarios.length+'</span>':'')+'</button>'
+    +'<button class="tab ct-dtab" id="ctdt-hist" onclick="ctDTab(\'hist\',this)">Histórico'+(histArr.length?'<span class="ctx-cnt">'+histArr.length+'</span>':'')+'</button>'
+    +'</div>';
+  h+='<div class="panel-b ctx-tabbody">';
+
+  // Informações
+  h+='<div id="ctd-info">';
+  if(temPermissao&&!podeEditarDados)h+='<div class="ctx-note">'+ico('lock',15)+'<span>Edição de dados disponível apenas com o contrato <b>Pendente</b>. Status atual: <b>'+_ctEsc(ct.status||'—')+'</b>.</span></div>';
+  h+='<div class="ctx-sec"><div class="ctx-sh">Dados da empresa</div><div class="form-grid c3 ctx-fg">'
+    +F('razaoSocial','Razão social',ct.razaoSocial)+F('nomeFantasia','Nome fantasia',ct.nomeFantasia)+F('cpfCnpj','CPF/CNPJ',ct.cpfCnpj)
+    +F('ie','Inscrição estadual',ct.ie)+F('email','E-mail',ct.email)+F('cep','CEP',ct.cep)
+    +F('endereco','Endereço',ct.endereco,true)
+    +'</div></div>';
+  h+='<div class="ctx-sec"><div class="ctx-sh">Contatos</div><div class="form-grid c3 ctx-fg">'
+    +F('contatoNome','Comercial · nome',ct.contatoNome)+F('contatoTel','Comercial · telefone',ct.contatoTel)+'<div class="ctx-gap"></div>'
+    +F('finNome','Financeiro · nome',ct.finNome)+F('finTel','Financeiro · telefone',ct.finTel)+F('finEmail','Financeiro · e-mail',ct.finEmail)
+    +'</div></div>';
+  h+='<div class="ctx-sec"><div class="ctx-sh">Sócio administrador</div><div class="form-grid c3 ctx-fg">'
+    +F('socioNome','Nome',ct.socioNome)+F('socioCpf','CPF',ct.socioCpf)+F('socioTel','Telefone',ct.socioTel)
+    +'</div></div>';
+  h+='<div class="ctx-sec"><div class="ctx-sh">Condições do contrato</div><div class="form-grid c3 ctx-fg">'
+    +F('tipo','Tipo',ct.tipo)+F('prazo','Prazo de pagamento',ct.prazo)
+    +'<div class="ct-field" data-key="tabela"><div class="ct-field-lbl">Tabela de preço</div><div class="ct-field-val">'+tabelaVal+'</div></div>'
+    +'<div class="ctx-vend ctx-wide"><div class="ct-field-lbl">Vendedores</div>'
+      +'<div id="ctVendDisplay_'+ct.id+'" class="row" style="gap:6px">'+vendChips+(temPermissao?'<button class="btn btn-ghost btn-sm" onclick="abrirEditVendedores(\''+ct.id+'\')">'+ico('edit',14)+'Editar vendedores</button>':'')+'</div></div>'
+    +F('obs','Observações',ct.obs,true)
+    +'</div></div>';
   h+='</div>';
 
-  // Sidebar
-  h+='<div class="ct-sidebar" style="display:flex;flex-direction:column;gap:12px">';
-  h+='<div class="ct-status-col" id="ctStatusCol"><div class="card-lbl" style="margin-bottom:10px;font-size:11px;letter-spacing:.05em">GERENCIAR STATUS</div><div class="ct-status-grid">'+sBtns+'</div></div>';
-  h+='<div class="ct-status-col"><div class="card-lbl" style="margin-bottom:8px;font-size:11px;letter-spacing:.05em">VENDEDOR</div>'+vendHTML+'</div>';
-  h+='<div class="ct-status-col"><div class="card-lbl" style="margin-bottom:10px;font-size:11px;letter-spacing:.05em">RESUMO</div><div style="font-size:11px;color:var(--muted);line-height:2">Criado: '+new Date(ct.criadoEm||0).toLocaleDateString('pt-BR')+'<br>Tipo: '+(ct.tipo||'—')+'<br>Tabela: '+(ct.tabela||'—')+'</div></div>';
-  h+='<div class="ct-status-col"><div class="card-lbl" style="margin-bottom:10px;font-size:11px;letter-spacing:.05em">CONTRATO</div>'
-    +'<button class="action-btn" style="width:100%;background:var(--gold);color:#141110;font-weight:700;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;gap:7px" onclick="emitirContratoDocx(\''+ct.id+'\')">'
-    +'📄 Emitir Contrato DOCX</button>'
+  // Documentos
+  h+='<div id="ctd-docs" style="display:none">'
+    +'<div class="ctx-sec"><div class="ctx-sh">Documentos obrigatórios<span class="ctx-sh-s">'+docsOk+' de '+_ctDocConfig.length+' enviados</span></div>'+docsTable
+    +'<div class="mut ctx-sm" style="margin-top:8px">PDF, JPG ou PNG · máx. 10 MB · armazenado no Drive</div></div>'
+    +'<div class="cols-2">'
+    +'<div class="ctx-sec"><div class="ctx-sh">Contratos assinados'+upBtn('assinados','Adicionar')+'</div>'
+    +'<div id="ctDocsAssinados_'+ct.id+'" class="ctx-files">'+buildExtraDocs(ct,'assinados')+'</div></div>'
+    +'<div class="ctx-sec"><div class="ctx-sh">Documentos adicionais'+upBtn('adicionais','Adicionar')+'</div>'
+    +'<div id="ctDocsAdicionais_'+ct.id+'" class="ctx-files">'+buildExtraDocs(ct,'adicionais')+'</div></div>'
+    +'</div></div>';
+
+  // Equipamentos
+  h+='<div id="ctd-equip" style="display:none">'+_ctEquipSecHTML(ct,podeEditarDados&&_ctEditMode)+'</div>';
+
+  // Comentários
+  h+='<div id="ctd-coment" style="display:none"><div class="ctx-sec"><div class="ctx-sh">Comentários</div>'
+    +'<div class="ctx-cms">'+comentH+'</div>'
+    +'<div class="row ctx-cm-in"><input class="search-input grow" id="ctNovoComent" placeholder="Escreva um comentário" onkeydown="if(event.key===\'Enter\')addComentCt(\''+ct.id+'\')">'
+    +'<button class="btn btn-primary" onclick="addComentCt(\''+ct.id+'\')">Enviar</button></div></div></div>';
+
+  // Histórico
+  h+='<div id="ctd-hist" style="display:none"><div class="ctx-sec"><div class="ctx-sh">Histórico de alterações</div>'+histH+'</div></div>';
+  h+='</div></div>'; // /tabbody /main
+
+  // ── Barra lateral ──
+  h+='<div class="stack ctx-side">';
+  h+='<div class="panel" id="ctStatusCol"><div class="panel-h"><h2 class="panel-t">Andamento</h2><span class="panel-s">'+(statusIdx+1)+' de '+CT_STATUS.length+'</span></div><div class="panel-b"><div class="ctx-steps">'+sBtns+'</div></div></div>';
+  h+='<div class="panel"><div class="panel-h"><h2 class="panel-t">Vendedor</h2></div><div class="panel-b">'+vendHTML+'</div></div>';
+  h+='<div class="panel"><div class="panel-h"><h2 class="panel-t">Emissão do contrato</h2></div><div class="panel-b">'
+    +'<button class="btn btn-primary" style="width:100%" onclick="emitirContratoDocx(\''+ct.id+'\')">'+ico('file',15)+'Emitir contrato (DOCX)</button>'
     +(function(){
       var tipoL=(ct.tipo||'').toLowerCase();
-      if(tipoL==='fornecimento à vista') return '<div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">Sem contrato neste tipo</div>';
+      if(tipoL==='fornecimento à vista') return '<div class="mut ctx-sm" style="margin-top:8px;text-align:center">Sem contrato neste tipo</div>';
       var docs=[];
       if(tipoL.indexOf('comodato')>=0) docs.push('Comodato');
       if(tipoL.indexOf('prazo')>=0)    docs.push('Fornecimento');
-      return '<div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center">Gera: '+(docs.join(' + ')||'—')+'</div>';
+      return '<div class="mut ctx-sm" style="margin-top:8px;text-align:center">Gera: '+(docs.join(' + ')||'—')+'</div>';
     })()
-    +'</div>';
-  h+='</div>';
+    +'</div></div>';
+  h+='<div class="panel"><div class="panel-h"><h2 class="panel-t">Atividade recente</h2><button class="btn btn-ghost btn-sm" onclick="ctDTab(\'hist\',document.getElementById(\'ctdt-hist\'))">Ver tudo</button></div><div class="panel-b">'+recentH+'</div></div>';
+  h+='</div>'; // /side
 
-  h+='</div>';
+  h+='</div></div>'; // /split /pg
   document.getElementById('ctDetalheBody').innerHTML=h;
 }
 
@@ -19250,44 +19356,25 @@ async function mudarStatusCt(id,novoStatus){
 /* ═══════════════════════════════════════
    Multi-Vendedor Sidebar — helpers inline
 ═══════════════════════════════════════ */
-function _addVendLine(ctId){
-  var wrap=document.getElementById('vendLines_'+ctId); if(!wrap) return;
+function _ctVendReadLines(ctId){
+  var wrap=document.getElementById('vendLines_'+ctId); if(!wrap) return null;
   var sels=[...wrap.querySelectorAll('[data-vendline]')];
-  var lista=sels.map(function(s){return {id:s.value,nome:(s.options[s.selectedIndex]||{}).text||''};});
-  lista.push({id:'',nome:''});
-  var ct=_contratos.find(function(c){return c.id===ctId;}); if(!ct) return;
-  // Re-render apenas as linhas
-  var allRepsV=(_usersCache&&_usersCache.users)
-    ?_usersCache.users.filter(function(u){return u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||u.setor==='representantes'||u.setor==='comercial';})
-    :REPS;
-  wrap.innerHTML=lista.map(function(v,i){
-    var opts='<option value="">— Selecione —</option>'
-      +allRepsV.map(function(r){var sel=r.id===v.id||r.name===v.nome;return '<option value="'+r.id+'"'+(sel?' selected':'')+'>'+r.name+'</option>';}).join('');
-    return '<div style="display:flex;gap:5px;align-items:center;margin-bottom:6px;overflow:hidden;">'
-      +'<select class="filter-sel" data-vendline="'+i+'" style="flex:1;min-width:0;width:0;font-size:12px;box-sizing:border-box;">'+opts+'</select>'
-      +(lista.length>1?'<button onclick="_rmVendLine(\''+ctId+'\','+i+')" style="width:24px;height:24px;flex-shrink:0;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0;line-height:1;display:flex;align-items:center;justify-content:center">×</button>':'')
-      +'</div>';
-  }).join('');
+  return {wrap:wrap,lista:sels.map(function(s){return {id:s.value,nome:(s.options[s.selectedIndex]||{}).text||''};})};
+}
+function _ctVendRepaint(ctId,wrap,lista){
+  wrap.innerHTML=lista.map(function(v,i){return _ctVendLineHTML(ctId,i,lista.length,lista);}).join('');
+}
+function _addVendLine(ctId){
+  var r=_ctVendReadLines(ctId); if(!r) return;
+  r.lista.push({id:'',nome:''});
+  _ctVendRepaint(ctId,r.wrap,r.lista);
 }
 
 function _rmVendLine(ctId,i){
-  var wrap=document.getElementById('vendLines_'+ctId); if(!wrap) return;
-  var sels=[...wrap.querySelectorAll('[data-vendline]')];
-  var lista=sels.map(function(s){return {id:s.value,nome:(s.options[s.selectedIndex]||{}).text||''};});
-  lista.splice(i,1);
-  if(lista.length===0) lista=[{id:'',nome:''}];
-  var ct=_contratos.find(function(c){return c.id===ctId;}); if(!ct) return;
-  var allRepsV=(_usersCache&&_usersCache.users)
-    ?_usersCache.users.filter(function(u){return u.type==='rep'||u.type==='lider_equipe'||u.type==='membro_equipe'||u.setor==='representantes'||u.setor==='comercial';})
-    :REPS;
-  wrap.innerHTML=lista.map(function(v,i2){
-    var opts='<option value="">— Selecione —</option>'
-      +allRepsV.map(function(r){var sel=r.id===v.id||r.name===v.nome;return '<option value="'+r.id+'"'+(sel?' selected':'')+'>'+r.name+'</option>';}).join('');
-    return '<div style="display:flex;gap:5px;align-items:center;margin-bottom:6px;overflow:hidden;">'
-      +'<select class="filter-sel" data-vendline="'+i2+'" style="flex:1;min-width:0;width:0;font-size:12px;box-sizing:border-box;">'+opts+'</select>'
-      +(lista.length>1?'<button onclick="_rmVendLine(\''+ctId+'\','+i2+')" style="width:24px;height:24px;flex-shrink:0;background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0;line-height:1;display:flex;align-items:center;justify-content:center">×</button>':'')
-      +'</div>';
-  }).join('');
+  var r=_ctVendReadLines(ctId); if(!r) return;
+  r.lista.splice(i,1);
+  if(r.lista.length===0) r.lista=[{id:'',nome:''}];
+  _ctVendRepaint(ctId,r.wrap,r.lista);
 }
 
 async function _salvarVendedoresSidebar(ctId){
@@ -19314,18 +19401,18 @@ async function _salvarVendedoresSidebar(ctId){
   ct.historico=ct.historico||[];
   ct.historico.push({acao:'Vendedores: '+(vendedores.length?vendedores.map(function(v){return v.nome;}).join(', '):'—'),ts:Date.now(),usuario:_nomeUsuario});
 
-  if(btn){btn.disabled=true;btn.innerHTML='⏳ Salvando...';}
+  if(btn){btn.disabled=true;btn.textContent='Salvando...';}
   if(fb){fb.style.display='block';fb.style.color='var(--muted)';fb.textContent='Salvando...';}
 
   try{
     await apiPostFast({action:'write',sheet:'cpanel_contratos',key:ct.id,value:_cleanCtForSave(ct)});
-    if(fb){fb.style.color='var(--green)';fb.textContent='✅ Salvo!';}
-    if(btn){btn.disabled=false;btn.innerHTML='💾 Salvar Vendedor';}
+    if(fb){fb.style.color='var(--green)';fb.textContent='Vendedor salvo.';}
+    if(btn){btn.disabled=false;btn.textContent='Salvar vendedor';}
     // Atualiza display no card da lista sem re-renderizar tudo
     setTimeout(function(){if(fb)fb.style.display='none';},2500);
   }catch(e){
-    if(fb){fb.style.color='var(--red)';fb.textContent='❌ Erro: '+e.message;}
-    if(btn){btn.disabled=false;btn.innerHTML='💾 Salvar Vendedor';}
+    if(fb){fb.style.color='var(--red)';fb.textContent='Erro: '+e.message;}
+    if(btn){btn.disabled=false;btn.textContent='Salvar vendedor';}
   }
 }
 
@@ -19493,15 +19580,15 @@ function abrirEditVendedores(ctId){
   var _renderLinhas=function(lista){
     if(lista.length===0) lista=[{id:'',nome:''}];
     return lista.map(function(v,i){
-      return '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;" id="vendRow_'+i+'">'
-        +'<select class="form-select" style="flex:1;">'
+      return '<div class="ctx-vrow" id="vendRow_'+i+'">'
+        +'<select class="form-select">'
           +'<option value="">— Sem vendedor —</option>'
           +allReps.map(function(r){
             var sel=(v.id&&r.id===v.id)||(v.nome&&r.name===v.nome);
             return '<option value="'+r.id+'" '+(sel?'selected':'')+'>'+r.name+'</option>';
           }).join('')
         +'</select>'
-        +(lista.length>1?'<button onclick="_rmVendRow('+i+')" style="background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;" title="Remover">×</button>':'')
+        +(lista.length>1?'<button class="btn-icon danger" onclick="_rmVendRow('+i+')" title="Remover">'+window.pnxIco('x',14)+'</button>':'')
       +'</div>';
     }).join('');
   };
@@ -19511,16 +19598,18 @@ function abrirEditVendedores(ctId){
   if(!overlay){
     overlay=document.createElement('div');
     overlay.id='ctVendModal';
-    overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;align-items:flex-end;justify-content:center;';
-    overlay.innerHTML='<div id="ctVendBox" style="background:var(--s1);border:1px solid var(--border);border-radius:14px 14px 0 0;width:100%;max-width:520px;padding:22px;">'
-      +'<div style="font-family:\'Inter\',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px;">Editar Vendedores</div>'
-      +'<div style="font-size:13px;color:var(--muted);margin-bottom:14px;" id="ctVendSubNome"></div>'
-      +'<div id="ctVendLinhas"></div>'
-      +'<button onclick="_addVendRow()" class="action-btn sec" style="font-size:11px;margin-bottom:16px;">+ Adicionar vendedor</button>'
-      +'<div style="display:flex;gap:8px;">'
-        +'<button class="action-btn sec" style="flex:1;" onclick="_fecharVendModal()">Cancelar</button>'
-        +'<button class="action-btn" style="flex:2;" id="ctVendSaveBtn">💾 Salvar</button>'
+    overlay.style.cssText='display:none;position:fixed;inset:0;background:rgba(20,17,16,.55);z-index:900;align-items:center;justify-content:center;padding:16px;';
+    overlay.innerHTML='<div id="ctVendBox" class="panel ctx-modal">'
+      +'<div class="panel-h"><h2 class="panel-t">Editar vendedores</h2><button class="btn-icon" onclick="_fecharVendModal()" title="Fechar">'+window.pnxIco('x',16)+'</button></div>'
+      +'<div class="panel-b">'
+        +'<div class="muted" style="margin-bottom:12px" id="ctVendSubNome"></div>'
+        +'<div id="ctVendLinhas"></div>'
+        +'<button onclick="_addVendRow()" class="btn btn-ghost btn-sm">'+window.pnxIco('plus',14)+'Adicionar vendedor</button>'
       +'</div>'
+      +'<div class="panel-f"><span></span><div class="row">'
+        +'<button class="btn btn-secondary btn-sm" onclick="_fecharVendModal()">Cancelar</button>'
+        +'<button class="btn btn-primary btn-sm" id="ctVendSaveBtn">Salvar</button>'
+      +'</div></div>'
     +'</div>';
     document.body.appendChild(overlay);
     overlay.onclick=function(e){ if(e.target===overlay) _fecharVendModal(); };
@@ -19589,7 +19678,7 @@ async function _salvarVendedores(ctId){
     }
     toast('Vendedores salvos ✓','ok',2500);
   }catch(e){
-    if(btn){btn.disabled=false;btn.textContent='💾 Salvar';}
+    if(btn){btn.disabled=false;btn.textContent='Salvar';}
     alert('Erro ao salvar: '+e.message);
   }
 }
@@ -19616,15 +19705,13 @@ function editarContrato(id){
   btnsDiv.style.cssText='display:flex;gap:8px';
 
   var btnCancel=document.createElement('button');
-  btnCancel.className='action-btn sec';
-  btnCancel.style.fontSize='12px';
-  btnCancel.textContent='✕ Cancelar';
+  btnCancel.className='btn btn-secondary';
+  btnCancel.textContent='Cancelar';
   btnCancel.onclick=function(){ cancelarEdicaoCt(window._ctEditingId); };
 
   var btnSave=document.createElement('button');
-  btnSave.className='action-btn';
-  btnSave.style.fontSize='12px';
-  btnSave.textContent='💾 Salvar Alterações';
+  btnSave.className='btn btn-primary';
+  btnSave.textContent='Salvar alterações';
   btnSave.onclick=function(){ salvarEdicaoCt(window._ctEditingId); };
 
   btnsDiv.appendChild(btnCancel);
@@ -19640,7 +19727,7 @@ function editarContrato(id){
   if(ct2){
     var temComodato=ct2.tipo&&ct2.tipo.toLowerCase().indexOf('comodato')>=0;
     if(tabEquip) tabEquip.style.display=temComodato?'':'none';
-    if(equip) equip.innerHTML='<div class="ct-form-section"><div class="ct-form-section-title">🧊 Equipamentos em Comodato</div>'+_buildEquipH(ct2,true)+'</div>';
+    if(equip) equip.innerHTML=_ctEquipSecHTML(ct2,true);
   }
 
   // Converter cada ct-field em campo editável
@@ -19684,7 +19771,7 @@ function editarContrato(id){
           var ct2=_contratos.find(function(c){return c.id===window._ctEditingId;});
           if(ct2){
             ct2.tipo=this.value;
-            panelEquip.innerHTML='<div class="ct-form-section"><div class="ct-form-section-title">🧊 Equipamentos em Comodato</div>'+_buildEquipH(ct2,true)+'</div>';
+            panelEquip.innerHTML=_ctEquipSecHTML(ct2,true);
           }
         }
         // Se a aba equip estava ativa mas tipo mudou para sem comodato, volta para info
@@ -19859,13 +19946,11 @@ function renderDocsForm(){
   for(var i=0;i<_ctDocConfig.length;i++){
     var d=_ctDocConfig[i];
     var sid=d.replace(/[^a-z0-9]/gi,'_');
-    html+='<div class="ct-doc-item" id="ctdoc-'+sid+'">'
-      +'<span style="font-size:16px">&#128196;</span>'
-      +'<span class="ct-doc-name">'+d+'</span>'
-      +'<span class="ct-doc-badge ct-doc-pend" id="ctdocbadge-'+sid+'">Pendente</span>'
-      +'<label style="cursor:pointer;flex-shrink:0;background:var(--s0);border:1px solid var(--border);'
-      +'border-radius:8px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap">'
-      +'&#128206; Anexar'
+    html+='<div class="ctx-doc" id="ctdoc-'+sid+'">'
+      +'<span class="ctx-doc-i">'+window.pnxIco('file',18)+'</span>'
+      +'<span class="ctx-doc-n">'+_ctEsc(d)+'</span>'
+      +'<span class="badge b-warn" id="ctdocbadge-'+sid+'">Pendente</span>'
+      +'<label class="btn btn-secondary btn-sm">'+window.pnxIco('upload',14)+'Anexar'
       +'<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" data-doc="'+sid+'" data-docnome="'+d+'">'
       +'</label>'
       +'</div>';
@@ -19882,32 +19967,28 @@ function previewDocForm(input,docNome){
   var sid=docNome.replace(/[^a-z0-9]/gi,'_');
   var badge=document.getElementById('ctdocbadge-'+sid);
   var item=document.getElementById('ctdoc-'+sid);
-  if(badge){badge.textContent=file.name.substring(0,20);badge.className='ct-doc-badge ct-doc-ok';}
-  if(item)item.className='ct-doc-item uploaded';
+  if(badge){badge.textContent=file.name.substring(0,20);badge.className='badge b-ok';}
+  if(item)item.className='ctx-doc up';
   var r=new FileReader();
   r.onload=function(){_ctDocsTemp[docNome]={nome:file.name,tipo:file.type,data:r.result,ts:Date.now()};};
   r.readAsDataURL(file);
 }
 
 function renderEquipForm(){
-  // Build pre-defined equipment grid for ct-novo form
+  // Grade de equipamentos pré-definidos do formulário interno
   var grid=document.getElementById('ctEquipGrid');if(!grid)return;
-  // Build qty map from _ctEquipamentos
   var qtyMap={};
   _ctEquipamentos.forEach(function(e){qtyMap[e.nome]=e.qty||0;});
   grid.innerHTML=_FORM_EQUIP.map(function(nome){
     var sid=nome.replace(/[^a-zA-Z0-9]/g,'_');
     var qty=qtyMap[nome]||0;
-    return '<div style="background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px">'
-      +'<div style="font-size:11px;font-weight:700;color:var(--dim);margin-bottom:8px">'+nome+'</div>'
-      +'<div style="display:flex;align-items:center;gap:8px">'
-        +'<button onclick="changeCtEquipQty(\''+nome+'\',this,-1)" '
-          +'style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--s0);color:var(--text);cursor:pointer;font-size:18px;font-weight:700;flex-shrink:0">−</button>'
-        +'<span id="cteq_'+sid+'" style="font-family:\'Inter\',sans-serif;font-size:20px;font-weight:700;color:'+(qty>0?'var(--gold)':'var(--muted)')+';flex:1;text-align:center">'+qty+'</span>'
-        +'<button onclick="changeCtEquipQty(\''+nome+'\',this,1)" '
-          +'style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:var(--s0);color:var(--text);cursor:pointer;font-size:18px;font-weight:700;flex-shrink:0">+</button>'
-      +'</div>'
-      +'</div>';
+    return '<div class="ctx-eq">'
+      +'<span class="ctx-eq-n">'+_ctEsc(nome)+'</span>'
+      +'<div class="ctx-stepper">'
+        +'<button class="btn-icon" onclick="changeCtEquipQty(\''+nome+'\',this,-1)" title="Diminuir">&minus;</button>'
+        +'<span id="cteq_'+sid+'" class="ctx-qty" style="color:'+(qty>0?'var(--brand)':'var(--text-tertiary)')+'">'+qty+'</span>'
+        +'<button class="btn-icon" onclick="changeCtEquipQty(\''+nome+'\',this,1)" title="Aumentar">+</button>'
+      +'</div></div>';
   }).join('');
 }
 
@@ -19917,7 +19998,7 @@ function changeCtEquipQty(nome, btn, delta){
   var qty=parseInt(el.textContent)||0;
   qty=Math.max(0, qty+delta);
   el.textContent=qty;
-  el.style.color=qty>0?'var(--gold)':'var(--muted)';
+  el.style.color=qty>0?'var(--brand)':'var(--text-tertiary)';
   // Sync to _ctEquipamentos
   var found=_ctEquipamentos.find(function(e){return e.nome===nome;});
   if(found){found.qty=qty;}else{_ctEquipamentos.push({nome:nome,qty:qty});}
@@ -20045,7 +20126,7 @@ function initNovoContrato(){
     }catch(e){
       toast('Erro: '+e.message,'err',3000);
     }
-    if(btn){btn.disabled=false;btn.textContent='💾 Criar Contrato';}
+    if(btn){btn.disabled=false;btn.textContent='Criar contrato';}
   };
   renderEquipForm();renderDocsForm();
   ['ctRazao','ctCpfCnpj','ctFantasia','ctIE','ctEmail','ctCep','ctEndereco',
@@ -20085,9 +20166,9 @@ function initNovoContrato(){
   }
   // Reset botão e título
   var btn=document.getElementById('ctSalvarBtn');
-  if(btn){btn.textContent='💾 Criar Contrato';btn.setAttribute('onclick','salvarContrato()');}
+  if(btn){btn.textContent='Criar contrato';btn.setAttribute('onclick','salvarContrato()');}
   var tit=document.getElementById('ctNovoTitle');
-  if(tit)tit.textContent='📋 Novo Contrato';
+  if(tit)tit.textContent='Novo contrato';
   toggleEquipCt();
 }
 
@@ -21075,20 +21156,18 @@ function _gerarContratoFornecimento(ct){  _buildDocFornecimento(ct).then(functio
 
 function buildExtraDocs(ct, tipo){
   var docs=(ct.docsExtras&&ct.docsExtras[tipo])||[];
-  if(!docs.length) return '<div class="no-data" style="font-size:12px">Nenhum arquivo enviado.</div>';
+  var ico=window.pnxIco;
+  if(!docs.length) return '<div class="muted ctx-sm" style="padding:6px 0">Nenhum arquivo enviado.</div>';
   return docs.map(function(d,i){
     var linkBtn=d.driveUrl
-      ?'<a href="'+d.driveUrl+'" target="_blank" title="Visualizar" style="font-size:14px;flex-shrink:0;padding:4px 8px;border:1px solid var(--border);border-radius:6px;text-decoration:none;background:var(--s0);color:var(--muted)">👁</a>'
-       +'<a href="'+d.driveUrl+'" target="_blank" title="Baixar" style="font-size:14px;flex-shrink:0;padding:4px 8px;border:1px solid var(--green);border-radius:6px;text-decoration:none;background:rgba(62,154,106,.08);color:var(--green)">⬇</a>'
-      :(d.nome?'<span style="font-size:8px;color:var(--orange);padding:2px 5px;background:rgba(203,101,39,.06);border-radius:4px">📤 Sem link Drive</span>':'');
-    var delBtn='<button data-ctid="'+ct.id+'" data-tipo="'+tipo+'" data-idx="'+i+'" onclick="removeExtraDocBtn(this)" style="background:none;border:1px solid rgba(194,69,63,.3);border-radius:6px;padding:4px 8px;color:var(--red);cursor:pointer;font-size:12px;flex-shrink:0" title="Remover">&#128465;</button>';
-    return '<div class="ct-doc-item uploaded">'
-      +'<span style="font-size:16px">📄</span>'
-      +'<div style="flex:1;min-width:0">'
-      +'<div class="ct-doc-name">'+d.nome+'</div>'
-      +'<div style="font-size:10px;color:var(--muted);font-family:monospace">'+new Date(d.ts||0).toLocaleDateString('pt-BR')+'</div>'
-      +'</div>'
-      +'<span class="ct-doc-badge ct-doc-ok">✓ Enviado</span>'
+      ?'<a class="btn-icon" href="'+d.driveUrl+'" target="_blank" title="Visualizar">'+ico('eye',16)+'</a>'
+       +'<a class="btn-icon" href="'+d.driveUrl+'" target="_blank" title="Baixar">'+ico('download',16)+'</a>'
+      :(d.nome?'<span class="badge b-warn">Sem link no Drive</span>':'');
+    var delBtn='<button class="btn-icon danger" data-ctid="'+ct.id+'" data-tipo="'+tipo+'" data-idx="'+i+'" onclick="removeExtraDocBtn(this)" title="Remover">'+ico('trash',16)+'</button>';
+    return '<div class="ctx-file">'
+      +'<span class="ctx-file-i">'+ico('file',18)+'</span>'
+      +'<div class="grow"><div class="strong ctx-file-nm">'+_ctEsc(d.nome)+'</div>'
+      +'<div class="mut ctx-sm">'+new Date(d.ts||0).toLocaleDateString('pt-BR')+'</div></div>'
       +linkBtn+delBtn
       +'</div>';
   }).join('');
@@ -21160,8 +21239,11 @@ async function removeExtraDoc(ctId, tipo, idx){
 
 
 function renderCtDocConfig(){
-  var el=document.getElementById('ctDocConfigList');if(!el)return;var h='';
-  for(var i=0;i<_ctDocConfig.length;i++){h+='<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--s2);border-radius:8px;margin-bottom:6px"><span style="flex:1;font-size:13px;font-weight:600">'+_ctDocConfig[i]+'</span><button class="srt-btn" onclick="_ctDocConfig.splice('+i+',1);renderCtDocConfig()" style="color:var(--red)">&#10005;</button></div>';}
+  var el=document.getElementById('ctDocConfigList');if(!el)return;
+  if(!_ctDocConfig.length){el.innerHTML='<div class="empty">'+window.pnxIco('file',36)+'<div>Nenhum documento configurado.</div></div>';return;}
+  var h='<div class="list">';
+  for(var i=0;i<_ctDocConfig.length;i++){h+='<div class="list-row" style="cursor:default"><span class="avatar ctx-av ctx-av-n">'+(i+1)+'</span><span class="grow strong">'+_ctEsc(_ctDocConfig[i])+'</span><button class="btn-icon danger" title="Remover" onclick="_ctDocConfig.splice('+i+',1);renderCtDocConfig()">'+window.pnxIco('trash',16)+'</button></div>';}
+  h+='</div>';
   el.innerHTML=h;
 }
 function addDocConfig(){
@@ -21171,19 +21253,15 @@ function addDocConfig(){
 function renderEquipValores(){
   var el=document.getElementById('ctEquipValoresList');
   if(!el)return;
-  var html='';
+  var html='<div class="dt-wrap"><table class="dt"><thead><tr><th>Equipamento</th><th class="num" style="width:190px">Valor unitário padrão</th></tr></thead><tbody>';
   _FORM_EQUIP.forEach(function(nome){
     var val=_EQUIP_VALORES_PADRAO[nome]||'';
     var sid='evp_'+nome.replace(/[^a-zA-Z0-9]/g,'_');
-    html+='<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--s2);border:1px solid var(--border);border-radius:8px">'
-      +'<span style="flex:1;font-size:12px;font-weight:600;color:var(--text)">'+nome+'</span>'
-      +'<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">'
-        +'<span style="font-size:11px;color:var(--muted);font-weight:600">R$</span>'
-        +'<input class="equip-val-input" data-equip="'+nome+'" id="'+sid+'" type="number" step="0.01" min="0" placeholder="0,00" value="'+val+'"'
-          +' style="width:110px;background:var(--s0);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-size:13px;font-weight:700;outline:none;text-align:right">'
-      +'</div>'
-      +'</div>';
+    html+='<tr><td class="strong">'+_ctEsc(nome)+'</td>'
+      +'<td class="num"><span class="ctx-rs">R$</span><input class="equip-val-input ctx-val" data-equip="'+nome+'" id="'+sid+'" type="number" step="0.01" min="0" placeholder="0,00" value="'+val+'"></td></tr>';
   });
+  html+='</tbody></table></div>'
+    +'<div class="dt-foot"><span><b>'+_FORM_EQUIP.length+'</b> equipamentos cadastrados</span><span class="muted">Clique em &ldquo;Salvar alterações&rdquo; para gravar</span></div>';
   el.innerHTML=html;
   // Attach events after DOM is built
   el.querySelectorAll('.equip-val-input').forEach(function(inp){
@@ -21298,13 +21376,13 @@ function initFormularioPublico(){
   var subEl=document.getElementById('formBannerSub');
   var submitBtn=document.getElementById('fSubmitBtn');
   if(_formOrigin==='contracts'){
-    if(titleEl)titleEl.textContent='📋 Novo Contrato';
+    if(titleEl)titleEl.textContent='Novo contrato';
     if(subEl)subEl.textContent='Preencha os dados do cliente para criar o contrato.';
-    if(submitBtn){submitBtn.textContent='💾 Criar Contrato';submitBtn.disabled=false;}
+    if(submitBtn){submitBtn.textContent='Criar contrato';submitBtn.disabled=false;}
   } else {
-    if(titleEl)titleEl.textContent='👋 Quero ser cliente Pannemix';
+    if(titleEl)titleEl.textContent='Quero ser cliente Pannemix';
     if(subEl)subEl.textContent='Preencha o formulário abaixo. Nossa equipe entrará em contato para finalizar seu cadastro.';
-    if(submitBtn){submitBtn.textContent='📨 Enviar Cadastro';submitBtn.disabled=false;}
+    if(submitBtn){submitBtn.textContent='Enviar cadastro';submitBtn.disabled=false;}
   }
   // Hide equip section by default
   var eqSec=document.getElementById('fEquipSection');
@@ -21349,14 +21427,12 @@ function initDocsForm(){
   _formDocs = {};
   grid.innerHTML = _ctDocConfig.map(function(doc){
     var sid = doc.replace(/[^a-zA-Z0-9]/g,'_');
-    return '<div class="ct-doc-item" id="fdoc_' + sid + '">'
-      + '<span style="font-size:16px;flex-shrink:0">📄</span>'
-      + '<span class="ct-doc-name">' + doc + '</span>'
-      + '<span class="ct-doc-badge ct-doc-pend" id="fdocbadge_' + sid + '">Pendente</span>'
-      + '<label style="cursor:pointer;flex-shrink:0;background:var(--s0);border:1px solid var(--border);'
-      + 'border-radius:8px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--dim);'
-      + 'transition:border-color .2s;white-space:nowrap">'
-      + '📎 Anexar'
+    return '<div class="ctx-doc" id="fdoc_' + sid + '">'
+      + '<span class="ctx-doc-i">' + window.pnxIco('file',18) + '</span>'
+      + '<span class="ctx-doc-n">' + doc + '</span>'
+      + '<span class="badge b-warn" id="fdocbadge_' + sid + '">Pendente</span>'
+      + '<label class="btn btn-secondary btn-sm">'
+      + window.pnxIco('upload',14) + 'Anexar'
       + '<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="handleDocForm(this,\'' + doc + '\')">'
       + '</label>'
       + '</div>';
@@ -21370,9 +21446,9 @@ function handleDocForm(input, docNome){
   var badge = document.getElementById('fdocbadge_' + sid);
   var item  = document.getElementById('fdoc_' + sid);
   var label = item ? item.querySelector('label') : null;
-  if(badge){ badge.textContent = file.name.substring(0,25); badge.className = 'ct-doc-badge ct-doc-ok'; }
-  if(item) item.className = 'ct-doc-item uploaded';
-  if(label) label.innerHTML = '📎 Trocar<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="handleDocForm(this,\'' + docNome + '\')">';
+  if(badge){ badge.textContent = file.name.substring(0,25); badge.className = 'badge b-ok'; }
+  if(item) item.className = 'ctx-doc up';
+  if(label) label.innerHTML = window.pnxIco('upload',14) + 'Trocar<input type="file" style="display:none" accept=".pdf,.jpg,.jpeg,.png" onchange="handleDocForm(this,\'' + docNome + '\')">';
 
   function finalize(dataUrl, size){
     _formDocs[docNome] = { nome: file.name, tipo: file.type, data: dataUrl, ts: Date.now(), size: size };
@@ -21417,8 +21493,8 @@ function handleDocForm(input, docNome){
   reader.onload = function(){ finalize(reader.result, file.size); };
   reader.onerror = function(){
     alert('Erro ao ler arquivo. Tente novamente.');
-    if(badge){ badge.textContent = 'Pendente'; badge.className = 'ct-doc-badge ct-doc-pend'; }
-    if(item) item.className = 'ct-doc-item';
+    if(badge){ badge.textContent = 'Pendente'; badge.className = 'badge b-warn'; }
+    if(item) item.className = 'ctx-doc';
   };
   reader.readAsDataURL(file);
 }
@@ -21453,7 +21529,7 @@ async function enviarFormulario(){
   var _submitTimeout=setTimeout(function(){
     if(submitBtn){
       submitBtn.disabled=false;
-      submitBtn.textContent=_formOrigin==='contracts'?'💾 Criar Contrato':'📨 Enviar Cadastro';
+      submitBtn.textContent=_formOrigin==='contracts'?'Criar contrato':'Enviar cadastro';
     }
     alert('O envio está demorando mais que o esperado. Por favor, verifique sua conexão e tente novamente. Se tiver arquivos muito grandes (acima de 10MB), tente enviar sem eles primeiro.');
   },30000);
@@ -21623,7 +21699,7 @@ async function enviarFormulario(){
   }catch(e){
     clearTimeout(_submitTimeout); // Cancela timeout de segurança
     console.error('[Pannemix] Erro ao enviar formulário:',e);
-    if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=_formOrigin==='contracts'?'💾 Criar Contrato':'📨 Enviar Cadastro';}
+    if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=_formOrigin==='contracts'?'Criar contrato':'Enviar cadastro';}
 
     // Mensagem amigável sem termos técnicos
     var msgErro='Não foi possível enviar seu cadastro agora. Por favor, verifique sua conexão com a internet e tente novamente.\n\n';
