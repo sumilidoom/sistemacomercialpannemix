@@ -31964,7 +31964,7 @@ window._pnxShell=(function(){
 /* ═══════════ SHELL v3 ═══════════ */
 :root{--sb-w:256px;--hdr-h:64px;}
 #pnxSidebar,#pnxOverlay{display:none;}
-#pnxSidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sb-w);background:#1E1917;color:#EDE5DD;flex-direction:column;z-index:10010;border-right:1px solid rgba(255,255,255,.05);}
+#pnxSidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sb-w);background:#1E1917;color:#EDE5DD;flex-direction:column;z-index:8000;border-right:1px solid rgba(255,255,255,.05);}
 body.pnx-shell #pnxSidebar{display:flex;}
 #pnxSidebar .sb-brand{padding:22px 22px 14px;}
 #pnxSidebar .sb-brand img{display:block;width:150px;height:auto;opacity:.95;}
@@ -32076,7 +32076,7 @@ body.pnx-shell #mod-bi .bi-titulo,body.pnx-shell #mod-comissoes .cm-titulo{displ
 @media(max-width:900px){
   #pnxSidebar{display:flex;transform:translateX(-102%);transition:transform .22s ease;box-shadow:var(--shadow-xl);}
   body.pnx-menu-open #pnxSidebar{transform:none;}
-  body.pnx-menu-open #pnxOverlay{display:block;position:fixed;inset:0;background:rgba(20,17,16,.5);z-index:10005;}
+  body.pnx-menu-open #pnxOverlay{display:block;position:fixed;inset:0;background:rgba(20,17,16,.5);z-index:7990;}
   body:not(.pnx-shell) #pnxSidebar{display:none;}
   body.pnx-shell .screen.active{margin-left:0;width:100%;}
   body.pnx-shell .tabs-bar{left:0;}
@@ -32195,7 +32195,7 @@ html,body{font-size:13px;}
 body{line-height:1.4;}
 
 /* ── BARRA SUPERIOR ── */
-#pnxTopbar{display:none;position:fixed;top:0;left:0;right:0;height:var(--tb-h);background:var(--erp-top);color:#EDE5DD;align-items:center;gap:14px;padding:0 14px 0 10px;z-index:10020;border-bottom:1px solid rgba(255,255,255,.06);}
+#pnxTopbar{display:none;position:fixed;top:0;left:0;right:0;height:var(--tb-h);background:var(--erp-top);color:#EDE5DD;align-items:center;gap:14px;padding:0 14px 0 10px;z-index:8010;border-bottom:1px solid rgba(255,255,255,.06);}
 body.pnx-shell #pnxTopbar{display:flex;}
 #pnxTopbar .tb-burger,#pnxTopbar .tb-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:4px;background:transparent;color:#CFC5BC;cursor:pointer;}
 #pnxTopbar .tb-burger:hover,#pnxTopbar .tb-ic:hover{background:rgba(255,255,255,.09);color:#fff;}
@@ -32233,7 +32233,7 @@ body.pnx-collapsed #pnxSidebar .sb-item.on::before{left:-8px;}
 body.pnx-shell .screen.active{margin-top:var(--tb-h);height:calc(100% - var(--tb-h));}
 
 /* ── ABAS DAS TELAS ABERTAS (como o Sankhya) ── */
-body.pnx-shell .tabs-bar{top:var(--tb-h);height:34px;background:var(--erp-tab);border-bottom:1px solid var(--border);padding:0 8px 0 0;gap:0;align-items:flex-end;z-index:9990;}
+body.pnx-shell .tabs-bar{top:var(--tb-h);height:34px;background:var(--erp-tab);border-bottom:1px solid var(--border);padding:0 8px 0 0;gap:0;align-items:flex-end;z-index:7900;}
 body.pnx-shell.has-tabs .screen{padding-top:34px;}
 body.pnx-shell .tabs-bar .tab-home-btn{height:34px;width:40px;border:0;background:transparent;border-radius:0;}
 body.pnx-shell .tabs-bar .tabs-sep{display:none;}
