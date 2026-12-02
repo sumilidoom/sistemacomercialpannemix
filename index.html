@@ -3817,116 +3817,124 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- Upload -->
   <div class="mgr-page active" id="mgr-upload">
-    <div class="card-modern animate-slide-up" style="margin-bottom:var(--space-lg);">
-      <h1 style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;margin-bottom:var(--space-sm);color:var(--text);">📤 Upload de Planilhas</h1>
-      <p style="color:var(--text-secondary);font-size:15px;line-height:1.6;">Carregue os relatórios de vendas em <code style="background:var(--s2);padding:2px 6px;border-radius:4px;color:var(--gold);font-family:'Inter',sans-serif;">.xlsx</code> por representante. Os dados são salvos na nuvem automaticamente.</p>
-    </div>
-
-    <div class="card-modern animate-slide-up" style="animation-delay:0.1s;margin-bottom:var(--space-lg);">
-      <div style="display:flex;gap:var(--space-lg);flex-wrap:wrap;margin-bottom:var(--space-lg);align-items:flex-end;">
-        <div style="flex:1;min-width:200px;">
-          <label style="display:block;font-size:12px;font-weight:600;color:var(--text-tertiary);margin-bottom:var(--space-sm);text-transform:uppercase;letter-spacing:.05em;">Mês de Referência</label>
-          <select class="input-modern select-modern" id="uploadMonth">
-            <option value="">Auto-detectar</option>
-            <option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option>
-            <option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option>
-            <option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
-          </select>
-        </div>
-        <div style="min-width:120px;">
-          <label style="display:block;font-size:12px;font-weight:600;color:var(--text-tertiary);margin-bottom:var(--space-sm);text-transform:uppercase;letter-spacing:.05em;">Ano</label>
-          <input class="input-modern" type="number" id="uploadYear" min="2020" max="2030" placeholder="2024">
-        </div>
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Upload de vendas</h1>
+        <p class="pg-sub">Importe os relatórios .xlsx por representante, supervisor ou venda geral. Os dados são salvos na nuvem automaticamente e não são sobrescritos.</p>
       </div>
-
-      <div class="upload-zone" id="uploadZone" style="border:2px dashed var(--border);border-radius:var(--radius-lg);padding:var(--space-2xl);text-align:center;background:var(--s0);transition:all var(--transition-fast);cursor:pointer;position:relative;overflow:hidden;">
-        <input type="file" class="upload-input" id="fileInput" multiple accept=".xlsx,.xls" onchange="handleFiles(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2;">
-        <div style="font-size:48px;margin-bottom:var(--space-md);opacity:0.8;">📂</div>
-        <div style="font-size:18px;font-weight:600;color:var(--text);margin-bottom:var(--space-sm);">Arraste arquivos ou clique para selecionar</div>
-        <div style="font-size:13px;color:var(--text-tertiary);">Aceitos: <code style="background:var(--s1);padding:2px 8px;border-radius:4px;">.xlsx</code> <code style="background:var(--s1);padding:2px 8px;border-radius:4px;">.xls</code> · Dados não serão sobrescritos</div>
+      <div class="pg-actions">
+        <button class="btn btn-secondary btn-sm" onclick="abrirPainelNormalizacao()" title="Ver mapeamentos de nomes similares entre meses"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Normalização</button>
+        <button class="btn btn-primary btn-sm" id="genBtn" disabled onclick="gerarDash()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Confirmar e liberar dashboards</button>
       </div>
     </div>
-    <div class="card-modern animate-slide-up" style="animation-delay:0.2s;margin-top:var(--space-lg);">
-      <h2 style="font-family:'Inter',sans-serif;font-size:18px;font-weight:700;margin-bottom:var(--space-md);color:var(--text);display:flex;align-items:center;gap:var(--space-sm);">
-        <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;"></span>
-        Status por Representante
-      </h2>
-      <div class="rep-stat-grid" id="repStatGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-md);"></div>
-    </div>
+    <div class="gen-status" id="genStatus"></div>
 
-    <div id="filesList"></div>
-
-    <div style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:var(--space-xl);">
-      <button class="btn btn-primary" id="genBtn" disabled onclick="gerarDash()" style="padding:16px 48px;font-size:16px;">
-        ⚡ Confirmar e Liberar Dashboards
-      </button>
-      <button class="btn btn-secondary" onclick="abrirPainelNormalizacao()" title="Ver mapeamentos de nomes similares entre meses" style="padding:14px 18px;font-size:14px;">
-        🔀 Normalização
-      </button>
-    </div>
-
-    <div class="gen-status" id="genStatus" style="text-align:center;margin-top:var(--space-md);color:var(--text-tertiary);font-family:'Inter',sans-serif;font-size:14px;"></div>
-
-    <div style="display:flex;justify-content:flex-end;margin-top:var(--space-xl);">
-      <div id="fix-year-banner" class="card-modern" style="border-color:var(--red);background:var(--red-glow);padding:var(--space-md) var(--space-lg);">
-        <div style="display:flex;align-items:center;gap:var(--space-md);">
-          <span style="font-size:20px;">🔧</span>
-          <div style="flex:1;">
-            <div style="font-weight:600;color:var(--text);margin-bottom:2px;">Corretor de Dados</div>
-            <div style="font-size:13px;color:var(--text-secondary);">Corrigir ano nas planilhas</div>
+    <div class="split r">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-h"><h2 class="panel-t">Planilhas por representante</h2><span class="panel-s">.xlsx · .xls</span></div>
+          <div class="panel-b">
+            <div class="form-grid c3 up-period">
+              <div class="field">
+                <label for="uploadMonth">Mês de referência</label>
+                <select class="input-modern select-modern" id="uploadMonth">
+                  <option value="">Auto-detectar</option>
+                  <option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option>
+                  <option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option>
+                  <option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="uploadYear">Ano</label>
+                <input class="input-modern" type="number" id="uploadYear" min="2020" max="2030" placeholder="2026">
+              </div>
+              <div class="field"><label>Detecção</label><span class="hint">Em branco, mês e ano são lidos da planilha ou do nome do arquivo.</span></div>
+            </div>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" class="upload-input" id="fileInput" multiple accept=".xlsx,.xls" onchange="handleFiles(this.files)">
+              <svg class="up-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg>
+              <div class="up-title">Arraste os arquivos ou clique para selecionar</div>
+              <div class="up-hint">Aceita vários arquivos de uma vez · .xlsx e .xls · dados existentes não são sobrescritos</div>
+            </div>
           </div>
-          <button class="btn btn-secondary" onclick="corrigirAno(2025,2026)" style="border-color:var(--red);color:var(--red);white-space:nowrap;">2025 → 2026</button>
-        </div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><h2 class="panel-t">Arquivos processados</h2><span class="panel-s">nesta sessão</span></div>
+          <div class="panel-b flush"><div id="filesList"></div></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-h"><h2 class="panel-t">Status por representante</h2><span class="panel-s">meses carregados</span></div>
+          <div class="panel-b flush"><div id="repStatGrid" class="mgr-replist"></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><h2 class="panel-t">Corretor de dados</h2></div>
+          <div class="panel-b">
+            <div id="fix-year-banner" class="fix-year">
+              <div class="fix-year-txt"><b>Corrigir ano nas planilhas</b><span>Move os meses carregados de um ano para outro.</span></div>
+              <button class="btn btn-secondary btn-sm btn-danger-soft" onclick="corrigirAno(2025,2026)">2025 → 2026</button>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
 
-    <!-- ═══ UPLOAD SUPERVISORES ═══ -->
-    <div style="margin-top:30px;padding-top:24px;border-top:1px solid var(--border)">
-      <div class="mgr-title" style="font-size:20px">📊 Upload de Vendas — Supervisores</div>
-      <div class="mgr-sub">Importe planilhas de vendas das redes supervisionadas. O sistema detecta as lojas, meses e categorias automaticamente.</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-        <label class="form-label" style="margin:0;align-self:center">Supervisor:</label>
-        <select class="filter-sel" id="supUploadTarget" style="min-width:200px">
-          <option value="">Selecione o supervisor...</option>
-        </select>
-      </div>
-      <div class="upload-zone" id="supUploadZone" style="opacity:.5;pointer-events:none">
-        <input type="file" class="upload-input" id="supFileInput" accept=".xlsx,.xls" onchange="handleSupFile(this.files[0])">
-        <span class="up-icon">📊</span>
-        <div class="up-title">Arraste a planilha da rede ou clique para selecionar</div>
-        <div class="up-hint">Aceita formatos com colunas: ANO, MÊS, LOJA/FILIAL, PRODUTO, QTD, VALOR, GRUPO/CATEGORIA</div>
-      </div>
-      <div id="supImportStatus" style="display:none;margin-top:10px"></div>
-      <div id="supImportDetail" style="display:none;margin-top:10px;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:11px;color:var(--dim)"></div>
-    </div>
+    <div class="cols-2">
+      <!-- ═══ UPLOAD SUPERVISORES ═══ -->
+      <section class="panel">
+        <div class="panel-h"><h2 class="panel-t">Vendas de supervisores</h2><span class="panel-s">redes supervisionadas</span></div>
+        <div class="panel-b">
+          <p class="up-note">Importe planilhas de vendas das redes supervisionadas. O sistema detecta lojas, meses e categorias automaticamente.</p>
+          <div class="field">
+            <label for="supUploadTarget">Supervisor</label>
+            <select class="filter-sel" id="supUploadTarget">
+              <option value="">Selecione o supervisor...</option>
+            </select>
+          </div>
+          <div class="upload-zone sm" id="supUploadZone" style="opacity:.5;pointer-events:none">
+            <input type="file" class="upload-input" id="supFileInput" accept=".xlsx,.xls" onchange="handleSupFile(this.files[0])">
+            <svg class="up-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+            <div class="up-title">Planilha da rede</div>
+            <div class="up-hint">Colunas: ANO, MÊS, LOJA/FILIAL, PRODUTO, QTD, VALOR, GRUPO/CATEGORIA</div>
+          </div>
+          <div id="supImportStatus" style="display:none"></div>
+          <div id="supImportDetail" style="display:none"></div>
+        </div>
+      </section>
 
-    <!-- ═══ UPLOAD VENDA GERAL (ANÁLISE DE VENDAS) ═══ -->
-    <div style="margin-top:30px;padding-top:24px;border-top:1px solid var(--border)">
-      <div class="mgr-title" style="font-size:20px">📈 Venda Geral (Análise de Vendas)</div>
-      <div class="mgr-sub">Importe a planilha "VENDA GERAL PANNEMIX" (colunas CLIENTE, SEÇÃO, GRUPO, SUBGRUPO, PRODUTO, QUANTIDADE, VALOR). Os dados ficam disponíveis instantaneamente para todos no módulo Análise de Vendas — sem precisar sincronizar.</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-        <div style="min-width:180px">
-          <label class="form-label" style="margin:0 0 4px;display:block">Mês de referência</label>
-          <select class="filter-sel" id="avUploadMes" style="width:100%">
-            <option value="">Detectar pelo nome do arquivo</option>
-            <option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option>
-            <option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option>
-            <option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
-          </select>
+      <!-- ═══ UPLOAD VENDA GERAL (ANÁLISE DE VENDAS) ═══ -->
+      <section class="panel">
+        <div class="panel-h"><h2 class="panel-t">Venda geral</h2><span class="panel-s">análise de vendas</span></div>
+        <div class="panel-b">
+          <p class="up-note">Importe a planilha "VENDA GERAL PANNEMIX". Os dados ficam disponíveis na hora para todos no módulo Análise de Vendas.</p>
+          <div class="form-grid c2">
+            <div class="field">
+              <label for="avUploadMes">Mês de referência</label>
+              <select class="filter-sel" id="avUploadMes">
+                <option value="">Detectar pelo arquivo</option>
+                <option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option>
+                <option>Maio</option><option>Junho</option><option>Julho</option><option>Agosto</option>
+                <option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="avUploadAno">Ano</label>
+              <input class="input-modern" type="number" id="avUploadAno" min="2020" max="2030" placeholder="2026">
+            </div>
+          </div>
+          <div class="upload-zone sm" id="avGeralUploadZone">
+            <input type="file" class="upload-input" id="avGeralFileInput" accept=".xlsx,.xls" onchange="handleAvGeralFile(this.files[0])">
+            <svg class="up-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>
+            <div class="up-title">Planilha "Venda geral"</div>
+            <div class="up-hint">Colunas: CLIENTE, SEÇÃO, GRUPO, SUBGRUPO, PRODUTO, QUANTIDADE, VALOR</div>
+          </div>
+          <div id="avGeralImportStatus" style="display:none"></div>
         </div>
-        <div style="min-width:110px">
-          <label class="form-label" style="margin:0 0 4px;display:block">Ano</label>
-          <input class="input-modern" type="number" id="avUploadAno" min="2020" max="2030" placeholder="2026">
-        </div>
-      </div>
-      <div class="upload-zone" id="avGeralUploadZone">
-        <input type="file" class="upload-input" id="avGeralFileInput" accept=".xlsx,.xls" onchange="handleAvGeralFile(this.files[0])">
-        <span class="up-icon">📈</span>
-        <div class="up-title">Arraste a planilha "Venda Geral" ou clique para selecionar</div>
-        <div class="up-hint">Colunas esperadas: CLIENTE, SEÇÃO, GRUPO, SUBGRUPO, PRODUTO, QUANTIDADE, VALOR</div>
-      </div>
-      <div id="avGeralImportStatus" style="display:none;margin-top:10px"></div>
+      </section>
     </div>
+   </div>
   </div>
 
   <!-- Preços Gestor -->
@@ -4493,112 +4501,162 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- Histórico de Atividades -->
   <div class="mgr-page" id="mgr-log">
-    <div class="card-modern animate-slide-up" style="margin-bottom:var(--space-lg);">
-      <h1 style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;margin-bottom:var(--space-sm);color:var(--text);">📜 Histórico de Atividades</h1>
-      <p style="color:var(--text-secondary);font-size:15px;line-height:1.6;">Registro de todas as alterações feitas no sistema.</p>
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Histórico de atividades</h1>
+        <p class="pg-sub">Registro de todas as alterações feitas no sistema, por usuário, módulo e período.</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-secondary btn-sm" onclick="loadActivityLog().then(function(){renderActivityLog();})"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Atualizar</button>
+      </div>
     </div>
 
-    <div class="card-modern animate-slide-up" style="animation-delay:0.1s;margin-bottom:var(--space-lg);">
-      <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;align-items:flex-end;">
-        <div style="flex:2;min-width:280px;">
-          <input class="input-modern" id="logSearch" placeholder="Buscar por usuário ou ação..." oninput="renderActivityLog()">
-        </div>
-        <div style="flex:1;min-width:200px;">
-          <select class="input-modern select-modern" id="logFilter" onchange="renderActivityLog()">
-            <option value="">Todas as ações</option>
-            <option value="MP">🧂 Matérias-Primas</option>
-            <option value="FT">📋 Fichas Técnicas</option>
-            <option value="CONTRATO">📄 Contratos</option>
-            <option value="PRODUTO">📦 Produtos</option>
-            <option value="PRECO">💰 Preços</option>
-            <option value="TABELA">🏷️ Tabelas</option>
-            <option value="VENDAS">📊 Vendas</option>
-            <option value="USUARIOS">👥 Usuários</option>
+    <div class="kpis" id="logKpis"></div>
+
+    <div class="pg-bar">
+      <input class="input-modern grow" id="logSearch" placeholder="Buscar por usuário, ação ou detalhe..." oninput="renderActivityLog()" style="min-width:240px">
+      <span class="sep"></span>
+      <label class="lbl" for="logUser">Usuário</label>
+      <select class="input-modern select-modern" id="logUser" onchange="renderActivityLog()"><option value="">Todos</option></select>
+      <label class="lbl" for="logFilter">Módulo</label>
+      <select class="input-modern select-modern" id="logFilter" onchange="renderActivityLog()">
+        <option value="">Todas as ações</option>
+        <option value="MP">Matérias-primas</option>
+        <option value="FT">Fichas técnicas</option>
+        <option value="CONTRATO">Contratos</option>
+        <option value="PRODUTO">Produtos</option>
+        <option value="PRECO">Preços</option>
+        <option value="TABELA">Tabelas</option>
+        <option value="VENDAS">Vendas</option>
+        <option value="USUARIOS">Usuários</option>
+      </select>
+      <label class="lbl" for="logPeriodo">Período</label>
+      <select class="input-modern select-modern" id="logPeriodo" onchange="renderActivityLog()">
+        <option value="">Todo o histórico</option>
+        <option value="hoje">Hoje</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+    </div>
+
+    <div id="logTimeline"></div>
+   </div>
+  </div>
+
+  <!-- Usuários & Acessos -->
+  <div class="mgr-page" id="mgr-senhas">
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Usuários e acessos</h1>
+        <p class="pg-sub">Crie, edite e remova usuários. Login com usuário (minúsculo, sem espaço) e senha. Representantes veem dados de vendas; usuários comuns, apenas os módulos liberados.</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-primary btn-sm" onclick="abrirModalUsuario()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Novo usuário</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="usersKpis"></div>
+
+    <section class="panel">
+      <div class="panel-h"><h2 class="panel-t">Administrador</h2><span class="panel-s">acesso total · não pode ser removido</span></div>
+      <div class="panel-b flush"><div class="pwd-config-grid" id="pwdGridGestor"></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <h2 class="panel-t">Usuários do sistema</h2>
+        <div class="row">
+          <input class="input-modern" id="userSearch" placeholder="Buscar nome ou login..." oninput="renderUsersGrid()" style="width:220px">
+          <select class="input-modern select-modern" id="userTypeFilter" onchange="renderUsersGrid()">
+            <option value="">Todos os tipos</option>
+            <option value="comum">Comum</option>
+            <option value="rep">Representante</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="supervisor_comercial">Supervisor comercial</option>
+            <option value="lider_equipe">Líder de equipe</option>
+            <option value="membro_equipe">Membro de equipe</option>
           </select>
         </div>
       </div>
-    </div>
-
-    <div id="logTimeline" class="animate-slide-up" style="animation-delay:0.2s;"></div>
-  </div>
-
-  <div class="mgr-page" id="mgr-senhas">
-    <div class="card-modern animate-slide-up" style="margin-bottom:var(--space-lg);">
-      <h1 style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;margin-bottom:var(--space-sm);color:var(--text);">👤 Gerenciar Usuários</h1>
-      <p style="color:var(--text-secondary);font-size:15px;line-height:1.6;">Crie, edite e remova usuários. Defina se são <strong>Representantes</strong> (veem dados de vendas) ou <strong>Comuns</strong> (sem acesso ao dashboard de vendas).</p>
-      <div class="alert alert-info" style="margin-top:var(--space-md);margin-bottom:0;">
-        🔑 Login com <strong>usuário</strong> (minúsculo, sem espaço) + <strong>senha</strong>. O gestor usa <code>gestor</code> / <code>gestor@master</code>.
-      </div>
-    </div>
-
-    <!-- Gestor row sempre fixo -->
-    <div class="animate-slide-up" style="animation-delay:0.1s;">
-      <h3 style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--space-md);">Administrador</h3>
-      <div class="pwd-config-grid" id="pwdGridGestor"></div>
-    </div>
-
-    <!-- Usuários dinâmicos -->
-    <div class="animate-slide-up" style="animation-delay:0.2s;margin-top:var(--space-xl);">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md);flex-wrap:wrap;gap:var(--space-sm);">
-        <h3 style="font-family:'Inter',sans-serif;font-size:14px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0;">Usuários do Sistema</h3>
-        <button class="btn btn-primary" onclick="abrirModalUsuario()">+ Novo Usuário</button>
-      </div>
-      <div id="usersGrid"></div>
-    </div>
+      <div class="panel-b flush"><div id="usersGrid"></div></div>
+    </section>
+   </div>
   </div>
 
 
     <!-- Representantes -->
   <div class="mgr-page" id="mgr-reps">
-    <div class="card-modern animate-slide-up" style="margin-bottom:var(--space-lg);">
-      <h1 style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;margin-bottom:var(--space-sm);color:var(--text);">📊 Dashboards dos Representantes</h1>
-      <p style="color:var(--text-secondary);font-size:15px;line-height:1.6;">Acesse qualquer dashboard diretamente sem senha.</p>
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Dashboards dos representantes</h1>
+        <p class="pg-sub">Acesse qualquer dashboard diretamente, sem senha.</p>
+      </div>
+      <div class="pg-actions">
+        <input class="input-modern" id="repViewSearch" placeholder="Buscar representante..." oninput="buildRepViewGrid()" style="width:240px">
+      </div>
     </div>
-
-    <div class="animate-slide-up" style="animation-delay:0.1s;">
-      <div class="rep-stat-grid" id="repViewGrid"></div>
-    </div>
+    <div class="kpis" id="repViewKpis"></div>
+    <div id="repViewGrid" class="mgr-repcards"></div>
+   </div>
   </div>
 
   <!-- Gerência de Armazenamento -->
   <div class="mgr-page" id="mgr-armazenamento">
-    <div class="card-modern animate-slide-up" style="margin-bottom:var(--space-lg);">
-      <h1 style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;margin-bottom:var(--space-sm);color:var(--text);">💾 Gerência de Armazenamento</h1>
-      <p style="color:var(--text-secondary);font-size:15px;line-height:1.6;">Acompanhe o uso do banco de dados e do Storage de arquivos no Supabase (plano gratuito). Avisamos aqui quando qualquer um dos dois passar de 50% da cota.</p>
+   <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title">Gerência de armazenamento</h1>
+        <p class="pg-sub">Uso do banco de dados e do Storage de arquivos no Supabase (plano gratuito). Avisamos quando qualquer um passar de 50% da cota.</p>
+      </div>
+      <div class="pg-actions">
+        <span class="panel-s" id="armzUpdatedAt">Última verificação: —</span>
+        <button class="btn btn-primary btn-sm" onclick="renderArmazenamento()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Atualizar agora</button>
+      </div>
     </div>
 
     <div id="armzAlertBox"></div>
 
-    <div class="animate-slide-up" style="animation-delay:0.1s;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-lg);margin-bottom:var(--space-lg);">
-
-      <div class="card-modern">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;">🗄️ Banco de Dados (Postgres)</div>
-          <div id="armzDbPct" style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;">—</div>
-        </div>
-        <div style="height:10px;border-radius:6px;background:var(--s2);overflow:hidden;margin-bottom:8px;">
-          <div id="armzDbBar" style="height:100%;width:0%;border-radius:6px;background:var(--green);transition:width .4s, background .4s;"></div>
-        </div>
-        <div id="armzDbLabel" style="font-size:12px;color:var(--text-secondary);font-family:'Inter',sans-serif;">carregando...</div>
-      </div>
-
-      <div class="card-modern">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-          <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;">📦 Storage de Arquivos</div>
-          <div id="armzStoragePct" style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;">—</div>
-        </div>
-        <div style="height:10px;border-radius:6px;background:var(--s2);overflow:hidden;margin-bottom:8px;">
-          <div id="armzStorageBar" style="height:100%;width:0%;border-radius:6px;background:var(--green);transition:width .4s, background .4s;"></div>
-        </div>
-        <div id="armzStorageLabel" style="font-size:12px;color:var(--text-secondary);font-family:'Inter',sans-serif;">carregando...</div>
-      </div>
-
+    <div class="kpis" id="armzKpis">
+      <div class="kpi accent"><div class="kpi-l">Banco de dados</div><div class="kpi-v" id="armzKpiDb">—</div><div class="kpi-d" id="armzKpiDbD">Postgres</div></div>
+      <div class="kpi"><div class="kpi-l">Storage de arquivos</div><div class="kpi-v" id="armzKpiSt">—</div><div class="kpi-d" id="armzKpiStD">Buckets</div></div>
+      <div class="kpi"><div class="kpi-l">Arquivos armazenados</div><div class="kpi-v" id="armzKpiFiles">—</div><div class="kpi-d">no Storage</div></div>
+      <div class="kpi"><div class="kpi-l">Espaço livre total</div><div class="kpi-v" id="armzKpiFree">—</div><div class="kpi-d">somando banco e Storage</div></div>
     </div>
 
-    <div class="card-modern animate-slide-up" style="animation-delay:0.2s;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <div style="font-size:12px;color:var(--muted);" id="armzUpdatedAt">Última verificação: —</div>
-      <button class="btn btn-primary" onclick="renderArmazenamento()">🔄 Atualizar agora</button>
+    <div class="cols-2">
+      <section class="panel">
+        <div class="panel-h"><h2 class="panel-t">Banco de dados (Postgres)</h2><span class="armz-pct" id="armzDbPct">—</span></div>
+        <div class="panel-b">
+          <div class="armz-track"><div class="armz-bar" id="armzDbBar" style="width:0%"></div><i class="armz-mark" style="left:50%"></i><i class="armz-mark" style="left:80%"></i></div>
+          <div class="armz-scale"><span>0</span><span>50%</span><span>80%</span><span>cota</span></div>
+          <div class="armz-label" id="armzDbLabel">carregando...</div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><h2 class="panel-t">Storage de arquivos</h2><span class="armz-pct" id="armzStoragePct">—</span></div>
+        <div class="panel-b">
+          <div class="armz-track"><div class="armz-bar" id="armzStorageBar" style="width:0%"></div><i class="armz-mark" style="left:50%"></i><i class="armz-mark" style="left:80%"></i></div>
+          <div class="armz-scale"><span>0</span><span>50%</span><span>80%</span><span>cota</span></div>
+          <div class="armz-label" id="armzStorageLabel">carregando...</div>
+        </div>
+      </section>
     </div>
+
+    <section class="panel">
+      <div class="panel-h"><h2 class="panel-t">Detalhamento por recurso</h2><span class="panel-s">tabelas do banco e buckets do Storage</span></div>
+      <div class="panel-b flush">
+        <div class="dt-wrap">
+          <table class="dt" id="armzTable">
+            <thead><tr><th>Recurso</th><th>Tipo</th><th class="num">Itens</th><th class="num">Tamanho</th><th style="width:34%">Participação na cota</th></tr></thead>
+            <tbody id="armzTableBody"><tr><td colspan="5" class="mut">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+   </div>
   </div>
 </div>
 
@@ -8266,29 +8324,35 @@ function _limparTodosCanons(){
   if(typeof toast==='function')toast('Mapeamentos limpos','info',3000);
 }
 
+const _ic=(n,z)=>window.pnxIco?pnxIco(n,z||14):'';
 function buildRepStatGrid(elId){
-  document.getElementById(elId).innerHTML=REPS.map(r=>{
+  const el=document.getElementById(elId);if(!el)return;
+  if(!REPS.length){el.innerHTML='<div class="empty">'+_ic('users',36)+'<div>Nenhum representante cadastrado.</div></div>';return;}
+  el.innerHTML=REPS.map(r=>{
     const months=getMonthsForRep(r.id);
-    return`<div class="rsc ${months.length?'loaded':''}">
-      <div class="rsc-av" style="background:${r.color}">${initials(r.name)}</div>
-      <div class="rsc-name">${r.name}</div>
-      <div class="rsc-months">${months.length?months.length+' mês(es)':'Aguardando'}</div>
-      <div class="month-pills">${months.map(m=>`<span class="mpill">${m.split(' ')[0].slice(0,3)}</span>`).join('')}</div>
+    const ok=months.length>0;
+    return`<div class="mgr-rep ${ok?'loaded':''}">
+      <span class="avatar" style="background:${r.color}">${initials(r.name)}</span>
+      <div class="mgr-rep-i">
+        <div class="mgr-rep-n">${r.name}</div>
+        <div class="month-pills">${months.map(m=>`<span class="mpill">${m.split(' ')[0].slice(0,3)}</span>`).join('')}</div>
+      </div>
+      <span class="badge ${ok?'b-ok':''}">${ok?'<span class="dot"></span>'+months.length+' mês(es)':'Aguardando'}</span>
     </div>`;
   }).join('');
 }
 
 const MGR_TITLES={
   'tarefas':'📋 Atividades do Time',
-  'log':'📜 Histórico de Atividades',
-  'upload':'📤 Upload de Vendas',
+  'log':'Histórico de Atividades',
+  'upload':'Upload de Vendas',
   'precos-mgr':'💰 Tabela de Preços',
   'receitas-mgr':'🍰 Receitas & Custos',
   
   'clientes-mgr':'📋 Clientes & Contratos',
-  'senhas':'👥 Gerenciar Usuários',
-  'reps':'📊 Dashboards dos Representantes',
-  'armazenamento':'💾 Gerência de Armazenamento',
+  'senhas':'Usuários & Acessos',
+  'reps':'Dashboards dos Representantes',
+  'armazenamento':'Gerência de Armazenamento',
 };
 function mgrTab(id){
   document.querySelectorAll('.mgr-page').forEach(p=>p.classList.remove('active'));
@@ -8299,14 +8363,47 @@ function mgrTab(id){
 }
 
 function buildRepViewGrid(){
-  document.getElementById('repViewGrid').innerHTML=REPS.map(r=>{
+  const grid=document.getElementById('repViewGrid');if(!grid)return;
+  const q=(document.getElementById('repViewSearch')?.value||'').trim().toLowerCase();
+  const tipoNome={rep:'Representante',supervisor:'Supervisor',lider_equipe:'Líder de equipe'};
+  const info=REPS.map(r=>{
     const months=getMonthsForRep(r.id);
-    const ok=months.length>0;
-    return`<div class="rsc ${ok?'loaded':''}" style="cursor:${ok?'pointer':'default'}" onclick="${ok?`abrirComoGestor('${r.id}')`:''}" title="${ok?'Clique para ver':'Sem dados'}">
-      <div class="rsc-av" style="background:${r.color}">${initials(r.name)}</div>
-      <div class="rsc-name">${r.name}</div>
-      <div class="rsc-months">${ok?'▶ Ver Dashboard':'Sem dados'}</div>
-      <div class="month-pills">${months.map(m=>`<span class="mpill">${m.split(' ')[0].slice(0,3)} ${m.split(' ')[1]||''}</span>`).join('')}</div>
+    const d=repData[r.id]||{};
+    let fatTotal=0;
+    months.forEach(m=>{(d[m]&&d[m].clients||[]).forEach(c=>{fatTotal+=c.fat||0;});});
+    const last=months.length?d[months[months.length-1]]:null;
+    const lastClients=last&&last.clients?last.clients:[];
+    const lastFat=lastClients.reduce((a,c)=>a+(c.fat||0),0);
+    return{r,months,fatTotal,lastClients:lastClients.length,lastFat,lastKey:months.length?months[months.length-1]:''};
+  });
+  const k=document.getElementById('repViewKpis');
+  if(k){
+    const comDados=info.filter(i=>i.months.length).length;
+    const totMeses=info.reduce((a,i)=>a+i.months.length,0);
+    const totFat=info.reduce((a,i)=>a+i.fatTotal,0);
+    k.innerHTML=
+      '<div class="kpi accent"><div class="kpi-l">Representantes</div><div class="kpi-v">'+info.length+'</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Com dados carregados</div><div class="kpi-v">'+comDados+'</div><div class="kpi-d">'+(info.length-comDados)+' sem dados</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Meses carregados</div><div class="kpi-v">'+totMeses+'</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Faturamento carregado</div><div class="kpi-v">'+fR(totFat)+'</div></div>';
+  }
+  const list=info.filter(i=>!q||i.r.name.toLowerCase().includes(q)||String(i.r.id).toLowerCase().includes(q));
+  if(!list.length){grid.innerHTML='<div class="panel"><div class="empty">'+_ic('users',36)+'<div>Nenhum representante encontrado.</div></div></div>';return;}
+  grid.innerHTML=list.map(i=>{
+    const r=i.r,ok=i.months.length>0;
+    return`<div class="rcard ${ok?'loaded':''}" ${ok?`onclick="abrirComoGestor('${r.id}')"`:''} title="${ok?'Clique para ver':'Sem dados'}">
+      <div class="rcard-h">
+        <span class="avatar lg" style="background:${r.color}">${initials(r.name)}</span>
+        <div class="rcard-t"><div class="rcard-n">${r.name}</div><div class="rcard-s">${tipoNome[r.type]||'Representante'}${r.rede?' · '+r.rede:''}</div></div>
+        <span class="badge ${ok?'b-ok':''}">${ok?'<span class="dot"></span>Com dados':'Sem dados'}</span>
+      </div>
+      <div class="rcard-k">
+        <div><span>Meses</span><b>${i.months.length}</b></div>
+        <div><span>Clientes</span><b>${ok?i.lastClients:'—'}</b></div>
+        <div><span>${ok?'Fat. '+i.lastKey.split(' ')[0].slice(0,3).toLowerCase():'Faturamento'}</span><b>${ok?fR(i.lastFat):'—'}</b></div>
+      </div>
+      <div class="month-pills">${i.months.map(m=>`<span class="mpill">${m.split(' ')[0].slice(0,3)} ${m.split(' ')[1]||''}</span>`).join('')}</div>
+      <div class="rcard-f">${ok?'Abrir dashboard '+_ic('chevronR',13):'Aguardando upload de planilhas'}</div>
     </div>`;
   }).join('');
 }
@@ -8323,9 +8420,9 @@ function _armzFmtBytes(bytes){
 }
 
 function _armzBarColor(pct){
-  if(pct >= 80) return 'var(--red, #C2453F)';
-  if(pct >= 50) return 'var(--gold, #CB6527)';
-  return 'var(--green, #3E9A6A)';
+  if(pct >= 80) return 'var(--red)';
+  if(pct >= 50) return 'var(--orange)';
+  return 'var(--green)';
 }
 
 async function renderArmazenamento(){
@@ -8369,16 +8466,44 @@ async function renderArmazenamento(){
     if(stPctEl){ stPctEl.textContent = storagePct+'%'; stPctEl.style.color = _armzBarColor(storagePct); }
     if(stLabel) stLabel.textContent = _armzFmtBytes(storageBytes)+' usados de '+_armzFmtBytes(ARMZ_STORAGE_QUOTA_BYTES)+' · '+storageFiles+' arquivo(s)';
 
+    // KPIs
+    var setT=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t;};
+    setT('armzKpiDb',_armzFmtBytes(dbBytes)); setT('armzKpiDbD',dbPct+'% de '+_armzFmtBytes(ARMZ_DB_QUOTA_BYTES));
+    setT('armzKpiSt',_armzFmtBytes(storageBytes)); setT('armzKpiStD',storagePct+'% de '+_armzFmtBytes(ARMZ_STORAGE_QUOTA_BYTES));
+    setT('armzKpiFiles',String(storageFiles));
+    setT('armzKpiFree',_armzFmtBytes(Math.max(0,ARMZ_DB_QUOTA_BYTES-dbBytes)+Math.max(0,ARMZ_STORAGE_QUOTA_BYTES-storageBytes)));
+
+    // Detalhamento por recurso (tabelas / buckets quando a função devolver; senão, os dois totais)
+    var tb=document.getElementById('armzTableBody');
+    if(tb){
+      var rows=[];
+      var tabs=Array.isArray(data.tables)?data.tables:[];
+      var buks=Array.isArray(data.buckets)?data.buckets:[];
+      tabs.forEach(function(t){rows.push({n:t.name||t.table||'—',tipo:'Tabela',itens:(t.rows!=null?t.rows:t.count),bytes:t.bytes||t.size_bytes||0,quota:ARMZ_DB_QUOTA_BYTES});});
+      buks.forEach(function(b){rows.push({n:b.name||b.id||'—',tipo:'Bucket',itens:(b.files!=null?b.files:b.count),bytes:b.bytes||b.size_bytes||0,quota:ARMZ_STORAGE_QUOTA_BYTES});});
+      if(!rows.length){
+        rows=[{n:'Banco de dados (Postgres)',tipo:'Banco',itens:null,bytes:dbBytes,quota:ARMZ_DB_QUOTA_BYTES},
+              {n:'Storage de arquivos',tipo:'Storage',itens:storageFiles,bytes:storageBytes,quota:ARMZ_STORAGE_QUOTA_BYTES}];
+      }
+      rows.sort(function(a,b){return b.bytes-a.bytes;});
+      tb.innerHTML=rows.map(function(r){
+        var pc=Math.min(100,Math.round((r.bytes/r.quota)*1000)/10);
+        return '<tr><td class="strong">'+r.n+'</td><td><span class="badge '+(r.tipo==='Bucket'||r.tipo==='Storage'?'b-info':'')+'">'+r.tipo+'</span></td>'
+          +'<td class="num">'+(r.itens!=null?Number(r.itens).toLocaleString('pt-BR'):'—')+'</td>'
+          +'<td class="num">'+_armzFmtBytes(r.bytes)+'</td>'
+          +'<td><div class="armz-mini"><div class="armz-mini-t"><i style="width:'+Math.max(pc,r.bytes>0?1.5:0)+'%;background:'+_armzBarColor(pc)+'"></i></div><span>'+pc+'%</span></div></td></tr>';
+      }).join('');
+    }
+
     // Aviso quando qualquer um passar de 50%
     if(alertBox){
       var avisos=[];
       if(dbPct>=50) avisos.push('Banco de dados em '+dbPct+'%');
       if(storagePct>=50) avisos.push('Storage de arquivos em '+storagePct+'%');
       if(avisos.length){
-        var cor = (dbPct>=80||storagePct>=80)?'#C2453F':'#CB6527';
-        alertBox.innerHTML = '<div class="card-modern animate-slide-up" style="border-color:'+cor+';background:rgba(203,101,39,.06);margin-bottom:var(--space-lg);display:flex;gap:10px;align-items:center;">'
-          +'<div style="font-size:22px">⚠️</div>'
-          +'<div style="font-size:13px;color:var(--text)"><b>Atenção:</b> '+avisos.join(' · ')+' da cota gratuita. Considere revisar uploads recentes ou avaliar um upgrade de plano.</div>'
+        var crit = (dbPct>=80||storagePct>=80);
+        alertBox.innerHTML = '<div class="armz-alert '+(crit?'crit':'warn')+'">'+_ic('alert',18)
+          +'<div><b>Atenção:</b> '+avisos.join(' · ')+' da cota gratuita. Considere revisar uploads recentes ou avaliar um upgrade de plano.</div>'
           +'</div>';
       } else {
         alertBox.innerHTML='';
@@ -8389,7 +8514,7 @@ async function renderArmazenamento(){
   }catch(e){
     console.error('[Armazenamento] Erro ao buscar uso:', e);
     if(updEl) updEl.textContent = 'Erro ao verificar uso: '+e.message;
-    if(alertBox) alertBox.innerHTML = '<div class="card-modern" style="border-color:#C2453F;background:rgba(194,69,63,.06);margin-bottom:var(--space-lg);font-size:13px;color:var(--text)">❌ Não foi possível consultar o uso do Supabase agora. Tente "Atualizar agora" novamente.</div>';
+    if(alertBox) alertBox.innerHTML = '<div class="armz-alert crit">'+_ic('alert',18)+'<div>Não foi possível consultar o uso do Supabase agora. Tente "Atualizar agora" novamente.</div></div>';
   }
 }
 
@@ -8426,76 +8551,89 @@ async function navRep(dir){
 }
 
 // Passwords
+function _usrHead(){
+  return '<div class="usr usr-head"><div>Usuário</div><div>Login</div><div>Tipo</div><div>Vínculos</div><div class="c">Acessos</div><div>Senha</div><div></div></div>';
+}
+function _usrPwdCell(id,val,ph){
+  return '<div class="usr-pwd"><input type="password" id="pi-'+id+'" value="'+val+'"'+(ph?' placeholder="'+ph+'"':'')+' autocomplete="new-password">'
+    +'<button type="button" class="btn-icon" title="Mostrar/ocultar senha" onclick="tglPwd(\'pi-'+id+'\')">'+_ic('eye',14)+'</button>'
+    +'<button type="button" class="btn btn-secondary btn-sm" onclick="salvarPwd(\''+id+'\')">Salvar</button>'
+    +'<span class="pr-saved" id="ps-'+id+'">'+_ic('check',14)+'</span></div>';
+}
 async function buildPwdGrid(){
   // Gestor fixo
   const pwds=await getPwds();
-  document.getElementById('pwdGridGestor').innerHTML=`
-    <div class="user-row">
-      <div class="user-av" style="background:#CB6527">⚙️</div>
-      <div class="user-info">
-        <div class="user-name">Gestor</div>
-        <div class="user-meta"><span>login: <strong style="color:var(--gold)">gestor</strong></span><span class="user-type-badge user-type-rep">ADMIN</span></div>
-      </div>
-      <div class="user-actions" style="align-items:center;gap:8px">
-        <div style="position:relative">
-          <input class="pr-input" type="password" id="pi-${MGR}" value="${pwds[MGR]||''}" style="width:160px">
-          <button class="pr-toggle" onclick="tglPwd('pi-${MGR}')">👁</button>
-        </div>
-        <button class="pr-save" onclick="salvarPwd('${MGR}')">Salvar</button>
-        <span class="pr-saved" id="ps-${MGR}">✓</span>
-      </div>
+  document.getElementById('pwdGridGestor').innerHTML=_usrHead()+`
+    <div class="usr">
+      <div class="usr-u"><span class="avatar" style="background:var(--brand)">${_ic('settings',15)}</span><div class="usr-n"><b>Gestor</b><span>Administrador do sistema</span></div></div>
+      <div class="usr-m">gestor</div>
+      <div><span class="badge b-brand">Administrador</span></div>
+      <div class="usr-m">Todos os módulos</div>
+      <div class="c"><span class="badge b-ok">Total</span></div>
+      ${_usrPwdCell(MGR,pwds[MGR]||'')}
+      <div class="usr-a"></div>
     </div>`;
   renderUsersGrid();
 }
 
 function renderUsersGrid(){
   const pwds=_usersCache?_usersCache.passwords:{};
-  const users=_usersCache?_usersCache.users:[];
+  const allUsers=_usersCache?_usersCache.users:[];
   const el=document.getElementById('usersGrid');
   if(!el)return;
+  const TIPOS={comum:['Comum',''],rep:['Representante','b-brand'],supervisor:['Supervisor','b-info'],supervisor_comercial:['Supervisor comercial','b-info'],lider_equipe:['Líder de equipe','b-brand'],membro_equipe:['Membro de equipe','']};
+  const setorCor={comercial:'var(--brand)',representantes:'var(--orange)',producao:'var(--green)',qualidade:'var(--green)',administrativo:'var(--blue)',logistica:'var(--purple)'};
+  const setorNomes={comercial:'Comercial',representantes:'Representantes',producao:'Produção',qualidade:'Qualidade',administrativo:'Administrativo',logistica:'Logística'};
+  // KPIs
+  const kp=document.getElementById('usersKpis');
+  if(kp){
+    const n=function(f){return allUsers.filter(f).length;};
+    kp.innerHTML=
+      '<div class="kpi accent"><div class="kpi-l">Usuários cadastrados</div><div class="kpi-v">'+(allUsers.length+1)+'</div><div class="kpi-d">incluindo o administrador</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Representantes</div><div class="kpi-v">'+n(function(u){return u.type==='rep'||u.type==='lider_equipe';})+'</div><div class="kpi-d">veem dados de vendas</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Supervisores</div><div class="kpi-v">'+n(function(u){return u.type==='supervisor'||u.type==='supervisor_comercial';})+'</div><div class="kpi-d">redes e equipe comercial</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Comuns e equipe</div><div class="kpi-v">'+n(function(u){return u.type!=='rep'&&u.type!=='lider_equipe'&&u.type!=='supervisor'&&u.type!=='supervisor_comercial';})+'</div><div class="kpi-d">módulos liberados</div></div>';
+  }
+  const q=(document.getElementById('userSearch')?.value||'').trim().toLowerCase();
+  const tf=document.getElementById('userTypeFilter')?.value||'';
+  const users=allUsers.filter(function(u){
+    if(tf&&u.type!==tf&&!(tf==='comum'&&!u.type))return false;
+    if(q&&!(u.name||'').toLowerCase().includes(q)&&!(u.login||'').toLowerCase().includes(q))return false;
+    return true;
+  });
   if(!users.length){
-    el.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px">Nenhum usuário cadastrado. Clique em + Novo Usuário para começar.</div>';
+    el.innerHTML='<div class="empty">'+_ic('users',36)+'<div>'+(allUsers.length?'Nenhum usuário encontrado com esse filtro.':'Nenhum usuário cadastrado. Clique em Novo usuário para começar.')+'</div></div>';
     return;
   }
-  el.innerHTML=users.map(u=>{
-    var setorColors={comercial:'#CB6527',representantes:'#f97316',producao:'#3E9A6A',qualidade:'#3E9A6A',administrativo:'#3A78A8',logistica:'#7E6AA8'};
-    var setorNomes={comercial:'Comercial',representantes:'Representantes',producao:'Produção',qualidade:'Qualidade',administrativo:'Administrativo',logistica:'Logística'};
-    var sc=setorColors[u.setor]||'#888';
-    var sn=setorNomes[u.setor]||'Comercial';
-    var typeBadge='COMUM',typeClass='user-type-comum';
-    if(u.type==='rep'){ typeBadge='REPRESENTANTE'; typeClass='user-type-rep'; }
-    else if(u.type==='supervisor'){ typeBadge='SUPERVISOR'; typeClass='user-type-rep'; }
-    else if(u.type==='supervisor_comercial'){ typeBadge='SUPERVISOR COMERCIAL'; typeClass='user-type-rep'; }
-    else if(u.type==='lider_equipe'){ typeBadge='LÍDER DE EQUIPE'; typeClass='user-type-rep'; }
-    else if(u.type==='membro_equipe'){ typeBadge='MEMBRO DE EQUIPE'; typeClass='user-type-comum'; }
-    // Mostra info do líder se for membro de equipe
-    var liderInfo='';
-    if(u.type==='membro_equipe' && u.liderId && _usersCache && _usersCache.users){
+  const permsData=_perms&&Object.keys(_perms).length?_perms:defaultPerms();
+  const MODS=['vendas','precos','receitas','clientes','vitrines','analiseVendas','qualidade'];
+  el.innerHTML=_usrHead()+users.map(u=>{
+    const sc=setorCor[u.setor]||'var(--text-tertiary)';
+    const sn=setorNomes[u.setor]||'Comercial';
+    const tp=TIPOS[u.type]||TIPOS.comum;
+    // Vínculos
+    let vinc=[];
+    if(u.type==='rep'||u.type==='lider_equipe')vinc.push('<span>rep-id <b>'+(u.repId||u.id)+'</b></span>');
+    if(u.type==='supervisor'&&u.rede)vinc.push('<span>rede <b>'+u.rede+'</b></span>');
+    if(u.type==='membro_equipe'&&u.liderId&&_usersCache&&_usersCache.users){
       var lider=_usersCache.users.find(function(x){return x.id===u.liderId;});
-      if(lider) liderInfo=`<span>líder: <strong style="color:#3E9A6A">${lider.name}</strong></span>`;
+      if(lider)vinc.push('<span>líder <b>'+lider.name+'</b></span>');
     }
+    const up=permsData[u.id]||{};
+    const nAc=MODS.filter(function(m){return up[m]&&up[m]!=='none';}).length;
+    const nEd=MODS.filter(function(m){return up[m]==='edit'||up[m]==='gestor';}).length;
     return `
-    <div class="user-row">
-      <div class="user-av" style="background:${u.color}">${initials(u.name)}</div>
-      <div class="user-info">
-        <div class="user-name">${u.name}</div>
-        <div class="user-meta">
-          <span>login: <strong style="color:var(--gold)">${u.login}</strong></span>
-          ${(u.type==='rep'||u.type==='lider_equipe')?`<span>rep-id: <strong style="color:var(--blue)">${u.repId||u.id}</strong></span>`:''}
-          ${liderInfo}
-          <span class="user-type-badge ${typeClass}">${typeBadge}</span>
-          <span style="font-size:9px;padding:1px 6px;border-radius:6px;background:${sc}22;color:${sc};font-weight:700;border:1px solid ${sc}44">${sn}</span>
-        </div>
-      </div>
-      <div class="user-actions" style="align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
-        <div style="position:relative">
-          <input class="pr-input" type="password" id="pi-${u.id}" value="${_usersCache?_usersCache.passwords[u.id]||'':''}" style="width:140px" placeholder="Nova senha">
-          <button class="pr-toggle" onclick="tglPwd('pi-${u.id}')">👁</button>
-        </div>
-        <button class="pr-save" onclick="salvarPwd('${u.id}')">Salvar</button>
-        <span class="pr-saved" id="ps-${u.id}">✓</span>
-        <button class="action-btn sec" style="padding:6px 10px;font-size:11px" onclick="editarUsuario('${u.id}')">✏️</button>
-        <button class="action-btn" style="padding:6px 10px;font-size:11px;background:rgba(194,69,63,.1);color:var(--red);border:1px solid rgba(194,69,63,.2)" onclick="excluirUsuario('${u.id}')">🗑</button>
+    <div class="usr">
+      <div class="usr-u"><span class="avatar" style="background:${u.color}">${initials(u.name)}</span>
+        <div class="usr-n"><b>${u.name}</b><span><i class="dot" style="background:${sc}"></i>${sn}</span></div></div>
+      <div class="usr-m">${u.login}</div>
+      <div><span class="badge ${tp[1]}">${tp[0]}</span></div>
+      <div class="usr-v">${vinc.length?vinc.join(''):'<span class="mut">—</span>'}</div>
+      <div class="c" title="${nAc} módulo(s) liberados, ${nEd} com edição"><span class="badge ${nAc?'b-info':''}">${nAc} módulo${nAc===1?'':'s'}</span></div>
+      ${_usrPwdCell(u.id,_usersCache?(_usersCache.passwords[u.id]||''):'','Nova senha')}
+      <div class="usr-a">
+        <button type="button" class="btn-icon" title="Editar" onclick="editarUsuario('${u.id}')">${_ic('edit',15)}</button>
+        <button type="button" class="btn-icon danger" title="Excluir" onclick="excluirUsuario('${u.id}')">${_ic('trash',15)}</button>
       </div>
     </div>`;}).join('');
 }
@@ -8575,13 +8713,13 @@ function _renderUTabelasPrecoList(selecionadas){
   var box=document.getElementById('uTabelasPrecoList');
   if(!box)return;
   var tabs=(_tabelasPreco||[]).slice().sort(function(a,b){return (a.nome||'').localeCompare(b.nome||'');});
-  if(!tabs.length){box.innerHTML='<div style="font-size:11px;color:var(--muted)">Nenhuma tabela de preços cadastrada ainda.</div>';return;}
+  if(!tabs.length){box.innerHTML='<div class="hint">Nenhuma tabela de preços cadastrada ainda.</div>';return;}
   var todasMarcadas=!selecionadas||!selecionadas.length;
   box.innerHTML=tabs.map(function(t){
     var checked=todasMarcadas||selecionadas.indexOf(t.id)>-1;
-    return '<label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer">'+
+    return '<label class="u-chk">'+
       '<input type="checkbox" class="u-tabela-chk" value="'+t.id+'" '+(checked?'checked':'')+'>'+
-      '<span>'+t.nome+(t.status==='inativa'?' <span style="color:var(--muted)">(inativa)</span>':'')+'</span></label>';
+      '<span>'+t.nome+(t.status==='inativa'?' <span class="muted">(inativa)</span>':'')+'</span></label>';
   }).join('');
 }
 function _marcarTodasTabelasUsuario(val){
@@ -8838,7 +8976,7 @@ async function processFile(file){
     let year;
     if(selYear>2000){year=selYear;}else{year=autoDetected.year;if(rows[0]){const r0txt=rows[0].map(c=>(c||'').toString()).join(' ');const ym=r0txt.match(/20(\d{2})/);if(ym){const yfs=parseInt('20'+ym[1]);if(yfs!==autoDetected.year)year=yfs;}}if(!year||year<2020)year=parseInt(document.getElementById('uploadYear').value)||new Date().getFullYear();}
     const monthKey=month+' '+year;
-    document.getElementById('genStatus').innerHTML='<span style="color:var(--dim);font-size:11px">🔍 Detectado: <strong style="color:var(--gold)">'+monthKey+'</strong> — '+file.name+'</span>';
+    document.getElementById('genStatus').innerHTML='<span class="badge b-info">Detectado: <b>'+monthKey+'</b> — '+file.name+'</span>';
     const data=[];
     let lastCliente='';
     let lastSecao='';
@@ -9015,14 +9153,14 @@ function addFileItem(name,rep,count,ok,mk){
   const list=document.getElementById('filesList');
   const item=document.createElement('div');
   item.className=`file-item ${ok?'ok':'nok'}`;
-  item.innerHTML=`<span style="font-size:18px">📊</span><div class="fi-info"><div class="fi-name">${name}</div><div class="fi-meta">${count} registros${mk?' · '+mk:''}</div></div><div class="fi-tag ${ok?'ok':'nok'}">${rep?rep.name:ok?'Multi-rep':'Rep não detectado'}</div>`;
+  item.innerHTML=`<span class="fi-ico">${_ic('file',16)}</span><div class="fi-info"><div class="fi-name">${name}</div><div class="fi-meta">${count} registros${mk?' · '+mk:''}</div></div><span class="badge ${ok?'b-ok':'b-err'}"><span class="dot"></span>${rep?rep.name:ok?'Multi-rep':'Rep não detectado'}</span>`;
   list.appendChild(item);
 }
 
 function checkGenBtn(){document.getElementById('genBtn').disabled=!REPS.some(r=>getMonthsForRep(r.id).length>0);}
 
 function gerarDash(){
-  document.getElementById('genStatus').innerHTML='<span style="color:var(--green)">✅ Dashboards salvos! Representantes já podem acessar.</span>';
+  document.getElementById('genStatus').innerHTML='<span class="badge b-ok">'+_ic('check',13)+'Dashboards salvos. Representantes já podem acessar.</span>';
   buildRepViewGrid();
 }
 
@@ -17182,46 +17320,70 @@ function exportarTarefasPDF(){
 
 // ═══════ ACTIVITY LOG RENDER ═══════
 function renderActivityLog(){
+  var _e=function(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var q=(document.getElementById('logSearch')?.value||'').toLowerCase();
   var f=document.getElementById('logFilter')?.value||'';
+  var per=document.getElementById('logPeriodo')?.value||'';
+  // popula o filtro de usuário (preserva a seleção)
+  var us=document.getElementById('logUser');
+  var uSel=us?us.value:'';
+  if(us){
+    var nomes=[];_activityLog.forEach(function(e){if(e.user&&nomes.indexOf(e.user)<0)nomes.push(e.user);});
+    nomes.sort(function(a,b){return a.localeCompare(b);});
+    us.innerHTML='<option value="">Todos</option>'+nomes.map(function(n){return '<option value="'+_e(n)+'">'+_e(n)+'</option>';}).join('');
+    us.value=uSel;
+    uSel=us.value;
+  }
+  var nowT=Date.now();
+  var today=new Date().toLocaleDateString('pt-BR');
   var items=_activityLog.filter(function(e){
     if(f&&e.target!==f)return false;
+    if(uSel&&e.user!==uSel)return false;
+    if(per==='hoje'&&new Date(e.ts||0).toLocaleDateString('pt-BR')!==today)return false;
+    if((per==='7'||per==='30')&&(e.ts||0)<nowT-parseInt(per)*86400000)return false;
     if(q&&!(e.user||'').toLowerCase().includes(q)&&!(e.action||'').toLowerCase().includes(q)&&!(e.detail||'').toLowerCase().includes(q))return false;
     return true;
   });
   var el=document.getElementById('logTimeline');if(!el)return;
-  if(!items.length){el.innerHTML='<div class="no-data" style="padding:30px;text-align:center">Nenhuma atividade registrada ainda.</div>';return;}
-  var icons={MP:'🧂',FT:'📋',CONTRATO:'📄',PRODUTO:'📦',PRECO:'💰',TABELA:'💰',VENDAS:'📊',USUARIOS:'👤'};
-  var colors={MP:'var(--gold)',FT:'var(--green)',CONTRATO:'var(--purple)',PRODUTO:'var(--blue)',PRECO:'var(--green)',TABELA:'var(--green)',VENDAS:'var(--gold)',USUARIOS:'var(--blue)'};
-  var today=new Date().toLocaleDateString('pt-BR');
+  // KPIs
+  var kp=document.getElementById('logKpis');
+  if(kp){
+    var hoje=items.filter(function(e){return new Date(e.ts||0).toLocaleDateString('pt-BR')===today;}).length;
+    var usuarios=[];items.forEach(function(e){if(e.user&&usuarios.indexOf(e.user)<0)usuarios.push(e.user);});
+    var cont={};items.forEach(function(e){if(e.target)cont[e.target]=(cont[e.target]||0)+1;});
+    var topT=Object.keys(cont).sort(function(a,b){return cont[b]-cont[a];})[0];
+    var lastE=items[0];
+    kp.innerHTML=
+      '<div class="kpi accent"><div class="kpi-l">Registros</div><div class="kpi-v">'+items.length+'</div><div class="kpi-d">de '+_activityLog.length+' no histórico</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Hoje</div><div class="kpi-v">'+hoje+'</div><div class="kpi-d">alterações</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Usuários ativos</div><div class="kpi-v">'+usuarios.length+'</div><div class="kpi-d">no período filtrado</div></div>'
+      +'<div class="kpi"><div class="kpi-l">Módulo mais ativo</div><div class="kpi-v">'+(topT?_e(({MP:'Matérias-primas',FT:'Fichas técnicas',CONTRATO:'Contratos',PRODUTO:'Produtos',PRECO:'Preços',TABELA:'Tabelas',VENDAS:'Vendas',USUARIOS:'Usuários'})[topT]||topT):'—')+'</div><div class="kpi-d">'+(topT?cont[topT]+' registro(s)':(lastE?'':'sem registros'))+'</div></div>';
+  }
+  if(!items.length){el.innerHTML='<section class="panel"><div class="empty">'+(window.pnxIco?pnxIco('list',36):'')+'<div>Nenhuma atividade encontrada para os filtros atuais.</div></div></section>';return;}
+  var labels={MP:'Matérias-primas',FT:'Fichas técnicas',CONTRATO:'Contratos',PRODUTO:'Produtos',PRECO:'Preços',TABELA:'Tabelas',VENDAS:'Vendas',USUARIOS:'Usuários'};
+  var cls={MP:'b-brand',FT:'b-ok',CONTRATO:'b-info',PRODUTO:'b-info',PRECO:'b-ok',TABELA:'b-ok',VENDAS:'b-brand',USUARIOS:'b-info'};
   var lastDate='';
-  var html='';
+  var rows='';
   items.slice(0,100).forEach(function(e){
     var d=new Date(e.ts||0);
     var dateStr=d.toLocaleDateString('pt-BR');
     var timeStr=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    var dateLabel=dateStr===today?'Hoje':dateStr;
     if(dateStr!==lastDate){
-      html+='<div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:8px">'+dateLabel+'<span style="flex:1;height:1px;background:var(--border)"></span></div>';
+      var n=items.filter(function(x){return new Date(x.ts||0).toLocaleDateString('pt-BR')===dateStr;}).length;
+      rows+='<tr class="grp"><td colspan="5">'+(dateStr===today?'Hoje · ':'')+dateStr+'<span>'+n+' registro(s)</span></td></tr>';
       lastDate=dateStr;
     }
-    var icon=icons[e.target]||'📝';
-    var col=colors[e.target]||'var(--dim)';
-    html+='<div style="display:flex;gap:12px;padding:10px 14px;background:var(--s2);border-radius:10px;margin-bottom:4px;border-left:3px solid '+col+'">'
-      +'<div style="font-size:18px;flex-shrink:0;padding-top:2px">'+icon+'</div>'
-      +'<div style="flex:1;min-width:0">'
-        +'<div style="font-size:12px;font-weight:700;color:var(--text)">'+e.action+'</div>'
-        +(e.detail?'<div style="font-size:11px;color:var(--dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+e.detail+'</div>':'')
-        +'<div style="font-size:10px;color:var(--muted);margin-top:4px;font-family:\'Inter\',sans-serif;display:flex;gap:8px;flex-wrap:wrap">'
-          +'<span>👤 '+e.user+'</span>'
-          +'<span>🕐 '+timeStr+'</span>'
-          +'<span style="background:rgba('+(e.target==='CONTRATO'?'155,125,232':e.target==='VENDAS'?'232,184,75':'74,158,255')+',.1);color:'+col+';padding:1px 6px;border-radius:4px;font-size:9px">'+(e.target||'')+'</span>'
-        +'</div>'
-      +'</div>'
-    +'</div>';
+    var ini=(e.user||'?').split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
+    rows+='<tr>'
+      +'<td class="nowrap mut num">'+timeStr+'</td>'
+      +'<td class="nowrap"><span class="log-u"><i>'+_e(ini)+'</i>'+_e(e.user)+'</span></td>'
+      +'<td><span class="badge '+(cls[e.target]||'')+'">'+_e(labels[e.target]||e.target||'Geral')+'</span></td>'
+      +'<td class="strong">'+_e(e.action)+'</td>'
+      +'<td class="mut log-d">'+_e(e.detail)+'</td>'
+    +'</tr>';
   });
-  if(items.length>100)html+='<div style="text-align:center;padding:14px;font-size:11px;color:var(--muted)">Mostrando 100 de '+items.length+' registros</div>';
-  el.innerHTML=html;
+  el.innerHTML='<section class="panel"><div class="dt-wrap"><table class="dt log-dt"><thead><tr><th style="width:70px">Hora</th><th style="width:190px">Usuário</th><th style="width:150px">Módulo</th><th>Ação</th><th>Detalhe</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="dt-foot"><span>Mostrando <b>'+Math.min(items.length,100)+'</b> de <b>'+items.length+'</b> registro(s)</span><span class="muted">mais recentes primeiro</span></div></section>';
 }
 
 // ═══════ LOAD DATA (new sheets) ═══════
@@ -21496,7 +21658,7 @@ async function buscarCepForm(v){
 // ════════════════════════════════════════════
 async function corrigirAno(de,para){
   const banner=document.getElementById('fix-year-banner');
-  banner.innerHTML='<div style="color:var(--muted);font-size:12px">⏳ Corrigindo...</div>';
+  banner.innerHTML='<div class="fix-year-txt"><b>Corrigindo...</b></div>';
   let corrigidos=0;
   for(const repId of Object.keys(repData)){
     const meses=Object.keys(repData[repId]||{});
@@ -21511,7 +21673,7 @@ async function corrigirAno(de,para){
       }
     }
   }
-  banner.innerHTML=corrigidos>0?`<div style="color:var(--green);font-size:12px">✅ ${corrigidos} mês(es) corrigido(s)!</div>`:`<div style="color:var(--muted);font-size:12px">Nenhum dado com ano ${de}.</div>`;
+  banner.innerHTML=corrigidos>0?`<div class="fix-year-txt"><span class="badge b-ok">${corrigidos} mês(es) corrigido(s)</span></div>`:`<div class="fix-year-txt"><span>Nenhum dado com ano ${de}.</span></div>`;
   if(corrigidos>0){buildRepStatGrid('repStatGrid');buildRepViewGrid();}
 }
 
@@ -21917,144 +22079,135 @@ init();
 </div>
 
 <div class="modal-backdrop" id="modalUsuario">
-  <div class="modal" style="max-width:460px">
-    <div class="modal-title" id="modalUserTitle">Novo Usuário</div>
-    <div class="modal-sub">Configure o acesso e tipo de usuário</div>
+  <div class="modal umodal">
+    <div class="umodal-h">
+      <div>
+        <div class="modal-title" id="modalUserTitle">Novo Usuário</div>
+        <div class="modal-sub">Configure o acesso, o tipo e as permissões por módulo</div>
+      </div>
+      <button type="button" class="btn-icon" title="Fechar" onclick="fecharModal('modalUsuario')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
     <input type="hidden" id="editUserId">
 
-    <div class="form-row">
-      <label class="form-label">Nome completo *</label>
-      <input class="form-input" id="uNome" placeholder="Ex: Carlos Silva">
-    </div>
-    <div class="form-row">
-      <label class="form-label">Usuário de login * <span style="color:var(--muted);font-weight:400">(minúsculo, sem espaço)</span></label>
-      <input class="form-input" id="uLogin" placeholder="Ex: carlos" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
-    </div>
-    <div class="form-row">
-      <label class="form-label">Senha *</label>
-      <div style="position:relative">
-        <input class="form-input" id="uSenha" type="password" placeholder="Mínimo 6 caracteres" style="padding-right:44px">
-        <button onclick="tglPwd('uSenha')" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px">👁</button>
-      </div>
-    </div>
-    <div class="form-row">
-      <label class="form-label">Tipo de usuário *</label>
-      <select class="form-select" id="uTipo" onchange="toggleRepField()">
-        <option value="comum">Comum — acessa módulos liberados, sem dashboard de vendas</option>
-        <option value="rep">Representante — vê dashboard de vendas dos seus clientes</option>
-        <option value="supervisor">Supervisor — vê dashboard de vendas das lojas da sua rede</option>
-        <option value="supervisor_comercial">Supervisor Comercial — vê e delega atividades de toda a equipe comercial</option>
-        <option value="lider_equipe">Líder de Equipe — representante que gere uma equipe (Ex: Gledson)</option>
-        <option value="membro_equipe">Membro de Equipe — operacional vinculado a um líder</option>
-      </select>
-    </div>
-    <div class="form-row" id="uRepIdRow" style="display:none">
-      <label class="form-label">ID do representante <span style="color:var(--muted);font-weight:400">(vincula aos dados de vendas)</span></label>
-      <input class="form-input" id="uRepId" placeholder="Ex: gledson" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
-      <div style="font-size:10px;color:var(--muted);margin-top:5px;font-family:'Inter',sans-serif">⚠ Deve coincidir exatamente com o ID nas planilhas de vendas</div>
-    </div>
-    <div class="form-row" id="uLiderIdRow" style="display:none">
-      <label class="form-label">Líder de Equipe *</label>
-      <select class="form-select" id="uLiderId">
-        <option value="">Selecione o líder...</option>
-      </select>
-      <div style="font-size:10px;color:var(--muted);margin-top:5px">As atividades deste membro serão visíveis para o líder escolhido</div>
-    </div>
-    <div class="form-row" id="uRedeRow" style="display:none">
-      <label class="form-label">Nome da Rede <span style="color:var(--muted);font-weight:400">(ex: Mãe Rainha, Frangolandia)</span></label>
-      <input class="form-input" id="uRede" placeholder="Ex: Mãe Rainha">
-    </div>
-    <div class="form-row">
-      <label class="form-label">Setor do usuário</label>
-      <select class="form-select" id="uSetor">
-        <option value="comercial">🟡 Comercial</option>
-        <option value="representantes">🟠 Representantes Comerciais</option>
-        <option value="producao">🟢 Produção</option>
-        <option value="qualidade">🔬 Qualidade</option>
-        <option value="administrativo">🔵 Administrativo</option>
-        <option value="logistica">🟣 Logística</option>
-      </select>
-    </div>
-    <div class="form-row">
-      <label class="form-label">Cor do avatar</label>
-      <div id="colorPicker" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"></div>
-    </div>
-
-    <!-- Permissões de acesso -->
-    <div id="uPermSection" style="margin-top:6px;padding-top:14px;border-top:1px solid var(--border)">
-      <label class="form-label" style="margin-bottom:10px">🛡️ Permissões de Acesso</label>
-      <div style="display:flex;flex-direction:column;gap:6px" id="uPermList">
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">📊</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Dashboard Vendas</span>
-          <select class="perm-select perm-level-none" id="uPerm-vendas" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">💰</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Tabela de Preços</span>
-          <select class="perm-select perm-level-view" id="uPerm-precos" onchange="this.className='perm-select perm-level-'+this.value;toggleUTabelasPrecoSection()" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view" selected>👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div id="uTabelasPrecoSection" style="display:none;flex-direction:column;gap:6px;padding:10px 12px;background:var(--s2);border-radius:10px;margin:-2px 0 0 0">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <span style="font-size:11px;font-weight:600;color:var(--dim)">💰 Quais tabelas de preço este usuário pode ver?</span>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="action-btn sec" style="font-size:10px;padding:4px 8px" onclick="_marcarTodasTabelasUsuario(true)">Marcar todas</button>
-              <button type="button" class="action-btn sec" style="font-size:10px;padding:4px 8px" onclick="_marcarTodasTabelasUsuario(false)">Desmarcar todas</button>
+    <div class="umodal-b">
+      <div class="stack">
+        <div class="fieldset">
+          <div class="legend">Identificação</div>
+          <div class="fs-body">
+            <div class="form-grid c2">
+              <div class="field s2">
+                <label class="form-label" for="uNome">Nome completo *</label>
+                <input class="form-input" id="uNome" placeholder="Ex: Carlos Silva">
+              </div>
+              <div class="field">
+                <label class="form-label" for="uLogin">Usuário de login *</label>
+                <input class="form-input" id="uLogin" placeholder="Ex: carlos" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
+                <span class="hint">minúsculo, sem espaço</span>
+              </div>
+              <div class="field">
+                <label class="form-label" for="uSenha">Senha *</label>
+                <div class="u-pwd">
+                  <input class="form-input" id="uSenha" type="password" placeholder="Mínimo 6 caracteres">
+                  <button type="button" class="btn-icon" title="Mostrar/ocultar senha" onclick="tglPwd('uSenha')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+              </div>
             </div>
           </div>
-          <div id="uTabelasPrecoList" style="display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;margin-top:4px"></div>
-          <div style="font-size:10px;color:var(--muted);line-height:1.4;margin-top:2px">Com todas marcadas, o usuário vê todas as tabelas (inclusive novas criadas depois). Desmarque as que ele NÃO deve ver.</div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🍰</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Receitas & Custos</span>
-          <select class="perm-select perm-level-none" id="uPerm-receitas" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">📋</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Clientes & Contratos</span>
-          <select class="perm-select perm-level-none" id="uPerm-clientes" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">📈</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Análise Comercial (BI)</span>
-          <select class="perm-select perm-level-none" id="uPerm-analiseVendas" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver (só os próprios dados, se for representante)</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px;border:1px solid rgba(203,101,39,.15);">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🪟</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Layout de Vitrines</span>
-          <select class="perm-select perm-level-none" id="uPerm-vitrines" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px;border:1px solid rgba(60,232,154,.15);">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🔬</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Rastreabilidade & Qualidade</span>
-          <select class="perm-select perm-level-none" id="uPerm-qualidade" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option>
-            <option value="operador">🔧 Operador</option>
-            <option value="gestor">🛡️ Gestor</option>
-          </select>
+
+        <div class="fieldset">
+          <div class="legend">Perfil e vínculos</div>
+          <div class="fs-body">
+            <div class="form-grid c2">
+              <div class="field full">
+                <label class="form-label" for="uTipo">Tipo de usuário *</label>
+                <select class="form-select" id="uTipo" onchange="toggleRepField()">
+                  <option value="comum">Comum — acessa módulos liberados, sem dashboard de vendas</option>
+                  <option value="rep">Representante — vê dashboard de vendas dos seus clientes</option>
+                  <option value="supervisor">Supervisor — vê dashboard de vendas das lojas da sua rede</option>
+                  <option value="supervisor_comercial">Supervisor Comercial — vê e delega atividades de toda a equipe comercial</option>
+                  <option value="lider_equipe">Líder de Equipe — representante que gere uma equipe (Ex: Gledson)</option>
+                  <option value="membro_equipe">Membro de Equipe — operacional vinculado a um líder</option>
+                </select>
+              </div>
+              <div class="field full" id="uRepIdRow" style="display:none">
+                <label class="form-label" for="uRepId">ID do representante</label>
+                <input class="form-input" id="uRepId" placeholder="Ex: gledson" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')">
+                <span class="hint">Vincula aos dados de vendas. Deve coincidir exatamente com o ID nas planilhas.</span>
+              </div>
+              <div class="field full" id="uLiderIdRow" style="display:none">
+                <label class="form-label" for="uLiderId">Líder de equipe *</label>
+                <select class="form-select" id="uLiderId">
+                  <option value="">Selecione o líder...</option>
+                </select>
+                <span class="hint">As atividades deste membro serão visíveis para o líder escolhido.</span>
+              </div>
+              <div class="field full" id="uRedeRow" style="display:none">
+                <label class="form-label" for="uRede">Nome da rede</label>
+                <input class="form-input" id="uRede" placeholder="Ex: Mãe Rainha, Frangolandia">
+              </div>
+              <div class="field">
+                <label class="form-label" for="uSetor">Setor do usuário</label>
+                <select class="form-select" id="uSetor">
+                  <option value="comercial">Comercial</option>
+                  <option value="representantes">Representantes Comerciais</option>
+                  <option value="producao">Produção</option>
+                  <option value="qualidade">Qualidade</option>
+                  <option value="administrativo">Administrativo</option>
+                  <option value="logistica">Logística</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="form-label">Cor do avatar</label>
+                <div id="colorPicker" class="u-colors"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5">
-        🔒 Nenhum = módulo não aparece · 🔧 Operador = só lançamentos · 🛡️ Gestor = acesso completo
+
+      <!-- Permissões de acesso -->
+      <div class="stack" id="uPermSection">
+        <div class="fieldset">
+          <div class="legend">Permissões de acesso por módulo</div>
+          <div class="panel-b flush" id="uPermList">
+            <table class="dt u-matrix">
+              <thead><tr><th>Módulo</th><th style="width:150px">Nível de acesso</th></tr></thead>
+              <tbody>
+                <tr class="grp"><td colspan="2">Comercial</td></tr>
+                <tr><td>Dashboard de vendas</td><td><select class="perm-select perm-level-none" id="uPerm-vendas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Análise comercial (BI)<span class="u-hint">Ver: só os próprios dados, se for representante</span></td><td><select class="perm-select perm-level-none" id="uPerm-analiseVendas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Clientes e contratos</td><td><select class="perm-select perm-level-none" id="uPerm-clientes" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Layout de vitrines</td><td><select class="perm-select perm-level-none" id="uPerm-vitrines" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr class="grp"><td colspan="2">Produtos e custos</td></tr>
+                <tr><td>Tabela de preços</td><td><select class="perm-select perm-level-view" id="uPerm-precos" onchange="this.className='perm-select perm-level-'+this.value;toggleUTabelasPrecoSection()"><option value="none">Nenhum</option><option value="view" selected>Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Receitas e custos</td><td><select class="perm-select perm-level-none" id="uPerm-receitas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr class="grp"><td colspan="2">Qualidade</td></tr>
+                <tr><td>Rastreabilidade e qualidade<span class="u-hint">Operador: só lançamentos · Gestor: acesso completo</span></td><td><select class="perm-select perm-level-none" id="uPerm-qualidade" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="operador">Operador</option><option value="gestor">Gestor</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="fieldset" id="uTabelasPrecoSection" style="display:none;flex-direction:column">
+          <div class="legend u-legend-row">
+            <span>Tabelas de preço visíveis para este usuário</span>
+            <span class="u-legend-btns">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="_marcarTodasTabelasUsuario(true)">Marcar todas</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="_marcarTodasTabelasUsuario(false)">Desmarcar todas</button>
+            </span>
+          </div>
+          <div class="fs-body">
+            <div id="uTabelasPrecoList"></div>
+            <div class="hint u-hint-b">Com todas marcadas, o usuário vê todas as tabelas (inclusive novas criadas depois). Desmarque as que ele NÃO deve ver.</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="modal-footer">
-      <button class="action-btn sec" onclick="fecharModal('modalUsuario')">Cancelar</button>
-      <button class="action-btn" onclick="salvarUsuario()">Salvar Usuário</button>
+      <button class="btn btn-secondary" onclick="fecharModal('modalUsuario')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarUsuario()">Salvar usuário</button>
     </div>
   </div>
 </div>
