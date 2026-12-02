@@ -5597,212 +5597,34 @@ body.has-tabs .tabs-bar{display:flex;}
 </div>
 
 
-<style>
-/* ═══ MÓDULO BI — ANÁLISE COMERCIAL ═══ */
-#mod-bi{display:flex;flex-direction:column;height:100%;background:var(--bg);}
-#mod-bi .bi-topbar{display:flex;align-items:center;gap:14px;padding:11px 18px;background:var(--s1);border-bottom:1px solid var(--border);flex-shrink:0;}
-#mod-bi .bi-titulo{font-size:15px;font-weight:700;color:var(--gold-dark);}
-#mod-bi .bi-escopo{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--s3);color:var(--text-secondary);font-weight:600;}
-#mod-bi .bi-escopo.rep{background:#e8f0fb;color:#1e5a96;}
-#mod-bi .bi-info{margin-left:auto;font-size:11.5px;color:var(--text-secondary);}
-
-/* barra de filtros */
-#mod-bi .bi-filtros-toggle{display:none;}
-#mod-bi .bi-filtros{background:var(--s1);border-bottom:1px solid var(--border);padding:10px 18px;flex-shrink:0;display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;}
-#mod-bi .bi-fg{display:flex;flex-direction:column;gap:3px;}
-#mod-bi .bi-fg label{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:700;}
-#mod-bi .bi-fg input[type=date],#mod-bi .bi-fg select{padding:6px 9px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--s1);color:var(--text);}
-#mod-bi .bi-presets{display:flex;gap:4px;}
-#mod-bi .bi-preset{padding:6px 10px;border:1px solid var(--border);background:var(--s1);border-radius:5px;font-size:11.5px;cursor:pointer;color:var(--text-secondary);font-weight:600;}
-#mod-bi .bi-preset:hover{background:var(--gold-glow);border-color:#CFC9C4;}
-#mod-bi .bi-preset.on{background:#CB6527;color:var(--s1);border-color:#CB6527;}
-#mod-bi .bi-btn{background:#CB6527;color:var(--s1);border:none;padding:7px 14px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer;}
-#mod-bi .bi-btn:hover{background:var(--gold-dark);}
-#mod-bi .bi-btn.sec{background:var(--s1);color:var(--text);border:1px solid var(--border);}
-#mod-bi .bi-btn.sec:hover{background:var(--gold-glow);}
-#mod-bi .bi-fg-acoes{flex-direction:row;gap:8px;}
-
-/* multiselect */
-#mod-bi .bi-ms{position:relative;min-width:150px;}
-#mod-bi .bi-ms-bt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 9px;border:1px solid var(--border);border-radius:5px;background:var(--s1);font-size:12px;cursor:pointer;color:var(--text);}
-#mod-bi .bi-ms-bt:hover{border-color:#CFC9C4;}
-#mod-bi .bi-ms-bt.ativo{border-color:#CB6527;background:#fdf6f6;color:#CB6527;font-weight:600;}
-#mod-bi .bi-ms-pn{display:none;position:absolute;z-index:60;top:calc(100% + 3px);left:0;min-width:250px;max-width:330px;background:var(--s1);border:1px solid #CFC9C4;border-radius:7px;box-shadow:0 8px 26px rgba(0,0,0,.14);padding:8px;}
-#mod-bi .bi-ms.aberto .bi-ms-pn{display:block;}
-#mod-bi .bi-ms-busca{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;margin-bottom:6px;box-sizing:border-box;}
-#mod-bi .bi-ms-acoes{display:flex;gap:6px;margin-bottom:6px;}
-#mod-bi .bi-ms-acoes button{flex:1;font-size:10.5px;padding:4px;border:1px solid var(--border);background:var(--s2);border-radius:4px;cursor:pointer;color:var(--text-secondary);}
-#mod-bi .bi-ms-acoes button:hover{background:var(--s3);}
-#mod-bi .bi-ms-lista{max-height:240px;overflow:auto;}
-#mod-bi .bi-ms-item{display:flex;align-items:center;gap:7px;padding:4px 5px;font-size:12px;cursor:pointer;border-radius:4px;color:var(--text);}
-#mod-bi .bi-ms-item:hover{background:var(--gold-glow);}
-#mod-bi .bi-ms-item input{margin:0;cursor:pointer;}
-
-/* corpo */
-#mod-bi .bi-corpo{flex:1;overflow:auto;padding:16px 18px 26px;}
-#mod-bi .bi-chips-ativos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
-#mod-bi .bi-chip-f{font-size:11px;padding:3px 9px;border-radius:20px;background:#fdf0d8;color:#8a5a00;font-weight:600;display:flex;align-items:center;gap:5px;}
-#mod-bi .bi-chip-f b{font-weight:700;}
-#mod-bi .bi-chip-x{cursor:pointer;opacity:.6;font-weight:700;}
-#mod-bi .bi-chip-x:hover{opacity:1;}
-
-/* KPIs */
-#mod-bi .bi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-bottom:16px;}
-#mod-bi .bi-kpi{background:var(--s1);border:1px solid var(--border);border-radius:9px;padding:13px 15px;position:relative;overflow:hidden;}
-#mod-bi .bi-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#CB6527;}
-#mod-bi .bi-kpi.g::before{background:#2d8a4e;}
-#mod-bi .bi-kpi.b::before{background:#2f6fb5;}
-#mod-bi .bi-kpi.o::before{background:#d98520;}
-#mod-bi .bi-kpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:700;}
-#mod-bi .bi-kpi-val{font-size:20px;font-weight:700;color:var(--text);margin-top:4px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;}
-#mod-bi .bi-kpi-sub{font-size:11px;color:var(--text-secondary);margin-top:3px;}
-#mod-bi .bi-var{font-weight:700;}
-#mod-bi .bi-var.pos{color:#2d8a4e;}
-#mod-bi .bi-var.neg{color:#A63936;}
-
-/* grid de gráficos */
-#mod-bi .bi-grid{display:grid;gap:14px;margin-bottom:16px;}
-#mod-bi .bi-grid.c2{grid-template-columns:1.6fr 1fr;}
-@media(max-width:1100px){#mod-bi .bi-grid.c2{grid-template-columns:1fr;}}
-#mod-bi .bi-card{background:var(--s1);border:1px solid var(--border);border-radius:9px;padding:14px 16px;}
-#mod-bi .bi-card-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-#mod-bi .bi-card-t{font-size:12.5px;font-weight:700;color:var(--gold-dark);}
-#mod-bi .bi-card-acoes{margin-left:auto;display:flex;gap:4px;}
-#mod-bi .bi-mini{padding:3px 9px;border:1px solid var(--border);background:var(--s1);border-radius:4px;font-size:10.5px;cursor:pointer;color:var(--text-secondary);font-weight:600;}
-#mod-bi .bi-mini.on{background:#CB6527;color:var(--s1);border-color:#CB6527;}
-#mod-bi .bi-canvas-wrap{position:relative;height:290px;}
-#mod-bi .bi-canvas-wrap.alto{height:340px;}
-
-/* drill-down */
-#mod-bi .bi-dims{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:12px;}
-#mod-bi .bi-dim{padding:7px 14px;border:1px solid var(--border);background:var(--s1);border-radius:6px;font-size:12px;cursor:pointer;color:var(--text-secondary);font-weight:600;}
-#mod-bi .bi-dim:hover{background:var(--gold-glow);}
-#mod-bi .bi-dim.on{background:#CB6527;color:var(--s1);border-color:#CB6527;}
-#mod-bi .bi-tab-wrap{overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:8px;background:var(--s1);}
-#mod-bi table.bi-t{width:100%;border-collapse:collapse;font-size:12.5px;}
-#mod-bi table.bi-t th{position:sticky;top:0;background:var(--s2);text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:700;padding:9px 11px;border-bottom:1px solid var(--border);z-index:2;}
-#mod-bi table.bi-t th.num,#mod-bi table.bi-t td.num{text-align:right;}
-#mod-bi table.bi-t td{padding:8px 11px;border-bottom:1px solid var(--s3);color:var(--text);font-variant-numeric:tabular-nums;}
-#mod-bi table.bi-t tr:last-child td{border-bottom:none;}
-#mod-bi table.bi-t tr.dr{cursor:pointer;}
-#mod-bi table.bi-t tr.dr:hover{background:#fdf6f6;}
-#mod-bi .bi-barra{height:5px;border-radius:3px;background:var(--s3);overflow:hidden;margin-top:4px;}
-#mod-bi .bi-barra i{display:block;height:100%;background:#CB6527;border-radius:3px;}
-#mod-bi .bi-rk{display:inline-block;width:22px;font-size:10.5px;color:var(--text-tertiary);font-weight:700;}
-#mod-bi .bi-vazio{text-align:center;padding:44px 20px;color:var(--text-tertiary);font-size:13px;}
-#mod-bi .bi-load{text-align:center;padding:34px;color:var(--text-tertiary);font-size:13px;}
-#mod-bi .bi-bloq{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;text-align:center;color:var(--text-secondary);}
-#mod-bi .bi-nota{font-size:11px;color:var(--text-tertiary);margin-top:8px;line-height:1.55;}
-#mod-bi .cmp-meses{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
-#mod-bi .cmp-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
-#mod-bi .cmp-linha label{font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;}
-#mod-bi .cmp-linha select{padding:8px 10px;border:1px solid #e3d9cd;border-radius:8px;font-size:13px;background:var(--s1);}
-#mod-bi .cmp-modos{display:flex;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--s3);}
-#mod-bi .cmp-nota-topo{font-size:11px;color:var(--text-tertiary);margin-bottom:10px;}
-#mod-bi .cmp-vazio{padding:14px 2px;color:var(--text-tertiary);font-size:12.5px;}
-#mod-bi .cmp-linha-unica{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;}
-#mod-bi .cmp-linha-unica .cmp-meses{gap:4px;margin:0;flex-wrap:nowrap;flex-shrink:0;}
-#mod-bi .cmp-linha-unica .bi-mini{padding:4px 7px;font-size:11px;min-width:0;flex-shrink:0;}
-#mod-bi .cmp-linha-label{font-size:11px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;flex-shrink:0;}
-#mod-bi .cmp-vs-inline{font-size:11px;font-weight:700;color:#A9A19A;flex-shrink:0;}
-#mod-bi .cmp-ano-sel{padding:4px 7px;font-size:11px;border:1px solid #e3d9cd;border-radius:6px;background:var(--s1);color:var(--text);flex-shrink:0;}
-#mod-bi .cmp-btn-comparar{background:#CB6527;color:var(--s1);border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;margin-left:auto;}
-#mod-bi .cmp-btn-comparar:hover{background:var(--gold-dark);}
-@media(max-width:1100px){
-  #mod-bi .cmp-linha-unica{flex-wrap:wrap;}
-  #mod-bi .cmp-btn-comparar{margin-left:0;width:100%;}
-}
-
-/* ═══ RESPONSIVO MOBILE ═══ */
-@media(max-width:768px){
-  #mod-bi .bi-topbar{padding:9px 12px;gap:8px;flex-wrap:wrap;}
-  #mod-bi .bi-titulo{font-size:13px;}
-  #mod-bi .bi-info{width:100%;margin-left:0;order:5;font-size:10.5px;}
-
-  /* barra de alternância — só existe no mobile; controla se os filtros aparecem */
-  #mod-bi .bi-filtros-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fdf6f6;border-bottom:1px solid var(--border);padding:11px 14px;flex-shrink:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-  #mod-bi .bi-filtros-toggle-txt{font-size:12.5px;font-weight:700;color:#CB6527;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #mod-bi .bi-filtros-toggle-arrow{font-size:11px;color:#CB6527;transition:transform .15s;flex-shrink:0;}
-  #mod-bi.bi-filtros-fechado .bi-filtros-toggle-arrow{transform:rotate(180deg);}
-  #mod-bi.bi-filtros-fechado .bi-filtros{display:none;}
-
-  /* filtros: uma coluna só, ocupando a largura toda (evita painel de multiselect vazando da tela) */
-  /* altura limitada + rolagem própria: garante que TODOS os campos (até o botão Aplicar)
-     fiquem sempre alcançáveis, mesmo com muitos filtros, sem depender do scroll da página toda */
-  #mod-bi .bi-filtros{padding:10px 12px;flex-direction:column;align-items:stretch;gap:10px;max-height:min(62vh,460px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  #mod-bi .bi-fg{width:100%;}
-  #mod-bi .bi-fg input[type=date],#mod-bi .bi-fg select{width:100%;box-sizing:border-box;padding:9px 10px;font-size:13px;}
-  #mod-bi .bi-ms{width:100%;min-width:0;}
-  #mod-bi .bi-ms-bt{padding:9px 10px;font-size:13px;}
-  #mod-bi .bi-ms-pn{left:0;right:0;width:auto;min-width:0;max-width:none;}
-  #mod-bi .bi-ms-lista{max-height:170px;}
-
-  /* período: chips em rolagem horizontal, sem quebrar linha */
-  #mod-bi .bi-fg-periodo .bi-presets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:0 -2px;}
-  #mod-bi .bi-fg-periodo .bi-preset{flex-shrink:0;padding:8px 12px;}
-
-  /* De/Até lado a lado (2 col) pra não gastar tela à toa */
-  #mod-bi .bi-filtros{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;}
-  #mod-bi .bi-fg-periodo{grid-column:1 / -1;}
-
-  /* ações: Aplicar / Limpar sempre visíveis, fixas no rodapé do painel de filtros (não somem rolando) */
-  #mod-bi .bi-fg-acoes{grid-column:1 / -1;flex-direction:column;gap:8px;position:sticky;bottom:0;background:var(--s1);margin:2px -12px -10px;padding:10px 12px;box-shadow:0 -6px 10px -4px rgba(0,0,0,.08);}
-  #mod-bi .bi-fg-acoes .bi-btn{width:100%;padding:11px;font-size:13.5px;}
-
-  #mod-bi .bi-corpo{padding:12px 12px 22px;}
-
-  /* KPIs: 2 colunas, cartões mais enxutos */
-  #mod-bi .bi-kpis{grid-template-columns:repeat(2,1fr);gap:8px;}
-  #mod-bi .bi-kpi{padding:11px 12px;}
-  #mod-bi .bi-kpi-val{font-size:17px;}
-  #mod-bi .bi-kpi-lbl{font-size:9px;}
-  #mod-bi .bi-kpi-sub{font-size:10px;}
-
-  /* gráficos e cards */
-  #mod-bi .bi-grid{gap:10px;}
-  #mod-bi .bi-card{padding:11px 12px;}
-  #mod-bi .bi-card-h{flex-wrap:wrap;gap:6px;margin-bottom:8px;}
-  #mod-bi .bi-canvas-wrap{height:220px;}
-  #mod-bi .bi-canvas-wrap.alto{height:250px;}
-
-  /* dimensões de drill-down: rolagem horizontal em vez de quebrar em várias linhas */
-  #mod-bi .bi-dims{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px 10px;padding-bottom:2px;}
-  #mod-bi .bi-dim{flex-shrink:0;padding:7px 12px;font-size:11.5px;}
-
-  /* tabela: fonte menor e menos padding pra caber mais colunas na rolagem */
-  #mod-bi table.bi-t{font-size:11.5px;}
-  #mod-bi table.bi-t th,#mod-bi table.bi-t td{padding:7px 8px;white-space:nowrap;}
-  #mod-bi .bi-tab-wrap{max-height:420px;}
-  #mod-bi .cmp-linha{flex-direction:column;align-items:stretch;}
-  #mod-bi .cmp-linha select,#mod-bi .cmp-linha .bi-btn{width:100%;}
-  #mod-bi .cmp-meses{gap:5px;}
-  #mod-bi .cmp-meses .bi-mini{padding:6px 9px;font-size:11px;}
-}
-@media(max-width:400px){
-  #mod-bi .bi-kpis{grid-template-columns:1fr 1fr;}
-  #mod-bi .bi-kpi-val{font-size:16px;}
-  #mod-bi .bi-filtros{grid-template-columns:1fr;}
-  #mod-bi .bi-fg-periodo,#mod-bi .bi-fg-acoes{grid-column:1;}
-}
-</style>
-
 <div class="sys-module" id="mod-bi">
-  <div class="bi-topbar">
-    <div class="bi-titulo">📊 Análise Comercial</div>
-    <span class="bi-escopo" id="biEscopo">—</span>
-    <div class="bi-info" id="biInfo">Carregando…</div>
+ <div class="pg bi-pg">
+  <div class="pg-head bi-topbar">
+    <div class="bi-head-l">
+      <span class="bi-head-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
+      <div>
+        <h1 class="pg-title">Análise comercial</h1>
+        <div class="pg-sub bi-info" id="biInfo">Carregando…</div>
+      </div>
+    </div>
+    <div class="pg-actions bi-ctx">
+      <span class="badge" id="biEscopo">—</span>
+      <button class="btn btn-secondary btn-sm" onclick="_BI.recarregar()" title="Recarregar base analítica"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Recarregar</button>
+    </div>
   </div>
 
-  <div class="bi-filtros-toggle" id="biFiltrosToggle" onclick="_BI.toggleFiltros()">
-    <span class="bi-filtros-toggle-txt" id="biFiltrosResumo">🔍 Filtros</span>
-    <span class="bi-filtros-toggle-arrow" id="biFiltrosSeta">▴</span>
+  <div class="panel bi-fpanel">
+    <div class="panel-h bi-filtros-toggle" id="biFiltrosToggle" onclick="_BI.toggleFiltros()">
+      <span class="bi-ftoggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg><span class="bi-ftoggle-txt" id="biFiltrosResumo">Filtros</span></span>
+      <span class="bi-fseta" id="biFiltrosSeta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+    </div>
+    <div class="bi-filtros" id="biFiltros"></div>
   </div>
-
-  <div class="bi-filtros" id="biFiltros"></div>
 
   <div class="bi-corpo" id="biCorpo">
-    <div class="bi-load">⏳ Carregando base analítica…</div>
+    <div class="bi-load"><span class="bi-spin"></span>Carregando base analítica…</div>
   </div>
+ </div>
 </div>
 
 
@@ -28476,8 +28298,9 @@ const _BI = (function(){
     {k:'produto',  lbl:'Produto'},
     {k:'rep',      lbl:'Representante'}
   ];
-  var PALETA = ['#CB6527','#2f6fb5','#2d8a4e','#d98520','#7d5ba6','#0d8a8a',
-                '#A63936','#5a7a2d','#b5651d','#4a4a8a','#8a6d3b','#2d6a6a'];
+  // cores vêm dos tokens do tema (claro/escuro) no momento do desenho
+  var PALETA_TOK = ['--brand','--blue','--green','--orange','--purple','--teal',
+                    '--red','--brand-gold','--gold-light','--text-tertiary','--border-hover','--dim'];
 
   var _meta      = null;   // filtros disponíveis
   var _escopoRep = null;   // código BI do rep logado (null = vê tudo)
@@ -28490,7 +28313,9 @@ const _BI = (function(){
   };
   var _dim   = 'cliente';
   var _gran  = 'mes';
-  var _dados = { kpis:null, serie:null, ranking:null, comp:null };
+  var _dados = { kpis:null, serie:null, ranking:null, comp:null, topCli:null, topProd:null };
+  var _topN = 10;
+  var _sort = { k:'valor', dir:-1 };
   var _chartSerie = null, _chartComp = null, _chartCompAno = null, _chartCompLivre = null;
 
   // ── comparativo de meses entre anos ──────────────────────────
@@ -28510,6 +28335,13 @@ const _BI = (function(){
   }
   function _fmtNum(v){ return (Number(v)||0).toLocaleString('pt-BR',{maximumFractionDigits:0}); }
   function _fmtDec(v,d){ return (Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
+  function _ico(n,sz){ return window.pnxIco ? window.pnxIco(n,sz) : ''; }
+  function _cssv(n,fb){
+    var v = '';
+    try{ v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }catch(e){}
+    return v || fb || '#999';
+  }
+  function _paleta(){ return PALETA_TOK.map(function(n){ return _cssv(n); }); }
   function _esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -28553,17 +28385,17 @@ const _BI = (function(){
 
   function _status(msg){
     var c = document.getElementById('biCorpo');
-    if(c) c.innerHTML = '<div class="bi-load">\u23F3 '+_esc(msg)+'</div>';
+    if(c) c.innerHTML = '<div class="bi-load"><span class="bi-spin"></span>'+_esc(msg)+'</div>';
     var i = document.getElementById('biInfo');
     if(i) i.textContent = msg;
   }
   function _erro(titulo, detalhe){
     var c = document.getElementById('biCorpo');
     if(c) c.innerHTML =
-      '<div class="bi-bloq"><div style="font-size:32px">\u26A0\uFE0F</div>'
-      + '<div style="font-size:15px;font-weight:600;color:var(--text)">'+_esc(titulo)+'</div>'
-      + '<div style="max-width:520px;font-size:12.5px;color:var(--text-secondary);word-break:break-word">'+_esc(detalhe||'')+'</div>'
-      + '<button class="bi-btn" style="margin-top:6px" onclick="_BI.recarregar()">Tentar novamente</button></div>';
+      '<div class="panel"><div class="empty bi-bloq">'+_ico('alert',36)
+      + '<div class="t">'+_esc(titulo)+'</div>'
+      + '<div class="d">'+_esc(detalhe||'')+'</div>'
+      + '<button class="btn btn-primary btn-sm" onclick="_BI.recarregar()">Tentar novamente</button></div></div>';
     var i = document.getElementById('biInfo');
     if(i) i.textContent = 'Falha ao carregar';
   }
@@ -28623,10 +28455,10 @@ const _BI = (function(){
 
       if(_escopoRep === '__SEM_ACESSO__'){
         document.getElementById('biCorpo').innerHTML =
-          '<div class="bi-bloq"><div style="font-size:34px">🔗</div>'+
-          '<div style="font-size:15px;font-weight:600;color:var(--text)">Representante não vinculado ao BI</div>'+
-          '<div style="max-width:460px;font-size:12.5px">Seu usuário ainda não está associado a um código de representante na base analítica, '+
-          'por isso não há dados para exibir. Solicite à equipe comercial o vínculo do seu login na tabela de correspondência.</div></div>';
+          '<div class="panel"><div class="empty bi-bloq">'+_ico('link',36)+
+          '<div class="t">Representante não vinculado ao BI</div>'+
+          '<div class="d">Seu usuário ainda não está associado a um código de representante na base analítica, '+
+          'por isso não há dados para exibir. Solicite à equipe comercial o vínculo do seu login na tabela de correspondência.</div></div></div>';
         document.getElementById('biEscopo').textContent = 'Sem vínculo';
         document.getElementById('biInfo').textContent = '—';
         _pronto = true;
@@ -28650,11 +28482,11 @@ const _BI = (function(){
       var esc = document.getElementById('biEscopo');
       if(_escopoRep){
         var nm = (_meta.reps||[]).find(function(r){ return r.cd===_escopoRep; });
-        esc.className = 'bi-escopo rep';
-        esc.textContent = '👤 ' + ((nm && nm.nm) || _escopoRep);
+        esc.className = 'badge b-info';
+        esc.innerHTML = _ico('user',12)+' '+_esc((nm && nm.nm) || _escopoRep);
       } else {
-        esc.className = 'bi-escopo';
-        esc.textContent = '🏢 Pannemix — visão geral';
+        esc.className = 'badge b-brand';
+        esc.innerHTML = _ico('users',12)+' Pannemix · visão geral';
       }
       document.getElementById('biInfo').textContent =
         'Base: ' + _fmtData(_meta.data_min) + ' → ' + _fmtData(_meta.data_max);
@@ -28686,7 +28518,7 @@ const _BI = (function(){
     return '<div class="bi-fg"><label>'+_esc(rotulo)+'</label>'
       + '<div class="bi-ms" id="bims-'+id+'">'
         + '<div class="bi-ms-bt'+(n?' ativo':'')+'" onclick="_BI.msToggle(\''+id+'\')">'
-          + '<span>'+_esc(txt)+'</span><span style="font-size:9px">▾</span></div>'
+          + '<span>'+_esc(txt)+'</span><span class="car">'+_ico('chevronD',12)+'</span></div>'
         + '<div class="bi-ms-pn">'
           + '<input class="bi-ms-busca" placeholder="Buscar…" oninput="_BI.msBuscar(\''+id+'\',this.value)">'
           + '<div class="bi-ms-acoes"><button onclick="_BI.msTodos(\''+id+'\',false)">Limpar</button>'
@@ -28698,18 +28530,27 @@ const _BI = (function(){
   function _renderFiltros(){
     var el = document.getElementById('biFiltros');
     if(!el) return;
-    var h = '';
+    var h = '<div class="bi-frow per">';
 
-    h += '<div class="bi-fg bi-fg-periodo"><label>Período</label><div class="bi-presets">'
+    h += '<div class="bi-fg bi-fg-periodo"><label>Período</label><div class="seg bi-presets">'
       + ['mes:Mês','3m:3 meses','6m:6 meses','ano:Ano','12m:12 meses','tudo:Tudo'].map(function(p){
           var a = p.split(':');
           return '<button class="bi-preset'+(_f.preset===a[0]?' on':'')+'" onclick="_BI.preset(\''+a[0]+'\')">'+a[1]+'</button>';
         }).join('')
       + '</div></div>';
 
-    h += '<div class="bi-fg"><label>De</label><input type="date" id="biIni" value="'+(_f.ini||'')+'" onchange="_BI.setData()"></div>';
-    h += '<div class="bi-fg"><label>Até</label><input type="date" id="biFim" value="'+(_f.fim||'')+'" onchange="_BI.setData()"></div>';
+    h += '<div class="bi-fg w-date"><label>De</label><input type="date" id="biIni" value="'+(_f.ini||'')+'" onchange="_BI.setData()"></div>';
+    h += '<div class="bi-fg w-date"><label>Até</label><input type="date" id="biFim" value="'+(_f.fim||'')+'" onchange="_BI.setData()"></div>';
+    h += '<div class="bi-fg w-top"><label>Rankings</label><select id="biTopN" onchange="_BI.setTopN(this.value)">'
+      + [5,10,15,20,30].map(function(n){ return '<option value="'+n+'"'+(_topN===n?' selected':'')+'>Top '+n+'</option>'; }).join('')
+      + '</select></div>';
 
+    h += '<div class="bi-fg bi-fg-acoes">'
+      + '<button class="btn btn-secondary" onclick="_BI.limpar()">Limpar</button>'
+      + '<button class="btn btn-primary" onclick="_BI.atualizar()">Aplicar</button>'
+      + '</div></div>';
+
+    h += '<div class="bi-frow dims">';
     if(!_escopoRep){
       h += _msHtml('reps','Representante', _meta.reps||[], _f.reps, true);
     }
@@ -28718,11 +28559,7 @@ const _BI = (function(){
     h += _msHtml('grupos','Grupo',      _meta.grupos||[],    _f.grupos,    false);
     h += _msHtml('subgrupos','Subgrupo',_meta.subgrupos||[], _f.subgrupos, false);
     h += _msHtml('produtos','Produto',  _meta.produtos||[],  _f.produtos,  false);
-
-    h += '<div class="bi-fg bi-fg-acoes">'
-      + '<button class="bi-btn" onclick="_BI.atualizar()">Aplicar</button>'
-      + '<button class="bi-btn sec" onclick="_BI.limpar()">Limpar filtros</button>'
-      + '</div>';
+    h += '</div>';
 
     el.innerHTML = h;
     ['reps','clientes','secoes','grupos','subgrupos','produtos'].forEach(function(id){ _msLista(id,''); });
@@ -28745,7 +28582,7 @@ const _BI = (function(){
       || (_fmtData(_f.ini)+' – '+_fmtData(_f.fim));
     var extras = ['reps','clientes','secoes','grupos','subgrupos','produtos']
       .reduce(function(n,k){ return n + ((_f[k]||[]).length ? 1 : 0); }, 0);
-    el.textContent = '🔍 ' + lblPeriodo + (extras ? ' · +' + extras + ' filtro' + (extras>1?'s':'') : '');
+    el.textContent = 'Filtros · ' + lblPeriodo + (extras ? ' · +' + extras + ' filtro' + (extras>1?'s':'') : '');
   }
 
   function _msFonte(id){
@@ -28765,7 +28602,7 @@ const _BI = (function(){
       var t = obj ? (i.nm+' '+i.cd) : String(i);
       return !q || t.toLowerCase().indexOf(q)>=0;
     }).slice(0,300);
-    if(!itens.length){ box.innerHTML = '<div style="font-size:11.5px;color:var(--text-tertiary);padding:6px">Nada encontrado</div>'; return; }
+    if(!itens.length){ box.innerHTML = '<div class="bi-ms-vazio">Nada encontrado</div>'; return; }
     box.innerHTML = itens.map(function(i){
       var v = obj ? i.cd : i;
       var t = obj ? i.nm : i;
@@ -28874,7 +28711,7 @@ const _BI = (function(){
     if(window.matchMedia && window.matchMedia('(max-width:768px)').matches) _setFiltrosColapsado(true);
 
     var corpo = document.getElementById('biCorpo');
-    corpo.innerHTML = '<div class="bi-load">⏳ Consultando…</div>';
+    corpo.innerHTML = '<div class="bi-load"><span class="bi-spin"></span>Consultando…</div>';
     try{
       var a = _args();
 
@@ -28882,19 +28719,61 @@ const _BI = (function(){
         _rpc('bi_kpis', a),
         _rpc('bi_serie', Object.assign({p_gran:_gran}, a)),
         _rpc('bi_ranking', Object.assign({p_dim:_dim, p_limite:200}, a)),
-        _rpc('bi_ranking', Object.assign({p_dim:'secao', p_limite:12}, a))
+        _rpc('bi_ranking', Object.assign({p_dim:'secao', p_limite:12}, a)),
+        _rpc('bi_ranking', Object.assign({p_dim:'cliente', p_limite:30}, a)).catch(function(){ return []; }),
+        _rpc('bi_ranking', Object.assign({p_dim:'produto', p_limite:30}, a)).catch(function(){ return []; })
       ]);
       _dados.kpis    = _um(res[0]);          // objeto
       _dados.serie   = _arr(res[1]);         // array
       _dados.ranking = _arr(res[2]);         // array
       _dados.comp    = _arr(res[3]);         // array
+      _dados.topCli  = _arr(res[4]);
+      _dados.topProd = _arr(res[5]);
       _render();
     }catch(e){
-      corpo.innerHTML = '<div class="bi-vazio">⚠️ Erro na consulta: '+_esc(e.message)+'</div>';
+      corpo.innerHTML = '<div class="panel"><div class="empty bi-vazio">'+_ico('alert',32)+'<div>Erro na consulta: '+_esc(e.message)+'</div></div></div>';
     }
   }
 
   // ── render principal ────────────────────────────────────────
+  function _kpi(cls, ico, lbl, val, sub, title){
+    return '<div class="kpi '+cls+'"'+(title?' title="'+_esc(title)+'"':'')+'><div class="kpi-l">'+_ico(ico,13)+_esc(lbl)+'</div>'
+      + '<div class="kpi-v">'+val+'</div><div class="kpi-d">'+sub+'</div></div>';
+  }
+  function _drillAttr(campo, valor){
+    return ' onclick="_BI.drill(\''+campo+'\',\''+_esc(String(valor)).replace(/'/g,"\\'")+'\')"';
+  }
+
+  function _rankHtml(arr, campo, alt){
+    var d = (arr||[]).slice().sort(function(a,b){ return (Number(b.valor)||0)-(Number(a.valor)||0); }).slice(0,_topN);
+    if(!d.length) return '<div class="empty bi-vazio">'+_ico('inbox',30)+'Nenhum dado para os filtros selecionados.</div>';
+    var max = Math.max.apply(null, d.map(function(x){ return Number(x.valor)||0; }));
+    return '<div class="bi-rank">' + d.map(function(x,i){
+      var v = Number(x.valor)||0;
+      var val = campo==='clientes' ? (x.codigo||x.rotulo) : x.rotulo;
+      return '<div class="bi-rk-row"'+_drillAttr(campo,val)+' title="'+_esc(x.rotulo)+'">'
+        + '<span class="bi-rk-n">'+(i+1)+'</span>'
+        + '<div style="min-width:0"><div class="bi-rk-nm">'+_esc(x.rotulo)+'</div>'
+        + '<div class="bi-rk-bar'+(alt?' alt':'')+'"><i style="width:'+(max>0?(v/max*100).toFixed(1):0)+'%"></i></div></div>'
+        + '<span class="bi-rk-v">'+_fmtBRL(v)+'</span>'
+        + '<span class="bi-rk-p">'+_fmtDec(x.pct,1)+'%</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function _compHtml(){
+    var c = _dados.comp || [];
+    if(!c.length) return '<div class="empty bi-vazio">'+_ico('inbox',30)+'Nenhum dado para os filtros selecionados.</div>';
+    var cores = _paleta();
+    var tot = c.reduce(function(s,x){ return s+(Number(x.valor)||0); },0);
+    return '<div class="bi-comp"><div class="bi-comp-cv"><canvas id="biCvComp"></canvas></div>'
+      + '<div class="bi-legenda">' + c.map(function(x,i){
+          var v = Number(x.valor)||0;
+          return '<div class="bi-leg" title="'+_esc(x.rotulo)+'"><i style="background:'+cores[i%cores.length]+'"></i>'
+            + '<span class="n">'+_esc(x.rotulo)+'</span><span class="v">'+_fmtCurto(v)+'</span>'
+            + '<span class="p">'+_fmtDec(tot>0?v/tot*100:0,1)+'%</span></div>';
+        }).join('') + '</div></div>';
+  }
+
   function _render(){
     var k = _dados.kpis || {};
     var corpo = document.getElementById('biCorpo');
@@ -28914,55 +28793,64 @@ const _BI = (function(){
           if(f) nome = f.nm;
         }
         chips.push('<span class="bi-chip-f"><b>'+_esc(rot)+':</b> '+_esc(nome)
-          + '<span class="bi-chip-x" onclick="_BI.removerFiltro(\''+campo+'\',\''+_esc(v).replace(/'/g,"\\'")+'\')">✕</span></span>');
+          + '<span class="bi-chip-x" title="Remover filtro" onclick="_BI.removerFiltro(\''+campo+'\',\''+_esc(v).replace(/'/g,"\\'")+'\')">'+_ico('x',11)+'</span></span>');
       });
     });
-    if(chips.length) h += '<div class="bi-chips-ativos">'+chips.join('')+'</div>';
+    if(chips.length) h += '<div class="bi-chips-ativos"><span class="lbl">Filtros ativos:</span>'+chips.join('')+'</div>';
 
     // KPIs
     var vr = k.variacao_pct;
     var compTxt = (k.comp_ini && k.comp_fim)
       ? ' ('+_fmtData(k.comp_ini)+' a '+_fmtData(k.comp_fim)+')' : '';
     var vrTxt = (vr===null || vr===undefined)
-      ? '<span style="color:var(--text-tertiary)">sem base anterior</span>'
-      : '<span class="bi-var '+(vr>=0?'pos':'neg')+'" title="Comparado com'+compTxt+'">'
-        + (vr>=0?'▲':'▼')+' '+_fmtDec(Math.abs(vr),1)+'%</span> vs anterior'+compTxt;
+      ? 'sem base anterior'
+      : '<span class="bi-var '+(vr>=0?'pos':'neg')+'">'+(vr>=0?'▲':'▼')+' '+_fmtDec(Math.abs(vr),1)+'%</span> vs anterior';
 
-    h += '<div class="bi-kpis">'
-      + '<div class="bi-kpi"><div class="bi-kpi-lbl">Faturamento</div><div class="bi-kpi-val">'+_fmtCurto(k.valor)+'</div><div class="bi-kpi-sub">'+vrTxt+'</div></div>'
-      + '<div class="bi-kpi b"><div class="bi-kpi-lbl">Volume</div><div class="bi-kpi-val">'+_fmtNum(k.quantidade)+'</div><div class="bi-kpi-sub">unidades / kg</div></div>'
-      + '<div class="bi-kpi g"><div class="bi-kpi-lbl">Clientes ativos</div><div class="bi-kpi-val">'+_fmtNum(k.clientes_ativos)+'</div><div class="bi-kpi-sub">com compra no período</div></div>'
-      + '<div class="bi-kpi o"><div class="bi-kpi-lbl">Ticket médio</div><div class="bi-kpi-val">'+_fmtCurto(k.ticket_medio_cli)+'</div><div class="bi-kpi-sub">por cliente</div></div>'
-      + '<div class="bi-kpi"><div class="bi-kpi-lbl">Preço médio</div><div class="bi-kpi-val">'+_fmtBRL(k.preco_medio_kg).replace('R$ ','R$ ')+'</div><div class="bi-kpi-sub">por unidade / kg</div></div>'
-      + '<div class="bi-kpi b"><div class="bi-kpi-lbl">Mix de produtos</div><div class="bi-kpi-val">'+_fmtNum(k.produtos_ativos)+'</div><div class="bi-kpi-sub">itens vendidos</div></div>'
+    h += '<div class="kpis bi-kpis">'
+      + _kpi('accent','dollar','Faturamento',_fmtCurto(k.valor),vrTxt,'Comparado com o período anterior'+compTxt)
+      + _kpi('k-blue','box','Volume',_fmtNum(k.quantidade),'unidades / kg')
+      + _kpi('k-green','users','Clientes ativos',_fmtNum(k.clientes_ativos),'com compra no período')
+      + _kpi('k-orange','user','Ticket médio',_fmtCurto(k.ticket_medio_cli),'por cliente')
+      + _kpi('k-purple','tag','Preço médio',_fmtBRL(k.preco_medio_kg),'por unidade / kg')
+      + _kpi('k-teal','grid','Mix de produtos',_fmtNum(k.produtos_ativos),'itens vendidos')
       + '</div>';
 
-    // gráficos
-    h += '<div class="bi-grid c2">'
-      + '<div class="bi-card"><div class="bi-card-h"><div class="bi-card-t">Evolução do faturamento</div>'
-        + '<div class="bi-card-acoes">'
-        + '<button class="bi-mini'+(_gran==='mes'?' on':'')+'" onclick="_BI.setGran(\'mes\')">Mensal</button>'
-        + '<button class="bi-mini'+(_gran==='dia'?' on':'')+'" onclick="_BI.setGran(\'dia\')">Diário</button>'
-        + '<button class="bi-mini'+(_gran==='ano'?' on':'')+'" onclick="_BI.setGran(\'ano\')" title="Compara todos os anos disponíveis na base, ignorando o período De/Até">Anual</button>'
-        + '</div></div>'
-        + (_gran==='ano' ? '<div class="bi-nota" style="margin:-4px 14px 6px">📅 Modo anual: compara todos os anos da base, ignorando o período "De/Até" selecionado acima (os demais filtros continuam valendo).</div>' : '')
-        + '<div class="bi-canvas-wrap"><canvas id="biCvSerie"></canvas></div></div>'
-      + '<div class="bi-card"><div class="bi-card-h"><div class="bi-card-t">Composição por seção</div></div>'
-        + '<div class="bi-canvas-wrap"><canvas id="biCvComp"></canvas></div></div>'
+    // gráficos: evolução + composição
+    h += '<div class="bi-row">'
+      + '<div class="panel"><div class="panel-h"><h3 class="panel-t">Evolução do faturamento</h3>'
+        + '<div class="seg">'
+        + '<button class="'+(_gran==='mes'?'on':'')+'" onclick="_BI.setGran(\'mes\')">Mensal</button>'
+        + '<button class="'+(_gran==='dia'?'on':'')+'" onclick="_BI.setGran(\'dia\')">Diário</button>'
+        + '<button class="'+(_gran==='ano'?'on':'')+'" onclick="_BI.setGran(\'ano\')" title="Compara todos os anos disponíveis na base, ignorando o período De/Até">Anual</button>'
+        + '</div></div><div class="panel-b">'
+        + (_gran==='ano' ? '<div class="bi-aviso">'+_ico('info',14)+'<span>Modo anual: compara todos os anos da base, ignorando o período De/Até selecionado (os demais filtros continuam valendo).</span></div>' : '')
+        + '<div class="bi-canvas-wrap"><canvas id="biCvSerie"></canvas></div></div></div>'
+      + '<div class="panel"><div class="panel-h"><h3 class="panel-t">Composição por seção</h3><span class="panel-s">% do faturamento</span></div>'
+        + '<div class="panel-b">'+_compHtml()+'</div></div>'
+      + '</div>';
+
+    // rankings
+    h += '<div class="bi-row eq">'
+      + '<div class="panel"><div class="panel-h"><h3 class="panel-t">Top '+_topN+' clientes</h3><span class="panel-s">por faturamento · clique para filtrar</span></div>'
+        + _rankHtml(_dados.topCli,'clientes',false)+'</div>'
+      + '<div class="panel"><div class="panel-h"><h3 class="panel-t">Top '+_topN+' produtos</h3><span class="panel-s">por faturamento · clique para filtrar</span></div>'
+        + _rankHtml(_dados.topProd,'produtos',true)+'</div>'
       + '</div>';
 
     h += _cmpHtml();
-    h += '<div class="bi-card">'
-      + '<div class="bi-card-h"><div class="bi-card-t">Detalhamento</div>'
-      + '<div class="bi-card-acoes"><button class="bi-mini" onclick="_BI.exportar()">⬇ CSV</button></div></div>'
-      + '<div class="bi-dims">'
+
+    // detalhamento
+    h += '<div class="panel">'
+      + '<div class="panel-h bi-det-h"><h3 class="panel-t">Detalhamento</h3>'
+      + '<div class="seg bi-dims">'
       + DIMS.filter(function(d){ return !(d.k==='rep' && _escopoRep); }).map(function(d){
           return '<button class="bi-dim'+(_dim===d.k?' on':'')+'" onclick="_BI.setDim(\''+d.k+'\')">'+d.lbl+'</button>';
         }).join('')
       + '</div>'
-      + _tabelaHtml()
-      + '<div class="bi-nota">💡 Clique em qualquer linha para filtrar a análise por aquele item e aprofundar o detalhamento. '
-      + 'Os percentuais são relativos ao total exibido com os filtros atuais.</div>'
+      + '<button class="btn btn-secondary btn-sm" onclick="_BI.exportar()">'+_ico('download',14)+' CSV</button></div>'
+      + '<div id="biTabela">'+_tabelaHtml()+'</div>'
+      + '<div class="panel-f"><span>Clique em uma linha para filtrar a análise por aquele item e aprofundar o detalhamento.</span>'
+      + '<span>Percentuais relativos ao total exibido com os filtros atuais.</span></div>'
       + '</div>';
 
     corpo.innerHTML = h;
@@ -28973,22 +28861,22 @@ const _BI = (function(){
 
   function _cmpHtml(){
     var MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-    var h = '<div class="bi-card">'
-      + '<div class="bi-card-h" style="cursor:pointer" onclick="_BI.toggleCmpAberto()">'
-      + '<div class="bi-card-t">📅 Comparar meses</div>'
-      + '<div class="bi-card-acoes"><span class="bi-mini">'+(_cmp.aberto?'▴ recolher':'▾ expandir')+'</span></div>'
+    var h = '<div class="panel">'
+      + '<div class="panel-h bi-cmp-h" onclick="_BI.toggleCmpAberto()">'
+      + '<h3 class="panel-t">'+_ico('calendar',15)+'Comparar meses</h3>'
+      + '<span class="tgl">'+(_cmp.aberto?'Recolher':'Expandir')+' <span style="display:inline-flex;'+(_cmp.aberto?'transform:rotate(180deg)':'')+'">'+_ico('chevronD',14)+'</span></span>'
       + '</div>';
     if(!_cmp.aberto) return h + '</div>';
 
-    h += '<div class="cmp-modos">'
-      + '<button class="bi-mini'+(_cmp.modo==='anoAnterior'?' on':'')+'" onclick="_BI.cmpSetModo(\'anoAnterior\')">Mesmo(s) mês(es) vs ano anterior</button>'
-      + '<button class="bi-mini'+(_cmp.modo==='livre'?' on':'')+'" onclick="_BI.cmpSetModo(\'livre\')">Períodos específicos</button>'
+    h += '<div class="panel-b"><div class="seg cmp-modos">'
+      + '<button class="'+(_cmp.modo==='anoAnterior'?'on':'')+'" onclick="_BI.cmpSetModo(\'anoAnterior\')">Mesmo(s) mês(es) vs ano anterior</button>'
+      + '<button class="'+(_cmp.modo==='livre'?'on':'')+'" onclick="_BI.cmpSetModo(\'livre\')">Períodos específicos</button>'
       + '</div>';
 
     if(_cmp.modo==='livre'){
       h += _cmpLivreHtml();
       h += '<div id="cmpResultado">' + _cmpResultadoLivreHtml() + '</div>';
-      return h + '</div>';
+      return h + '</div></div>';
     }
 
     h += '<div class="cmp-nota-topo">Escolha até 3 meses — compara automaticamente com o(s) mesmo(s) mês(es) do ano anterior.</div>';
@@ -28997,7 +28885,7 @@ const _BI = (function(){
       + '<span class="cmp-linha-label">Meses</span>'
       + '<div class="cmp-meses">' + MESES.map(function(nm,i){
           var m = i+1;
-          return '<button class="bi-mini'+(_cmp.meses.indexOf(m)>=0?' on':'')+'" onclick="_BI.cmpToggleMes('+m+')">'+nm+'</button>';
+          return '<button class="'+(_cmp.meses.indexOf(m)>=0?'on':'')+'" onclick="_BI.cmpToggleMes('+m+')">'+nm+'</button>';
         }).join('') + '</div>'
       + '<select class="cmp-ano-sel" onchange="_BI.cmpSetAno(this.value)">'
       + [0,1,2,3].map(function(off){
@@ -29005,11 +28893,11 @@ const _BI = (function(){
           return '<option value="'+y+'"'+(_cmp.ano===y?' selected':'')+'>'+y+' vs '+(y-1)+'</option>';
         }).join('')
       + '</select>'
-      + '<button class="cmp-btn-comparar" onclick="_BI.cmpExecutar()">Comparar</button>'
+      + '<button class="btn btn-primary btn-sm cmp-btn-comparar" onclick="_BI.cmpExecutar()">Comparar</button>'
       + '</div>';
 
     h += '<div id="cmpResultado">' + _cmpResultadoHtml() + '</div>';
-    return h + '</div>';
+    return h + '</div></div>';
   }
 
   function _anosDisponiveis(){
@@ -29027,7 +28915,7 @@ const _BI = (function(){
     return '<span class="cmp-linha-label">'+label+'</span>'
       + '<div class="cmp-meses">' + MESES.map(function(nm,i){
           var m = i+1;
-          return '<button class="bi-mini'+(estado.meses.indexOf(m)>=0?' on':'')+'" onclick="_BI.cmpLivreToggleMes(\''+lado+'\','+m+')">'+nm+'</button>';
+          return '<button class="'+(estado.meses.indexOf(m)>=0?'on':'')+'" onclick="_BI.cmpLivreToggleMes(\''+lado+'\','+m+')">'+nm+'</button>';
         }).join('') + '</div>'
       + '<select class="cmp-ano-sel" onchange="_BI.cmpLivreSetAno(\''+lado+'\',this.value)">'
       + anos.map(function(y){ return '<option value="'+y+'"'+(estado.ano===y?' selected':'')+'>'+y+'</option>'; }).join('')
@@ -29040,7 +28928,20 @@ const _BI = (function(){
       + _cmpBlocoMeses('a', 'A')
       + '<span class="cmp-vs-inline">vs</span>'
       + _cmpBlocoMeses('b', 'B')
-      + '<button class="cmp-btn-comparar" onclick="_BI.cmpExecutarLivre()">Comparar</button>'
+      + '<button class="btn btn-primary btn-sm cmp-btn-comparar" onclick="_BI.cmpExecutarLivre()">Comparar</button>'
+      + '</div>';
+  }
+
+  function _cmpVar(vp){
+    return vp===null||vp===undefined ? '—'
+      : '<span class="bi-var '+(vp>=0?'pos':'neg')+'">'+(vp>=0?'▲':'▼')+' '+_fmtDec(Math.abs(vp),1)+'%</span>';
+  }
+  function _cmpKpis(l1,v1,l2,v2,varTotal,sub){
+    return '<div class="kpis cmp-kpis">'
+      + _kpi('accent','dollar',l1,_fmtCurto(v1),'meses selecionados')
+      + _kpi('k-blue','dollar',l2,_fmtCurto(v2),'meses selecionados')
+      + _kpi(varTotal!==null&&varTotal<0?'k-orange':'k-green','trend','Variação',
+          varTotal===null?'—':'<span class="bi-var '+(varTotal>=0?'pos':'neg')+'">'+(varTotal>=0?'▲ ':'▼ ')+_fmtDec(Math.abs(varTotal),1)+'%</span>', sub)
       + '</div>';
   }
 
@@ -29050,30 +28951,39 @@ const _BI = (function(){
     var MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
     var varTotal = d.total_anterior>0 ? ((d.total_atual-d.total_anterior)/d.total_anterior*100) : null;
 
-    var h = '<div class="bi-kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">'
-      + '<div class="bi-kpi"><div class="bi-kpi-lbl">'+d.ano_atual+'</div><div class="bi-kpi-val">'+_fmtCurto(d.total_atual)+'</div><div class="bi-kpi-sub">meses selecionados</div></div>'
-      + '<div class="bi-kpi b"><div class="bi-kpi-lbl">'+d.ano_anterior+'</div><div class="bi-kpi-val">'+_fmtCurto(d.total_anterior)+'</div><div class="bi-kpi-sub">meses selecionados</div></div>'
-      + '<div class="bi-kpi'+(varTotal!==null&&varTotal<0?'':' g')+'"><div class="bi-kpi-lbl">Variação</div><div class="bi-kpi-val">'
-        + (varTotal===null?'—':(varTotal>=0?'▲ ':'▼ ')+_fmtDec(Math.abs(varTotal),1)+'%')
-        + '</div><div class="bi-kpi-sub">'+d.ano_atual+' vs '+d.ano_anterior+'</div></div>'
-      + '</div>';
+    var h = _cmpKpis(String(d.ano_atual),d.total_atual,String(d.ano_anterior),d.total_anterior,varTotal,d.ano_atual+' vs '+d.ano_anterior);
 
-    h += '<div class="bi-canvas-wrap" style="height:230px;margin-bottom:14px"><canvas id="biCvCmpAno"></canvas></div>';
+    h += '<div class="bi-canvas-wrap cmp"><canvas id="biCvCmpAno"></canvas></div>';
 
-    h += '<table class="bi-t"><thead><tr><th>Mês</th><th style="text-align:right">'+d.ano_atual+'</th>'
-      + '<th style="text-align:right">'+d.ano_anterior+'</th><th style="text-align:right">Variação</th>'
-      + '<th style="text-align:right">Clientes '+d.ano_atual+'</th><th style="text-align:right">Clientes '+d.ano_anterior+'</th></tr></thead><tbody>';
+    h += '<div class="dt-wrap"><table class="dt"><thead><tr><th>Mês</th><th class="num">'+d.ano_atual+'</th>'
+      + '<th class="num">'+d.ano_anterior+'</th><th class="num">Variação</th>'
+      + '<th class="num">Clientes '+d.ano_atual+'</th><th class="num">Clientes '+d.ano_anterior+'</th></tr></thead><tbody>';
     d.meses.forEach(function(m){
-      var vp = m.variacao_pct;
       h += '<tr><td>'+MESES[m.mes-1]+'</td>'
-        + '<td style="text-align:right">'+_fmtBRL(m.atual.valor)+'</td>'
-        + '<td style="text-align:right">'+_fmtBRL(m.anterior.valor)+'</td>'
-        + '<td style="text-align:right">'+(vp===null?'—':'<span class="bi-var '+(vp>=0?'pos':'neg')+'">'+(vp>=0?'▲':'▼')+' '+_fmtDec(Math.abs(vp),1)+'%</span>')+'</td>'
-        + '<td style="text-align:right">'+_fmtNum(m.atual.clientes)+'</td>'
-        + '<td style="text-align:right">'+_fmtNum(m.anterior.clientes)+'</td></tr>';
+        + '<td class="num">'+_fmtBRL(m.atual.valor)+'</td>'
+        + '<td class="num">'+_fmtBRL(m.anterior.valor)+'</td>'
+        + '<td class="num">'+_cmpVar(m.variacao_pct)+'</td>'
+        + '<td class="num">'+_fmtNum(m.atual.clientes)+'</td>'
+        + '<td class="num">'+_fmtNum(m.anterior.clientes)+'</td></tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody></table></div>';
     return h;
+  }
+
+  function _optBase(extra){
+    var txt = _cssv('--text-tertiary'), grid = _cssv('--border');
+    var o = {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{size:11},color:_cssv('--text-secondary')}},
+        tooltip:{callbacks:{label:function(c){ return ' '+c.dataset.label+': '+_fmtBRL(c.parsed.y); }}}
+      },
+      scales:{
+        y:{ ticks:{callback:function(v){ return _fmtCurto(v); },font:{size:10},color:txt}, grid:{color:grid}, border:{display:false} },
+        x:{ ticks:{font:{size:10},color:txt,maxRotation:0,autoSkipPadding:12}, grid:{display:false}, border:{color:grid} }
+      }
+    };
+    return Object.assign(o, extra||{});
   }
 
   function _desenharGraficoCmp(){
@@ -29088,28 +28998,30 @@ const _BI = (function(){
         labels: d.meses.map(function(m){ return MESES[m.mes-1]; }),
         datasets:[
           { label:String(d.ano_atual), data:d.meses.map(function(m){ return Number(m.atual.valor)||0; }),
-            backgroundColor:'rgba(140,20,32,.85)', borderRadius:4 },
+            backgroundColor:_cssv('--brand'), borderRadius:3 },
           { label:String(d.ano_anterior), data:d.meses.map(function(m){ return Number(m.anterior.valor)||0; }),
-            backgroundColor:'rgba(140,20,32,.32)', borderRadius:4 }
+            backgroundColor:_cssv('--text-tertiary'), borderRadius:3 }
         ]
       },
-      options:{
-        responsive:true, maintainAspectRatio:false,
-        plugins:{
-          legend:{display:true,position:'bottom',labels:{boxWidth:11,font:{size:11}}},
-          tooltip:{callbacks:{label:function(c){ return ' '+c.dataset.label+': '+_fmtBRL(c.parsed.y); }}}
-        },
-        scales:{
-          y:{ ticks:{callback:function(v){ return _fmtCurto(v); },font:{size:10}}, grid:{color:'#EFEDEB'} },
-          x:{ ticks:{font:{size:10}}, grid:{display:false} }
-        }
-      }
+      options:_optBase()
     });
+  }
+
+  function _ordenados(){
+    var d = (_dados.ranking || []).slice();
+    var k = _sort.k, dir = _sort.dir;
+    function val(x){
+      if(k==='rotulo') return String(x.rotulo||'').toLowerCase();
+      if(k==='preco'){ var q = Number(x.quantidade)||0; return q>0 ? (Number(x.valor)||0)/q : 0; }
+      return Number(x[k])||0;
+    }
+    d.sort(function(a,b){ var A=val(a), B=val(b); return (A<B?-1:(A>B?1:0))*dir; });
+    return d;
   }
 
   function _tabelaHtml(){
     var d = _dados.ranking || [];
-    if(!d.length) return '<div class="bi-vazio">Nenhum dado para os filtros selecionados.</div>';
+    if(!d.length) return '<div class="empty bi-vazio">'+_ico('inbox',34)+'Nenhum dado para os filtros selecionados.</div>';
     var dimLbl = (DIMS.find(function(x){ return x.k===_dim; })||{}).lbl || 'Item';
     var max = Math.max.apply(null, d.map(function(x){ return Number(x.valor)||0; }));
     var totV = d.reduce(function(s,x){ return s+(Number(x.valor)||0); },0);
@@ -29117,42 +29029,48 @@ const _BI = (function(){
 
     var podeDrill = (_dim!=='rep') || !_escopoRep;
     var campoDrill = {cliente:'clientes',secao:'secoes',grupo:'grupos',subgrupo:'subgrupos',produto:'produtos',rep:'reps'}[_dim];
+    var temCli = _dim!=='cliente';
 
-    var h = '<div class="bi-tab-wrap"><table class="bi-t"><thead><tr>'
-      + '<th style="min-width:230px">'+_esc(dimLbl)+'</th>'
-      + '<th class="num" style="width:130px">Faturamento</th>'
-      + '<th class="num" style="width:95px">Part. %</th>'
-      + '<th class="num" style="width:110px">Volume</th>'
-      + '<th class="num" style="width:110px">Preço médio</th>'
-      + (_dim!=='cliente' ? '<th class="num" style="width:85px">Clientes</th>' : '')
+    function th(k, lbl, num){
+      var on = _sort.k===k;
+      return '<th class="bi-th'+(num?' num':'')+'" onclick="_BI.sortBy(\''+k+'\')">'+lbl
+        + '<span class="srt">'+(on?(_sort.dir<0?'↓':'↑'):'')+'</span></th>';
+    }
+
+    var h = '<div class="dt-wrap bi-tab-wrap"><table class="dt"><thead><tr>'
+      + '<th class="rk">#</th>'
+      + th('rotulo',_esc(dimLbl),false)
+      + th('valor','Faturamento',true)
+      + th('pct','Participação',true)
+      + th('quantidade','Volume',true)
+      + th('preco','Preço médio',true)
+      + (temCli ? th('clientes','Clientes',true) : '')
       + '</tr></thead><tbody>';
 
-    d.forEach(function(x,idx){
+    _ordenados().forEach(function(x,idx){
       var v = Number(x.valor)||0, q = Number(x.quantidade)||0;
       var pm = q>0 ? v/q : 0;
       var larg = max>0 ? (v/max*100) : 0;
       var valDrill = (_dim==='cliente'||_dim==='rep') ? (x.codigo||x.rotulo) : x.rotulo;
-      var attr = podeDrill
-        ? ' class="dr" onclick="_BI.drill(\''+campoDrill+'\',\''+_esc(String(valDrill)).replace(/'/g,"\\'")+'\')"'
-        : '';
+      var attr = podeDrill ? ' class="dr"'+_drillAttr(campoDrill,valDrill) : '';
       h += '<tr'+attr+'>'
-        + '<td><span class="bi-rk">'+(idx+1)+'</span>'+_esc(x.rotulo)
-          + '<div class="bi-barra"><i style="width:'+larg.toFixed(1)+'%"></i></div></td>'
+        + '<td class="rk">'+(idx+1)+'</td>'
+        + '<td class="nm strong" title="'+_esc(x.rotulo)+'">'+_esc(x.rotulo)+'</td>'
         + '<td class="num">'+_fmtBRL(v)+'</td>'
-        + '<td class="num">'+_fmtDec(x.pct,2)+'%</td>'
+        + '<td class="num pct-cell"><div class="pc"><span class="tr"><i style="width:'+larg.toFixed(1)+'%"></i></span><span>'+_fmtDec(x.pct,2)+'%</span></div></td>'
         + '<td class="num">'+_fmtNum(q)+'</td>'
         + '<td class="num">'+_fmtBRL(pm)+'</td>'
-        + (_dim!=='cliente' ? '<td class="num">'+_fmtNum(x.clientes)+'</td>' : '')
+        + (temCli ? '<td class="num">'+_fmtNum(x.clientes)+'</td>' : '')
         + '</tr>';
     });
 
     h += '</tbody><tfoot><tr>'
-      + '<td style="font-weight:700">TOTAL ('+d.length+' itens)</td>'
-      + '<td class="num" style="font-weight:700">'+_fmtBRL(totV)+'</td>'
-      + '<td class="num" style="font-weight:700">100,00%</td>'
-      + '<td class="num" style="font-weight:700">'+_fmtNum(totQ)+'</td>'
-      + '<td class="num" style="font-weight:700">'+_fmtBRL(totQ>0?totV/totQ:0)+'</td>'
-      + (_dim!=='cliente' ? '<td></td>' : '')
+      + '<td></td><td>Total ('+d.length+' itens)</td>'
+      + '<td class="num">'+_fmtBRL(totV)+'</td>'
+      + '<td class="num">100,00%</td>'
+      + '<td class="num">'+_fmtNum(totQ)+'</td>'
+      + '<td class="num">'+_fmtBRL(totQ>0?totV/totQ:0)+'</td>'
+      + (temCli ? '<td></td>' : '')
       + '</tr></tfoot></table></div>';
     return h;
   }
@@ -29166,36 +29084,33 @@ const _BI = (function(){
     if(cv){
       if(_chartSerie){ try{ _chartSerie.destroy(); }catch(e){} }
       var s = _dados.serie || [];
+      var azul = _cssv('--blue');
+      var opt = _optBase({
+        interaction:{mode:'index',intersect:false},
+        plugins:{
+          legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{size:11},color:_cssv('--text-secondary')}},
+          tooltip:{callbacks:{label:function(c){
+            return c.dataset.yAxisID==='y2'
+              ? ' Clientes: '+_fmtNum(c.parsed.y)
+              : ' '+_fmtBRL(c.parsed.y);
+          }}}
+        }
+      });
+      opt.scales.y.position = 'left';
+      opt.scales.y2 = { position:'right', ticks:{font:{size:10},color:_cssv('--text-tertiary')}, grid:{display:false}, border:{display:false} };
       _chartSerie = new Chart(cv.getContext('2d'), {
         type:'bar',
         data:{
           labels: s.map(function(x){ return _rotPeriodo(x.periodo); }),
           datasets:[
             { type:'bar', label:'Faturamento', data:s.map(function(x){ return Number(x.valor)||0; }),
-              backgroundColor:'rgba(140,20,32,.82)', borderRadius:4, order:2, yAxisID:'y' },
+              backgroundColor:_cssv('--brand'), borderRadius:3, order:2, yAxisID:'y', maxBarThickness:46 },
             { type:'line', label:'Clientes ativos', data:s.map(function(x){ return Number(x.clientes)||0; }),
-              borderColor:'#2f6fb5', backgroundColor:'#2f6fb5', borderWidth:2, pointRadius:3,
+              borderColor:azul, backgroundColor:azul, borderWidth:2, pointRadius:3,
               tension:.3, order:1, yAxisID:'y2' }
           ]
         },
-        options:{
-          responsive:true, maintainAspectRatio:false,
-          interaction:{mode:'index',intersect:false},
-          plugins:{
-            legend:{display:true,position:'bottom',labels:{boxWidth:11,font:{size:11}}},
-            tooltip:{callbacks:{label:function(c){
-              return c.dataset.yAxisID==='y2'
-                ? ' Clientes: '+_fmtNum(c.parsed.y)
-                : ' '+_fmtBRL(c.parsed.y);
-            }}}
-          },
-          scales:{
-            y:{ position:'left', ticks:{callback:function(v){ return _fmtCurto(v); },font:{size:10}},
-                grid:{color:'#EFEDEB'} },
-            y2:{ position:'right', ticks:{font:{size:10}}, grid:{display:false} },
-            x:{ ticks:{font:{size:10},maxRotation:0,autoSkipPadding:12}, grid:{display:false} }
-          }
-        }
+        options:opt
       });
     }
 
@@ -29204,22 +29119,23 @@ const _BI = (function(){
     if(cv2){
       if(_chartComp){ try{ _chartComp.destroy(); }catch(e){} }
       var c = _dados.comp || [];
+      var cores = _paleta();
       _chartComp = new Chart(cv2.getContext('2d'), {
         type:'doughnut',
         data:{
           labels: c.map(function(x){ return x.rotulo; }),
           datasets:[{ data:c.map(function(x){ return Number(x.valor)||0; }),
-            backgroundColor:c.map(function(_,i){ return PALETA[i%PALETA.length]; }),
-            borderWidth:2, borderColor:'#fff' }]
+            backgroundColor:c.map(function(_,i){ return cores[i%cores.length]; }),
+            borderWidth:2, borderColor:_cssv('--s1') }]
         },
         options:{
-          responsive:true, maintainAspectRatio:false, cutout:'56%',
+          responsive:true, maintainAspectRatio:false, cutout:'62%',
           plugins:{
-            legend:{position:'right',labels:{boxWidth:10,font:{size:10.5},padding:7}},
+            legend:{display:false},
             tooltip:{callbacks:{label:function(x){
               var t = x.dataset.data.reduce(function(a,b){ return a+b; },0);
               var p = t>0 ? (x.parsed/t*100) : 0;
-              return ' '+_fmtBRL(x.parsed)+' ('+_fmtDec(p,1)+'%)';
+              return ' '+x.label+': '+_fmtBRL(x.parsed)+' ('+_fmtDec(p,1)+'%)';
             }}}
           }
         }
@@ -29230,6 +29146,16 @@ const _BI = (function(){
   // ── interações ──────────────────────────────────────────────
   function setDim(d){ _dim = d; atualizar(); }
   function setGran(g){ _gran = g; atualizar(); }
+  function setTopN(v){
+    _topN = parseInt(v,10) || 10;
+    if(_dados.kpis) _render();
+  }
+  function sortBy(k){
+    if(_sort.k===k) _sort.dir = -_sort.dir;
+    else { _sort.k = k; _sort.dir = (k==='rotulo') ? 1 : -1; }
+    var el = document.getElementById('biTabela');
+    if(el) el.innerHTML = _tabelaHtml();
+  }
   function drill(campo, valor){
     if(!campo) return;
     if(_f[campo].indexOf(valor)<0) _f[campo].push(valor);
@@ -29270,7 +29196,7 @@ const _BI = (function(){
     if(!a.meses.length || !b.meses.length){ alert('Selecione ao menos 1 mês em cada período.'); return; }
     if(a.meses.length !== b.meses.length){ alert('Selecione a mesma quantidade de meses nos dois períodos ('+a.meses.length+' vs '+b.meses.length+').'); return; }
     var el = document.getElementById('cmpResultado');
-    if(el) el.innerHTML = '<div class="bi-load">⏳ Comparando…</div>';
+    if(el) el.innerHTML = '<div class="bi-load"><span class="bi-spin"></span>Comparando…</div>';
     try{
       var ar = _args();
       var args = {
@@ -29282,7 +29208,7 @@ const _BI = (function(){
       _cmp.livre.dados = _um(await _rpc('bi_comparar_periodos_livre', args));
     }catch(e){
       _cmp.livre.dados = null;
-      if(el) el.innerHTML = '<div class="bi-vazio">⚠️ '+_esc(e.message)+'</div>';
+      if(el) el.innerHTML = '<div class="empty bi-vazio">'+_ico('alert',28)+_esc(e.message)+'</div>';
       return;
     }
     _render();
@@ -29295,29 +29221,22 @@ const _BI = (function(){
     var varTotal = d.total_b>0 ? ((d.total_a-d.total_b)/d.total_b*100) : null;
     var lblA = 'Período A ('+d.ano_a+')', lblB = 'Período B ('+d.ano_b+')';
 
-    var h = '<div class="bi-kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">'
-      + '<div class="bi-kpi"><div class="bi-kpi-lbl">'+lblA+'</div><div class="bi-kpi-val">'+_fmtCurto(d.total_a)+'</div><div class="bi-kpi-sub">meses selecionados</div></div>'
-      + '<div class="bi-kpi b"><div class="bi-kpi-lbl">'+lblB+'</div><div class="bi-kpi-val">'+_fmtCurto(d.total_b)+'</div><div class="bi-kpi-sub">meses selecionados</div></div>'
-      + '<div class="bi-kpi'+(varTotal!==null&&varTotal<0?'':' g')+'"><div class="bi-kpi-lbl">Variação</div><div class="bi-kpi-val">'
-        + (varTotal===null?'—':(varTotal>=0?'▲ ':'▼ ')+_fmtDec(Math.abs(varTotal),1)+'%')
-        + '</div><div class="bi-kpi-sub">A vs B</div></div>'
-      + '</div>';
+    var h = _cmpKpis(lblA,d.total_a,lblB,d.total_b,varTotal,'A vs B');
 
-    h += '<div class="bi-canvas-wrap" style="height:230px;margin-bottom:14px"><canvas id="biCvCmpLivre"></canvas></div>';
+    h += '<div class="bi-canvas-wrap cmp"><canvas id="biCvCmpLivre"></canvas></div>';
 
-    h += '<table class="bi-t"><thead><tr><th>Comparação</th><th style="text-align:right">'+lblA+'</th>'
-      + '<th style="text-align:right">'+lblB+'</th><th style="text-align:right">Variação</th>'
-      + '<th style="text-align:right">Clientes A</th><th style="text-align:right">Clientes B</th></tr></thead><tbody>';
+    h += '<div class="dt-wrap"><table class="dt"><thead><tr><th>Comparação</th><th class="num">'+lblA+'</th>'
+      + '<th class="num">'+lblB+'</th><th class="num">Variação</th>'
+      + '<th class="num">Clientes A</th><th class="num">Clientes B</th></tr></thead><tbody>';
     d.pares.forEach(function(p){
-      var vp = p.variacao_pct;
       h += '<tr><td>'+MESES[p.mes_a-1]+'/'+d.ano_a+' vs '+MESES[p.mes_b-1]+'/'+d.ano_b+'</td>'
-        + '<td style="text-align:right">'+_fmtBRL(p.a.valor)+'</td>'
-        + '<td style="text-align:right">'+_fmtBRL(p.b.valor)+'</td>'
-        + '<td style="text-align:right">'+(vp===null?'—':'<span class="bi-var '+(vp>=0?'pos':'neg')+'">'+(vp>=0?'▲':'▼')+' '+_fmtDec(Math.abs(vp),1)+'%</span>')+'</td>'
-        + '<td style="text-align:right">'+_fmtNum(p.a.clientes)+'</td>'
-        + '<td style="text-align:right">'+_fmtNum(p.b.clientes)+'</td></tr>';
+        + '<td class="num">'+_fmtBRL(p.a.valor)+'</td>'
+        + '<td class="num">'+_fmtBRL(p.b.valor)+'</td>'
+        + '<td class="num">'+_cmpVar(p.variacao_pct)+'</td>'
+        + '<td class="num">'+_fmtNum(p.a.clientes)+'</td>'
+        + '<td class="num">'+_fmtNum(p.b.clientes)+'</td></tr>';
     });
-    h += '</tbody></table>';
+    h += '</tbody></table></div>';
     return h;
   }
 
@@ -29333,19 +29252,12 @@ const _BI = (function(){
         labels: d.pares.map(function(p){ return MESES[p.mes_a-1]+'/'+d.ano_a+' × '+MESES[p.mes_b-1]+'/'+d.ano_b; }),
         datasets:[
           { label:'Período A', data:d.pares.map(function(p){ return Number(p.a.valor)||0; }),
-            backgroundColor:'rgba(140,20,32,.85)', borderRadius:4 },
+            backgroundColor:_cssv('--brand'), borderRadius:3 },
           { label:'Período B', data:d.pares.map(function(p){ return Number(p.b.valor)||0; }),
-            backgroundColor:'rgba(140,20,32,.32)', borderRadius:4 }
+            backgroundColor:_cssv('--text-tertiary'), borderRadius:3 }
         ]
       },
-      options:{
-        responsive:true, maintainAspectRatio:false,
-        plugins:{
-          legend:{display:true,position:'bottom',labels:{boxWidth:11,font:{size:11}}},
-          tooltip:{callbacks:{label:function(c){ return ' '+c.dataset.label+': '+_fmtBRL(c.parsed.y); }}}
-        },
-        scales:{ y:{ ticks:{ callback:function(v){ return _fmtCurto(v); } } } }
-      }
+      options:_optBase()
     });
   }
 
@@ -29363,7 +29275,7 @@ const _BI = (function(){
   async function cmpExecutar(){
     if(!_cmp.meses.length){ alert('Selecione ao menos 1 mês (até 3).'); return; }
     var el = document.getElementById('cmpResultado');
-    if(el) el.innerHTML = '<div class="bi-load">⏳ Comparando…</div>';
+    if(el) el.innerHTML = '<div class="bi-load"><span class="bi-spin"></span>Comparando…</div>';
     try{
       var a = _args();
       var args = {
@@ -29375,7 +29287,7 @@ const _BI = (function(){
       _cmp.dados = _um(await _rpc('bi_comparar_meses', args));
     }catch(e){
       _cmp.dados = null;
-      if(el) el.innerHTML = '<div class="bi-vazio">⚠️ '+_esc(e.message)+'</div>';
+      if(el) el.innerHTML = '<div class="empty bi-vazio">'+_ico('alert',28)+_esc(e.message)+'</div>';
       return;
     }
     _render();
@@ -29408,6 +29320,12 @@ const _BI = (function(){
     setTimeout(function(){ URL.revokeObjectURL(a.href); },1500);
   }
 
+  // refaz gráficos/legenda ao trocar o tema (cores vêm dos tokens)
+  try{
+    new MutationObserver(function(){ if(_pronto && _dados.kpis) _render(); })
+      .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  }catch(e){}
+
   // fecha multiselects ao clicar fora
   document.addEventListener('click', function(ev){
     if(!ev.target.closest || !ev.target.closest('#mod-bi')) return;
@@ -29430,6 +29348,8 @@ const _BI = (function(){
     msTodos: msTodos,
     setDim: setDim,
     setGran: setGran,
+    setTopN: setTopN,
+    sortBy: sortBy,
     drill: drill,
     exportar: exportar,
     toggleCmpAberto: toggleCmpAberto,
