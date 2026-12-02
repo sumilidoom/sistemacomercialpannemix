@@ -7710,102 +7710,39 @@ body.has-tabs .tabs-bar{display:flex;}
 </div>
 
 <!-- ═══ MÓDULOS NOVOS: COMISSÕES + BI ═══ -->
-<style>
-/* ═══ MÓDULO COMISSÕES ═══ */
-#mod-comissoes{display:flex;flex-direction:column;height:100%;background:#faf7f4;}
-#mod-comissoes .cm-topbar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#fff;border-bottom:1px solid #E3E0DD;flex-shrink:0;}
-#mod-comissoes .cm-titulo{font-size:15px;font-weight:700;color:#A9501C;}
-#mod-comissoes .cm-info{margin-left:auto;font-size:11.5px;color:var(--text-secondary);}
-#mod-comissoes .cm-abas{display:flex;gap:2px;padding:0 20px;background:#fff;border-bottom:1px solid #E3E0DD;flex-shrink:0;}
-#mod-comissoes .cm-aba{background:none;border:none;border-bottom:3px solid transparent;padding:11px 18px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;}
-#mod-comissoes .cm-aba:hover{color:#CB6527;}
-#mod-comissoes .cm-aba-ativa{color:#CB6527;border-bottom-color:#CB6527;}
-#mod-comissoes .cm-page{flex:1;overflow:auto;padding:18px 20px;}
-#mod-comissoes .cm-bloqueado{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:var(--text-secondary);gap:10px;}
 
-/* barra de ferramentas */
-#mod-comissoes .cm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
-#mod-comissoes .cm-busca{flex:1;min-width:220px;padding:8px 12px;border:1px solid #E3E0DD;border-radius:6px;font-size:13px;background:#fff;}
-#mod-comissoes .cm-sel{padding:8px 10px;border:1px solid #E3E0DD;border-radius:6px;font-size:12.5px;background:#fff;color:var(--text);}
-#mod-comissoes .cm-btn{background:#CB6527;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;}
-#mod-comissoes .cm-btn:hover{background:#A9501C;}
-#mod-comissoes .cm-btn.sec{background:#fff;color:var(--text);border:1px solid #E3E0DD;}
-#mod-comissoes .cm-btn.sec:hover{background:#F9F1EA;}
-#mod-comissoes .cm-btn:disabled{opacity:.5;cursor:not-allowed;}
-
-/* estatísticas */
-#mod-comissoes .cm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
-#mod-comissoes .cm-stat{background:#fff;border:1px solid #E3E0DD;border-radius:8px;padding:12px 14px;}
-#mod-comissoes .cm-stat-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:600;}
-#mod-comissoes .cm-stat-val{font-size:19px;font-weight:700;color:var(--text);margin-top:3px;}
-#mod-comissoes .cm-stat-sub{font-size:11px;color:var(--text-secondary);margin-top:2px;}
-
-/* lista de clientes */
-#mod-comissoes .cm-lista{background:#fff;border:1px solid #E3E0DD;border-radius:8px;overflow:hidden;}
-#mod-comissoes .cm-cli{border-bottom:1px solid #EFEDEB;}
-#mod-comissoes .cm-cli:last-child{border-bottom:none;}
-#mod-comissoes .cm-cli-head{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;transition:.12s;}
-#mod-comissoes .cm-cli-head:hover{background:#FAF9F8;}
-#mod-comissoes .cm-cli-exp{width:16px;font-size:10px;color:var(--text-tertiary);flex-shrink:0;}
-#mod-comissoes .cm-cli-nome{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#mod-comissoes .cm-cli-cod{font-size:11px;color:var(--text-tertiary);font-family:ui-monospace,monospace;flex-shrink:0;}
-#mod-comissoes .cm-cli-fat{font-size:11.5px;color:var(--text-secondary);text-align:right;flex-shrink:0;min-width:110px;}
-#mod-comissoes .cm-chips{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;max-width:44%;justify-content:flex-end;}
-#mod-comissoes .cm-chip{font-size:10.5px;padding:2.5px 8px;border-radius:20px;background:#EFEDEB;color:var(--text-secondary);font-weight:600;white-space:nowrap;}
-#mod-comissoes .cm-chip.multi{background:#fdf0d8;color:#8a5a00;}
-#mod-comissoes .cm-chip.vazio{background:#fbe4e4;color:#a03030;}
-#mod-comissoes .cm-chip.novo{background:#fff4cc;color:#8a5a00;border:1px solid #e8c85a;}
-#mod-comissoes .cm-cli.novo-cli .cm-cli-head{background:#fffaf0;border-left:3px solid #e8c85a;}
-#mod-comissoes .cm-cli-body{padding:4px 14px 14px 42px;background:#FAF9F8;border-top:1px solid #EFEDEB;}
-
-/* tabela de vínculos */
-#mod-comissoes .cm-vt{width:100%;border-collapse:collapse;font-size:12.5px;}
-#mod-comissoes .cm-vt th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;padding:6px 8px;border-bottom:1px solid #E3E0DD;}
-#mod-comissoes .cm-vt td{padding:7px 8px;border-bottom:1px solid #EFEDEB;color:var(--text);vertical-align:middle;}
-#mod-comissoes .cm-vt tr:last-child td{border-bottom:none;}
-#mod-comissoes .cm-vt tr.inativo td{opacity:.5;}
-#mod-comissoes .cm-badge-ativo{font-size:10px;padding:2px 7px;border-radius:4px;background:#e3f2e3;color:#2d6a2d;font-weight:600;}
-#mod-comissoes .cm-badge-fim{font-size:10px;padding:2px 7px;border-radius:4px;background:#EFEDEB;color:var(--text-secondary);font-weight:600;}
-#mod-comissoes .cm-acao{background:none;border:none;cursor:pointer;font-size:13px;padding:3px 5px;border-radius:4px;}
-#mod-comissoes .cm-acao:hover{background:#EFEDEB;}
-#mod-comissoes .cm-add-linha{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #E3E0DD;}
-#mod-comissoes .cm-fld{display:flex;flex-direction:column;gap:3px;}
-#mod-comissoes .cm-fld label{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;}
-#mod-comissoes .cm-fld input,#mod-comissoes .cm-fld select{padding:6px 9px;border:1px solid #E3E0DD;border-radius:5px;font-size:12.5px;background:#fff;}
-
-/* relatório de comissões */
-#mod-comissoes .cm-rt{width:100%;border-collapse:collapse;font-size:13px;background:#fff;}
-#mod-comissoes .cm-rt th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;padding:9px 12px;background:#F8F7F6;border-bottom:1px solid #E3E0DD;position:sticky;top:0;}
-#mod-comissoes .cm-rt th.num,#mod-comissoes .cm-rt td.num{text-align:right;}
-#mod-comissoes .cm-rt td{padding:9px 12px;border-bottom:1px solid #EFEDEB;color:var(--text);}
-#mod-comissoes .cm-rt tr.clicavel{cursor:pointer;}
-#mod-comissoes .cm-rt tr.clicavel:hover{background:#FAF9F8;}
-#mod-comissoes .cm-rt tfoot td{font-weight:700;background:#F8F7F6;border-top:2px solid #E3E0DD;border-bottom:none;}
-#mod-comissoes .cm-rt .val{font-variant-numeric:tabular-nums;}
-#mod-comissoes .cm-wrap-tab{background:#fff;border:1px solid #E3E0DD;border-radius:8px;overflow:auto;max-height:60vh;}
-#mod-comissoes .cm-alerta{background:#fdf6e3;border:1px solid #ecd9a8;border-radius:6px;padding:10px 13px;font-size:12px;color:#7a5c10;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;}
-#mod-comissoes .cm-vazio{text-align:center;padding:40px 20px;color:var(--text-tertiary);font-size:13px;}
-</style>
 
 <div class="sys-module" id="mod-comissoes">
-  <div class="cm-topbar">
-    <div class="cm-titulo">💼 Comissões &amp; Vínculos Comerciais</div>
-    <div class="cm-info" id="cmInfoTopo">Carregando…</div>
-  </div>
+  <div class="cm-scroll">
+  <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title cm-titulo">Comissões e vínculos comerciais</h1>
+        <p class="pg-sub" id="cmInfoTopo">Carregando…</p>
+      </div>
+      <div class="pg-actions" id="cmAcoesVinc">
+        <button class="btn btn-secondary btn-sm" onclick="_COM.expandirTudo()">Expandir tudo</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.recolherTudo()">Recolher</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.exportarCSV()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Exportar CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.carregar()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Recarregar</button>
+      </div>
+    </div>
 
-  <div class="cm-abas">
-    <button class="cm-aba cm-aba-ativa" id="cmtab-vinculos" onclick="_COM.tab('vinculos',this)">🔗 Vínculos Cliente ↔ Representante</button>
-    <button class="cm-aba" id="cmtab-relatorio" onclick="_COM.tab('relatorio',this)">📄 Relatório de Comissões</button>
-  </div>
+    <div class="tabs cm-abas">
+      <button class="tab cm-aba cm-aba-ativa" id="cmtab-vinculos" onclick="_COM.tab('vinculos',this)">Vínculos Cliente ↔ Representante</button>
+      <button class="tab cm-aba" id="cmtab-relatorio" onclick="_COM.tab('relatorio',this)">Relatório de Comissões</button>
+    </div>
 
-  <!-- ─── PÁGINA: VÍNCULOS ─── -->
-  <div class="cm-page" id="cm-page-vinculos">
-    <div id="cmVinculosConteudo"></div>
-  </div>
+    <!-- PÁGINA: VÍNCULOS -->
+    <div class="cm-page" id="cm-page-vinculos">
+      <div id="cmVinculosConteudo"></div>
+    </div>
 
-  <!-- ─── PÁGINA: RELATÓRIO ─── -->
-  <div class="cm-page" id="cm-page-relatorio" style="display:none">
-    <div id="cmRelatorioConteudo"></div>
+    <!-- PÁGINA: RELATÓRIO -->
+    <div class="cm-page" id="cm-page-relatorio" style="display:none">
+      <div id="cmRelatorioConteudo"></div>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -28742,6 +28679,7 @@ const _COM = (function(){
   var _reps       = [];   // {cd, nm}
   var _clientes   = [];   // {cd, nm}
   var _abertos    = {};   // cod_cliente -> bool
+  var _sel        = {};   // cod_cliente -> true (seleção para ação em lote)
   var _carregado  = false;
   var _carregando = false;
   var _abaAtual   = 'vinculos';
@@ -28809,6 +28747,7 @@ const _COM = (function(){
       var bt = document.getElementById('cmtab-'+t);
       if(bt) bt.classList.toggle('cm-aba-ativa', t===nome);
     });
+    var ac = document.getElementById('cmAcoesVinc'); if(ac) ac.style.display = (nome==='vinculos' ? '' : 'none');
     if(nome==='relatorio' && !_relat.dados) _initRelatorio();
   }
 
@@ -28817,9 +28756,9 @@ const _COM = (function(){
     if(!_podeGerir()){
       var el = document.getElementById('cmVinculosConteudo');
       if(el) el.innerHTML =
-        '<div class="cm-bloqueado"><div style="font-size:34px">🔒</div>'+
+        '<div class="panel"><div class="empty cm-bloqueado">'+_ico('lock',36)+
         '<div style="font-size:15px;font-weight:600;color:var(--text)">Acesso restrito</div>'+
-        '<div style="max-width:420px;font-size:12.5px">Este módulo contém informações de comissionamento e está disponível apenas para a equipe comercial (gestor ou supervisor comercial).</div></div>';
+        '<div style="max-width:420px;font-size:12.5px">Este módulo contém informações de comissionamento e está disponível apenas para a equipe comercial (gestor ou supervisor comercial).</div></div></div>';
       var t = document.getElementById('cmInfoTopo'); if(t) t.textContent = 'Acesso restrito';
       var ab = document.getElementById('cmtab-relatorio'); if(ab) ab.style.display='none';
       return;
@@ -28834,7 +28773,7 @@ const _COM = (function(){
     var info = document.getElementById('cmInfoTopo');
     if(info) info.textContent = 'Carregando vínculos…';
     var alvo = document.getElementById('cmVinculosConteudo');
-    if(alvo) alvo.innerHTML = '<div class="cm-vazio">⏳ Carregando dados…</div>';
+    if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">Carregando dados…</div></div>';
     try{
       var vinc = await _rpc('vinculos_listar');
       _vinculos = Array.isArray(vinc) ? vinc : (vinc||[]);
@@ -28848,7 +28787,7 @@ const _COM = (function(){
       if(info) info.textContent = _vinculos.length + ' vínculos • ' + _clientes.length + ' clientes';
       _renderVinculos();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="cm-vazio">⚠️ Erro ao carregar: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('alert',36)+'<div>Erro ao carregar: '+_esc(e.message)+'</div></div></div>';
       if(info) info.textContent = 'Erro';
     }finally{
       _carregando = false;
@@ -28918,6 +28857,13 @@ const _COM = (function(){
     });
   }
 
+  function _ico(n, sz){ try{ return window.pnxIco ? window.pnxIco(n, sz) : ''; }catch(e){ return ''; } }
+  function _iniciais(nome){
+    var p = String(nome||'').trim().split(/\s+/).filter(Boolean);
+    if(!p.length) return '?';
+    return (p[0].charAt(0) + (p.length>1 ? p[p.length-1].charAt(0) : '')).toUpperCase();
+  }
+
   // ── render: aba vínculos ────────────────────────────────────
   function _renderVinculos(){
     var alvo = document.getElementById('cmVinculosConteudo');
@@ -28940,111 +28886,144 @@ const _COM = (function(){
       return '<option value="'+_esc(r.cd)+'"'+(_filtro.rep===r.cd?' selected':'')+'>'+_esc(r.nm)+'</option>';
     }).join('');
 
-    var html = '';
+    var segs = [['todos','Todos'],['com','Com vínculo'],['multi','Multi-rep'],['sem','Sem vínculo'],['novos','Novos sem vínculo']];
 
-    html += '<div class="cm-stats">'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Clientes</div><div class="cm-stat-val">'+_fmtNum(todos.length)+'</div><div class="cm-stat-sub">no universo do BI</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Vínculos ativos</div><div class="cm-stat-val">'+_fmtNum(totAtivos)+'</div><div class="cm-stat-sub">cliente ↔ representante</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Multi-representante</div><div class="cm-stat-val">'+_fmtNum(totMulti)+'</div><div class="cm-stat-sub">2 ou mais ativos</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Sem vínculo</div><div class="cm-stat-val" style="color:'+(totSem>0?'#a03030':'#211C19')+'">'+_fmtNum(totSem)+'</div><div class="cm-stat-sub">precisam atribuição</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">🆕 Novos sem vínculo</div><div class="cm-stat-val" style="color:'+(totNovos>0?'#b8860b':'#211C19')+'">'+_fmtNum(totNovos)+'</div><div class="cm-stat-sub">1ª venda há ≤ '+DIAS_NOVO+' dias</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Faturamento 12m</div><div class="cm-stat-val" style="font-size:16px">'+_fmtBRL(somaFat)+'</div><div class="cm-stat-sub">base dos vínculos</div></div>'
+    var html = '<div class="stack">';
+
+    // KPIs
+    html += '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Clientes</div><div class="kpi-v">'+_fmtNum(todos.length)+'</div><div class="kpi-d">no universo do BI</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Vínculos ativos</div><div class="kpi-v">'+_fmtNum(totAtivos)+'</div><div class="kpi-d">cliente e representante</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Multi-representante</div><div class="kpi-v">'+_fmtNum(totMulti)+'</div><div class="kpi-d">2 ou mais ativos</div></div>'
+      + '<div class="kpi'+(totSem>0?' accent':'')+'"><div class="kpi-l">Sem vínculo</div><div class="kpi-v"'+(totSem>0?' style="color:var(--red)"':'')+'>'+_fmtNum(totSem)+'</div><div class="kpi-d">precisam de atribuição</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Novos sem vínculo</div><div class="kpi-v"'+(totNovos>0?' style="color:var(--orange)"':'')+'>'+_fmtNum(totNovos)+'</div><div class="kpi-d">1ª venda há até '+DIAS_NOVO+' dias</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Faturamento 12m</div><div class="kpi-v" style="font-size:18px;line-height:1.4">'+_fmtBRL(somaFat)+'</div><div class="kpi-d">base dos vínculos</div></div>'
       + '</div>';
 
-    html += '<div class="cm-tools">'
-      + '<input class="cm-busca" id="cmBusca" placeholder="Buscar cliente, código ou representante…" value="'+_esc(_filtro.busca)+'" oninput="_COM.setBusca(this.value)">'
-      + '<select class="cm-sel" onchange="_COM.setRep(this.value)">'+optReps+'</select>'
-      + '<select class="cm-sel" onchange="_COM.setSituacao(this.value)">'
-        + '<option value="todos"'+(_filtro.situacao==='todos'?' selected':'')+'>Todas as situações</option>'
-        + '<option value="com"'+(_filtro.situacao==='com'?' selected':'')+'>Com vínculo ativo</option>'
-        + '<option value="multi"'+(_filtro.situacao==='multi'?' selected':'')+'>Multi-representante</option>'
-        + '<option value="sem"'+(_filtro.situacao==='sem'?' selected':'')+'>Sem vínculo</option>'
-        + '<option value="novos"'+(_filtro.situacao==='novos'?' selected':'')+'>🆕 Novos sem vínculo</option>'
-      + '</select>'
-      + '<button class="cm-btn sec" onclick="_COM.expandirTudo()">Expandir</button>'
-      + '<button class="cm-btn sec" onclick="_COM.recolherTudo()">Recolher</button>'
-      + '<button class="cm-btn sec" onclick="_COM.exportarCSV()">⬇ CSV</button>'
-      + '<button class="cm-btn sec" onclick="_COM.carregar()">🔄 Recarregar</button>'
+    // filtros
+    html += '<div class="pg-bar">'
+      + '<input class="cm-busca grow" id="cmBusca" style="max-width:340px" placeholder="Buscar cliente, código ou representante" value="'+_esc(_filtro.busca)+'" oninput="_COM.setBusca(this.value)">'
+      + '<select onchange="_COM.setRep(this.value)">'+optReps+'</select>'
+      + '<span class="sep"></span>'
+      + '<div class="seg">' + segs.map(function(s){
+          return '<button class="'+(_filtro.situacao===s[0]?'on':'')+'" onclick="_COM.setSituacao(\''+s[0]+'\')">'+s[1]+'</button>';
+        }).join('') + '</div>'
       + '</div>';
 
     if(totSem>0 && _filtro.situacao!=='sem' && _filtro.situacao!=='novos'){
-      html += '<div class="cm-alerta"><span>⚠️</span><div><strong>'+totSem+' cliente(s) sem representante vinculado.</strong> '
+      html += '<div class="cm-alerta">'+_ico('alert',16)+'<div class="grow"><b>'+totSem+' cliente(s) sem representante vinculado.</b> '
         + 'Vendas desses clientes não geram comissão para ninguém. '
-        + (totNovos>0 ? '<strong style="color:#8a5a00">'+totNovos+' são novos</strong> (1ª venda recente). ' : '')
-        + '<button class="cm-btn sec" style="margin-left:6px;padding:4px 9px;font-size:11.5px" onclick="_COM.setSituacao(\'sem\')">Ver todos</button>'
-        + (totNovos>0 ? '<button class="cm-btn sec" style="margin-left:4px;padding:4px 9px;font-size:11.5px" onclick="_COM.setSituacao(\'novos\')">Ver só os novos</button>' : '')
-        + '</div></div>';
+        + (totNovos>0 ? '<b>'+totNovos+' são novos</b> (1ª venda recente). ' : '')
+        + '</div>'
+        + '<button class="btn btn-secondary btn-sm" onclick="_COM.setSituacao(\'sem\')">Ver todos</button>'
+        + (totNovos>0 ? '<button class="btn btn-secondary btn-sm" onclick="_COM.setSituacao(\'novos\')">Ver só os novos</button>' : '')
+        + '</div>';
     }
 
-    html += '<div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px">Exibindo <strong>'+_fmtNum(lista.length)+'</strong> de '+_fmtNum(todos.length)+' clientes — ordenados por faturamento dos últimos 12 meses</div>';
+    // grade
+    var optR = '<option value="">Representante…</option>' + _reps.map(function(r){
+      return '<option value="'+_esc(r.cd)+'">'+_esc(r.nm)+'</option>';
+    }).join('');
+    var optT = TAXAS_PADRAO.map(function(t){
+      return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+_fmtPct(t)+'</option>';
+    }).join('') + '<option value="__outro">Outro valor…</option>';
 
-    if(!lista.length){
-      html += '<div class="cm-lista"><div class="cm-vazio">Nenhum cliente encontrado com os filtros atuais.</div></div>';
+    var visiveis = lista.slice(0,400);
+    var nSel = Object.keys(_sel).length;
+    var todosMarcados = visiveis.length>0 && visiveis.every(function(c){ return _sel[c.cod]; });
+
+    html += '<div class="panel">'
+      + '<div class="panel-h"><div><h3 class="panel-t">Grade de vínculos</h3>'
+      + '<div class="panel-s">Exibindo <b>'+_fmtNum(lista.length)+'</b> de '+_fmtNum(todos.length)+' clientes, ordenados por faturamento dos últimos 12 meses</div></div>'
+      + '</div>'
+      + '<div class="cm-lote">'
+        + '<b class="cm-lote-t">Ação em lote</b>'
+        + '<span class="cm-lote-n" id="cmLoteN">'+nSel+' selecionado(s)</span>'
+        + '<span class="muted">Vincular a</span>'
+        + '<select id="cmLoteRep">'+optR+'</select>'
+        + '<select id="cmLoteTaxa" onchange="_COM.onLoteTaxa(this)">'+optT+'</select>'
+        + '<input type="number" step="0.01" min="0" max="100" id="cmLoteOutro" placeholder="% manual" style="display:none;width:92px">'
+        + '<button class="btn btn-primary btn-sm" id="cmLoteBtn" onclick="_COM.adicionarLote()"'+(nSel?'':' disabled')+'>Vincular selecionados</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="_COM.limparSel()">Limpar seleção</button>'
+      + '</div>';
+
+    if(!visiveis.length){
+      html += '<div class="panel-b flush"><div class="empty">'+_ico('search',36)+'<div>Nenhum cliente encontrado com os filtros atuais.</div></div></div>';
     } else {
-      html += '<div class="cm-lista">';
-      lista.slice(0,400).forEach(function(c){
+      html += '<div class="dt-wrap cm-grid"><table class="dt"><thead><tr>'
+        + '<th style="width:34px"><input type="checkbox" id="cmSelTodos" title="Selecionar todos os exibidos" onchange="_COM.selTodos(this.checked)"'+(todosMarcados?' checked':'')+'></th>'
+        + '<th style="width:26px"></th>'
+        + '<th>Cliente</th><th>Representantes e comissão</th>'
+        + '<th class="num">Faturamento 12m</th><th>Situação</th><th class="act"></th>'
+        + '</tr></thead><tbody>';
+      visiveis.forEach(function(c){
         var ativos = c.itens.filter(function(i){ return i.ativo; });
         var aberto = !!_abertos[c.cod];
-        var chips;
+        var pills;
         if(!ativos.length){
-          chips = '<span class="cm-chip vazio">sem representante</span>'
-            + (c.novo ? '<span class="cm-chip novo" title="Primeira venda em '+_fmtData(c.primeiroMes)+'">🆕 novo</span>' : '');
+          pills = '<span class="muted">Nenhum representante</span>';
         } else {
-          chips = ativos.slice(0,3).map(function(i){
-            var cls = ativos.length>=2 ? 'cm-chip multi' : 'cm-chip';
-            return '<span class="'+cls+'">'+_esc(i.nome_rep)+' · '+_fmtPct(i.taxa_comissao)+'</span>';
+          pills = ativos.slice(0,4).map(function(i){
+            return '<span class="cm-pill'+(ativos.length>=2?' multi':'')+'">'+_esc(i.nome_rep)
+              + '<button class="cm-pct" title="Alterar comissão" onclick="event.stopPropagation();_COM.alterarTaxa('+i.id+')">'+_fmtPct(i.taxa_comissao)+'</button></span>';
           }).join('');
-          if(ativos.length>3) chips += '<span class="cm-chip">+'+(ativos.length-3)+'</span>';
+          if(ativos.length>4) pills += '<span class="cm-pill">+'+(ativos.length-4)+'</span>';
         }
-        html += '<div class="cm-cli'+((c.novo && !ativos.length)?' novo-cli':'')+'">'
-          + '<div class="cm-cli-head" onclick="_COM.toggleCli(\''+_esc(c.cod)+'\')">'
-            + '<span class="cm-cli-exp">'+(aberto?'▼':'▶')+'</span>'
-            + '<span class="cm-cli-nome" title="'+_esc(c.nome)+'">'+_esc(c.nome)+'</span>'
-            + '<span class="cm-cli-cod">'+_esc(c.cod)+'</span>'
-            + '<span class="cm-chips">'+chips+'</span>'
-            + '<span class="cm-cli-fat">'+_fmtBRL(c.fat)+'</span>'
-          + '</div>';
-        if(aberto) html += '<div class="cm-cli-body">'+_htmlDetalheCliente(c)+'</div>';
-        html += '</div>';
+        var sit;
+        if(!ativos.length) sit = c.novo ? '<span class="badge b-warn" title="Primeira venda em '+_fmtData(c.primeiroMes)+'"><span class="dot"></span>Novo sem vínculo</span>' : '<span class="badge b-err"><span class="dot"></span>Sem vínculo</span>';
+        else if(ativos.length>=2) sit = '<span class="badge b-info"><span class="dot"></span>Multi · '+ativos.length+'</span>';
+        else sit = '<span class="badge b-ok"><span class="dot"></span>Ativo</span>';
+        html += '<tr class="cm-row'+(aberto?' sel':'')+'" onclick="_COM.toggleCli(\''+_esc(c.cod)+'\')">'
+          + '<td onclick="event.stopPropagation()"><input type="checkbox"'+(_sel[c.cod]?' checked':'')+' onchange="_COM.toggleSel(\''+_esc(c.cod)+'\',this.checked)"></td>'
+          + '<td class="cm-exp'+(aberto?' open':'')+'">'+_ico('chevronR',14)+'</td>'
+          + '<td><span class="strong" title="'+_esc(c.nome)+'">'+_esc(c.nome)+'</span> <span class="mut cm-cod">'+_esc(c.cod)+'</span></td>'
+          + '<td><div class="cm-pills">'+pills+'</div></td>'
+          + '<td class="num">'+_fmtBRL(c.fat)+'</td>'
+          + '<td>'+sit+'</td>'
+          + '<td class="act"><button class="btn-icon" title="'+(aberto?'Recolher':'Detalhar e adicionar representante')+'">'+_ico(aberto?'chevronD':'plus',15)+'</button></td>'
+          + '</tr>';
+        if(aberto){
+          html += '<tr class="cm-det"><td colspan="7">'+_htmlDetalheCliente(c)+'</td></tr>';
+        }
       });
-      html += '</div>';
-      if(lista.length>400){
-        html += '<div style="font-size:11.5px;color:var(--text-tertiary);padding:10px 2px">Mostrando os 400 maiores. Use a busca para localizar clientes específicos.</div>';
-      }
+      html += '</tbody></table></div>';
+      html += '<div class="dt-foot"><span>'+_fmtNum(visiveis.length)+' cliente(s)'+(lista.length>400?' — mostrando os 400 maiores; use a busca para localizar outros':'')+'</span>'
+        + '<span>Faturamento exibido: <b>'+_fmtBRL(visiveis.reduce(function(s,c){ return s+c.fat; },0))+'</b></span></div>';
     }
+    html += '</div></div>';
 
     alvo.innerHTML = html;
   }
 
   function _htmlDetalheCliente(c){
-    var h = '';
+    var h = '<div class="cm-detalhe">';
     if(c.itens.length){
-      h += '<table class="cm-vt"><thead><tr>'
-        + '<th>Representante</th><th style="width:90px">Comissão</th>'
+      h += '<table class="dt cm-vt"><thead><tr>'
+        + '<th>Representante</th><th class="num" style="width:90px">Comissão</th>'
         + '<th style="width:110px">Início vigência</th><th style="width:110px">Fim vigência</th>'
-        + '<th style="width:80px">Situação</th><th style="width:70px">Ações</th>'
+        + '<th style="width:90px">Situação</th><th class="act" style="width:90px">Ações</th>'
         + '</tr></thead><tbody>';
       c.itens.slice().sort(function(a,b){
         if(a.ativo!==b.ativo) return a.ativo?-1:1;
         return String(b.vigencia_inicio).localeCompare(String(a.vigencia_inicio));
       }).forEach(function(i){
         h += '<tr class="'+(i.ativo?'':'inativo')+'">'
-          + '<td>'+_esc(i.nome_rep)+' <span style="color:var(--text-tertiary);font-size:11px">('+_esc(i.rep_id)+')</span></td>'
-          + '<td><strong>'+_fmtPct(i.taxa_comissao)+'</strong></td>'
+          + '<td>'+_esc(i.nome_rep)+' <span class="mut">('+_esc(i.rep_id)+')</span></td>'
+          + '<td class="num strong">'+_fmtPct(i.taxa_comissao)+'</td>'
           + '<td>'+_fmtData(i.vigencia_inicio)+'</td>'
           + '<td>'+_fmtData(i.vigencia_fim)+'</td>'
-          + '<td>'+(i.ativo?'<span class="cm-badge-ativo">ativo</span>':'<span class="cm-badge-fim">encerrado</span>')+'</td>'
-          + '<td>'
+          + '<td>'+(i.ativo?'<span class="badge b-ok">Ativo</span>':'<span class="badge">Encerrado</span>')+'</td>'
+          + '<td class="act">'
             + (i.ativo
-                ? '<button class="cm-acao" title="Alterar taxa" onclick="_COM.alterarTaxa('+i.id+')">✏️</button>'
-                + '<button class="cm-acao" title="Encerrar vínculo" onclick="_COM.encerrar('+i.id+')">⏹️</button>'
-                : '<button class="cm-acao" title="Remover registro" onclick="_COM.remover('+i.id+')">🗑️</button>')
+                ? '<button class="btn-icon" title="Alterar taxa" onclick="_COM.alterarTaxa('+i.id+')">'+_ico('edit',15)+'</button>'
+                + '<button class="btn-icon" title="Encerrar vínculo" onclick="_COM.encerrar('+i.id+')">'+_ico('x',15)+'</button>'
+                : '<button class="btn-icon danger" title="Remover registro" onclick="_COM.remover('+i.id+')">'+_ico('trash',15)+'</button>')
           + '</td>'
           + '</tr>';
       });
       h += '</tbody></table>';
     } else {
-      h += '<div style="font-size:12px;color:#a03030;padding:6px 0">Nenhum representante vinculado a este cliente.</div>';
+      h += '<div class="cm-sem-rep">Nenhum representante vinculado a este cliente.</div>';
     }
 
     var optR = '<option value="">Selecione…</option>' + _reps.map(function(r){
@@ -29055,18 +29034,85 @@ const _COM = (function(){
     }).join('') + '<option value="__outro">Outro valor…</option>';
 
     h += '<div class="cm-add-linha">'
-      + '<div class="cm-fld" style="min-width:230px"><label>Adicionar representante</label>'
+      + '<div class="field" style="min-width:230px"><label>Adicionar representante</label>'
         + '<select id="cmAddRep-'+_esc(c.cod)+'">'+optR+'</select></div>'
-      + '<div class="cm-fld" style="width:130px"><label>Comissão</label>'
+      + '<div class="field" style="width:130px"><label>Comissão</label>'
         + '<select id="cmAddTaxa-'+_esc(c.cod)+'" onchange="_COM.onTaxaChange(this,\''+_esc(c.cod)+'\')">'+optT+'</select></div>'
-      + '<div class="cm-fld" style="width:110px;display:none" id="cmAddOutroWrap-'+_esc(c.cod)+'"><label>% manual</label>'
+      + '<div class="field" style="width:110px;display:none" id="cmAddOutroWrap-'+_esc(c.cod)+'"><label>% manual</label>'
         + '<input type="number" step="0.01" min="0" max="100" id="cmAddOutro-'+_esc(c.cod)+'" placeholder="0,00"></div>'
-      + '<div class="cm-fld" style="width:140px"><label>Início vigência</label>'
+      + '<div class="field" style="width:150px"><label>Início vigência</label>'
         + '<input type="date" id="cmAddIni-'+_esc(c.cod)+'" value="'+_hoje()+'"></div>'
-      + '<button class="cm-btn" onclick="_COM.adicionar(\''+_esc(c.cod)+'\')">+ Vincular</button>'
+      + '<button class="btn btn-primary btn-sm" onclick="_COM.adicionar(\''+_esc(c.cod)+'\')">'+_ico('plus',14)+' Vincular</button>'
       + '</div>'
-      + '<div style="font-size:11px;color:var(--text-tertiary);margin-top:7px">💡 Um cliente pode ter vários representantes ativos. Cada um recebe comissão sobre 100% do faturamento do cliente conforme sua própria taxa.</div>';
+      + '<div class="cm-dica">Um cliente pode ter vários representantes ativos. Cada um recebe comissão sobre 100% do faturamento do cliente conforme sua própria taxa.</div>'
+      + '</div>';
     return h;
+  }
+
+  // ── seleção e ação em lote ──────────────────────────────────
+  function _atualizarLote(){
+    var n = Object.keys(_sel).length;
+    var el = document.getElementById('cmLoteN'); if(el) el.textContent = n + ' selecionado(s)';
+    var b = document.getElementById('cmLoteBtn'); if(b) b.disabled = !n;
+    var vis = _aplicarFiltro(_agrupar()).slice(0,400);
+    var t = document.getElementById('cmSelTodos');
+    if(t) t.checked = vis.length>0 && vis.every(function(c){ return _sel[c.cod]; });
+  }
+  function toggleSel(cod, on){
+    if(on) _sel[cod] = true; else delete _sel[cod];
+    _atualizarLote();
+  }
+  function selTodos(on){
+    _aplicarFiltro(_agrupar()).slice(0,400).forEach(function(c){ if(on) _sel[c.cod] = true; else delete _sel[c.cod]; });
+    _renderVinculos();
+  }
+  function limparSel(){ _sel = {}; _renderVinculos(); }
+  function onLoteTaxa(sel){
+    var i = document.getElementById('cmLoteOutro');
+    if(i) i.style.display = (sel.value==='__outro' ? '' : 'none');
+  }
+
+  async function adicionarLote(){
+    var cods = Object.keys(_sel);
+    if(!cods.length){ alert('Selecione ao menos um cliente na grade.'); return; }
+    var selR = document.getElementById('cmLoteRep');
+    var selT = document.getElementById('cmLoteTaxa');
+    var inpO = document.getElementById('cmLoteOutro');
+    if(!selR || !selR.value){ alert('Selecione o representante que será vinculado.'); return; }
+    var taxa;
+    if(selT.value==='__outro'){
+      taxa = parseFloat(String(inpO && inpO.value || '').replace(',','.'));
+      if(!isFinite(taxa) || taxa<0 || taxa>100){ alert('Informe uma comissão válida entre 0 e 100.'); return; }
+    } else { taxa = parseFloat(selT.value); }
+    var repNome = (_reps.find(function(r){ return r.cd===selR.value; })||{}).nm || selR.value;
+    var grupos = _agrupar();
+    var alvos = [], ignorados = 0;
+    cods.forEach(function(cod){
+      var g = grupos.find(function(c){ return c.cod===cod; });
+      if(!g) return;
+      if(g.itens.some(function(i){ return i.ativo && i.rep_id===selR.value; })){ ignorados++; return; }
+      alvos.push(g);
+    });
+    if(!alvos.length){ alert('Todos os clientes selecionados já possuem vínculo ativo com este representante.'); return; }
+    if(!confirm('Vincular '+repNome+' a '+alvos.length+' cliente(s) com comissão de '+_fmtPct(taxa)+', a partir de hoje?'
+      +(ignorados?'\n\n'+ignorados+' cliente(s) já têm este representante ativo e serão ignorados.':''))) return;
+    var ok = 0, erros = [];
+    for(var k=0;k<alvos.length;k++){
+      var g2 = alvos[k];
+      try{
+        await _sbReq('POST','/rest/v1/cliente_rep_mapeamento',{
+          cod_cliente: g2.cod, nome_cliente: g2.nome,
+          rep_id: selR.value, nome_rep: repNome,
+          taxa_comissao: taxa, vigencia_inicio: _hoje(),
+          vigencia_fim: null, origem: 'manual',
+          atualizado_por: _usuarioAtual()
+        });
+        ok++;
+      }catch(e){ erros.push(g2.nome+': '+e.message); }
+    }
+    _sel = {};
+    await carregar();
+    if(erros.length) alert(ok+' vínculo(s) criado(s). Falhas:\n'+erros.slice(0,5).join('\n'));
   }
 
   // ── interações de filtro/UI ─────────────────────────────────
@@ -29113,7 +29159,7 @@ const _COM = (function(){
     var grupo = _agrupar().find(function(c){ return c.cod===cod; });
     var jaAtivo = grupo && grupo.itens.some(function(i){ return i.ativo && i.rep_id===selR.value; });
     if(jaAtivo){
-      alert('Este representante já possui vínculo ativo com este cliente.\n\nPara alterar a comissão, use o botão ✏️ na linha correspondente.');
+      alert('Este representante já possui vínculo ativo com este cliente.\n\nPara alterar a comissão, use o botão de editar na linha correspondente.');
       return;
     }
 
@@ -29257,21 +29303,22 @@ const _COM = (function(){
     var alvo = document.getElementById('cmRelatorioConteudo');
     if(!alvo) return;
 
-    var html = '';
-    html += '<div class="cm-tools">'
-      + '<div class="cm-fld"><label>De</label><input type="date" class="cm-sel" id="cmRelIni" value="'+(_relat.ini||'')+'"></div>'
-      + '<div class="cm-fld"><label>Até</label><input type="date" class="cm-sel" id="cmRelFim" value="'+(_relat.fim||'')+'"></div>'
-      + '<button class="cm-btn" onclick="_COM.gerarRelatorio()">Calcular comissões</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'mes\')">Mês atual</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'mesant\')">Mês anterior</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'ano\')">Ano</button>'
-      + '<button class="cm-btn sec" onclick="_COM.exportarRelCSV()">⬇ CSV</button>'
+    var html = '<div class="stack">';
+    html += '<div class="pg-bar">'
+      + '<label class="lbl" for="cmRelIni">De</label><input type="date" id="cmRelIni" value="'+(_relat.ini||'')+'">'
+      + '<label class="lbl" for="cmRelFim">Até</label><input type="date" id="cmRelFim" value="'+(_relat.fim||'')+'">'
+      + '<button class="btn btn-primary btn-sm" onclick="_COM.gerarRelatorio()">Calcular comissões</button>'
+      + '<span class="sep"></span>'
+      + '<div class="seg">'
+        + '<button onclick="_COM.presetRel(\'mes\')">Mês atual</button>'
+        + '<button onclick="_COM.presetRel(\'mesant\')">Mês anterior</button>'
+        + '<button onclick="_COM.presetRel(\'ano\')">Ano</button>'
+      + '</div>'
+      + '<span class="grow"></span>'
+      + '<span class="badge b-warn" title="Restrito à equipe comercial; não é visível para os representantes">'+_ico('lock',12)+' Confidencial</span>'
+      + '<button class="btn btn-secondary btn-sm" onclick="_COM.exportarRelCSV()">'+_ico('download',14)+' Exportar CSV</button>'
       + '</div>';
-
-    html += '<div class="cm-alerta"><span>🔒</span><div><strong>Informação confidencial.</strong> '
-      + 'Este relatório é restrito à equipe comercial e não é visível para os representantes.</div></div>';
-
-    html += '<div id="cmRelTabela"></div>';
+    html += '<div id="cmRelTabela"></div></div>';
     alvo.innerHTML = html;
   }
 
@@ -29300,7 +29347,7 @@ const _COM = (function(){
     if(_relat.ini > _relat.fim){ alert('A data inicial não pode ser maior que a final.'); return; }
 
     var alvo = document.getElementById('cmRelTabela');
-    if(alvo) alvo.innerHTML = '<div class="cm-vazio">⏳ Calculando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">Calculando…</div></div>';
     try{
       var r = await _rpc('comissao_calc', { p_ini:_relat.ini, p_fim:_relat.fim, p_reps:null });
       _relat.dados = Array.isArray(r) ? r : (r||[]);
@@ -29308,7 +29355,7 @@ const _COM = (function(){
       _relat.detalhe = null;
       _renderRelTabela();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="cm-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('alert',36)+'<div>Erro: '+_esc(e.message)+'</div></div></div>';
     }
   }
 
@@ -29317,75 +29364,90 @@ const _COM = (function(){
     if(!alvo) return;
     var d = _relat.dados || [];
     if(!d.length){
-      alvo.innerHTML = '<div class="cm-wrap-tab"><div class="cm-vazio">Nenhum vínculo vigente no período selecionado.</div></div>';
+      alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('dollar',36)+'<div>Nenhum vínculo vigente no período selecionado.</div></div></div>';
       return;
     }
     var totBase = 0, totCom = 0, totCli = 0;
     d.forEach(function(x){ totBase += Number(x.base_calculo)||0; totCom += Number(x.comissao)||0; totCli += Number(x.clientes)||0; });
+    var taxaPond = totBase>0 ? (totCom/totBase*100) : 0;
 
-    var h = '<div class="cm-stats">'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Período</div><div class="cm-stat-val" style="font-size:14px">'+_fmtData(_relat.ini)+' → '+_fmtData(_relat.fim)+'</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Base de cálculo</div><div class="cm-stat-val" style="font-size:16px">'+_fmtBRL(totBase)+'</div><div class="cm-stat-sub">soma por representante</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Total de comissões</div><div class="cm-stat-val" style="font-size:16px;color:#CB6527">'+_fmtBRL(totCom)+'</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Representantes</div><div class="cm-stat-val">'+d.length+'</div><div class="cm-stat-sub">'+_fmtNum(totCli)+' vínculos</div></div>'
+    var h = '<div class="stack">';
+    h += '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Período</div><div class="kpi-v" style="font-size:16px">'+_fmtData(_relat.ini)+' a '+_fmtData(_relat.fim)+'</div><div class="kpi-d">apuração selecionada</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Base de cálculo</div><div class="kpi-v">'+_fmtBRL(totBase)+'</div><div class="kpi-d">soma por representante</div></div>'
+      + '<div class="kpi accent"><div class="kpi-l">Total de comissões</div><div class="kpi-v" style="color:var(--brand)">'+_fmtBRL(totCom)+'</div><div class="kpi-d">taxa média ponderada '+_fmtPct(taxaPond)+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Representantes</div><div class="kpi-v">'+d.length+'</div><div class="kpi-d">'+_fmtNum(totCli)+' vínculos vigentes</div></div>'
       + '</div>';
 
-    h += '<div class="cm-wrap-tab"><table class="cm-rt"><thead><tr>'
+    // KPIs por representante (maiores comissões)
+    var maxCom = Math.max.apply(null, d.map(function(x){ return Number(x.comissao)||0; })) || 1;
+    h += '<div class="cm-rep-kpis">' + d.slice(0,6).map(function(x, ix){
+      var pct = totCom>0 ? (Number(x.comissao)/totCom*100) : 0;
+      return '<div class="kpi cm-repkpi'+(_relat.repAberto===x.rep_id?' on':'')+'" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
+        + '<div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:6px"><span class="avatar" style="width:26px;height:26px;font-size:11px">'+_esc(_iniciais(x.nome_rep))+'</span>'
+        + '<span class="strong cm-repkpi-n">'+_esc(x.nome_rep)+'</span><span class="badge" style="margin-left:auto">#'+(ix+1)+'</span></div>'
+        + '<div class="kpi-v" style="font-size:18px">'+_fmtBRL(x.comissao)+'</div>'
+        + '<div class="cm-bar"><i style="width:'+Math.max(2,Math.round((Number(x.comissao)||0)/maxCom*100))+'%"></i></div>'
+        + '<div class="kpi-d">'+_fmtNum(x.clientes)+' clientes · taxa média '+_fmtPct(x.taxa_media)+' · '+pct.toFixed(1)+'% do total</div>'
+        + '</div>';
+    }).join('') + '</div>';
+
+    h += '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Apuração por representante</h3>'
+      + '<div class="panel-s">Clique em uma linha para ver o detalhamento por cliente</div></div></div>'
+      + '<div class="dt-wrap"><table class="dt"><thead><tr>'
       + '<th>Representante</th><th class="num">Clientes</th><th class="num">Base de cálculo</th>'
-      + '<th class="num">Taxa média</th><th class="num">Comissão</th><th class="num">% do total</th><th></th>'
+      + '<th class="num">Taxa média</th><th class="num">Comissão</th><th style="width:190px">% do total</th><th class="act"></th>'
       + '</tr></thead><tbody>';
 
     d.forEach(function(x){
       var pct = totCom>0 ? (Number(x.comissao)/totCom*100) : 0;
       var aberto = _relat.repAberto===x.rep_id;
-      h += '<tr class="clicavel" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
-        + '<td><strong>'+_esc(x.nome_rep)+'</strong> <span style="color:var(--text-tertiary);font-size:11px">('+_esc(x.rep_id)+')</span></td>'
-        + '<td class="num val">'+_fmtNum(x.clientes)+'</td>'
-        + '<td class="num val">'+_fmtBRL(x.base_calculo)+'</td>'
-        + '<td class="num val">'+_fmtPct(x.taxa_media)+'</td>'
-        + '<td class="num val"><strong>'+_fmtBRL(x.comissao)+'</strong></td>'
-        + '<td class="num val">'+pct.toFixed(1)+'%</td>'
-        + '<td style="color:var(--text-tertiary);font-size:10px">'+(aberto?'▼':'▶')+'</td>'
+      h += '<tr class="cm-row'+(aberto?' sel':'')+'" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
+        + '<td><span class="strong">'+_esc(x.nome_rep)+'</span> <span class="mut">('+_esc(x.rep_id)+')</span></td>'
+        + '<td class="num">'+_fmtNum(x.clientes)+'</td>'
+        + '<td class="num">'+_fmtBRL(x.base_calculo)+'</td>'
+        + '<td class="num">'+_fmtPct(x.taxa_media)+'</td>'
+        + '<td class="num strong">'+_fmtBRL(x.comissao)+'</td>'
+        + '<td><div class="cm-share"><div class="cm-bar"><i style="width:'+Math.min(100,pct).toFixed(1)+'%"></i></div><span>'+pct.toFixed(1)+'%</span></div></td>'
+        + '<td class="act cm-exp'+(aberto?' open':'')+'">'+_ico('chevronR',14)+'</td>'
         + '</tr>';
       if(aberto){
-        h += '<tr><td colspan="7" style="padding:0;background:#FAF9F8">'
-          + '<div id="cmDetalheRep" style="padding:12px 16px">'+(_relat.detalhe===null?'⏳ Carregando detalhamento…':_htmlDetalheRep())+'</div>'
+        h += '<tr class="cm-det"><td colspan="7">'
+          + '<div id="cmDetalheRep" class="cm-detalhe">'+(_relat.detalhe===null?'<span class="muted">Carregando detalhamento…</span>':_htmlDetalheRep())+'</div>'
           + '</td></tr>';
       }
     });
 
-    h += '</tbody><tfoot><tr>'
-      + '<td>TOTAL</td><td class="num val">'+_fmtNum(totCli)+'</td>'
-      + '<td class="num val">'+_fmtBRL(totBase)+'</td><td class="num">—</td>'
-      + '<td class="num val">'+_fmtBRL(totCom)+'</td><td class="num">100,0%</td><td></td>'
-      + '</tr></tfoot></table></div>';
-
-    h += '<div style="font-size:11.5px;color:var(--text-secondary);margin-top:10px;line-height:1.6">'
-      + '<strong>Regra aplicada:</strong> cada representante com vínculo vigente no período recebe comissão sobre <strong>100% do faturamento do cliente</strong> '
-      + 'multiplicado pela sua própria taxa — não há rateio entre representantes que dividem o mesmo cliente. '
-      + 'Por isso a soma da coluna “Base de cálculo” pode ser maior que o faturamento total da empresa quando há clientes multi-representante.'
+    h += '</tbody></table></div>'
+      + '<div class="dt-foot"><span><b>Total</b> · '+d.length+' representante(s)</span>'
+      + '<span class="cm-foot-tot"><span>'+_fmtNum(totCli)+' clientes</span><span>Base <b>'+_fmtBRL(totBase)+'</b></span><span>Comissão <b>'+_fmtBRL(totCom)+'</b></span></span></div>'
       + '</div>';
+
+    h += '<div class="cm-regra">'+_ico('info',14)+'<div><b>Regra aplicada:</b> cada representante com vínculo vigente no período recebe comissão sobre <b>100% do faturamento do cliente</b> '
+      + 'multiplicado pela sua própria taxa, sem rateio entre representantes que dividem o mesmo cliente. '
+      + 'Por isso a soma da coluna Base de cálculo pode ser maior que o faturamento total da empresa quando há clientes multi-representante.</div></div>';
+    h += '</div>';
 
     alvo.innerHTML = h;
   }
 
   function _htmlDetalheRep(){
     var d = _relat.detalhe || [];
-    if(!d.length) return '<div style="font-size:12px;color:var(--text-tertiary)">Nenhum cliente com vínculo neste período.</div>';
-    var h = '<table class="cm-vt"><thead><tr>'
-      + '<th>Cliente</th><th style="width:80px">Taxa</th><th style="width:130px">Faturamento</th>'
-      + '<th style="width:120px">Comissão</th><th style="width:150px">Vigência</th><th style="width:90px">Reps no cliente</th>'
+    if(!d.length) return '<div class="muted">Nenhum cliente com vínculo neste período.</div>';
+    var h = '<table class="dt cm-vt"><thead><tr>'
+      + '<th>Cliente</th><th class="num" style="width:80px">Taxa</th><th class="num" style="width:140px">Faturamento</th>'
+      + '<th class="num" style="width:130px">Comissão</th><th style="width:170px">Vigência</th><th style="width:110px">Reps no cliente</th>'
       + '</tr></thead><tbody>';
     d.forEach(function(x){
       h += '<tr>'
-        + '<td>'+_esc(x.nome_cliente)+' <span style="color:var(--text-tertiary);font-size:11px">('+_esc(x.cod_cliente)+')</span></td>'
-        + '<td>'+_fmtPct(x.taxa_comissao)+'</td>'
-        + '<td class="val">'+_fmtBRL(x.valor)+'</td>'
-        + '<td class="val"><strong>'+_fmtBRL(x.comissao)+'</strong></td>'
-        + '<td style="font-size:11.5px">'+_fmtData(x.vigencia_inicio)+' → '+_fmtData(x.vigencia_fim)+'</td>'
+        + '<td>'+_esc(x.nome_cliente)+' <span class="mut">('+_esc(x.cod_cliente)+')</span></td>'
+        + '<td class="num">'+_fmtPct(x.taxa_comissao)+'</td>'
+        + '<td class="num">'+_fmtBRL(x.valor)+'</td>'
+        + '<td class="num strong">'+_fmtBRL(x.comissao)+'</td>'
+        + '<td>'+_fmtData(x.vigencia_inicio)+' a '+_fmtData(x.vigencia_fim)+'</td>'
         + '<td>'+(Number(x.reps_no_cliente)>1
-            ? '<span class="cm-chip multi">'+x.reps_no_cliente+' reps</span>'
-            : '<span class="cm-chip">exclusivo</span>')+'</td>'
+            ? '<span class="badge b-info">'+x.reps_no_cliente+' reps</span>'
+            : '<span class="badge">Exclusivo</span>')+'</td>'
         + '</tr>';
     });
     h += '</tbody></table>';
@@ -29440,6 +29502,11 @@ const _COM = (function(){
     setRep: setRep,
     setSituacao: setSituacao,
     toggleCli: toggleCli,
+    toggleSel: toggleSel,
+    selTodos: selTodos,
+    limparSel: limparSel,
+    onLoteTaxa: onLoteTaxa,
+    adicionarLote: adicionarLote,
     expandirTudo: expandirTudo,
     recolherTudo: recolherTudo,
     onTaxaChange: onTaxaChange,

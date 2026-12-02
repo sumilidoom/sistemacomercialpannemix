@@ -1,1 +1,77 @@
-/* Estilos do módulo: comissoes. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* Módulo Comissões e Vínculos — usa os primitivos de pnx-ui.css; aqui só o específico. */
+#mod-comissoes{background:var(--bg);}
+#mod-comissoes .cm-scroll{flex:1;min-height:0;overflow:auto;}
+#mod-comissoes .cm-abas{margin-top:-2px;}
+#mod-comissoes .cm-aba-ativa{color:var(--gold-dark);border-bottom-color:var(--brand);font-weight:600;}
+#mod-comissoes .cm-page{min-width:0;}
+#mod-comissoes .cm-bloqueado{min-height:260px;}
+
+/* barra de filtros */
+#mod-comissoes .pg-bar input:not([type=date]):not([type=checkbox]){min-width:260px;max-width:340px;}
+#mod-comissoes .pg-bar input[type=date]{width:auto;}
+
+/* alerta de clientes sem vínculo */
+#mod-comissoes .cm-alerta{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(217,146,63,.12);border:1px solid rgba(217,146,63,.4);border-radius:6px;font-size:12.5px;color:var(--text);}
+#mod-comissoes .cm-alerta>svg{flex:none;color:var(--orange);}
+
+/* faixa de ação em lote */
+#mod-comissoes .cm-lote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--s2);border-bottom:1px solid var(--border);font-size:12.5px;}
+#mod-comissoes .cm-lote-t{font-size:12.5px;color:var(--text);margin-right:4px;}
+#mod-comissoes .cm-lote-n{font-size:12px;font-weight:600;color:var(--text-secondary);padding:2px 10px;border-radius:999px;background:var(--s3);}
+#mod-comissoes .cm-lote select{min-width:170px;}
+#mod-comissoes .cm-lote select#cmLoteTaxa{min-width:110px;}
+#mod-comissoes .cm-lote .btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* grade */
+#mod-comissoes .cm-grid{max-height:calc(100vh - 470px);min-height:320px;}
+#mod-comissoes .cm-row{cursor:pointer;}
+#mod-comissoes .cm-row td input[type=checkbox],#mod-comissoes #cmSelTodos{width:15px;height:15px;accent-color:var(--brand);cursor:pointer;}
+#mod-comissoes .cm-exp{color:var(--text-tertiary);width:26px;padding-right:0 !important;}
+#mod-comissoes .cm-exp svg{transition:transform .15s;display:block;}
+#mod-comissoes .cm-exp.open svg{transform:rotate(90deg);}
+#mod-comissoes .cm-cod{font-family:ui-monospace,monospace;font-size:11px;margin-left:6px;}
+#mod-comissoes .cm-pills{display:flex;flex-wrap:wrap;gap:5px;}
+#mod-comissoes .cm-pill{min-height:0;display:inline-flex;align-items:center;gap:6px;padding:1px 3px 1px 9px;border:1px solid var(--border);border-radius:999px;background:var(--s1);font-size:12px;color:var(--text);}
+#mod-comissoes .cm-pill.multi{border-color:var(--gold);background:var(--gold-glow);}
+#mod-comissoes .cm-pct{min-height:0 !important;height:20px;line-height:20px;border:0;background:var(--s3);color:var(--text);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;cursor:pointer;}
+#mod-comissoes .cm-pct:hover{background:var(--brand);color:#fff;}
+
+/* linha detalhada (histórico + adicionar) */
+#mod-comissoes tr.cm-det>td{padding:0 !important;height:auto !important;background:var(--s2) !important;border-bottom:1px solid var(--border);}
+#mod-comissoes .cm-detalhe{padding:12px 16px 14px 56px;}
+#mod-comissoes .cm-vt{background:var(--s1);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+#mod-comissoes .cm-vt thead th{position:static;}
+#mod-comissoes .cm-vt tr.inativo td{opacity:.55;}
+#mod-comissoes .cm-sem-rep{font-size:12.5px;color:var(--red);padding:2px 0 4px;}
+#mod-comissoes .cm-add-linha{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px;}
+#mod-comissoes .cm-add-linha .field input,#mod-comissoes .cm-add-linha .field select{width:100%;}
+#mod-comissoes .cm-dica{font-size:11.5px;color:var(--text-tertiary);margin-top:8px;}
+
+/* relatório */
+#mod-comissoes .cm-rep-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+#mod-comissoes .cm-repkpi{cursor:pointer;transition:border-color .12s,box-shadow .12s;}
+#mod-comissoes .cm-repkpi:hover{border-color:var(--border-hover);}
+#mod-comissoes .cm-repkpi.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset;}
+#mod-comissoes .cm-repkpi-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;}
+#mod-comissoes .cm-bar{height:5px;border-radius:3px;background:var(--s3);overflow:hidden;margin:7px 0 6px;}
+#mod-comissoes .cm-bar i{display:block;height:100%;background:var(--brand);border-radius:3px;}
+#mod-comissoes .cm-share{display:flex;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-secondary);}
+#mod-comissoes .cm-share .cm-bar{flex:1;margin:0;}
+#mod-comissoes .cm-share span{min-width:42px;text-align:right;}
+#mod-comissoes .cm-foot-tot{display:flex;gap:18px;flex-wrap:wrap;}
+#mod-comissoes .cm-regra{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text-tertiary);line-height:1.55;}
+#mod-comissoes .cm-regra>svg{flex:none;margin-top:2px;}
+#mod-comissoes .cm-regra b{color:var(--text-secondary);}
+
+@media(max-width:900px){
+  #mod-comissoes .cm-detalhe{padding-left:16px;}
+  #mod-comissoes .cm-grid{max-height:none;}
+}
+
+/* controles e rótulos: sem caixa alta, tokens do tema */
+#mod-comissoes .dt thead th,#mod-comissoes .badge,#mod-comissoes .kpi-l{text-transform:none;letter-spacing:0;}
+#mod-comissoes input:not([type=checkbox]),#mod-comissoes select{height:32px;box-sizing:border-box;background:var(--s1);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:0 10px;font-size:13px;}
+#mod-comissoes input:not([type=checkbox]):focus,#mod-comissoes select:focus{outline:none;border-color:var(--brand);}
+#mod-comissoes input[type=date]{color-scheme:light;}
+[data-theme="dark"] #mod-comissoes input[type=date]{color-scheme:dark;}
+#mod-comissoes .cm-vt td.num+td,#mod-comissoes .cm-vt th.num+th{padding-left:26px;}
