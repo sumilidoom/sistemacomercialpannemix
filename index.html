@@ -5372,241 +5372,6 @@ body.has-tabs .tabs-bar{display:flex;}
  </div>
 </div>
 
-<style>
-/* ═══ MÓDULO CONSULTORIA ═══ */
-#mod-consultoria{background:#f6f2ed!important;color:#2b2320!important;font-family:"Segoe UI",Arial,sans-serif!important;display:flex;flex-direction:column;height:100%;overflow:hidden;}
-#mod-consultoria *{box-sizing:border-box;}
-#mod-consultoria .cs-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-#mod-consultoria .cs-page{max-width:1180px;margin:0 auto;padding:22px 20px 40px;}
-#mod-consultoria .cs-narrow{max-width:780px;}
-#mod-consultoria button{font-family:inherit;}
-#mod-consultoria .cs-msg{text-align:center;padding:60px 20px;color:#6b5f56;font-size:13px;}
-#mod-consultoria .cs-msg b{display:block;color:#2b2320;font-size:15px;margin-bottom:6px;}
-
-/* botões */
-#mod-consultoria .cs-bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #e3d8cc;color:#2b2320;padding:9px 15px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:40px;}
-#mod-consultoria .cs-bt:hover{background:#fbf3ec;border-color:#d4c4b3;}
-#mod-consultoria .cs-bt.pri{background:#8c1420;border-color:#8c1420;color:#fff;}
-#mod-consultoria .cs-bt.pri:hover{background:#6e0f18;}
-#mod-consultoria .cs-bt.peq{padding:6px 11px;font-size:12px;min-height:32px;}
-#mod-consultoria .cs-bt:disabled{opacity:.5;cursor:not-allowed;}
-#mod-consultoria .cs-bt:focus-visible,#mod-consultoria .cs-op:focus-visible,#mod-consultoria .cs-chip:focus-visible{outline:2px solid #8c1420;outline-offset:2px;}
-
-/* cabeçalho do painel */
-#mod-consultoria .cs-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px;}
-#mod-consultoria .cs-eyebrow{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8c1420;margin-bottom:6px;}
-#mod-consultoria .cs-h1{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:0;line-height:1.15;}
-#mod-consultoria .cs-lead{font-size:13.5px;color:#5a4d43;margin:6px 0 0;max-width:620px;line-height:1.5;}
-#mod-consultoria .cs-rasc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13px;}
-#mod-consultoria .cs-rasc b{color:#6b4a00;}
-
-/* indicadores */
-#mod-consultoria .cs-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px;}
-#mod-consultoria .cs-kpi{background:#fff;border:1px solid #e9dfd4;border-radius:12px;padding:14px 16px;}
-#mod-consultoria .cs-kpi .t{font-size:11.5px;color:#7a6c61;font-weight:600;}
-#mod-consultoria .cs-kpi .v{font-size:26px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1;}
-#mod-consultoria .cs-kpi .s{font-size:11px;color:#9a8c80;margin-top:6px;}
-#mod-consultoria .cs-kpi.alerta .v{color:#c0392b;}
-
-/* agenda proativa */
-#mod-consultoria .cs-sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 12px;}
-#mod-consultoria .cs-h2{font-size:16px;font-weight:800;margin:0;}
-#mod-consultoria .cs-h2 small{display:block;font-size:12px;font-weight:500;color:#7a6c61;margin-top:3px;}
-#mod-consultoria .cs-agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px;}
-#mod-consultoria .cs-col{background:#fff;border:1px solid #e9dfd4;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
-#mod-consultoria .cs-col-h{padding:13px 16px;border-bottom:1px solid #f1e9e0;display:flex;align-items:center;gap:10px;}
-#mod-consultoria .cs-col-h .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
-#mod-consultoria .cs-col-h b{font-size:13.5px;display:block;}
-#mod-consultoria .cs-col-h span{font-size:11px;color:#8a7a6d;}
-#mod-consultoria .cs-col-h .n{margin-left:auto;font-size:12px;font-weight:800;border-radius:20px;padding:2px 9px;}
-#mod-consultoria .cs-col-l{max-height:330px;overflow-y:auto;}
-#mod-consultoria .cs-ag{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #f6f0e9;}
-#mod-consultoria .cs-ag:last-child{border-bottom:none;}
-#mod-consultoria .cs-ag .i{flex:1;min-width:0;}
-#mod-consultoria .cs-ag .nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-consultoria .cs-ag .sb{font-size:11px;color:#8a7a6d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-consultoria .cs-vazio{padding:26px 16px;text-align:center;color:#9a8c80;font-size:12px;}
-
-/* gargalos + recentes */
-#mod-consultoria .cs-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;}
-#mod-consultoria .cs-box{background:#fff;border:1px solid #e9dfd4;border-radius:12px;padding:16px;}
-#mod-consultoria .cs-barra{margin-bottom:11px;}
-#mod-consultoria .cs-barra .l{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
-#mod-consultoria .cs-barra .tr{height:7px;background:#f3ece4;border-radius:4px;overflow:hidden;}
-#mod-consultoria .cs-barra .tr i{display:block;height:100%;background:#8c1420;border-radius:4px;}
-#mod-consultoria .cs-rec{display:flex;align-items:center;gap:13px;padding:11px 4px;border-bottom:1px solid #f4eee7;cursor:pointer;border-radius:8px;}
-#mod-consultoria .cs-rec:hover{background:#fdf9f5;}
-#mod-consultoria .cs-rec:last-child{border-bottom:none;}
-#mod-consultoria .cs-rec .i{flex:1;min-width:0;}
-#mod-consultoria .cs-rec .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-consultoria .cs-rec .sb{font-size:11.5px;color:#8a7a6d;margin-top:2px;}
-#mod-consultoria .cs-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:#f3ece4;color:#5a4d43;white-space:nowrap;}
-
-/* ── visita (wizard) ── */
-#mod-consultoria .cs-top{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
-#mod-consultoria .cs-top .tit{font-size:18px;font-weight:800;}
-#mod-consultoria .cs-top .tit small{display:block;font-size:12px;font-weight:500;color:#7a6c61;}
-#mod-consultoria .cs-steps{display:flex;gap:4px;margin-bottom:18px;}
-#mod-consultoria .cs-st{flex:1;background:none;border:none;padding:0;cursor:pointer;text-align:left;}
-#mod-consultoria .cs-st i{display:block;height:4px;border-radius:3px;background:#e6dcd1;margin-bottom:6px;}
-#mod-consultoria .cs-st.ok i{background:#c9a99b;}
-#mod-consultoria .cs-st.on i{background:#8c1420;}
-#mod-consultoria .cs-st span{font-size:10.5px;font-weight:700;color:#9a8c80;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-consultoria .cs-st.on span{color:#8c1420;}
-#mod-consultoria .cs-st:disabled{cursor:default;}
-#mod-consultoria .cs-card{background:#fff;border:1px solid #e9dfd4;border-radius:14px;padding:6px 20px 20px;margin-bottom:14px;}
-#mod-consultoria .cs-card-h{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
-#mod-consultoria .cs-card-h .num{width:34px;height:34px;border-radius:50%;background:#8c1420;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;}
-#mod-consultoria .cs-card-h b{font-size:17px;display:block;}
-#mod-consultoria .cs-card-h span{font-size:12px;color:#7a6c61;}
-#mod-consultoria .cs-q{padding:15px 0;border-bottom:1px solid #f3ede6;}
-#mod-consultoria .cs-q:last-child{border-bottom:none;}
-#mod-consultoria .cs-q > label,#mod-consultoria .cs-ql{display:block;font-size:13.5px;font-weight:700;margin-bottom:9px;}
-#mod-consultoria .cs-q .req{color:#c0392b;margin-left:3px;}
-#mod-consultoria .cs-q .opc{font-weight:500;color:#9a8c80;font-size:12px;margin-left:4px;}
-#mod-consultoria .cs-q .dica{font-size:11.5px;color:#8a7a6d;margin-top:7px;line-height:1.45;}
-#mod-consultoria .cs-q.erro > label,#mod-consultoria .cs-q.erro .cs-ql{color:#c0392b;}
-#mod-consultoria .cs-ops{display:flex;flex-wrap:wrap;gap:8px;}
-#mod-consultoria .cs-op{flex:1 1 0;min-width:96px;min-height:44px;padding:9px 12px;border:1.5px solid #e3d8cc;border-radius:10px;background:#fff;font-size:13px;font-weight:600;color:#5a4d43;cursor:pointer;transition:border-color .12s,background .12s;}
-#mod-consultoria .cs-op:hover{border-color:#cdb9a6;}
-#mod-consultoria .cs-op.on{border-color:#8c1420;background:#8c1420;color:#fff;}
-#mod-consultoria .cs-op.on.bom{border-color:#2d8a4e;background:#2d8a4e;}
-#mod-consultoria .cs-op.on.mau{border-color:#c0392b;background:#c0392b;}
-#mod-consultoria .cs-op.on.neu{border-color:#5a4d43;background:#5a4d43;}
-#mod-consultoria .cs-in,#mod-consultoria .cs-ta,#mod-consultoria .cs-sel{width:100%;padding:11px 13px;border:1.5px solid #e3d8cc;border-radius:10px;font-size:14px;background:#fff;color:#2b2320;font-family:inherit;}
-#mod-consultoria .cs-in:focus,#mod-consultoria .cs-ta:focus,#mod-consultoria .cs-sel:focus{outline:none;border-color:#8c1420;}
-#mod-consultoria .cs-ta{min-height:88px;resize:vertical;line-height:1.45;}
-#mod-consultoria .cs-ta.grande{min-height:130px;}
-#mod-consultoria .cs-chips{display:flex;flex-wrap:wrap;gap:8px;}
-#mod-consultoria .cs-chip{padding:9px 14px;border:1.5px solid #e3d8cc;border-radius:30px;background:#fff;font-size:13px;font-weight:600;color:#5a4d43;cursor:pointer;min-height:40px;}
-#mod-consultoria .cs-chip.on{border-color:#8c1420;background:#fbeef0;color:#8c1420;}
-#mod-consultoria .cs-chip.on::before{content:"✓ ";}
-#mod-consultoria .cs-chip.cli::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c98a0b;margin-left:7px;vertical-align:1px;}
-#mod-consultoria .cs-stars{display:flex;gap:6px;align-items:center;}
-#mod-consultoria .cs-star{background:none;border:none;font-size:32px;line-height:1;cursor:pointer;color:#e3d8cc;padding:2px;}
-#mod-consultoria .cs-star.on{color:#e0a422;}
-#mod-consultoria .cs-stars small{margin-left:8px;font-size:12px;color:#7a6c61;font-weight:600;}
-#mod-consultoria .cs-temp{display:flex;align-items:center;gap:8px;margin-top:10px;max-width:220px;}
-#mod-consultoria .cs-temp span{font-weight:700;color:#5a4d43;}
-
-/* autocomplete de cliente */
-#mod-consultoria .cs-ac{position:relative;}
-#mod-consultoria .cs-ac-l{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #e3d8cc;border-radius:10px;box-shadow:0 12px 30px rgba(43,35,32,.14);max-height:320px;overflow-y:auto;z-index:30;}
-#mod-consultoria .cs-ac-i{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;border-bottom:1px solid #f6f0e9;}
-#mod-consultoria .cs-ac-i:hover,#mod-consultoria .cs-ac-i.on{background:#fbf3ec;}
-#mod-consultoria .cs-ac-i .nm{font-size:13px;font-weight:700;}
-#mod-consultoria .cs-ac-i .sb{font-size:11px;color:#8a7a6d;margin-top:1px;}
-#mod-consultoria .cs-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#d8cdc2;}
-#mod-consultoria .cs-sel-cli{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #8c1420;border-radius:10px;background:#fdf7f7;}
-#mod-consultoria .cs-sel-cli .i{flex:1;min-width:0;}
-#mod-consultoria .cs-sel-cli b{font-size:14px;display:block;}
-#mod-consultoria .cs-sel-cli span{font-size:11.5px;color:#7a6c61;}
-#mod-consultoria .cs-auto{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#f8f4ef;border-radius:10px;font-size:13.5px;font-weight:600;}
-#mod-consultoria .cs-auto small{margin-left:auto;font-size:11px;color:#8a7a6d;font-weight:500;}
-
-/* prontuário */
-#mod-consultoria .cs-pront{background:#fbf8f4;border:1px dashed #d9cbbd;border-radius:12px;padding:14px 16px;margin-top:4px;}
-#mod-consultoria .cs-pront h4{margin:0 0 10px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8c1420;}
-#mod-consultoria .cs-pront-g{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-#mod-consultoria .cs-pront .lbl{font-size:11px;font-weight:700;color:#7a6c61;margin-bottom:6px;}
-#mod-consultoria .cs-fl{display:flex;flex-direction:column;border:1px solid #efe6dc;border-radius:10px;background:#fff;overflow:hidden;}
-#mod-consultoria .cs-fl-r{display:grid;grid-template-columns:62px 18px minmax(0,1fr) 46px;grid-template-areas:"d l n v" ". . q q";column-gap:9px;row-gap:1px;align-items:center;padding:8px 11px;border-bottom:1px solid #f4eee7;font-size:12.5px;}
-#mod-consultoria .cs-fl-r:last-child{border-bottom:none;}
-#mod-consultoria .cs-fl-r .d{grid-area:d;color:#5a4d43;font-weight:600;font-variant-numeric:tabular-nums;}
-#mod-consultoria .cs-fl-r .cs-lamp{grid-area:l;}
-#mod-consultoria .cs-fl-r .n{grid-area:n;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-consultoria .cs-fl-r .v{grid-area:v;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;}
-#mod-consultoria .cs-fl-r .q{grid-area:q;font-size:11px;color:#8a7a6d;font-variant-numeric:tabular-nums;}
-#mod-consultoria .cs-lamp{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 18%,transparent),inset 0 -2px 3px rgba(0,0,0,.18);}
-#mod-consultoria .cs-farois{display:flex;gap:5px;flex-wrap:wrap;}
-#mod-consultoria .cs-farois span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#8a7a6d;}
-#mod-consultoria .cs-farois i{width:14px;height:14px;border-radius:50%;}
-#mod-consultoria .cs-pront .txt{font-size:12.5px;line-height:1.5;}
-#mod-consultoria .cs-pend{margin-top:10px;background:#fff;border-left:3px solid #e0a422;padding:9px 12px;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.45;}
-#mod-consultoria .cs-geo{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;background:#eef6f0;color:#236b3c;}
-#mod-consultoria .cs-geo.off{background:#f3ece4;color:#7a6c61;}
-
-/* fotos */
-#mod-consultoria .cs-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;}
-#mod-consultoria .cs-foto{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f3ece4;border:1px solid #e9dfd4;}
-#mod-consultoria .cs-foto img{width:100%;height:100%;object-fit:cover;display:block;}
-#mod-consultoria .cs-foto .x{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(43,35,32,.75);color:#fff;font-size:15px;cursor:pointer;line-height:1;}
-#mod-consultoria .cs-foto .up{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#5a4d43;background:rgba(255,255,255,.75);}
-#mod-consultoria .cs-add{aspect-ratio:1;border-radius:10px;border:1.5px dashed #c9b7a5;background:#fdfaf7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#8c1420;font-size:12px;font-weight:700;text-align:center;padding:6px;}
-#mod-consultoria .cs-add:hover{background:#fbf1ea;}
-#mod-consultoria .cs-add .ic{font-size:24px;}
-#mod-consultoria .cs-add input{display:none;}
-
-/* nota ao vivo e revisão */
-#mod-consultoria .cs-pi{border:1px solid #ece2d7;border-radius:12px;padding:13px 14px;margin-bottom:10px;background:#fff;}
-#mod-consultoria .cs-pi.erro{border-color:#c0392b;}
-#mod-consultoria .cs-pi-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
-#mod-consultoria .cs-pi-h .i{flex:1;min-width:0;}
-#mod-consultoria .cs-pi-h .i > b{display:block;font-size:13.5px;}
-#mod-consultoria .cs-pi-h span b{display:inline;font-size:inherit;color:#2b2320;}
-#mod-consultoria .cs-pi-h span{display:block;font-size:11.5px;color:#7a6c61;margin-top:2px;}
-#mod-consultoria .cs-top5{display:inline-block;font-style:normal;font-size:10px;font-weight:800;background:#8c1420;color:#fff;border-radius:20px;padding:1px 7px;margin-right:6px;vertical-align:1px;}
-#mod-consultoria .cs-pi-x{border:none;background:#f3ece4;color:#7a6c61;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0;}
-#mod-consultoria .cs-pi-g{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
-#mod-consultoria .cs-pi-g .f{flex:1 1 120px;min-width:110px;}
-#mod-consultoria .cs-pi-g .f.p{flex:2 1 170px;}
-#mod-consultoria .cs-pi-g label{display:block;font-size:11px;font-weight:700;color:#7a6c61;margin-bottom:5px;}
-#mod-consultoria .cs-ops-s .cs-op{min-width:84px;min-height:42px;padding:7px 10px;}
-#mod-consultoria .cs-pi-r{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:10px;border-top:1px dashed #ece2d7;font-size:12.5px;color:#5a4d43;}
-#mod-consultoria .cs-pi-r b{color:#2b2320;font-variant-numeric:tabular-nums;}
-#mod-consultoria .cs-pi-tx{margin-left:auto;}
-#mod-consultoria .cs-pi-tx b{font-size:15px;}
-#mod-consultoria .cs-pi-av{color:#9a8c80;}
-#mod-consultoria .cs-lucro-res{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;}
-#mod-consultoria .cs-lucro-res div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f4eee7;padding:4px 0;}
-#mod-consultoria .cs-lucro-res span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-@media (max-width:640px){
-  #mod-consultoria .cs-pi-g .o{flex:1 1 100%;}
-  #mod-consultoria .cs-pi-g .o .cs-ops .cs-op{flex:1;}
-  #mod-consultoria .cs-pi-tx{margin-left:0;width:100%;}
-  #mod-consultoria .cs-lucro-res{grid-template-columns:1fr;}
-}
-#mod-consultoria .cs-live{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fbf8f4;border-radius:10px;margin-top:14px;font-size:12.5px;}
-#mod-consultoria .cs-live b{font-size:20px;font-variant-numeric:tabular-nums;}
-#mod-consultoria .cs-rev{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:14px 0 6px;}
-#mod-consultoria .cs-pil{margin-bottom:12px;}
-#mod-consultoria .cs-pil .l{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px;}
-#mod-consultoria .cs-pil .tr{height:9px;border-radius:5px;background:#f1e9e0;overflow:hidden;}
-#mod-consultoria .cs-pil .tr i{display:block;height:100%;border-radius:5px;}
-#mod-consultoria .cs-achados{margin:6px 0 0;padding:0;list-style:none;}
-#mod-consultoria .cs-achados li{display:flex;gap:9px;padding:8px 0;font-size:13px;border-bottom:1px solid #f4eee7;line-height:1.4;}
-#mod-consultoria .cs-achados li:last-child{border-bottom:none;}
-#mod-consultoria .cs-achados .mk{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#c0392b;margin-top:1px;}
-
-/* rodapé fixo do wizard */
-#mod-consultoria .cs-nav{position:sticky;bottom:0;background:linear-gradient(to top,#f6f2ed 70%,rgba(246,242,237,0));padding:14px 0 calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;}
-#mod-consultoria .cs-nav .cs-bt{flex:1;min-height:48px;font-size:14px;}
-#mod-consultoria .cs-nav .cs-bt.pri{flex:2;}
-#mod-consultoria .cs-salvo{font-size:11px;color:#9a8c80;text-align:center;margin-top:-4px;}
-
-/* laudo dentro do app */
-#mod-consultoria .cs-laudo-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
-#mod-consultoria .cs-laudo-bar .esp{flex:1;}
-
-@media (max-width:980px){
-  #mod-consultoria .cs-kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
-  #mod-consultoria .cs-agenda{grid-template-columns:1fr;}
-  #mod-consultoria .cs-duo{grid-template-columns:1fr;}
-}
-@media (max-width:640px){
-  #mod-consultoria .cs-page{padding:16px 12px 30px;}
-  #mod-consultoria .cs-h1{font-size:22px;}
-  #mod-consultoria .cs-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
-  #mod-consultoria .cs-kpi .v{font-size:22px;}
-  #mod-consultoria .cs-card{padding:4px 14px 16px;border-radius:12px;}
-  #mod-consultoria .cs-pront-g{grid-template-columns:1fr;}
-  #mod-consultoria .cs-rev{grid-template-columns:1fr;justify-items:center;}
-  #mod-consultoria .cs-rev > div:last-child{width:100%;}
-  #mod-consultoria .cs-st span{display:none;}
-  #mod-consultoria .cs-op{min-width:0;}
-}
-@media (prefers-reduced-motion:reduce){ #mod-consultoria .cs-op{transition:none;} }
-</style>
 
 <div class="sys-module" id="mod-consultoria"><div id="csRoot" style="display:flex;flex-direction:column;height:100%"></div></div>
 
@@ -28202,7 +27967,7 @@ const _CONS = (function(){
   var FIFO = { sim:'Sim', nao:'Não', misturadas:'Caixas misturadas' };
   var DESC = { sim:'Sim', nao:'Não', na:'Não se aplica' };
   // Cores e nomes dos faróis vêm do módulo Faróis de Pedidos (fonte única)
-  function _luzCor(f){ var L=window._FAROL&&_FAROL.LUZ; return (L&&L.cores[f])||'#e3d8cc'; }
+  function _luzCor(f){ var L=window._FAROL&&_FAROL.LUZ; return (L&&L.cores[f])||'var(--border)'; }
   function _luzNome(f){ var L=window._FAROL&&_FAROL.LUZ; return (L&&L.rotulos[f])||'—'; }
   var PASSOS = [
     { n:1, t:'Check-in',  s:'Cliente, consultor e motivo' },
@@ -28240,10 +28005,16 @@ const _CONS = (function(){
   function _usuario(){ try{ return (_entry && (_entry.name||_entry.nome)) || (typeof _nomeUsuario!=='undefined' && _nomeUsuario) || 'Consultor'; }catch(e){ return 'Consultor'; } }
   function _avisar(m,t){ try{ if(typeof toast==='function') toast(m,t||'ok',3200); }catch(e){} }
   function _diag(i){
-    if(i==null) return { t:'—', c:'#9a8c80' };
-    if(i>=85) return { t:'Saudável', c:'#2d8a4e' };
-    if(i>=70) return { t:'Atenção',  c:'#c98a0b' };
-    return { t:'Crítico', c:'#c0392b' };
+    if(i==null) return { t:'—', c:'#9a8c80', k:'nd', v:'var(--text-tertiary)' };
+    if(i>=85) return { t:'Saudável', c:'#2d8a4e', k:'ok', v:'var(--green)' };
+    if(i>=70) return { t:'Atenção',  c:'#c98a0b', k:'warn', v:'var(--orange)' };
+    return { t:'Crítico', c:'#c0392b', k:'err', v:'var(--red)' };
+  }
+  function _ic(n,s){ try{ return window.pnxIco ? window.pnxIco(n,s) : ''; }catch(e){ return ''; } }
+  // estado vazio / carregando / erro (ocupa a área de conteúdo)
+  function _msg(titulo,detalhe,acao,ico,giro){
+    return '<div class="cs-scroll"><div class="pg"><div class="panel"><div class="empty cs-state'+(giro?' cs-spin':'')+'">'+_ic(ico||'info',36)
+      +(titulo?'<b>'+titulo+'</b>':'')+(detalhe?'<span>'+detalhe+'</span>':'')+(acao||'')+'</div></div></div></div>';
   }
   async function _rpc(fn,args){
     var t=null, corrida=new Promise(function(_,rej){ t=setTimeout(function(){ rej(new Error('O servidor demorou para responder.')); },30000); });
@@ -28289,16 +28060,20 @@ const _CONS = (function(){
     return { mal:a, bom:ok };
   }
 
-  // ── anel do índice de saúde (SVG) ───────────────────────────
-  function _anel(v, tam, esp, fundo){
+  // lit=true: cores literais (laudo em papel/impressão, sem tokens); senão usa tokens do tema
+  function _anel(v, tam, esp, lit){
     tam=tam||120; esp=esp||11;
     var d=_diag(v), r=(tam-esp)/2, c=2*Math.PI*r, p=v==null?0:Math.max(0,Math.min(100,v))/100;
+    var bg=lit?'stroke="#f1e9e0"':'class="cs-ring-bg"', fg=lit?'stroke="'+d.c+'"':'class="cs-ring-'+d.k+'"';
+    var tc=lit?'fill="#2b2320" font-family="Segoe UI,Arial,sans-serif"':'class="cs-svg-t"';
+    var sc=lit?'fill="'+d.c+'" font-family="Segoe UI,Arial,sans-serif"':'class="cs-svg-s '+d.k+'"';
+    var rot=tam>=110;
     return '<svg width="'+tam+'" height="'+tam+'" viewBox="0 0 '+tam+' '+tam+'" role="img" aria-label="Índice de saúde '+(v==null?'sem nota':v)+'">'
-      +'<circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" fill="none" stroke="'+(fundo||'#f1e9e0')+'" stroke-width="'+esp+'"/>'
-      +'<circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" fill="none" stroke="'+d.c+'" stroke-width="'+esp+'" stroke-linecap="round" '
+      +'<circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" fill="none" '+bg+' stroke-width="'+esp+'"/>'
+      +'<circle cx="'+tam/2+'" cy="'+tam/2+'" r="'+r+'" fill="none" '+fg+' stroke-width="'+esp+'" stroke-linecap="round" '
       +'stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 '+tam/2+' '+tam/2+')"/>'
-      +'<text x="50%" y="'+(tam>70?'48%':'54%')+'" text-anchor="middle" dominant-baseline="middle" font-size="'+Math.round(tam*0.3)+'" font-weight="800" fill="#2b2320" font-family="Segoe UI,Arial,sans-serif">'+(v==null?'—':v)+'</text>'
-      +(tam>70?'<text x="50%" y="70%" text-anchor="middle" font-size="'+Math.round(tam*0.1)+'" font-weight="700" fill="'+d.c+'" font-family="Segoe UI,Arial,sans-serif">'+d.t.toUpperCase()+'</text>':'')
+      +'<text x="50%" y="'+(rot?'48%':'54%')+'" text-anchor="middle" dominant-baseline="middle" font-size="'+Math.round(tam*0.3)+'" font-weight="800" '+tc+'>'+(v==null?'—':v)+'</text>'
+      +(rot?'<text x="50%" y="70%" text-anchor="middle" font-size="'+Math.round(tam*0.095)+'" font-weight="700" '+sc+'>'+(lit?d.t.toUpperCase():d.t)+'</text>':'')
       +'</svg>';
   }
 
@@ -28329,10 +28104,10 @@ const _CONS = (function(){
   function pendente(p){ _pend=p||null; }
   async function init(){
     var root=_root(); if(!root) return;
-    root.innerHTML='<div class="cs-msg">⏳ Carregando consultoria…</div>';
+    root.innerHTML=_msg('Carregando consultoria…','','','refresh',true);
     await _resolverEscopo();
     if(_semVinculo()){
-      root.innerHTML='<div class="cs-page"><div class="cs-msg"><b>Usuário sem carteira vinculada</b>Seu login ainda não está associado a um código de representante. Peça à gestão comercial para vincular.</div></div>';
+      root.innerHTML=_msg('Usuário sem carteira vinculada','Seu login ainda não está associado a um código de representante. Peça à gestão comercial para vincular.','','lock');
       return;
     }
     if(_pend){ var p=_pend; _pend=null; if(_podeEditar()) return novaVisita(p); }
@@ -28342,96 +28117,121 @@ const _CONS = (function(){
 
   // ═══ PAINEL ═════════════════════════════════════════════════
   async function painel(){
-    _v=null; _laudo=null;
+    _v=null; _laudo=null; _agTipo='todos'; _agQ='';
     var root=_root(); if(!root) return;
-    root.innerHTML='<div class="cs-msg">⏳ Carregando agenda de consultoria…</div>';
+    root.innerHTML=_msg('Carregando agenda de consultoria…','','','refresh',true);
     try{
       _painel=_um(await _rpc('consultoria_painel',{ p_reps:_escopo }));
       _renderPainel();
     }catch(e){
-      root.innerHTML='<div class="cs-msg"><b>Não foi possível carregar a consultoria</b>'+_esc(e.message)
-        +'<div style="margin-top:12px"><button class="cs-bt pri" onclick="_CONS.painel()">Tentar novamente</button></div></div>';
+      root.innerHTML=_msg('Não foi possível carregar a consultoria',_esc(e.message),'<button class="btn btn-secondary" onclick="_CONS.painel()">Tentar novamente</button>','alert');
+
     }
   }
 
+  var _agTipo='todos', _agQ='';
   function _renderPainel(){
     var p=_painel||{}, k=p.kpis||{}, ag=p.agenda||{};
-    var rasc=_lerRasc();
-    var h='<div class="cs-page">';
-    h+='<div class="cs-hero"><div><div class="cs-eyebrow">Consultoria Pannemix</div>'
-      +'<h1 class="cs-h1">Cuidar da loja antes que o pedido caia</h1>'
-      +'<p class="cs-lead">Cada visita gera um diagnóstico da loja, um plano de ação com responsável e uma data de retorno. '
-      +(_escopo?'Abaixo, a sua agenda com os clientes que mais precisam de você agora.':'Abaixo, a agenda de toda a equipe, priorizada pelo risco de cada cliente.')+'</p></div>'
-      +(_podeEditar()?'<button class="cs-bt pri" onclick="_CONS.novaVisita()">＋ Nova visita</button>':'<span class="cs-tag" style="font-size:12px;padding:6px 12px">👁 Somente leitura</span>')+'</div>';
+    var rasc=_lerRasc(), pode=_podeEditar();
+    var h='<div class="pg">';
+    h+='<div class="pg-head"><div><h1 class="pg-title">Consultoria</h1><p class="pg-sub">Visitas às lojas com diagnóstico, plano de ação, retorno e laudo para o cliente · '
+      +(_escopo?'sua carteira':'toda a equipe')+'</p></div>'
+      +'<div class="pg-actions">'+(pode?'<button class="btn btn-primary" onclick="_CONS.novaVisita()">'+_ic('plus')+' Nova visita</button>'
+        :'<span class="badge">'+_ic('eye',14)+' Somente leitura</span>')+'</div></div>';
 
-    if(rasc && rasc.cd_cliente && _podeEditar()){
-      h+='<div class="cs-rasc">📝 <span>Visita em andamento em <b>'+_esc(rasc.nm_cliente)+'</b>, iniciada às '+_hora(rasc.checkin_em)+' (etapa '+(rasc.passo||1)+' de 7).</span>'
-        +'<span style="flex:1"></span><button class="cs-bt peq" onclick="_CONS.descartarRascunho()">Descartar</button>'
-        +'<button class="cs-bt peq pri" onclick="_CONS.continuarRascunho()">Continuar visita</button></div>';
+    if(rasc && rasc.cd_cliente && pode){
+      h+='<div class="pg-bar cs-rasc">'+_ic('edit',16)+'<span>Visita em andamento em <b>'+_esc(rasc.nm_cliente)+'</b>, iniciada às '+_hora(rasc.checkin_em)+' (etapa '+(rasc.passo||1)+' de 7).</span>'
+        +'<span class="grow"></span><button class="btn btn-secondary btn-sm" onclick="_CONS.descartarRascunho()">Descartar</button>'
+        +'<button class="btn btn-primary btn-sm" onclick="_CONS.continuarRascunho()">Continuar visita</button></div>';
     }
 
     var cob=k.cobertura_pct;
-    h+='<div class="cs-kpis">'
+    h+='<div class="kpis">'
       +_kpi('Visitas no mês', _num(k.visitas_mes), _num(k.clientes_mes)+' clientes atendidos')
-      +_kpi('Índice de saúde médio', k.indice_medio==null?'—':k.indice_medio, k.indice_medio==null?'sem visitas no mês':_diag(k.indice_medio).t+' · '+_num(k.criticos_mes)+' lojas críticas', false, k.indice_medio!=null?_diag(k.indice_medio).c:null)
+      +_kpi('Índice de saúde médio', k.indice_medio==null?'—':k.indice_medio, k.indice_medio==null?'sem visitas no mês':_diag(k.indice_medio).t+' · '+_num(k.criticos_mes)+' lojas críticas', false, k.indice_medio!=null?_diag(k.indice_medio).v:null)
       +_kpi('Cobertura da carteira', cob==null?'—':cob+'%', 'clientes ativos visitados em 60 dias')
       +_kpi('Quedas sem visita', _num(k.quedas_sem_visita), 'farol vermelho nos últimos 7 dias', (k.quedas_sem_visita||0)>0)
       +_kpi('Retornos vencidos', _num(k.retornos_vencidos), 'planos de ação sem retorno', (k.retornos_vencidos||0)>0)
       +'</div>';
 
-    h+='<div class="cs-sec"><h2 class="cs-h2">Agenda proativa<small>Quem visitar, em ordem de prioridade. Toque em "Visitar" para iniciar com o motivo já preenchido.</small></h2></div>';
-    h+='<div class="cs-agenda">';
-    h+=_colAgenda('🚨','#fbe4e1','#c0392b','Alerta de queda','Farol vermelho ou pedido esperado que não veio', ag.queda, function(x){
-      return { nm:x.nm_cliente, sb:(x.n_alertas>1?x.n_alertas+' alertas':'1 alerta')+' · pior '+(x.pior_var!=null?Math.round(x.pior_var*100)+'%':'—')+' · '+(x.nm_rep||''), cli:x.cd_cliente, mot:'alerta_queda' };
-    }, 'Nenhum cliente em queda sem visita. Ótimo sinal.');
-    h+=_colAgenda('🔁','#fdf0d8','#8a5a00','Retorno de plano','Planos de ação com retorno vencido ou nos próximos 3 dias', ag.retorno, function(x){
+    // agenda proativa: uma única grade priorizada (queda, retorno, preventivo) com filtro por tipo e busca
+    var rows=[];
+    (ag.queda||[]).forEach(function(x){
+      rows.push({ tipo:'queda', nm:x.nm_cliente, cli:x.cd_cliente, mot:'alerta_queda',
+        sb:(x.n_alertas>1?x.n_alertas+' alertas':'1 alerta')+' · pior '+(x.pior_var!=null?Math.round(x.pior_var*100)+'%':'—')+' · '+(x.nm_rep||'') });
+    });
+    (ag.retorno||[]).forEach(function(x){
       var d=_diasAte(x.retorno_em);
-      return { nm:x.nm_cliente, sb:(d<0?'Vencido há '+(-d)+' dia'+(d<-1?'s':''):(d===0?'Retorno hoje':'Retorno em '+d+' dia'+(d>1?'s':'')))+' · índice anterior '+(x.indice_saude==null?'—':x.indice_saude), cli:x.cd_cliente, mot:'roteiro_preventivo', venc:d<0 };
-    }, 'Nenhum retorno pendente.');
-    h+=_colAgenda('🩺','#e8f2ec','#236b3c','Preventivo','Clientes ativos sem consultoria há mais de 60 dias', ag.preventivo, function(x){
-      return { nm:x.nm_cliente, sb:(x.ult_visita?'Última visita em '+_dt(x.ult_visita):'Nunca recebeu consultoria')+' · '+_num(x.vol_30d)+' vol./30 dias', cli:x.cd_cliente, mot:'roteiro_preventivo' };
-    }, 'Toda a carteira ativa foi visitada nos últimos 60 dias.');
+      rows.push({ tipo:'retorno', nm:x.nm_cliente, cli:x.cd_cliente, mot:'roteiro_preventivo', venc:d<0,
+        sb:(d<0?'Vencido há '+(-d)+' dia'+(d<-1?'s':''):(d===0?'Retorno hoje':'Retorno em '+d+' dia'+(d>1?'s':'')))+' · índice anterior '+(x.indice_saude==null?'—':x.indice_saude) });
+    });
+    (ag.preventivo||[]).forEach(function(x){
+      rows.push({ tipo:'preventivo', nm:x.nm_cliente, cli:x.cd_cliente, mot:'roteiro_preventivo',
+        sb:(x.ult_visita?'Última visita em '+_dt(x.ult_visita):'Nunca recebeu consultoria')+' · '+_num(x.vol_30d)+' vol./30 dias' });
+    });
+    var cnt={ todos:rows.length, queda:(ag.queda||[]).length, retorno:(ag.retorno||[]).length, preventivo:(ag.preventivo||[]).length };
+    var TIPOS=[['todos','Todos'],['queda','Alerta de queda'],['retorno','Retorno de plano'],['preventivo','Preventivo']];
+    h+='<div class="panel cs-agw"><div class="panel-h cs-agh"><div><h2 class="panel-t">Agenda proativa</h2>'
+      +'<span class="panel-s">Quem visitar, em ordem de prioridade. "Visitar" inicia a visita com o motivo preenchido.</span></div>'
+      +'<div class="row cs-agbar"><div class="seg" id="csAgSeg">'+TIPOS.map(function(t){
+          return '<button type="button" data-t="'+t[0]+'" class="'+(t[0]===_agTipo?'on':'')+'" onclick="_CONS.agTipo(\''+t[0]+'\')">'+t[1]+' <b>'+cnt[t[0]]+'</b></button>';
+        }).join('')+'</div>'
+      +'<div class="cs-q-in"><input id="csAgQ" class="form-input" type="text" placeholder="Buscar cliente ou código" value="'+_esc(_agQ)+'" oninput="_CONS.filtrarCol(this)" aria-label="Buscar na agenda"></div></div></div>';
+    if(!rows.length){
+      h+='<div class="empty">'+_ic('check',36)+'<span>Nenhum cliente em queda sem visita, nenhum retorno pendente e toda a carteira ativa foi visitada nos últimos 60 dias.</span></div>';
+    }else{
+      h+='<div class="dt-wrap"><table class="dt"><thead><tr><th>Tipo</th><th>Cliente</th><th>Situação</th><th class="act"></th></tr></thead><tbody id="csAgBody">';
+      rows.forEach(function(m){
+        var bd=m.tipo==='queda'?'<span class="badge b-err"><i class="dot"></i>Alerta de queda</span>'
+          :(m.tipo==='retorno'?'<span class="badge '+(m.venc?'b-err':'b-warn')+'"><i class="dot"></i>Retorno de plano</span>':'<span class="badge b-ok"><i class="dot"></i>Preventivo</span>');
+        h+='<tr class="cs-ag" data-tipo="'+m.tipo+'" data-busca="'+_esc(_norm(m.nm+' '+m.cli))+'"><td class="tp">'+bd+'</td>'
+          +'<td><span class="nm">'+_esc(m.nm)+'</span><span class="cod">Código '+_esc(m.cli)+'</span></td>'
+          +'<td class="sit'+(m.venc?' venc':'')+'">'+_esc(m.sb)+'</td>'
+          +'<td class="act">'+(pode?'<button class="btn btn-secondary btn-sm" onclick="_CONS.novaVisita({cd_cliente:\''+_esc(m.cli)+'\',motivo:\''+m.mot+'\'})">Visitar</button>':'')+'</td></tr>';
+      });
+      h+='<tr id="csAgVazio" style="display:none"><td colspan="4"><div class="empty cs-mini">'+_ic('search',26)+'<span>Nenhum cliente encontrado nesta seleção.</span></div></td></tr>';
+      h+='</tbody></table></div><div class="dt-foot"><span id="csAgN"></span><span>Prioridade: alerta de queda, retorno de plano, preventivo</span></div>';
+    }
     h+='</div>';
 
-    // gargalos + recentes
+    // visitas recentes + gargalos
     var g=p.gargalos||{}, gk=Object.keys(g).sort(function(a,b){ return g[b]-g[a]; }), gmax=gk.length?g[gk[0]]:1;
-    h+='<div class="cs-duo"><div class="cs-box"><h2 class="cs-h2" style="margin-bottom:14px">Gargalos encontrados<small>Últimos 90 dias</small></h2>'
-      +(gk.length? gk.map(function(x){ return '<div class="cs-barra"><div class="l"><span>'+_esc(GARGALOS[x]||x)+'</span><b>'+g[x]+'</b></div><div class="tr"><i style="width:'+(g[x]*100/gmax)+'%"></i></div></div>'; }).join('')
-        :'<div class="cs-vazio">Os gargalos aparecem aqui conforme as visitas forem registradas.</div>')
-      +'</div>';
     var rec=p.recentes||[];
-    h+='<div class="cs-box"><h2 class="cs-h2" style="margin-bottom:8px">Visitas recentes<small>Toque para abrir o laudo</small></h2>'
-      +(rec.length? rec.map(function(v){
-          return '<div class="cs-rec" role="button" tabindex="0" onclick="_CONS.abrirLaudo(\''+v.id+'\')" onkeydown="if(event.key===\'Enter\')_CONS.abrirLaudo(\''+v.id+'\')">'
-            +_anel(v.indice_saude,46,5)
-            +'<div class="i"><div class="nm">'+_esc(v.nm_cliente)+'</div><div class="sb">'+_dt(v.data_visita)+' · '+_esc(v.consultor)+' · '+_esc(GARGALOS[v.gargalo]||'—')+'</div></div>'
-            +'<span class="cs-tag">'+_esc(MOTIVOS[v.motivo]||v.motivo)+'</span></div>';
-        }).join('')
-        :'<div class="cs-vazio">Nenhuma visita registrada ainda. A primeira consultoria começa no botão "Nova visita".</div>')
-      +'</div></div>';
+    h+='<div class="split r"><div class="panel"><div class="panel-h"><div><h2 class="panel-t">Visitas recentes</h2><span class="panel-s">Clique em uma visita para abrir o laudo</span></div></div>';
+    if(rec.length){
+      h+='<div class="dt-wrap"><table class="dt"><thead><tr><th>Cliente</th><th>Data</th><th>Consultor</th><th>Gargalo</th><th>Motivo</th><th class="num">Índice</th></tr></thead><tbody>'
+        +rec.map(function(v){
+          var dg=_diag(v.indice_saude);
+          return '<tr class="cs-rec" role="button" tabindex="0" onclick="_CONS.abrirLaudo(\''+v.id+'\')" onkeydown="if(event.key===\'Enter\')_CONS.abrirLaudo(\''+v.id+'\')">'
+            +'<td class="strong">'+_esc(v.nm_cliente)+'</td><td class="mut nowrap">'+_dt(v.data_visita)+'</td><td>'+_esc(v.consultor)+'</td>'
+            +'<td>'+_esc(GARGALOS[v.gargalo]||'—')+'</td><td class="mot"><span class="badge">'+_esc(MOTIVOS[v.motivo]||v.motivo)+'</span></td>'
+            +'<td class="num">'+(v.indice_saude==null?'<span class="mut">—</span>':'<span class="cs-score '+dg.k+'" title="'+dg.t+'">'+v.indice_saude+'</span>')+'</td></tr>';
+        }).join('')+'</tbody></table></div><div class="dt-foot"><span><b>'+rec.length+'</b> visita'+(rec.length>1?'s':'')+' recente'+(rec.length>1?'s':'')+'</span><span>Índice: saudável a partir de 85, atenção de 70 a 84</span></div>';
+    }else{
+      h+='<div class="empty">'+_ic('inbox',36)+'<span>Nenhuma visita registrada ainda. A primeira consultoria começa no botão "Nova visita".</span></div>';
+    }
+    h+='</div><div class="panel"><div class="panel-h"><div><h2 class="panel-t">Gargalos encontrados</h2><span class="panel-s">Últimos 90 dias</span></div></div><div class="panel-b">'
+      +(gk.length? gk.map(function(x){ return '<div class="cs-barra"><div class="l"><span>'+_esc(GARGALOS[x]||x)+'</span><b>'+g[x]+'</b></div><div class="tr"><i style="width:'+(g[x]*100/gmax)+'%"></i></div></div>'; }).join('')
+        :'<div class="empty cs-mini">'+_ic('chart',26)+'<span>Os gargalos aparecem aqui conforme as visitas forem registradas.</span></div>')
+      +'</div></div></div>';
     h+='</div>';
     _root().innerHTML='<div class="cs-scroll">'+h+'</div>';
+    _aplicarAgenda();
   }
-  function filtrarCol(inp){
-    var t=_norm(inp.value).trim(), l=inp.parentNode.nextElementSibling; if(!l) return;
-    Array.prototype.forEach.call(l.querySelectorAll('.cs-ag'),function(r){ r.style.display=(!t||r.getAttribute('data-busca').indexOf(t)>=0)?'':'none'; });
-  }
-  function _kpi(t,v,s,alerta,cor){
-    return '<div class="cs-kpi'+(alerta?' alerta':'')+'"><div class="t">'+t+'</div><div class="v"'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</div><div class="s">'+s+'</div></div>';
-  }
-  function _colAgenda(ic,bg,cor,tit,sub,lista,map,vazio){
-    lista=lista||[];
-    var h='<div class="cs-col"><div class="cs-col-h"><div class="ic" style="background:'+bg+'">'+ic+'</div><div><b>'+tit+'</b><span>'+sub+'</span></div>'
-      +'<div class="n" style="background:'+bg+';color:'+cor+'">'+lista.length+'</div></div>'
-      +(lista.length>8?'<div style="padding:8px 12px;border-bottom:1px solid #f1e9e0"><input class="cs-in" style="padding:7px 10px;font-size:12.5px" type="search" placeholder="Filtrar '+lista.length+' clientes" oninput="_CONS.filtrarCol(this)"></div>':'')
-      +'<div class="cs-col-l">';
-    if(!lista.length) h+='<div class="cs-vazio">'+vazio+'</div>';
-    lista.forEach(function(x){
-      var m=map(x);
-      h+='<div class="cs-ag" data-busca="'+_esc(_norm(m.nm+' '+m.cli))+'"><div class="i"><div class="nm">'+_esc(m.nm)+'</div><div class="sb"'+(m.venc?' style="color:#c0392b;font-weight:600"':'')+'>'+_esc(m.sb)+'</div></div>'
-        +(_podeEditar()?'<button class="cs-bt peq" onclick="_CONS.novaVisita({cd_cliente:\''+_esc(m.cli)+'\',motivo:\''+m.mot+'\'})">Visitar</button>':'')+'</div>';
+  function _aplicarAgenda(){
+    var tb=_el('csAgBody'); if(!tb) return; var n=0;
+    Array.prototype.forEach.call(tb.querySelectorAll('tr.cs-ag'),function(r){
+      var ok=(_agTipo==='todos'||r.getAttribute('data-tipo')===_agTipo)&&(!_agQ||r.getAttribute('data-busca').indexOf(_agQ)>=0);
+      r.style.display=ok?'':'none'; if(ok) n++;
     });
-    return h+'</div></div>';
+    var v=_el('csAgVazio'); if(v) v.style.display=n?'none':'';
+    var c=_el('csAgN'); if(c) c.innerHTML='<b>'+n+'</b> cliente'+(n===1?'':'s')+' na lista';
+    Array.prototype.forEach.call(document.querySelectorAll('#csAgSeg button'),function(b){ b.classList.toggle('on',b.getAttribute('data-t')===_agTipo); });
+  }
+  function agTipo(t){ _agTipo=t; _aplicarAgenda(); }
+  function filtrarCol(inp){ _agQ=_norm(inp.value).trim(); _aplicarAgenda(); }
+  function _kpi(t,v,s,alerta,cor){
+    return '<div class="kpi'+(alerta?' cs-alert':'')+'"><div class="kpi-l">'+t+'</div><div class="kpi-v"'+(cor?' style="color:'+cor+'"':'')+'>'+v+'</div><div class="kpi-d">'+s+'</div></div>';
   }
 
   // ═══ NOVA VISITA ════════════════════════════════════════════
@@ -28474,9 +28274,9 @@ const _CONS = (function(){
   }
   function _geoChip(){
     var g=_v.geo;
-    if(g==='ok') return '<span class="cs-geo" id="csGeo">📍 Localização registrada (±'+_v.precisao_m+' m)</span>';
-    if(g==='buscando') return '<span class="cs-geo off" id="csGeo">📍 Obtendo localização…</span>';
-    return '<span class="cs-geo off" id="csGeo">📍 Localização não autorizada neste aparelho</span>';
+    if(g==='ok') return '<span class="cs-geo" id="csGeo">'+_ic('map',15)+' Localização registrada (±'+_v.precisao_m+' m)</span>';
+    if(g==='buscando') return '<span class="cs-geo off" id="csGeo">'+_ic('map',15)+' Obtendo localização…</span>';
+    return '<span class="cs-geo off" id="csGeo">'+_ic('map',15)+' Localização não autorizada neste aparelho</span>';
   }
 
   async function _carregarClientes(){
@@ -28489,28 +28289,49 @@ const _CONS = (function(){
   // ── render do wizard ────────────────────────────────────────
   function _renderVisita(){
     var root=_root(); if(!root||!_v) return;
-    var h='<div class="cs-scroll"><div class="cs-page cs-narrow">';
-    h+='<div class="cs-top"><button class="cs-bt peq" onclick="_CONS.sair()" aria-label="Voltar ao painel">←</button>'
-      +'<div class="tit">'+(_v.nm_cliente?_esc(_v.nm_cliente):'Nova visita de consultoria')+'<small>Check-in às '+_hora(_v.checkin_em)+' · '+_esc(_usuario())+'</small></div></div>';
-    h+='<div class="cs-steps" role="list">'+PASSOS.map(function(p){
+    var h='<div class="cs-scroll"><div class="pg">';
+    h+='<div class="pg-head"><div class="row"><button type="button" class="btn-icon" onclick="_CONS.sair()" aria-label="Voltar ao painel" title="Voltar ao painel">'+_ic('chevronL',18)+'</button>'
+      +'<div><h1 class="pg-title">'+(_v.nm_cliente?_esc(_v.nm_cliente):'Nova visita de consultoria')+'</h1>'
+      +'<p class="pg-sub">Check-in às '+_hora(_v.checkin_em)+' · '+_esc(_usuario())+(_v.cd_cliente?' · código '+_esc(_v.cd_cliente):'')+'</p></div></div>'
+      +'<div class="pg-actions"><span class="badge b-brand">Etapa '+_v.passo+' de 7</span>'
+      +(_v.cd_cliente?'<button type="button" class="btn btn-secondary" onclick="_CONS.sair()">Salvar e sair</button>':'')+'</div></div>';
+    h+='<div class="split cs-wiz"><aside class="stack cs-side">'
+      +'<div class="panel"><div class="panel-h"><h2 class="panel-t">Etapas da visita</h2></div><div class="cs-steps" role="list">'+PASSOS.map(function(p){
         var cls=p.n===_v.passo?'on':(p.n<_v.passo?'ok':'');
-        return '<button class="cs-st '+cls+'" role="listitem" '+(p.n<_v.passo?'onclick="_CONS.irPasso('+p.n+')"':'disabled')+' aria-label="Etapa '+p.n+': '+p.t+'"><i></i><span>'+p.n+'. '+p.t+'</span></button>';
-      }).join('')+'</div>';
-    h+='<div id="csPasso">'+_passoHTML()+'</div>';
-    h+='<div class="cs-nav">'
-      +(_v.passo>1?'<button class="cs-bt" onclick="_CONS.voltar()">Voltar</button>':'<button class="cs-bt" onclick="_CONS.sair()">Cancelar</button>')
-      +(_v.passo<7?'<button class="cs-bt pri" onclick="_CONS.avancar()">Continuar</button>'
-                  :'<button class="cs-bt pri" id="csBtConcluir" onclick="_CONS.concluir()">Concluir visita e gerar laudo</button>')
-      +'</div><div class="cs-salvo" id="csSalvo"></div>';
+        return '<button type="button" class="cs-st '+cls+'" role="listitem" '+(p.n<_v.passo?'onclick="_CONS.irPasso('+p.n+')"':'disabled')+' aria-label="Etapa '+p.n+': '+p.t+'">'
+          +'<span class="n">'+(p.n<_v.passo?_ic('check',13):p.n)+'</span><span class="tx"><b>'+p.t+'</b><small>'+p.s+'</small></span></button>';
+      }).join('')+'</div></div>'
+      +'<div class="panel cs-score-p"><div class="panel-h"><h2 class="panel-t">Índice de saúde parcial</h2></div><div class="panel-b" id="csScore">'+_scoreHTML()+'</div></div></aside>';
+    h+='<div class="stack"><div class="stack" id="csPasso">'+_passoHTML()+'</div>'
+      +'<div class="cs-nav panel"><div class="form-bar"><span class="cs-salvo" id="csSalvo"></span>'
+      +(_v.passo>1?'<button type="button" class="btn btn-secondary" onclick="_CONS.voltar()">Voltar</button>':'<button type="button" class="btn btn-secondary" onclick="_CONS.sair()">Cancelar</button>')
+      +(_v.passo<7?'<button type="button" class="btn btn-primary" onclick="_CONS.avancar()">Continuar</button>'
+                  :'<button type="button" class="btn btn-primary" id="csBtConcluir" onclick="_CONS.concluir()">Concluir visita e gerar laudo</button>')
+      +'</div></div></div></div>';
     h+='</div></div>';
     root.innerHTML=h;
   }
-  function _rerenderPasso(){ var c=_el('csPasso'); if(c) c.innerHTML=_passoHTML(); }
+  function _rerenderPasso(){
+    var c=_el('csPasso'); if(c) c.innerHTML=_passoHTML();
+    var s=_el('csScore'); if(s) s.innerHTML=_scoreHTML();
+  }
+  function _scoreHTML(){
+    if(!_v||_v.passo<2) return '<div class="cs-intro">O índice é calculado a partir da etapa 2, conforme você responde.</div>';
+    var n=_notas(_v.r), d=_diag(n.indice);
+    return '<div class="cs-parcial">'+_anel(n.indice,76,8)+'<div class="t"><b class="cs-lv '+d.k+'">'+d.t+'</b>Média dos 3 pilares, atualizada a cada resposta</div></div>'
+      +_pilar('Estoque e armazenamento',n.estoque)+_pilar('Produção e cocção',n.producao)+_pilar('Exposição e sell-out',n.exposicao);
+  }
 
-  function _cab(n,t,s){ return '<div class="cs-card-h"><div class="num">'+n+'</div><div><b>'+t+'</b><span>'+s+'</span></div></div>'; }
-  function _q(campo,label,inner,obrig,dica){
-    return '<div class="cs-q'+(_erros[campo]?' erro':'')+'" id="csq_'+campo+'"><div class="cs-ql">'+label+(obrig?'<span class="req">*</span>':'<span class="opc">(opcional)</span>')+'</div>'+inner
-      +(dica?'<div class="dica">'+dica+'</div>':'')+'</div>';
+  // fieldset genérico: _fb = corpo livre, _fs = grade de 2 colunas de campos
+  function _fb(t,corpo,sub,cls){
+    return '<div class="fieldset'+(cls?' '+cls:'')+'"><div class="legend">'+t+(sub?'<small>'+sub+'</small>':'')+'</div><div class="fs-body">'+corpo+'</div></div>';
+  }
+  function _fs(t,corpo,sub){ return _fb(t,'<div class="form-grid c2">'+corpo+'</div>',sub); }
+  // obrig: true = obrigatório, false = opcional, null = sem marcação
+  function _q(campo,label,inner,obrig,dica,cls){
+    return '<div class="field cs-q'+(cls?' '+cls:'')+(_erros[campo]?' erro':'')+'" id="csq_'+campo+'"><label class="cs-ql">'+label
+      +(obrig===true?'<span class="req">*</span>':(obrig===false?'<span class="opc">(opcional)</span>':''))+'</label>'+inner
+      +(dica?'<div class="hint">'+dica+'</div>':'')+'</div>';
   }
   // opções: [[valor, rótulo, tom]] — tom: bom | mau | neu
   function _radio(campo,opcoes){
@@ -28522,65 +28343,78 @@ const _CONS = (function(){
   }
   function _select(campo,mapa,ph,alvo){
     var val=alvo==='v'?_v[campo]:_v.r[campo];
-    return '<select class="cs-sel" onchange="_CONS.set(\''+campo+'\',this.value,\''+(alvo||'')+'\')"><option value="">'+ph+'</option>'
+    return '<select class="form-select cs-sel" onchange="_CONS.set(\''+campo+'\',this.value,\''+(alvo||'')+'\')"><option value="">'+ph+'</option>'
       +Object.keys(mapa).map(function(k){ return '<option value="'+k+'"'+(val===k?' selected':'')+'>'+mapa[k]+'</option>'; }).join('')+'</select>';
   }
   function _texto(campo,ph,grande,alvo){
     var val=alvo==='v'?_v[campo]:_v.r[campo];
-    return '<textarea class="cs-ta'+(grande?' grande':'')+'" placeholder="'+_esc(ph)+'" oninput="_CONS.setTxt(\''+campo+'\',this.value,\''+(alvo||'')+'\')">'+_esc(val||'')+'</textarea>';
+    return '<textarea class="form-input cs-ta'+(grande?' grande':'')+'" placeholder="'+_esc(ph)+'" oninput="_CONS.setTxt(\''+campo+'\',this.value,\''+(alvo||'')+'\')">'+_esc(val||'')+'</textarea>';
   }
   function _fotos(secao){
     var l=_v.fotos[secao]||[];
     return '<div class="cs-fotos">'+l.map(function(f,i){
         return '<div class="cs-foto"><img src="'+_esc(f.url||f.prev)+'" alt="Foto '+(i+1)+'">'
-          +(f.up?'<div class="up">Enviando…</div>':'<button type="button" class="x" onclick="_CONS.removerFoto(\''+secao+'\','+i+')" aria-label="Remover foto">×</button>')+'</div>';
+          +(f.up?'<div class="up">Enviando…</div>':'<button type="button" class="x" onclick="_CONS.removerFoto(\''+secao+'\','+i+')" aria-label="Remover foto">'+_ic('x',12)+'</button>')+'</div>';
       }).join('')
-      +'<label class="cs-add"><span class="ic">📷</span>'+(l.length?'Adicionar':'Tirar foto')
+      +'<label class="cs-add">'+_ic('upload',20)+'<span>'+(l.length?'Adicionar foto':'Tirar foto')+'</span>'
       +'<input type="file" accept="image/*" capture="environment" multiple onchange="_CONS.addFotos(\''+secao+'\',this)"></label></div>';
   }
-  function _liveNota(pilar){
-    var n=_notas(_v.r)[pilar], d=_diag(n);
-    return '<div class="cs-live">'+_anel(n,44,5)+'<div><b style="color:'+d.c+'">'+n+'</b> / 100<br><span style="color:#7a6c61">Nota parcial deste pilar · '+d.t+'</span></div></div>';
+  // plano de ação escrito em texto livre → lista de itens (só exibição; o dado continua sendo o texto)
+  function _planoItens(t){
+    var out=[];
+    String(t||'').split(/\n+/).forEach(function(l){
+      l.split(/\s+(?=\d{1,2}[\)\.]\s)/).forEach(function(s){
+        s=s.replace(/^\s*(?:\d{1,2}[\)\.]\s*|[-•]\s*)/,'').trim(); if(s) out.push(s);
+      });
+    });
+    return out;
+  }
+  function planoItem(){
+    if(!_v) return;
+    var t=String(_v.plano_acao||'').replace(/\s+$/,''), n=_planoItens(t).length+1;
+    _v.plano_acao=(t?t+'\n':'')+n+') ';
+    delete _erros.plano_acao; _salvarRasc(); _rerenderPasso();
+    setTimeout(function(){ var ta=document.querySelector('#csq_plano_acao textarea'); if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); } },30);
   }
 
   function _passoHTML(){
-    var r=_v.r, P=_v.passo, h='<div class="cs-card">';
+    var r=_v.r, P=_v.passo, h='';
     if(P===1){
-      h+=_cab(1,'Dados de check-in','Quem está sendo atendido e por quê');
-      // Cliente
       var cli;
       if(_v.cd_cliente){
         cli='<div class="cs-sel-cli"><div class="i"><b>'+_esc(_v.nm_cliente)+'</b><span>Código '+_esc(_v.cd_cliente)+(_v.nm_rep?' · '+_esc(_v.nm_rep):'')+'</span></div>'
-          +'<button type="button" class="cs-bt peq" onclick="_CONS.trocarCliente()">Trocar</button></div>';
+          +'<button type="button" class="btn btn-secondary btn-sm" onclick="_CONS.trocarCliente()">Trocar</button></div>';
       }else{
-        cli='<div class="cs-ac"><input class="cs-in" id="csAcIn" type="search" autocomplete="off" placeholder="Digite o nome ou código da loja" '
+        cli='<div class="cs-ac"><input class="form-input cs-in" id="csAcIn" type="search" autocomplete="off" placeholder="Digite o nome ou código da loja" '
           +'value="'+_esc(_acQ)+'" oninput="_CONS.acBuscar(this.value)" onkeydown="_CONS.acTecla(event)" aria-label="Buscar cliente">'
           +'<div class="cs-ac-l" id="csAcL" style="display:none"></div></div>';
       }
-      h+=_q('cd_cliente','Cliente / loja',cli,true);
-      h+=_q('consultor','Consultor','<div class="cs-auto">👤 '+_esc(_usuario())+'<small>preenchido pelo login</small></div>',true);
-      h+=_q('motivo','Motivo da visita',_select('motivo',MOTIVOS,'Selecione o motivo','v'),true,
-        _v.motivo==='alerta_queda'?'O farol do cliente indicou queda de volume. Use a visita para descobrir a causa na loja.':null);
-      h+='<div class="cs-q">'+_geoChip()+'</div>';
-      h+='</div>';
-      if(_v.cd_cliente) h+='<div class="cs-pront" id="csPront" style="margin-bottom:14px">'+_prontHTML()+'</div>';
+      var ini=String(_usuario()).trim().split(/\s+/).map(function(s){ return s.charAt(0); }).slice(0,2).join('').toUpperCase();
+      h+=_fs('Check-in',
+        _q('cd_cliente','Cliente / loja',cli,true,null,'full')
+        +_q('consultor','Consultor','<div class="cs-auto"><span class="avatar">'+_esc(ini)+'</span>'+_esc(_usuario())+'<small>preenchido pelo login</small></div>',null)
+        +_q('motivo','Motivo da visita',_select('motivo',MOTIVOS,'Selecione o motivo','v'),true,
+          _v.motivo==='alerta_queda'?'O farol do cliente indicou queda de volume. Use a visita para descobrir a causa na loja.':null)
+        +_q('geo','Localização',_geoChip(),null),
+        'Quem está sendo atendido e por quê');
+      if(_v.cd_cliente) h+='<div class="panel cs-pront" id="csPront">'+_prontHTML()+'</div>';
       return h;
     }
     if(P===2){
-      h+=_cab(2,'Estoque e armazenamento','Temperatura, armazenamento, giro e saúde do estoque');
-      var tIn=r.temp_ok==='nao'?'<div class="cs-temp"><input class="cs-in" type="number" inputmode="decimal" step="0.5" placeholder="Ex.: -12" value="'+_esc(r.temp_valor==null?'':r.temp_valor)+'" oninput="_CONS.setTxt(\'temp_valor\',this.value)" aria-label="Temperatura medida"><span>°C</span></div>':'';
-      h+=_q('temp_ok','Temperatura ideal (−18 °C)?',_radio('temp_ok',[['sim','Sim','bom'],['nao','Não','mau']])+tIn,true, r.temp_ok==='nao'?'Informe a temperatura medida no freezer.':null);
-      h+=_q('empilhamento','Armazenamento correto?',_radio('empilhamento',[['sim','Sim','bom'],['nao','Não','mau']]),true);
-      h+=_q('fifo','Giro FIFO correto?',_radio('fifo',[['sim','Sim','bom'],['nao','Não','mau']]),true,'Primeiro que entra, primeiro que sai: os lotes mais antigos devem estar na frente.');
-      h+=_q('saude_estoque','Saúde de estoque',_radio('saude_estoque',[['baixo','Baixo','mau'],['alto','Alto','neu'],['equilibrado','Equilibrado','bom']]),true,
-        'Baixo: risco de faltar produto. Alto: excesso parado, risco de giro e validade. Equilibrado: volume certo para a venda da loja.');
-      h+=_q('obs_estoque','Observações de estoque',_texto('obs_estoque','O que você viu no freezer e no estoque'),false);
-      h+=_q('foto_estoque','Foto do estoque',_fotos('estoque'),true);
-      h+=_liveNota('estoque');
-      return h+'</div>';
+      var tIn=r.temp_ok==='nao'?'<div class="cs-temp"><input class="form-input cs-in" type="number" inputmode="decimal" step="0.5" placeholder="Ex.: -12" value="'+_esc(r.temp_valor==null?'':r.temp_valor)+'" oninput="_CONS.setTxt(\'temp_valor\',this.value)" aria-label="Temperatura medida"><span>°C</span></div>':'';
+      h+=_fs('Temperatura, armazenamento e giro',
+        _q('temp_ok','Temperatura ideal (−18 °C)?',_radio('temp_ok',[['sim','Sim','bom'],['nao','Não','mau']])+tIn,true, r.temp_ok==='nao'?'Informe a temperatura medida no freezer.':null)
+        +_q('empilhamento','Armazenamento correto?',_radio('empilhamento',[['sim','Sim','bom'],['nao','Não','mau']]),true)
+        +_q('fifo','Giro FIFO correto?',_radio('fifo',[['sim','Sim','bom'],['nao','Não','mau']]),true,'Primeiro que entra, primeiro que sai: os lotes mais antigos devem estar na frente.')
+        +_q('saude_estoque','Saúde de estoque',_radio('saude_estoque',[['baixo','Baixo','mau'],['alto','Alto','neu'],['equilibrado','Equilibrado','bom']]),true,
+          'Baixo: risco de faltar produto. Alto: excesso parado, risco de giro e validade. Equilibrado: volume certo para a venda da loja.'),
+        'Estoque e armazenamento');
+      h+=_fs('Evidências',
+        _q('obs_estoque','Observações de estoque',_texto('obs_estoque','O que você viu no freezer e no estoque'),false)
+        +_q('foto_estoque','Foto do estoque',_fotos('estoque'),true));
+      return h;
     }
     if(P===3){
-      h+=_cab(3,'Produção e cocção','Preparo, forno e qualidade final');
       if(!_grupos && !_carregarGrupos._erro){ _carregarGrupos(); }
       var lista=(_grupos||[]).slice();
       var doCli={}; (_v._prods||[]).forEach(function(p){ if(p.grupo) doCli[p.grupo]=1; });
@@ -28588,74 +28422,87 @@ const _CONS = (function(){
       lista.sort(function(a,b){ return (doCli[b]?1:0)-(doCli[a]?1:0); });
       var temCli=lista.some(function(g){ return doCli[g]; });
       var cats=(!_grupos?(_carregarGrupos._erro
-          ?'<div class="dica" style="margin:0 0 8px;color:#c0392b">Não foi possível carregar os grupos de produto. <button type="button" class="cs-bt peq" onclick="_CONS.recarregarGrupos()">Tentar novamente</button></div>'
-          :'<div class="dica" style="margin:0 0 8px">Carregando grupos de produto…</div>'):'')
+          ?'<div class="hint" style="color:var(--red);margin:0 0 8px">Não foi possível carregar os grupos de produto. <button type="button" class="btn btn-secondary btn-sm" onclick="_CONS.recarregarGrupos()">Tentar novamente</button></div>'
+          :'<div class="hint" style="margin:0 0 8px">Carregando grupos de produto…</div>'):'')
         +'<div class="cs-chips">'+lista.map(function(c,i){ var on=(r.categorias||[]).indexOf(c)>=0;
         return '<button type="button" class="cs-chip'+(on?' on':'')+(doCli[c]?' cli':'')+'" aria-pressed="'+on+'" onclick="_CONS.togCatI('+i+')" data-cat="'+_esc(c)+'"'
           +(doCli[c]?' title="Grupo que este cliente compra"':'')+'>'+_esc(c)+'</button>'; }).join('')+'</div>';
       _v._catLista=lista;
-      h+=_q('categorias','Categorias auditadas',cats,true,
-        (temCli?'Em destaque (com ponto) os grupos que este cliente comprou nos últimos 6 meses. ':'')+'Marque todos os grupos que você acompanhou na produção.');
-      h+=_q('descongelamento','Processo de descongelamento/fermentação respeitado?',_radio('descongelamento',[['sim','Sim','bom'],['nao','Não','mau'],['na','Não se aplica','neu']]),true);
-      h+=_q('temp_forno','Temperatura de forno/óleo correta?',_radio('temp_forno',[['sim','Sim','bom'],['nao','Não','mau']]),true);
-      h+=_q('desvio','Principal desvio',_select('desvio',DESVIOS,'Selecione o principal desvio'),true);
       var q=Number(r.qualidade_visual)||0, ql=['','Muito ruim','Ruim','Regular','Boa','Excelente'];
       var st='<div class="cs-stars" role="radiogroup" aria-label="Qualidade visual">'+[1,2,3,4,5].map(function(n){
-        return '<button type="button" role="radio" aria-checked="'+(q===n)+'" aria-label="'+n+' de 5" class="cs-star'+(n<=q?' on':'')+'" onclick="_CONS.set(\'qualidade_visual\','+n+')">★</button>'; }).join('')
+        return '<button type="button" role="radio" aria-checked="'+(q===n)+'" aria-label="'+n+' de 5" class="cs-star'+(n<=q?' on':'')+'" onclick="_CONS.set(\'qualidade_visual\','+n+')">'+_ic('star',22)+'</button>'; }).join('')
         +(q?'<small>'+ql[q]+'</small>':'')+'</div>';
-      h+=_q('qualidade_visual','Qualidade visual do produto pronto',st,true);
-      h+=_q('obs_producao','Observações de produção',_texto('obs_producao','Como o produto está sendo preparado e servido'),false);
-      h+=_q('foto_producao','Foto da produção',_fotos('producao'),true);
-      h+=_liveNota('producao');
-      return h+'</div>';
+      h+=_fs('Categorias auditadas',
+        _q('categorias','Grupos acompanhados na produção',cats,true,
+          (temCli?'Em destaque (com ponto) os grupos que este cliente comprou nos últimos 6 meses. ':'')+'Marque todos os grupos que você acompanhou na produção.','full'),
+        'Produção e cocção');
+      h+=_fs('Preparo e cocção',
+        _q('descongelamento','Processo de descongelamento/fermentação respeitado?',_radio('descongelamento',[['sim','Sim','bom'],['nao','Não','mau'],['na','Não se aplica','neu']]),true)
+        +_q('temp_forno','Temperatura de forno/óleo correta?',_radio('temp_forno',[['sim','Sim','bom'],['nao','Não','mau']]),true)
+        +_q('desvio','Principal desvio',_select('desvio',DESVIOS,'Selecione o principal desvio'),true)
+        +_q('qualidade_visual','Qualidade visual do produto pronto',st,true));
+      h+=_fs('Evidências',
+        _q('obs_producao','Observações de produção',_texto('obs_producao','Como o produto está sendo preparado e servido'),false)
+        +_q('foto_producao','Foto da produção',_fotos('producao'),true));
+      return h;
     }
     if(P===4){
-      h+=_cab(4,'Exposição e sell-out','Como o produto chega ao consumidor');
-      h+=_q('vitrine','Vitrine atrativa e sem espaços vazios?',_radio('vitrine',[['sim','Sim','bom'],['nao','Não','mau']]),true);
-      h+=_q('tags','Tags e preços corretos?',_radio('tags',[['sim','Sim','bom'],['nao','Não','mau']]),true);
-      h+=_q('iluminacao','Iluminação',_radio('iluminacao',[['valoriza','Valoriza','bom'],['escura','Escura','mau'],['inadequada','Inadequada','mau']]),true);
-      h+=_q('balconistas','Balconistas oferecem ativamente?',_radio('balconistas',[['sim','Sim','bom'],['nao','Não','mau']]),true);
-      h+=_q('obs_exposicao','Observações de exposição',_texto('obs_exposicao','Vitrine, preços, abordagem ao cliente'),false);
-      h+=_q('foto_vitrine','Foto da vitrine',_fotos('vitrine'),true);
-      h+=_liveNota('exposicao');
-      return h+'</div>';
+      h+=_fs('Vitrine e atendimento',
+        _q('vitrine','Vitrine atrativa e sem espaços vazios?',_radio('vitrine',[['sim','Sim','bom'],['nao','Não','mau']]),true)
+        +_q('tags','Tags e preços corretos?',_radio('tags',[['sim','Sim','bom'],['nao','Não','mau']]),true)
+        +_q('iluminacao','Iluminação',_radio('iluminacao',[['valoriza','Valoriza','bom'],['escura','Escura','mau'],['inadequada','Inadequada','mau']]),true)
+        +_q('balconistas','Balconistas oferecem ativamente?',_radio('balconistas',[['sim','Sim','bom'],['nao','Não','mau']]),true),
+        'Como o produto chega ao consumidor');
+      h+=_fs('Evidências',
+        _q('obs_exposicao','Observações de exposição',_texto('obs_exposicao','Vitrine, preços, abordagem ao cliente'),false)
+        +_q('foto_vitrine','Foto da vitrine',_fotos('vitrine'),true));
+      return h;
     }
-    if(P===5) return h+_precoHTML()+'</div>';
+    if(P===5) return _precoHTML();
     if(P===6){
-      h+=_cab(6,'Diagnóstico final e plano de ação','O que trava as vendas desta loja e o que fica combinado');
-      h+=_q('gargalo','Gargalo principal',_select('gargalo',GARGALOS,'Selecione o gargalo principal'),true);
-      h+=_q('treinamento','Treinamento on the job realizado?',_radio('treinamento',[['sim_qr','Sim, com QR Code','bom'],['sim_pratico','Sim, prático','bom'],['nao_necessario','Não necessário','neu']]),true);
-      h+=_q('plano_acao','Plano de ação deixado na loja',_texto('plano_acao','Ex.: 1) Ajustar o freezer para −18 °C hoje. 2) Reorganizar a vitrine com os folhados na altura dos olhos. 3) Treinar a equipe da tarde no tempo de forno.',true,'v'),true,
-        'Escreva ações concretas, com o que fazer e até quando. Este texto vai para o laudo entregue ao cliente.');
-      h+=_q('responsavel_loja','Responsável na loja','<input class="cs-in" type="text" placeholder="Nome de quem recebeu o plano" value="'+_esc(_v.responsavel_loja||'')+'" oninput="_CONS.setTxt(\'responsavel_loja\',this.value,\'v\')">',false);
-      h+=_q('retorno_em','Data de retorno','<input class="cs-in" type="date" min="'+_hojeISO()+'" value="'+_esc(_v.retorno_em||'')+'" onchange="_CONS.setTxt(\'retorno_em\',this.value,\'v\')" style="max-width:220px">',false,
-        'Sugerida pelo diagnóstico: loja crítica volta em 7 dias, em atenção em 15 e saudável em 30. O retorno entra na agenda proativa.');
-      h+=_q('engajamento','Nível de engajamento do cliente',_radio('engajamento',[['alto','Alto','bom'],['medio','Médio','neu'],['baixo','Baixo','mau']]),true);
-      return h+'</div>';
+      h+=_fs('Diagnóstico final',
+        _q('gargalo','Gargalo principal',_select('gargalo',GARGALOS,'Selecione o gargalo principal'),true)
+        +_q('engajamento','Nível de engajamento do cliente',_radio('engajamento',[['alto','Alto','bom'],['medio','Médio','neu'],['baixo','Baixo','mau']]),true)
+        +_q('treinamento','Treinamento on the job realizado?',_radio('treinamento',[['sim_qr','Sim, com QR Code','bom'],['sim_pratico','Sim, prático','bom'],['nao_necessario','Não necessário','neu']]),true,null,'full'),
+        'O que trava as vendas desta loja');
+      h+=_fs('Plano de ação e retorno',
+        _q('plano_acao','Plano de ação deixado na loja',
+          _texto('plano_acao','Ex.: 1) Ajustar o freezer para −18 °C hoje. 2) Reorganizar a vitrine com os folhados na altura dos olhos. 3) Treinar a equipe da tarde no tempo de forno até sexta.',true,'v')
+          +'<button type="button" class="btn btn-ghost btn-sm cs-plano-bt" onclick="_CONS.planoItem()">'+_ic('plus',14)+' Adicionar item numerado</button>',true,
+          'Um item por linha, com o que fazer e até quando. Este texto vai para o laudo entregue ao cliente.','full')
+        +_q('responsavel_loja','Responsável na loja','<input class="form-input cs-in" type="text" placeholder="Nome de quem recebeu o plano" value="'+_esc(_v.responsavel_loja||'')+'" oninput="_CONS.setTxt(\'responsavel_loja\',this.value,\'v\')">',false)
+        +_q('retorno_em','Data de retorno','<input class="form-input cs-in" type="date" min="'+_hojeISO()+'" value="'+_esc(_v.retorno_em||'')+'" onchange="_CONS.setTxt(\'retorno_em\',this.value,\'v\')">',false,
+          'Sugerida pelo diagnóstico: loja crítica volta em 7 dias, em atenção em 15 e saudável em 30. O retorno entra na agenda proativa.'),
+        'Combinado com a loja');
+      return h;
     }
     // P===7 — revisão
-    var n=_notas(r), a=_achados(r), d=_diag(n.indice);
-    h+=_cab(7,'Revisão do diagnóstico','Confira antes de concluir. Depois disso o laudo é gerado.');
-    h+='<div class="cs-rev"><div style="text-align:center">'+_anel(n.indice,150,13)+'</div><div>'
-      +_pilar('Estoque e armazenamento',n.estoque)+_pilar('Produção e cocção',n.producao)+_pilar('Exposição e sell-out',n.exposicao)+'</div></div>';
+    var n=_notas(r), a=_achados(r);
+    h+=_fb('Resultado do diagnóstico','<div class="cs-rev"><div style="text-align:center">'+_anel(n.indice,150,13)+'</div><div>'
+      +_pilar('Estoque e armazenamento',n.estoque)+_pilar('Produção e cocção',n.producao)+_pilar('Exposição e sell-out',n.exposicao)+'</div></div>',
+      'Confira antes de concluir. Depois disso o laudo é gerado.');
     var todos=[].concat(a.mal.estoque,a.mal.producao,a.mal.exposicao);
-    h+='<div class="cs-q"><div class="cs-ql">'+(todos.length?todos.length+' ponto'+(todos.length>1?'s':'')+' de atenção':'Nenhuma não conformidade encontrada')+'</div>'
-      +(todos.length?'<ul class="cs-achados">'+todos.map(function(t){ return '<li><span class="mk">!</span>'+_esc(t)+'</li>'; }).join('')+'</ul>':'')+'</div>';
+    h+=_fb(todos.length?todos.length+' ponto'+(todos.length>1?'s':'')+' de atenção':'Nenhuma não conformidade encontrada',
+      todos.length?'<ul class="cs-achados">'+todos.map(function(t){ return '<li>'+_ic('alert',16)+'<span>'+_esc(t)+'</span></li>'; }).join('')+'</ul>'
+        :'<div class="cs-intro">Todos os itens auditados estão conformes.</div>');
     var pc=_precosValidos();
     if(pc.length){
-      h+='<div class="cs-q"><div class="cs-ql">Preço na ponta · taxa de lucro da loja</div><div class="cs-lucro-res">'
-        +pc.map(function(x){ return '<div><span>'+_esc(_nomeCurto(x.nome))+'</span><b>'+_pctL(x.taxa)+'</b></div>'; }).join('')+'</div></div>';
+      h+=_fb('Preço na ponta · taxa de lucro da loja','<div class="cs-lucro-res">'
+        +pc.map(function(x){ return '<div><span>'+_esc(_nomeCurto(x.nome))+'</span><b>'+_pctL(x.taxa)+'</b></div>'; }).join('')+'</div>');
     }
-    h+='<div class="cs-q"><div class="cs-ql">Gargalo e plano</div><div class="txt" style="font-size:13px;line-height:1.55"><b>'+_esc(GARGALOS[r.gargalo]||'—')+'</b><br>'
-      +_esc(_v.plano_acao).replace(/\n/g,'<br>')+'</div></div>';
-    h+='<div class="cs-q"><div class="cs-ql">Registro</div><div style="font-size:12.5px;color:#5a4d43;line-height:1.6">'
-      +'Check-in '+_hora(_v.checkin_em)+' · '+(_v.lat?'localização registrada':'sem localização')+' · '
-      +((_v.fotos.estoque.length+_v.fotos.producao.length+_v.fotos.vitrine.length))+' fotos · retorno '+(_v.retorno_em?_dt(_v.retorno_em):'não agendado')+'</div></div>';
-    return h+'</div>';
+    var itens=_planoItens(_v.plano_acao);
+    h+=_fb('Gargalo e plano de ação',
+      '<dl class="kv" style="margin-bottom:12px"><dt>Gargalo principal</dt><dd><b>'+_esc(GARGALOS[r.gargalo]||'—')+'</b></dd>'
+      +'<dt>Responsável na loja</dt><dd>'+_esc(_v.responsavel_loja||'—')+'</dd>'
+      +'<dt>Retorno</dt><dd>'+(_v.retorno_em?_dt(_v.retorno_em):'não agendado')+'</dd></dl>'
+      +'<ol class="cs-plano">'+itens.map(function(t){ return '<li><span>'+_esc(t)+'</span></li>'; }).join('')+'</ol>');
+    h+=_fb('Registro','<dl class="kv"><dt>Check-in</dt><dd>'+_hora(_v.checkin_em)+'</dd><dt>Localização</dt><dd>'+(_v.lat?'registrada':'não registrada')+'</dd>'
+      +'<dt>Fotos</dt><dd>'+(_v.fotos.estoque.length+_v.fotos.producao.length+_v.fotos.vitrine.length)+'</dd></dl>');
+    return h;
   }
   function _pilar(t,v){
     var d=_diag(v);
-    return '<div class="cs-pil"><div class="l"><span>'+t+'</span><span style="color:'+d.c+'">'+v+'</span></div><div class="tr"><i style="width:'+v+'%;background:'+d.c+'"></i></div></div>';
+    return '<div class="cs-pil '+d.k+'"><div class="l"><span>'+t+'</span><b>'+v+'</b></div><div class="tr"><i style="width:'+v+'%"></i></div></div>';
   }
 
   // ── preço na ponta: lucro que a loja tem em cada produto ─────
@@ -28727,20 +28574,20 @@ const _CONS = (function(){
     var c=_calcItem(x), uc=x.un==='KG'?'kg':(x.un==='CX'?'caixa':'un');
     var h='<div class="cs-pi'+(_erros['preco_'+i]?' erro':'')+'" id="csq_preco_'+i+'">'
       +'<div class="cs-pi-h"><div class="i"><b>'+_esc(_nomeCurto(x.nome))+'</b>'
-      +'<span>'+(x.top?'<em class="cs-top5">Top 5</em>':'')+'Custo pago à Pannemix: '+_brl(x.custo)+'/'+uc
+      +'<span>'+(x.top?'<em class="badge b-brand cs-top5">Top 5</em>':'')+'Custo pago à Pannemix: '+_brl(x.custo)+'/'+uc
         +(x.un==='CX'&&_numInPeso(x.un_cx)>0?' com '+_numInPeso(x.un_cx)+' unidades = <b>'+_brl(x.custo/_numInPeso(x.un_cx))+' por unidade</b>':'')
         +' · última compra '+_dtC(x.ult_data)+'</span></div>'
-      +'<button type="button" class="cs-pi-x" onclick="_CONS.precoRemover('+i+')" aria-label="Remover produto">×</button></div>';
+      +'<button type="button" class="btn-icon danger cs-pi-x" onclick="_CONS.precoRemover('+i+')" aria-label="Remover produto" title="Remover produto">'+_ic('x',14)+'</button></div>';
     h+='<div class="cs-pi-g">'
       +'<div class="o"><label>Vende por</label><div class="cs-ops cs-ops-s">'
         +'<button type="button" class="cs-op'+(x.vende_por==='un'?' on neu':'')+'" onclick="_CONS.precoSet('+i+',\'vende_por\',\'un\')">Unidade</button>'
         +'<button type="button" class="cs-op'+(x.vende_por==='kg'?' on neu':'')+'" onclick="_CONS.precoSet('+i+',\'vende_por\',\'kg\')">Quilo</button></div></div>';
     if(x.un==='CX')
-      h+='<div class="f"><label>Unidades por caixa</label><input class="cs-in" inputmode="numeric" placeholder="Ex.: 2" value="'+_esc(x.un_cx||'')+'" oninput="_CONS.precoSet('+i+',\'un_cx\',this.value,true)"></div>';
+      h+='<div class="f"><label>Unidades por caixa</label><input class="form-input cs-in" inputmode="numeric" placeholder="Ex.: 2" value="'+_esc(x.un_cx||'')+'" oninput="_CONS.precoSet('+i+',\'un_cx\',this.value,true)"></div>';
     if(_precisaPeso(x))
-      h+='<div class="f"><label>Peso da unidade (g)</label><input class="cs-in" inputmode="decimal" placeholder="Ex.: 70" value="'+_esc(x.peso_g||'')+'" oninput="_CONS.precoSet('+i+',\'peso_g\',this.value,true)"></div>';
+      h+='<div class="f"><label>Peso da unidade (g)</label><input class="form-input cs-in" inputmode="decimal" placeholder="Ex.: 70" value="'+_esc(x.peso_g||'')+'" oninput="_CONS.precoSet('+i+',\'peso_g\',this.value,true)"></div>';
     h+='<div class="f p"><label>Preço de venda na loja (R$ por '+(x.vende_por==='un'?'unidade':'kg')+')</label>'
-      +'<input class="cs-in" inputmode="decimal" placeholder="0,00" value="'+_esc(x.preco||'')+'" oninput="_CONS.precoSet('+i+',\'preco\',this.value,true)"></div></div>';
+      +'<input class="form-input cs-in" inputmode="decimal" placeholder="0,00" value="'+_esc(x.preco||'')+'" oninput="_CONS.precoSet('+i+',\'preco\',this.value,true)"></div></div>';
     h+='<div class="cs-pi-r" id="csPiR_'+i+'">'+_resultadoItem(x,c)+'</div></div>';
     return h;
   }
@@ -28754,25 +28601,25 @@ const _CONS = (function(){
       +'<span>Lucro por '+por+': <b>'+_brl(c.lucro)+'</b></span>'
       +'<span class="cs-pi-tx">Taxa de lucro <b>'+_pctL(c.taxa)+'</b></span>';
   }
+  function _liveMedia(pv){
+    var med=pv.reduce(function(a,x){ return a+x.taxa; },0)/pv.length;
+    return '<div><span>Taxa de lucro média nos '+pv.length+' produtos com preço informado</span><br><b>'+_pctL(med)+'</b></div>';
+  }
   function _precoHTML(){
-    var h=_cab(5,'Preço na ponta','Quanto a loja lucra em cada produto Pannemix que vende');
-    h+='<div class="cs-q" style="border-bottom:none;padding-bottom:4px"><div class="dica" style="margin-top:0">Os 5 produtos mais comprados pelo cliente já vêm listados. '
+    var h='<div class="cs-intro">Os 5 produtos mais comprados pelo cliente já vêm listados. '
       +'Informe o preço praticado na loja; o sistema calcula o lucro a partir do valor que o cliente pagou na última compra. '
-      +'Produtos sem preço informado ficam fora do laudo.</div></div>';
-    if(!_v._prods || _v._prodsCli!==_v.cd_cliente) return h+'<div class="cs-vazio">⏳ Carregando os produtos que o cliente compra…</div>';
+      +'Produtos sem preço informado ficam fora do laudo.</div>';
+    if(!_v._prods || _v._prodsCli!==_v.cd_cliente) return _fb('Preço na ponta',h+'<div class="empty cs-mini cs-spin">'+_ic('refresh',24)+'<span>Carregando os produtos que o cliente compra…</span></div>','Quanto a loja lucra em cada produto Pannemix que vende','cs-prfs');
     var l=_v.r.precos||[];
-    h+=l.length? l.map(_linhaPreco).join('') : '<div class="cs-vazio">Nenhum produto na lista. Adicione abaixo.</div>';
+    h+=l.length? l.map(_linhaPreco).join('') : '<div class="empty cs-mini">'+_ic('box',26)+'<span>Nenhum produto na lista. Adicione abaixo.</span></div>';
     var usados={}; l.forEach(function(x){ usados[x.ref]=1; });
     var resto=_v._prods.filter(function(p){ return !usados[p.ref]; });
-    h+='<div class="cs-q" style="border-bottom:none"><div class="cs-ql">Adicionar outro produto que o cliente compra<span class="opc">('+resto.length+' disponíveis)</span></div>'
-      +'<div class="cs-ac"><input class="cs-in" id="csPrIn" type="search" autocomplete="off" placeholder="Buscar pelo nome do produto" oninput="_CONS.precoBuscar(this.value)" onkeydown="if(event.key===\'Escape\')this.nextElementSibling.style.display=\'none\'">'
+    h+='<div class="field"><label>Adicionar outro produto que o cliente compra<span class="opc">('+resto.length+' disponíveis)</span></label>'
+      +'<div class="cs-ac"><input class="form-input cs-in" id="csPrIn" type="search" autocomplete="off" placeholder="Buscar pelo nome do produto" oninput="_CONS.precoBuscar(this.value)" onkeydown="if(event.key===\'Escape\')this.nextElementSibling.style.display=\'none\'">'
       +'<div class="cs-ac-l" id="csPrL" style="display:none"></div></div></div>';
     var pv=_precosValidos();
-    if(pv.length>1){
-      var med=pv.reduce(function(a,x){ return a+x.taxa; },0)/pv.length;
-      h+='<div class="cs-live"><div><span style="color:#7a6c61">Taxa de lucro média nos '+pv.length+' produtos com preço informado</span><br><b>'+_pctL(med)+'</b></div></div>';
-    }
-    return h;
+    if(pv.length>1) h+='<div class="cs-live">'+_liveMedia(pv)+'</div>';
+    return _fb('Preço na ponta',h,'Quanto a loja lucra em cada produto Pannemix que vende','cs-prfs');
   }
   function precoSet(i,campo,val,semRender){
     var x=_v.r.precos[i]; if(!x) return;
@@ -28783,9 +28630,8 @@ const _CONS = (function(){
       var q=_el('csq_preco_'+i); if(q) q.classList.remove('erro');
       var live=document.querySelector('#csPasso .cs-live'), pv=_precosValidos();
       if(pv.length>1){
-        var med=pv.reduce(function(a,y){ return a+y.taxa; },0)/pv.length;
-        var html='<div><span style="color:#7a6c61">Taxa de lucro média nos '+pv.length+' produtos com preço informado</span><br><b>'+_pctL(med)+'</b></div>';
-        if(live) live.innerHTML=html; else { var c=document.querySelector('#csPasso .cs-card'); if(c){ var d=document.createElement('div'); d.className='cs-live'; d.innerHTML=html; c.appendChild(d); } }
+        var html=_liveMedia(pv);
+        if(live) live.innerHTML=html; else { var c=document.querySelector('#csPasso .cs-prfs .fs-body'); if(c){ var dv=document.createElement('div'); dv.className='cs-live'; dv.innerHTML=html; c.appendChild(dv); } }
       }else if(live) live.remove();
     } else _rerenderPasso();
   }
@@ -28799,7 +28645,7 @@ const _CONS = (function(){
     l.innerHTML=res.length? res.map(function(p,i){
       return '<div class="cs-ac-i" onmousedown="event.preventDefault();_CONS.precoAdd('+i+')"><div><div class="nm">'+_esc(_nomeCurto(p.nome))+'</div>'
         +'<div class="sb">'+_esc(p.grupo||p.secao)+' · '+_brl(p.custo)+'/'+(p.un==='KG'?'kg':(p.un==='CX'?'caixa'+(p.un_cx?' c/ '+p.un_cx:''):'un'))+' · última compra '+_dtC(p.ult_data)+'</div></div></div>';
-    }).join('') : '<div class="cs-vazio">Nenhum produto encontrado entre as compras dos últimos 6 meses.</div>';
+    }).join('') : '<div class="empty cs-mini"><span>Nenhum produto encontrado entre as compras dos últimos 6 meses.</span></div>';
     l.style.display='block';
   }
   function precoAdd(i){
@@ -28809,40 +28655,42 @@ const _CONS = (function(){
   }
 
   // ── prontuário ──────────────────────────────────────────────
+  function _prontHd(){ return '<div class="panel-h"><div><h3 class="panel-t">Prontuário do cliente</h3><span class="panel-s">Faróis dos últimos pedidos e a última consultoria</span></div></div>'; }
   function _prontHTML(){
     var p=_v._pront;
-    if(!p) return '<h4>Prontuário do cliente</h4><div class="txt" style="color:#8a7a6d">Carregando histórico…</div>';
+    if(!p) return _prontHd()+'<div class="empty cs-mini cs-spin">'+_ic('refresh',24)+'<span>Carregando histórico…</span></div>';
     var DIA=['','seg','ter','qua','qui','sex','sáb','dom'];
     var f=(p.farois||[]).slice(0,8);
     var vis=(p.visitas||[])[0];
     function pct(v){ if(v==null) return '—'; var n=Math.round(Number(v)*100); return (n>0?'+':(n<0?'−':''))+Math.abs(n)+'%'; }
-    var h='<h4>Prontuário do cliente</h4><div class="cs-pront-g"><div><div class="lbl">Faróis dos últimos pedidos <span style="font-weight:500">(mesma regra do módulo Faróis: cada pedido comparado com o mesmo dia da semana)</span></div>';
+    var h=_prontHd()+'<div class="panel-b"><div class="cs-pront-g"><div><div class="lbl">Faróis dos últimos pedidos <span>(mesma regra do módulo Faróis: cada pedido comparado com o mesmo dia da semana)</span></div>';
     if(f.length){
       h+='<div class="cs-fl">'+f.map(function(x){
         var aus=x.farol==='ausente', cor=_luzCor(x.farol);
+        var tc=x.farol==='amarelo'?' t-warn':(x.farol==='cinza'?' t-nd':''), ts=tc?'':' style="color:'+cor+'"';
         var vol= aus ? 'não pediu · esperado '+_num(x.media_qtd,1)
                : (x.media_qtd!=null ? _num(x.qtd,1)+' vs. média '+_num(x.media_qtd,1) : _num(x.qtd,1)+' · sem média');
         return '<div class="cs-fl-r"><span class="d">'+DIA[x.dia_semana]+' '+_dtC(x.data)+'</span>'
           +'<span class="cs-lamp" style="--c:'+cor+'"></span>'
-          +'<span class="n" style="color:'+(x.farol==='amarelo'?'#8a5a00':(x.farol==='cinza'?'#7a6c61':cor))+'">'+_luzNome(x.farol)+'</span>'
-          +'<span class="v" style="color:'+(x.farol==='amarelo'?'#8a5a00':(x.farol==='cinza'?'#7a6c61':cor))+'">'+(aus?'−100%':(x.farol==='cinza'?'—':pct(x['var'])))+'</span>'
+          +'<span class="n'+tc+'"'+ts+'>'+_luzNome(x.farol)+'</span>'
+          +'<span class="v'+tc+'"'+ts+'>'+(aus?'−100%':(x.farol==='cinza'?'—':pct(x['var'])))+'</span>'
           +'<span class="q">'+vol+'</span></div>';
       }).join('')+'</div>';
       var nv=(p.farois||[]).filter(function(x){ return x.farol==='vermelho'; }).length;
       var na=(p.farois||[]).filter(function(x){ return x.farol==='ausente'; }).length;
       if(nv||na){
         var partes=[]; if(nv) partes.push(nv+(nv>1?' pedidos abaixo da média':' pedido abaixo da média')); if(na) partes.push(na+(na>1?' pedidos esperados que não vieram':' pedido esperado que não veio'));
-        h+='<div class="txt" style="margin-top:8px;color:'+_luzCor('vermelho')+';font-weight:600">'+partes.join(' e ')+' nos últimos 45 dias</div>';
+        h+='<div class="cs-alerta-p" style="color:'+_luzCor('vermelho')+'">'+partes.join(' e ')+' nos últimos 45 dias</div>';
       }
-    }else h+='<div class="txt" style="color:#8a7a6d">Sem pedidos nos últimos 45 dias.</div>';
+    }else h+='<div class="txt">Sem pedidos nos últimos 45 dias.</div>';
     h+='</div><div><div class="lbl">Última consultoria</div>';
     if(vis){
-      h+='<div style="display:flex;gap:10px;align-items:center">'+_anel(vis.indice_saude,46,5)
+      h+='<div class="cs-ult">'+_anel(vis.indice_saude,56,6)
         +'<div class="txt">'+_dt(vis.data_visita)+' · '+_esc(vis.consultor)+'<br><b>'+_esc(GARGALOS[vis.gargalo]||'—')+'</b></div></div>';
-    }else h+='<div class="txt" style="color:#8a7a6d">Primeira consultoria nesta loja.</div>';
+    }else h+='<div class="txt">Primeira consultoria nesta loja.</div>';
     h+='</div></div>';
-    if(vis && vis.plano_acao) h+='<div class="cs-pend"><b>Plano deixado na última visita'+(vis.retorno_em?' (retorno '+_dt(vis.retorno_em)+')':'')+':</b><br>'+_esc(vis.plano_acao).replace(/\n/g,'<br>')+'<br><span style="color:#8a7a6d">Confira se foi cumprido.</span></div>';
-    return h;
+    if(vis && vis.plano_acao) h+='<div class="cs-pend"><b>Plano deixado na última visita'+(vis.retorno_em?' (retorno '+_dt(vis.retorno_em)+')':'')+':</b><br>'+_esc(vis.plano_acao).replace(/\n/g,'<br>')+'<br><span>Confira se foi cumprido.</span></div>';
+    return h+'</div>';
   }
   async function _carregarPront(){
     if(!_v||!_v.cd_cliente) return;
@@ -28853,7 +28701,7 @@ const _CONS = (function(){
       _v._pront=p||{};
       _v.farol_contexto=(p&&p.farois||[]).slice(0,8);
       var el=_el('csPront'); if(el) el.innerHTML=_prontHTML();
-    }catch(e){ var el2=_el('csPront'); if(el2) el2.innerHTML='<h4>Prontuário do cliente</h4><div class="txt" style="color:#8a7a6d">Não foi possível carregar o histórico.</div>'; }
+    }catch(e){ var el2=_el('csPront'); if(el2) el2.innerHTML=_prontHd()+'<div class="empty cs-mini"><span>Não foi possível carregar o histórico.</span></div>'; }
   }
 
   // ── autocomplete ────────────────────────────────────────────
@@ -28867,10 +28715,10 @@ const _CONS = (function(){
     l._res=res;
     l.innerHTML=res.length? res.map(function(c,i){
         return '<div class="cs-ac-i'+(i===0?' on':'')+'" onmousedown="event.preventDefault();_CONS.acEscolher('+i+')">'
-          +'<span class="cs-dot" style="background:'+(c.farol?_luzCor(c.farol):'#e3d8cc')+'" title="'+(c.farol?'Último farol: '+_luzNome(c.farol):'Sem farol recente')+'"></span>'
+          +'<span class="cs-dot" style="background:'+(c.farol?_luzCor(c.farol):'var(--border-hover)')+'" title="'+(c.farol?'Último farol: '+_luzNome(c.farol):'Sem farol recente')+'"></span>'
           +'<div><div class="nm">'+_esc(c.nome)+'</div><div class="sb">'+_esc(c.cod)+' · '+_esc(c.nm_rep||'sem representante')
           +(c.ult_visita?' · última visita '+_dtC(c.ult_visita):' · nunca visitado')+'</div></div></div>';
-      }).join('') : '<div class="cs-vazio">Nenhum cliente encontrado'+(_escopo?' na sua carteira':'')+'.</div>';
+      }).join('') : '<div class="empty cs-mini"><span>Nenhum cliente encontrado'+(_escopo?' na sua carteira':'')+'.</span></div>';
     l.style.display='block';
   }
   function acTecla(e){
@@ -29067,6 +28915,7 @@ const _CONS = (function(){
    +'.lc-plano .txt{font-size:14px;line-height:1.65;white-space:pre-wrap;}'
    +'.lc-plano .rod{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #f1e3e5;font-size:12.5px;}'
    +'.lc-ft{margin-top:26px;padding-top:14px;border-top:1px solid #eee4da;font-size:11px;color:#9a8c80;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.6;}'
+   +'.lc-pl{margin:0;padding:0;list-style:none;counter-reset:lcp}.lc-pl li{display:flex;gap:10px;font-size:14px;line-height:1.55;padding:4px 0;counter-increment:lcp}.lc-pl li::before{content:counter(lcp);flex:none;width:22px;height:22px;border-radius:50%;background:#8c1420;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
    +'@media (max-width:640px){.lc-hd{padding:20px;flex-direction:column;align-items:flex-start}.lc-hd .r{text-align:left}.lc-bd{padding:20px}.lc-info{grid-template-columns:1fr 1fr}.lc-res{grid-template-columns:1fr;justify-items:center}.lc-res>div:last-child{width:100%}.lc-diag{grid-template-columns:1fr}.lc-fotos{grid-template-columns:1fr 1fr}}'
    +'@media print{.lc-doc{box-shadow:none;border-radius:0;max-width:none}.lc-hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lc-pil .tr,.lc-pil .tr i,.lc-it .mk,.lc-sec h3 .nt{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}}';
 
@@ -29091,7 +28940,7 @@ const _CONS = (function(){
       +'<div><div class="t">Código</div><div class="v">'+_esc(v.cd_cliente)+'</div></div>'
       +'<div><div class="t">Consultor Pannemix</div><div class="v">'+_esc(v.consultor)+'</div></div>'
       +'<div><div class="t">Responsável na loja</div><div class="v">'+_esc(v.responsavel_loja||'—')+'</div></div></div>';
-    h+='<div class="lc-res"><div style="text-align:center">'+_anel(v.indice_saude,150,13)
+    h+='<div class="lc-res"><div style="text-align:center">'+_anel(v.indice_saude,150,13,true)
       +'<div style="font-size:11px;color:#9a8c80;margin-top:4px;font-weight:600">ÍNDICE DE SAÚDE DA LOJA'+(ant&&ant.indice_saude!=null?'<br>anterior: '+ant.indice_saude+' em '+_dtC(ant.data_visita):'')+'</div></div>'
       +'<div><h2>Resumo do diagnóstico</h2>'
       +pil('Estoque e armazenamento',v.nota_estoque,ant&&ant.nota_estoque)
@@ -29112,7 +28961,7 @@ const _CONS = (function(){
       +'<div><div class="t">Gargalo principal</div><div class="v">'+_esc(GARGALOS[v.gargalo]||'—')+'</div></div>'
       +'<div><div class="t">Treinamento on the job</div><div class="v">'+_esc(TREINO[v.treinamento]||'—')+'</div></div>'
       +'<div><div class="t">Engajamento da loja</div><div class="v">'+_esc(ENGAJ[v.engajamento]||'—')+'</div></div></div></div>';
-    h+='<div class="lc-sec lc-plano"><h3>Plano de ação</h3><div class="txt">'+_esc(v.plano_acao)+'</div>'
+    h+='<div class="lc-sec lc-plano"><h3>Plano de ação</h3>'+(_planoItens(v.plano_acao).length?'<ol class="lc-pl">'+_planoItens(v.plano_acao).map(function(t){ return '<li><span>'+_esc(t)+'</span></li>'; }).join('')+'</ol>':'<div class="txt">'+_esc(v.plano_acao)+'</div>')
       +'<div class="rod"><span><b>Responsável na loja:</b> '+_esc(v.responsavel_loja||'—')+'</span>'
       +'<span><b>Retorno da consultoria:</b> '+(v.retorno_em?_dt(v.retorno_em):'a combinar')+'</span></div></div>';
     h+='<div class="lc-ft"><span>Check-in '+_hora(v.checkin_em)+' · check-out '+_hora(v.checkout_em)+(dur?' · '+dur+' min de visita':'')
@@ -29122,19 +28971,40 @@ const _CONS = (function(){
 
   async function abrirLaudo(id){
     var root=_root(); if(!root) return;
-    root.innerHTML='<div class="cs-msg">⏳ Abrindo laudo…</div>';
+    root.innerHTML=_msg('Abrindo laudo…','','','refresh',true);
     try{
       _laudo=_um(await _rpc('consultoria_detalhe',{ p_id:id }));
       if(!_laudo||!_laudo.visita) throw new Error('Visita não encontrada');
       if(!document.getElementById('csLaudoCss')){ var st=document.createElement('style'); st.id='csLaudoCss'; st.textContent=LAUDO_CSS; document.head.appendChild(st); }
-      root.innerHTML='<div class="cs-scroll"><div class="cs-page"><div class="cs-laudo-bar">'
-        +'<button class="cs-bt" onclick="_CONS.painel()">← Painel</button><span class="esp"></span>'
-        +'<button class="cs-bt" onclick="_CONS.compartilhar()">Enviar resumo</button>'
-        +'<button class="cs-bt pri" onclick="_CONS.imprimir()">Imprimir / salvar PDF</button></div>'
-        +_laudoHTML(_laudo)+'</div></div>';
+      var v=_laudo.visita, ant=_laudo.anterior, d=_diag(v.indice_saude), itens=_planoItens(v.plano_acao);
+      var dias=v.retorno_em?_diasAte(v.retorno_em):null;
+      var retB=dias==null?'<span class="badge">A combinar</span>'
+        :(dias<0?'<span class="badge b-err">Vencido há '+(-dias)+' dia'+(dias<-1?'s':'')+'</span>':(dias===0?'<span class="badge b-warn">Hoje</span>':'<span class="badge b-info">Em '+dias+' dia'+(dias>1?'s':'')+'</span>'));
+      var dur=(v.checkin_em&&v.checkout_em)?Math.max(1,Math.round((new Date(v.checkout_em)-new Date(v.checkin_em))/60000)):null;
+      var h='<div class="cs-scroll"><div class="pg">'
+        +'<div class="pg-head"><div class="row"><button type="button" class="btn-icon" onclick="_CONS.painel()" aria-label="Voltar ao painel" title="Voltar ao painel">'+_ic('chevronL',18)+'</button>'
+        +'<div><h1 class="pg-title">Laudo de consultoria</h1><p class="pg-sub">'+_esc(v.nm_cliente)+' · '+_dt(v.data_visita)+' · '+_esc(v.consultor)+'</p></div></div>'
+        +'<div class="pg-actions"><button type="button" class="btn btn-secondary" onclick="_CONS.compartilhar()">'+_ic('mail')+' Enviar resumo</button>'
+        +'<button type="button" class="btn btn-primary" onclick="_CONS.imprimir()">'+_ic('print')+' Imprimir / salvar PDF</button></div></div>'
+        +'<div class="split r"><div class="cs-paper">'+_laudoHTML(_laudo)+'</div>'
+        +'<aside class="stack cs-side cs-laudo-side">'
+        +'<div class="panel"><div class="panel-h"><h2 class="panel-t">Resumo da visita</h2><span class="badge '+(d.k==='ok'?'b-ok':(d.k==='warn'?'b-warn':'b-err'))+'">'+d.t+'</span></div><div class="panel-b">'
+        +'<div class="cs-parcial">'+_anel(v.indice_saude,76,8)+'<div class="t"><b>Índice de saúde</b>'+(ant&&ant.indice_saude!=null?'Anterior: '+ant.indice_saude+' em '+_dtC(ant.data_visita):'Primeira consultoria nesta loja')+'</div></div>'
+        +_pilar('Estoque e armazenamento',v.nota_estoque)+_pilar('Produção e cocção',v.nota_producao)+_pilar('Exposição e sell-out',v.nota_exposicao)
+        +'<dl class="kv" style="margin-top:14px"><dt>Motivo</dt><dd>'+_esc(MOTIVOS[v.motivo]||v.motivo)+'</dd>'
+        +'<dt>Gargalo</dt><dd>'+_esc(GARGALOS[v.gargalo]||'—')+'</dd>'
+        +'<dt>Treinamento</dt><dd>'+_esc(TREINO[v.treinamento]||'—')+'</dd>'
+        +'<dt>Engajamento</dt><dd>'+_esc(ENGAJ[v.engajamento]||'—')+'</dd>'
+        +(dur?'<dt>Duração</dt><dd>'+dur+' min</dd>':'')+'</dl></div></div>'
+        +'<div class="panel"><div class="panel-h"><h2 class="panel-t">Plano de ação e retorno</h2></div><div class="panel-b">'
+        +'<div class="cs-ret"><div><span class="panel-s">Retorno da consultoria</span><br><b>'+(v.retorno_em?_dt(v.retorno_em):'a combinar')+'</b></div>'+retB+'</div>'
+        +(itens.length?'<ol class="cs-plano">'+itens.map(function(t){ return '<li><span>'+_esc(t)+'</span></li>'; }).join('')+'</ol>':'<div class="cs-intro">Sem plano de ação registrado.</div>')
+        +'<dl class="kv" style="margin-top:14px"><dt>Responsável</dt><dd>'+_esc(v.responsavel_loja||'—')+'</dd></dl></div></div>'
+        +'</aside></div></div></div>';
+      root.innerHTML=h;
       _topo();
     }catch(e){
-      root.innerHTML='<div class="cs-msg"><b>Não foi possível abrir o laudo</b>'+_esc(e.message)+'<div style="margin-top:12px"><button class="cs-bt" onclick="_CONS.painel()">Voltar</button></div></div>';
+      root.innerHTML=_msg('Não foi possível abrir o laudo',_esc(e.message),'<button class="btn btn-secondary" onclick="_CONS.painel()">Voltar</button>','alert');
     }
   }
   function imprimir(){
@@ -29165,7 +29035,7 @@ const _CONS = (function(){
   }
 
   return {
-    init:init, painel:painel, setUsuario:setUsuario, pendente:pendente,
+    init:init, painel:painel, agTipo:agTipo, planoItem:planoItem, setUsuario:setUsuario, pendente:pendente,
     novaVisita:novaVisita, continuarRascunho:continuarRascunho, descartarRascunho:descartarRascunho, sair:sair,
     acBuscar:acBuscar, acTecla:acTecla, acEscolher:acEscolher, trocarCliente:trocarCliente,
     set:set, setTxt:setTxt, togCat:togCat, togCatI:togCatI, recarregarGrupos:recarregarGrupos, addFotos:addFotos, removerFoto:removerFoto,
