@@ -31850,6 +31850,34 @@ window._pnxShell=(function(){
       +'<div class="sb-actions"><button type="button" class="sb-act" id="sbTheme" title="Alternar tema">'+MOON_SVG+'<span>Tema</span></button>'
       +'<button type="button" class="sb-act" id="sbOut" title="Sair">'+OUT_SVG+'<span>Sair</span></button></div></div>';
     document.body.appendChild(a);
+    var tb=document.createElement('header'); tb.id='pnxTopbar';
+    tb.innerHTML='<button type="button" class="tb-burger" id="tbBurger" aria-label="Menu">'+MENU_SVG+'</button>'
+      +'<img class="tb-logo" src="assets/logo-creme.png" alt="Pannemix" height="32">'
+      +'<div class="tb-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+      +'<input id="tbSearch" type="search" placeholder="Pesquisar tela ou módulo…" autocomplete="off"><div class="tb-results" id="tbResults"></div></div>'
+      +'<div class="tb-right"><button type="button" class="tb-ic" id="tbTheme" title="Alternar tema (claro/escuro)">'+MOON_SVG+'</button>'
+      +'<div class="tb-user"><div class="sb-av" id="tbAv">?</div><div class="tb-uinfo"><div class="tb-uname" id="tbName">Usuário</div><div class="tb-urole" id="tbRole"></div></div></div>'
+      +'<button type="button" class="tb-ic" id="tbOut" title="Sair">'+OUT_SVG+'</button></div>';
+    document.body.appendChild(tb);
+    document.getElementById('tbBurger').onclick=function(){
+      if(window.innerWidth<=900)openMenu(); else document.body.classList.toggle('pnx-collapsed');
+      try{localStorage.setItem('pnx_collapsed',document.body.classList.contains('pnx-collapsed')?'1':'');}catch(e){}
+    };
+    try{ if(localStorage.getItem('pnx_collapsed'))document.body.classList.add('pnx-collapsed'); }catch(e){}
+    document.getElementById('tbTheme').onclick=function(){ if(typeof toggleTheme==='function')toggleTheme(); };
+    document.getElementById('tbOut').onclick=function(){ if(typeof goLogin==='function')goLogin(); };
+    var inp=document.getElementById('tbSearch'),res=document.getElementById('tbResults');
+    function doSearch(){
+      var q=(inp.value||'').toLowerCase().trim(); if(!q){res.style.display='none';res.innerHTML='';return;}
+      var list=visible().filter(function(m){return !m.locked&&(m.title+' '+(m.desc||'')).toLowerCase().indexOf(q)>-1;}).slice(0,8);
+      res.innerHTML=list.length?list.map(function(m){return '<button type="button" data-go="'+esc(m.id)+'"><span class="r-ic">'+(typeof _pnxIcon==='function'?_pnxIcon(m.icon):'')+'</span><span><b>'+esc(m.title)+'</b><small>'+esc(m.desc||'')+'</small></span></button>';}).join(''):'<div class="r-none">Nenhuma tela encontrada</div>';
+      res.style.display='block';
+    }
+    inp.addEventListener('input',doSearch);
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){var f=res.querySelector('[data-go]'); if(f)f.click();} if(e.key==='Escape'){inp.value='';doSearch();inp.blur();} });
+    res.addEventListener('click',function(e){var b=e.target.closest('[data-go]'); if(!b)return; inp.value='';doSearch(); if(typeof _modClick==='function')_modClick(b.getAttribute('data-go'));});
+    document.addEventListener('click',function(e){ if(!e.target.closest('.tb-search'))res.style.display='none'; });
+    document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&document.body.classList.contains('pnx-shell')){e.preventDefault();inp.focus();inp.select();} });
     var ov=document.createElement('div'); ov.id='pnxOverlay'; document.body.appendChild(ov);
     ov.addEventListener('click',closeMenu);
     a.addEventListener('click',function(e){
@@ -31869,13 +31897,13 @@ window._pnxShell=(function(){
   function renderNav(){
     ensure();
     var nav=document.getElementById('sbNav'); if(!nav)return;
-    var h='<button type="button" class="sb-item'+(active==='home'?' on':'')+'" data-nav="home"><span class="sb-ic">'+HOME_SVG+'</span><span class="sb-tx">Início</span></button>';
+    var h='<button type="button" class="sb-item'+(active==='home'?' on':'')+'" data-nav="home" title="Início"><span class="sb-ic">'+HOME_SVG+'</span><span class="sb-tx">Início</span></button>';
     GROUPS.forEach(function(g){
       var list=visible().filter(function(m){return groupOf(m)===g.key;});
       if(!list.length)return;
       h+='<div class="sb-group">'+esc(g.label)+'</div>';
       list.forEach(function(m){
-        h+='<button type="button" class="sb-item'+(active===m.id?' on':'')+(m.locked?' lock':'')+'" data-nav="'+esc(m.id)+'"'+(m.locked?' disabled':'')+'>'
+        h+='<button type="button" class="sb-item'+(active===m.id?' on':'')+(m.locked?' lock':'')+'" data-nav="'+esc(m.id)+'" title="'+esc(m.title)+'"'+(m.locked?' disabled':'')+'>'
           +'<span class="sb-ic">'+(typeof _pnxIcon==='function'?_pnxIcon(m.icon):'')+'</span><span class="sb-tx">'+esc(m.title)+'</span></button>';
       });
     });
@@ -31886,6 +31914,8 @@ window._pnxShell=(function(){
     var n=document.getElementById('modUserName'),r=document.getElementById('modUserRole'),av=document.getElementById('modUserAv');
     var sn=document.getElementById('sbName'),sr=document.getElementById('sbRole'),sa=document.getElementById('sbAv');
     if(n&&sn)sn.textContent=n.textContent; if(r&&sr)sr.textContent=r.textContent; if(av&&sa)sa.textContent=av.textContent;
+    var tn=document.getElementById('tbName'),tr=document.getElementById('tbRole'),ta=document.getElementById('tbAv');
+    if(n&&tn)tn.textContent=n.textContent; if(r&&tr)tr.textContent=r.textContent; if(av&&ta)ta.textContent=av.textContent;
   }
   function injectBurgers(){
     document.querySelectorAll('#sc-app .top-hdr,#sc-manager .top-hdr').forEach(function(h){
@@ -32132,6 +32162,141 @@ input[placeholder*="uscar"],.search-input,#mpSearch{background-image:url("data:i
 
 /* Sub-abas (dentro dos módulos): sublinhado, sem caixa */
 .dash-tabs-container,.ct-tabs,.sys-tabs{border-bottom:1px solid var(--border);background:transparent;}
+</style>
+<script id="pnx-grid">
+(function(){
+  function foot(tbl){
+    var host=tbl.closest('.card-modern,div')||tbl.parentElement; if(!host)return;
+    var wrap=tbl.parentElement; while(wrap&&wrap.parentElement&&wrap.parentElement!==host&&wrap.parentElement.tagName!=='BODY'&&!/card-modern/.test(wrap.className||''))wrap=wrap.parentElement;
+    var tb=tbl.tBodies[0]; if(!tb)return;
+    var n=Array.prototype.filter.call(tb.rows,function(r){return r.cells.length>1&&!r.querySelector('.empty-state,.no-data');}).length;
+    var f=tbl.__pnxFoot;
+    if(!f){f=document.createElement('div');f.className='pnx-grid-foot';(wrap&&/card-modern/.test(wrap.className||'')?wrap:tbl.parentElement).appendChild(f);tbl.__pnxFoot=f;}
+    var h='<span><b>'+n+'</b> registro'+(n===1?'':'s')+'</span><span class="pf-r">Pannemix · Sistema Comercial</span>';
+    if(f.__h!==h){f.__h=h;f.innerHTML=h;}
+    var d=n?'flex':'none'; if(f.style.display!==d)f.style.display=d;
+  }
+  var t=null;
+  function scan(){document.querySelectorAll('table.table-modern').forEach(function(x){try{foot(x);}catch(e){}});}
+  function sched(){clearTimeout(t);t=setTimeout(scan,120);}
+  function start(){scan();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});}
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<style id="pnx-sankhya">
+/* ═══════════════════════════════════════════════════════════
+   PANNEMIX · PADRÃO ERP (estrutura e densidade estilo Sankhya, cor Pannemix)
+   ═══════════════════════════════════════════════════════════ */
+:root{--tb-h:48px;--sb-w:232px;--radius-sm:3px;--radius-md:4px;--radius-lg:6px;--radius-xl:8px;--erp-top:#1F1815;--erp-side:#2A221E;--erp-tab:#E6E3DF;}
+body.pnx-collapsed{--sb-w:56px;}
+[data-theme="light"]{--bg:#EEEDEB;--s0:#E6E3DF;--s2:#F6F5F3;--s3:#ECEAE7;--border:#D6D2CD;--border-hover:#B9B3AC;--shadow-sm:none;--shadow-md:0 1px 3px rgba(31,24,21,.10);}
+[data-theme="dark"]{--erp-top:#120E0C;--erp-side:#1A1411;--erp-tab:#241D19;}
+html,body{font-size:13px;}
+body{line-height:1.4;}
+
+/* ── BARRA SUPERIOR ── */
+#pnxTopbar{display:none;position:fixed;top:0;left:0;right:0;height:var(--tb-h);background:var(--erp-top);color:#EDE5DD;align-items:center;gap:14px;padding:0 14px 0 10px;z-index:10020;border-bottom:1px solid rgba(255,255,255,.06);}
+body.pnx-shell #pnxTopbar{display:flex;}
+#pnxTopbar .tb-burger,#pnxTopbar .tb-ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:0;border-radius:4px;background:transparent;color:#CFC5BC;cursor:pointer;}
+#pnxTopbar .tb-burger:hover,#pnxTopbar .tb-ic:hover{background:rgba(255,255,255,.09);color:#fff;}
+#pnxTopbar .tb-logo{display:block;height:32px;width:auto;margin:0 10px 0 2px;}
+body.pnx-shell .top-hdr .hdr-btn[onclick*="goLogin"]{display:none !important;}
+#pnxTopbar .tb-search{position:relative;display:flex;align-items:center;gap:8px;width:360px;max-width:36vw;height:32px;padding:0 10px;border-radius:4px;background:rgba(255,255,255,.09);color:#BDB2A9;}
+#pnxTopbar .tb-search:focus-within{background:#fff;color:#6b625b;}
+#pnxTopbar .tb-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:400 13px var(--font);box-shadow:none !important;padding:0 !important;min-height:0 !important;background-image:none !important;}
+#pnxTopbar .tb-search:focus-within input{color:#211C19;}
+#pnxTopbar .tb-search input::placeholder{color:#A99F96;}
+#pnxTopbar .tb-results{display:none;position:absolute;top:38px;left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow:hidden;z-index:5;}
+#pnxTopbar .tb-results button{display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border:0;background:#fff;text-align:left;cursor:pointer;color:#211C19;font:400 13px var(--font);}
+#pnxTopbar .tb-results button:hover{background:#F6EDE6;}
+#pnxTopbar .tb-results small{display:block;color:#7A716B;font-size:11.5px;}
+#pnxTopbar .tb-results .r-ic{color:var(--brand);display:flex;}
+#pnxTopbar .tb-results .r-ic svg{width:18px;height:18px;}
+#pnxTopbar .tb-results .r-none{padding:12px;color:#7A716B;}
+#pnxTopbar .tb-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
+#pnxTopbar .tb-user{display:flex;align-items:center;gap:9px;padding:0 10px 0 6px;}
+#pnxTopbar .tb-user .sb-av{width:28px;height:28px;font-size:12px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;}
+#pnxTopbar .tb-uname{font-size:12.5px;font-weight:600;color:#fff;line-height:1.1;}
+#pnxTopbar .tb-urole{font-size:11px;color:#A99F96;line-height:1.1;}
+
+/* ── MENU LATERAL (recolhível) ── */
+#pnxSidebar{top:var(--tb-h);width:var(--sb-w);background:var(--erp-side);transition:width .18s ease;}
+#pnxSidebar .sb-brand,#pnxSidebar .sb-foot{display:none;}
+#pnxSidebar .sb-nav{padding:8px 8px 12px;}
+#pnxSidebar .sb-item{padding:8px 10px;font-size:13px;border-radius:4px;gap:11px;}
+#pnxSidebar .sb-item.on{background:rgba(203,101,39,.24);}
+#pnxSidebar .sb-item.on::before{left:-8px;top:6px;bottom:6px;}
+#pnxSidebar .sb-group{font-size:10.5px;padding:14px 10px 5px;}
+body.pnx-collapsed #pnxSidebar .sb-tx,body.pnx-collapsed #pnxSidebar .sb-group{display:none;}
+body.pnx-collapsed #pnxSidebar .sb-item{justify-content:center;padding:10px 0;}
+body.pnx-collapsed #pnxSidebar .sb-item.on::before{left:-8px;}
+body.pnx-shell .screen.active{margin-top:var(--tb-h);height:calc(100% - var(--tb-h));}
+
+/* ── ABAS DAS TELAS ABERTAS (como o Sankhya) ── */
+body.pnx-shell .tabs-bar{top:var(--tb-h);height:34px;background:var(--erp-tab);border-bottom:1px solid var(--border);padding:0 8px 0 0;gap:0;align-items:flex-end;z-index:9990;}
+body.pnx-shell.has-tabs .screen{padding-top:34px;}
+body.pnx-shell .tabs-bar .tab-home-btn{height:34px;width:40px;border:0;background:transparent;border-radius:0;}
+body.pnx-shell .tabs-bar .tabs-sep{display:none;}
+body.pnx-shell #tabsList{gap:1px !important;align-items:flex-end !important;}
+body.pnx-shell .tabs-bar .tab-item{height:30px;min-width:120px;max-width:220px;padding:0 10px;border:1px solid transparent;border-bottom:0;border-radius:4px 4px 0 0;background:rgba(0,0,0,.05);font-size:12.5px;font-weight:500;color:var(--text-secondary);box-shadow:none;}
+body.pnx-shell .tabs-bar .tab-item:hover{background:rgba(255,255,255,.6);}
+body.pnx-shell .tabs-bar .tab-item.active{background:var(--s1);color:var(--text);border-color:var(--border);border-top:2px solid var(--brand);height:32px;box-shadow:none;font-weight:600;}
+body.pnx-shell .tabs-bar .tab-drawer-btn{height:26px;margin-bottom:4px;font-size:12px;border-radius:4px;}
+
+/* ── CABEÇALHO DA TELA (faixa compacta) ── */
+body.pnx-shell .screen .top-hdr{min-height:42px;height:42px;padding:0 16px !important;border-bottom:1px solid var(--border);background:var(--s1) !important;}
+body.pnx-shell .top-hdr .top-brand{font-size:15px;font-weight:600;}
+body.pnx-shell .mgr-page{padding:14px 18px 28px;}
+
+/* ── INÍCIO ── */
+body.pnx-shell #sc-modulos .mod-box{max-width:none;padding:18px 22px 40px;}
+.hm-title{font-size:20px;}
+.hm-sub{font-size:13px;margin-top:2px;}
+.hm-head{margin-bottom:16px;}
+.hm-search{height:34px;border-radius:4px;}
+body.pnx-shell #modGrid .mod-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+body.pnx-shell #modGrid .mod-card{padding:12px;border-radius:6px;column-gap:11px;grid-template-columns:36px 1fr;}
+body.pnx-shell #modGrid .mod-card-icon{width:36px;height:36px;border-radius:6px;}
+body.pnx-shell #modGrid .mod-card-title{font-size:13.5px;}
+body.pnx-shell #modGrid .mod-card-desc{font-size:12px;}
+.hm-sec{margin-bottom:18px;}
+
+.hm-search input{background-image:none !important;padding-left:0 !important;min-height:0 !important;}
+/* ── CONTROLES COMPACTOS ── */
+.btn,.action-btn{min-height:32px !important;padding:0 12px !important;font-size:13px !important;border-radius:4px !important;}
+.search-input,.filter-sel,.form-input,.form-select,.input-modern,select.input-modern{min-height:32px !important;padding-top:5px !important;padding-bottom:5px !important;font-size:13px !important;border-radius:4px !important;}
+body.pnx-shell select{min-height:32px;padding:4px 28px 4px 10px;font-size:13px !important;}
+.form-label{font-size:12px !important;margin-bottom:4px !important;}
+.card-modern{border-radius:6px;padding:14px;}
+.ct-kpi{border-radius:6px;padding:10px 14px;}
+.ct-kpi-n{font-size:22px;}
+.ct-form-section{border-radius:6px;padding:16px;}
+.nav-modern .nav-tab{padding:9px 14px !important;font-size:13px;}
+
+/* ── GRADES (tabelas) ── */
+.table-modern,.price-table{font-size:12.5px;}
+.table-modern thead th,.price-table thead th{background:var(--s2) !important;padding:8px 12px !important;font-size:11.5px !important;border-bottom:1px solid var(--border) !important;border-top:0;color:var(--text-secondary) !important;}
+.table-modern tbody td,.price-table tbody td{padding:7px 12px !important;height:34px;}
+.table-modern tbody tr:nth-child(even) td,.price-table tbody tr:nth-child(even) td{background:rgba(31,24,21,.018);}
+.table-modern tbody tr:hover td,.price-table tbody tr:hover td{background:rgba(203,101,39,.07) !important;}
+.pnx-grid-foot{display:none;align-items:center;justify-content:space-between;padding:7px 12px;border-top:1px solid var(--border);background:var(--s2);font-size:12px;color:var(--text-secondary);}
+.pnx-grid-foot b{color:var(--text);}
+.pnx-grid-foot .pf-r{color:var(--text-tertiary);}
+.ct-card{border-radius:6px;padding:11px 14px;margin-bottom:6px;}
+.price-sec-badge{border-radius:3px;padding:2px 7px;font-size:11.5px;}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  #pnxTopbar .tb-logo{height:26px;}
+  #pnxTopbar .tb-search,#pnxTopbar .tb-uinfo{display:none;}
+  body.pnx-shell .tabs-bar{top:var(--tb-h);left:0;}
+  #pnxSidebar{width:240px;transform:translateX(-102%);}
+  body.pnx-collapsed #pnxSidebar .sb-tx,body.pnx-collapsed #pnxSidebar .sb-group{display:block;}
+  body.pnx-collapsed #pnxSidebar .sb-item{justify-content:flex-start;padding:8px 10px;}
+  body.pnx-menu-open #pnxSidebar{transform:none;}
+  body.pnx-shell .pnx-burger{display:none !important;}
+  body.pnx-shell .screen.active{margin-left:0;width:100%;}
+}
 </style>
 </body>
 </html>
