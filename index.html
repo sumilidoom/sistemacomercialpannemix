@@ -7282,327 +7282,81 @@ body.has-tabs .tabs-bar{display:flex;}
 </div>
 
 <!-- ═══ MÓDULOS NOVOS: COMISSÕES + BI ═══ -->
-<style>
-/* ═══ MÓDULO COMISSÕES ═══ */
-#mod-comissoes{display:flex;flex-direction:column;height:100%;background:#faf7f4;}
-#mod-comissoes .cm-topbar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#fff;border-bottom:1px solid #E3E0DD;flex-shrink:0;}
-#mod-comissoes .cm-titulo{font-size:15px;font-weight:700;color:#A9501C;}
-#mod-comissoes .cm-info{margin-left:auto;font-size:11.5px;color:var(--text-secondary);}
-#mod-comissoes .cm-abas{display:flex;gap:2px;padding:0 20px;background:#fff;border-bottom:1px solid #E3E0DD;flex-shrink:0;}
-#mod-comissoes .cm-aba{background:none;border:none;border-bottom:3px solid transparent;padding:11px 18px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;}
-#mod-comissoes .cm-aba:hover{color:#CB6527;}
-#mod-comissoes .cm-aba-ativa{color:#CB6527;border-bottom-color:#CB6527;}
-#mod-comissoes .cm-page{flex:1;overflow:auto;padding:18px 20px;}
-#mod-comissoes .cm-bloqueado{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;color:var(--text-secondary);gap:10px;}
 
-/* barra de ferramentas */
-#mod-comissoes .cm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
-#mod-comissoes .cm-busca{flex:1;min-width:220px;padding:8px 12px;border:1px solid #E3E0DD;border-radius:6px;font-size:13px;background:#fff;}
-#mod-comissoes .cm-sel{padding:8px 10px;border:1px solid #E3E0DD;border-radius:6px;font-size:12.5px;background:#fff;color:var(--text);}
-#mod-comissoes .cm-btn{background:#CB6527;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;}
-#mod-comissoes .cm-btn:hover{background:#A9501C;}
-#mod-comissoes .cm-btn.sec{background:#fff;color:var(--text);border:1px solid #E3E0DD;}
-#mod-comissoes .cm-btn.sec:hover{background:#F9F1EA;}
-#mod-comissoes .cm-btn:disabled{opacity:.5;cursor:not-allowed;}
-
-/* estatísticas */
-#mod-comissoes .cm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
-#mod-comissoes .cm-stat{background:#fff;border:1px solid #E3E0DD;border-radius:8px;padding:12px 14px;}
-#mod-comissoes .cm-stat-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:600;}
-#mod-comissoes .cm-stat-val{font-size:19px;font-weight:700;color:var(--text);margin-top:3px;}
-#mod-comissoes .cm-stat-sub{font-size:11px;color:var(--text-secondary);margin-top:2px;}
-
-/* lista de clientes */
-#mod-comissoes .cm-lista{background:#fff;border:1px solid #E3E0DD;border-radius:8px;overflow:hidden;}
-#mod-comissoes .cm-cli{border-bottom:1px solid #EFEDEB;}
-#mod-comissoes .cm-cli:last-child{border-bottom:none;}
-#mod-comissoes .cm-cli-head{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;transition:.12s;}
-#mod-comissoes .cm-cli-head:hover{background:#FAF9F8;}
-#mod-comissoes .cm-cli-exp{width:16px;font-size:10px;color:var(--text-tertiary);flex-shrink:0;}
-#mod-comissoes .cm-cli-nome{font-size:13px;font-weight:600;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#mod-comissoes .cm-cli-cod{font-size:11px;color:var(--text-tertiary);font-family:ui-monospace,monospace;flex-shrink:0;}
-#mod-comissoes .cm-cli-fat{font-size:11.5px;color:var(--text-secondary);text-align:right;flex-shrink:0;min-width:110px;}
-#mod-comissoes .cm-chips{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;max-width:44%;justify-content:flex-end;}
-#mod-comissoes .cm-chip{font-size:10.5px;padding:2.5px 8px;border-radius:20px;background:#EFEDEB;color:var(--text-secondary);font-weight:600;white-space:nowrap;}
-#mod-comissoes .cm-chip.multi{background:#fdf0d8;color:#8a5a00;}
-#mod-comissoes .cm-chip.vazio{background:#fbe4e4;color:#a03030;}
-#mod-comissoes .cm-chip.novo{background:#fff4cc;color:#8a5a00;border:1px solid #e8c85a;}
-#mod-comissoes .cm-cli.novo-cli .cm-cli-head{background:#fffaf0;border-left:3px solid #e8c85a;}
-#mod-comissoes .cm-cli-body{padding:4px 14px 14px 42px;background:#FAF9F8;border-top:1px solid #EFEDEB;}
-
-/* tabela de vínculos */
-#mod-comissoes .cm-vt{width:100%;border-collapse:collapse;font-size:12.5px;}
-#mod-comissoes .cm-vt th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;padding:6px 8px;border-bottom:1px solid #E3E0DD;}
-#mod-comissoes .cm-vt td{padding:7px 8px;border-bottom:1px solid #EFEDEB;color:var(--text);vertical-align:middle;}
-#mod-comissoes .cm-vt tr:last-child td{border-bottom:none;}
-#mod-comissoes .cm-vt tr.inativo td{opacity:.5;}
-#mod-comissoes .cm-badge-ativo{font-size:10px;padding:2px 7px;border-radius:4px;background:#e3f2e3;color:#2d6a2d;font-weight:600;}
-#mod-comissoes .cm-badge-fim{font-size:10px;padding:2px 7px;border-radius:4px;background:#EFEDEB;color:var(--text-secondary);font-weight:600;}
-#mod-comissoes .cm-acao{background:none;border:none;cursor:pointer;font-size:13px;padding:3px 5px;border-radius:4px;}
-#mod-comissoes .cm-acao:hover{background:#EFEDEB;}
-#mod-comissoes .cm-add-linha{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #E3E0DD;}
-#mod-comissoes .cm-fld{display:flex;flex-direction:column;gap:3px;}
-#mod-comissoes .cm-fld label{font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;}
-#mod-comissoes .cm-fld input,#mod-comissoes .cm-fld select{padding:6px 9px;border:1px solid #E3E0DD;border-radius:5px;font-size:12.5px;background:#fff;}
-
-/* relatório de comissões */
-#mod-comissoes .cm-rt{width:100%;border-collapse:collapse;font-size:13px;background:#fff;}
-#mod-comissoes .cm-rt th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text-tertiary);font-weight:600;padding:9px 12px;background:#F8F7F6;border-bottom:1px solid #E3E0DD;position:sticky;top:0;}
-#mod-comissoes .cm-rt th.num,#mod-comissoes .cm-rt td.num{text-align:right;}
-#mod-comissoes .cm-rt td{padding:9px 12px;border-bottom:1px solid #EFEDEB;color:var(--text);}
-#mod-comissoes .cm-rt tr.clicavel{cursor:pointer;}
-#mod-comissoes .cm-rt tr.clicavel:hover{background:#FAF9F8;}
-#mod-comissoes .cm-rt tfoot td{font-weight:700;background:#F8F7F6;border-top:2px solid #E3E0DD;border-bottom:none;}
-#mod-comissoes .cm-rt .val{font-variant-numeric:tabular-nums;}
-#mod-comissoes .cm-wrap-tab{background:#fff;border:1px solid #E3E0DD;border-radius:8px;overflow:auto;max-height:60vh;}
-#mod-comissoes .cm-alerta{background:#fdf6e3;border:1px solid #ecd9a8;border-radius:6px;padding:10px 13px;font-size:12px;color:#7a5c10;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;}
-#mod-comissoes .cm-vazio{text-align:center;padding:40px 20px;color:var(--text-tertiary);font-size:13px;}
-</style>
 
 <div class="sys-module" id="mod-comissoes">
-  <div class="cm-topbar">
-    <div class="cm-titulo">💼 Comissões &amp; Vínculos Comerciais</div>
-    <div class="cm-info" id="cmInfoTopo">Carregando…</div>
-  </div>
+  <div class="cm-scroll">
+  <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title cm-titulo">Comissões e vínculos comerciais</h1>
+        <p class="pg-sub" id="cmInfoTopo">Carregando…</p>
+      </div>
+      <div class="pg-actions" id="cmAcoesVinc">
+        <button class="btn btn-secondary btn-sm" onclick="_COM.expandirTudo()">Expandir tudo</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.recolherTudo()">Recolher</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.exportarCSV()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Exportar CSV</button>
+        <button class="btn btn-secondary btn-sm" onclick="_COM.carregar()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Recarregar</button>
+      </div>
+    </div>
 
-  <div class="cm-abas">
-    <button class="cm-aba cm-aba-ativa" id="cmtab-vinculos" onclick="_COM.tab('vinculos',this)">🔗 Vínculos Cliente ↔ Representante</button>
-    <button class="cm-aba" id="cmtab-relatorio" onclick="_COM.tab('relatorio',this)">📄 Relatório de Comissões</button>
-  </div>
+    <div class="tabs cm-abas">
+      <button class="tab cm-aba cm-aba-ativa" id="cmtab-vinculos" onclick="_COM.tab('vinculos',this)">Vínculos Cliente ↔ Representante</button>
+      <button class="tab cm-aba" id="cmtab-relatorio" onclick="_COM.tab('relatorio',this)">Relatório de Comissões</button>
+    </div>
 
-  <!-- ─── PÁGINA: VÍNCULOS ─── -->
-  <div class="cm-page" id="cm-page-vinculos">
-    <div id="cmVinculosConteudo"></div>
-  </div>
+    <!-- PÁGINA: VÍNCULOS -->
+    <div class="cm-page" id="cm-page-vinculos">
+      <div id="cmVinculosConteudo"></div>
+    </div>
 
-  <!-- ─── PÁGINA: RELATÓRIO ─── -->
-  <div class="cm-page" id="cm-page-relatorio" style="display:none">
-    <div id="cmRelatorioConteudo"></div>
+    <!-- PÁGINA: RELATÓRIO -->
+    <div class="cm-page" id="cm-page-relatorio" style="display:none">
+      <div id="cmRelatorioConteudo"></div>
+    </div>
+  </div>
   </div>
 </div>
 
-<style>
-/* ═══ MÓDULO IMPLANTAÇÃO — ACOMPANHAMENTO DE CLIENTES NOVOS ═══
-   Paleta espelha o módulo de Análise Comercial (bordô/creme) para
-   manter consistência visual entre os módulos "profissionais". */
-#mod-implantacao{display:flex;flex-direction:column;height:100%;background:#f7f4f1;}
-#mod-implantacao .impl-topbar{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#fff;border-bottom:1px solid #E3E0DD;flex-shrink:0;flex-wrap:wrap;}
-#mod-implantacao .impl-titulo{font-size:16px;font-weight:700;color:#A9501C;font-family:'Inter',sans-serif;letter-spacing:-.2px;}
-#mod-implantacao .impl-info{margin-left:auto;font-size:11.5px;color:var(--text-tertiary);font-weight:600;}
-#mod-implantacao .impl-notif-btn{position:relative;background:#fff;border:1px solid #E3E0DD;border-radius:6px;padding:7px 14px;font-size:12px;cursor:pointer;color:var(--text-secondary);font-weight:700;transition:all .15s;}
-#mod-implantacao .impl-notif-btn:hover{border-color:#CB6527;color:#CB6527;background:#fdf6f6;}
-#mod-implantacao .impl-notif-badge{position:absolute;top:-7px;right:-7px;background:#A63936;color:#fff;font-size:9px;font-weight:700;border-radius:20px;padding:2px 6px;box-shadow:0 0 0 2px #fff;}
 
-#mod-implantacao .impl-abas{display:flex;gap:2px;background:#fff;border-bottom:1px solid #E3E0DD;overflow-x:auto;padding:0 20px;flex-shrink:0;}
-#mod-implantacao .impl-aba{padding:13px 16px;font-size:12.5px;font-weight:700;cursor:pointer;border:none;background:none;color:var(--text-tertiary);border-bottom:2.5px solid transparent;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .15s;}
-#mod-implantacao .impl-aba:hover{color:#A9501C;}
-#mod-implantacao .impl-aba-ativa{color:#CB6527;border-bottom-color:#CB6527;}
-
-#mod-implantacao .impl-page{flex:1;overflow:auto;padding:18px 20px 32px;}
-#mod-implantacao .impl-bloqueado{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;text-align:center;color:var(--text-tertiary);}
-#mod-implantacao .impl-vazio{text-align:center;padding:44px 20px;color:var(--text-tertiary);font-size:13px;background:#fff;border:1px solid #E3E0DD;border-radius:10px;}
-
-/* toolbar + busca */
-#mod-implantacao .impl-toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
-#mod-implantacao .impl-search{flex:1;min-width:220px;background:#fff;border:1px solid #E3E0DD;border-radius:6px;padding:9px 13px;font-size:13px;color:var(--text);}
-#mod-implantacao .impl-search:focus{outline:none;border-color:#CB6527;}
-#mod-implantacao .impl-btn{background:#CB6527;color:#fff;border:none;padding:8px 15px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap;}
-#mod-implantacao .impl-btn:hover{background:#A9501C;}
-#mod-implantacao .impl-btn.sec{background:#fff;color:var(--text);border:1px solid #E3E0DD;}
-#mod-implantacao .impl-btn.sec:hover{background:#F9F1EA;border-color:#CFC9C4;}
-#mod-implantacao .impl-btn.ok{background:#2d8a4e;}
-#mod-implantacao .impl-btn.ok:hover{background:#236b3c;}
-#mod-implantacao .impl-btn:disabled{opacity:.5;cursor:not-allowed;}
-
-/* KPIs */
-#mod-implantacao .impl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px;}
-#mod-implantacao .impl-kpi{background:#fff;border:1px solid #E3E0DD;border-radius:9px;padding:14px 16px;position:relative;overflow:hidden;}
-#mod-implantacao .impl-kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#CB6527;}
-#mod-implantacao .impl-kpi.aten::before{background:#d98520;}
-#mod-implantacao .impl-kpi.alerta::before{background:#A63936;}
-#mod-implantacao .impl-kpi.ok::before{background:#2d8a4e;}
-#mod-implantacao .impl-kpi-val{font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.4px;font-variant-numeric:tabular-nums;}
-#mod-implantacao .impl-kpi-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary);font-weight:700;margin-top:4px;}
-
-/* kanban */
-#mod-implantacao .impl-kanban{display:grid;grid-template-columns:repeat(6,minmax(230px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;}
-#mod-implantacao .impl-coluna{background:#F8F7F6;border:1px solid #E3E0DD;border-radius:10px;padding:11px;min-height:220px;}
-#mod-implantacao .impl-coluna-titulo{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;padding-top:7px;}
-#mod-implantacao .impl-coluna-contagem{background:#fff;border:1px solid #E3E0DD;border-radius:20px;padding:1px 8px;font-size:10px;font-weight:700;color:var(--text-secondary);}
-#mod-implantacao .impl-coluna-vazia{text-align:center;color:#A9A19A;font-size:11px;padding:16px 0;}
-#mod-implantacao .impl-card{background:#fff;border:1px solid #E3E0DD;border-radius:8px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:12px;transition:box-shadow .15s,border-color .15s;}
-#mod-implantacao .impl-card:hover{border-color:#CB6527;box-shadow:0 3px 10px rgba(140,20,32,.08);}
-#mod-implantacao .impl-card-nome{font-weight:700;color:var(--text);margin-bottom:4px;font-size:12.5px;}
-#mod-implantacao .impl-card-sub{font-size:11px;color:var(--text-secondary);margin-bottom:2px;}
-#mod-implantacao .impl-card-alerta{color:#d98520;font-weight:700;}
-#mod-implantacao .impl-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;}
-#mod-implantacao .impl-mini-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.2px;}
-#mod-implantacao .impl-mini-tag.ok{background:#e7f5ec;color:#236b3c;}
-#mod-implantacao .impl-mini-tag.warn{background:#fdf0d8;color:#8a5a00;}
-#mod-implantacao .impl-mini-tag.alerta{background:#fbe4e1;color:#A63936;}
-#mod-implantacao .impl-mini-tag.neutro{background:#EFEDEB;color:var(--text-secondary);}
-
-/* pendentes / contratos novos */
-#mod-implantacao .impl-pendente{background:#fff;border:1px solid #E3E0DD;border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
-#mod-implantacao .impl-pendente-card{background:#fff;border:1px solid #E3E0DD;border-radius:10px;padding:16px;margin-bottom:12px;}
-#mod-implantacao .impl-pendente-hdr{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #EFEDEB;}
-
-/* detalhe */
-#mod-implantacao .impl-detalhe-hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
-#mod-implantacao .impl-detalhe-nome{font-size:18px;font-weight:700;color:var(--text);font-family:'Inter',sans-serif;}
-#mod-implantacao .impl-status-pill{font-size:11px;padding:4px 12px;border-radius:20px;background:#EFEDEB;color:var(--text-secondary);font-weight:700;border-left:3px solid #CB6527;}
-#mod-implantacao .impl-secao{background:#fff;border:1px solid #E3E0DD;border-radius:10px;padding:16px 18px;margin-bottom:16px;}
-#mod-implantacao .impl-secao-titulo{font-size:13px;font-weight:700;color:#A9501C;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-#mod-implantacao .impl-linha{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #EFEDEB;font-size:12.5px;}
-#mod-implantacao .impl-linha:last-child{border-bottom:none;}
-#mod-implantacao .impl-timeline-item{padding:10px 0;border-bottom:1px solid #EFEDEB;font-size:12px;color:var(--text-secondary);}
-#mod-implantacao .impl-timeline-item:last-child{border-bottom:none;}
-#mod-implantacao .impl-timeline-item b{color:var(--text);}
-#mod-implantacao .impl-form-row{margin-bottom:11px;}
-#mod-implantacao .impl-form-row label{font-size:10.5px;color:var(--text-tertiary);font-weight:700;text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:5px;}
-#mod-implantacao .impl-form-row input,#mod-implantacao .impl-form-row select,#mod-implantacao .impl-form-row textarea{width:100%;background:#F8F7F6;border:1px solid #E3E0DD;border-radius:6px;padding:9px 11px;font-size:13px;color:var(--text);box-sizing:border-box;font-family:'Inter',sans-serif;}
-#mod-implantacao .impl-form-row input:focus,#mod-implantacao .impl-form-row select:focus,#mod-implantacao .impl-form-row textarea:focus{outline:none;border-color:#CB6527;}
-#mod-implantacao .impl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-
-/* entrega de equipamentos — checklist com progresso */
-#mod-implantacao .impl-progresso-wrap{margin-bottom:14px;}
-#mod-implantacao .impl-progresso-txt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);font-weight:700;margin-bottom:6px;}
-#mod-implantacao .impl-progresso-barra{height:8px;border-radius:5px;background:#EFEDEB;overflow:hidden;}
-#mod-implantacao .impl-progresso-barra i{display:block;height:100%;background:linear-gradient(90deg,#2d8a4e,#3aa863);border-radius:5px;transition:width .3s;}
-#mod-implantacao .impl-equip-item{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #EFEDEB;}
-#mod-implantacao .impl-equip-item:last-child{border-bottom:none;}
-#mod-implantacao .impl-equip-icon{width:34px;height:34px;border-radius:8px;background:#EFEDEB;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-#mod-implantacao .impl-equip-item.done .impl-equip-icon{background:#e7f5ec;}
-#mod-implantacao .impl-equip-nome{font-weight:700;color:var(--text);font-size:13px;}
-#mod-implantacao .impl-equip-meta{font-size:11px;color:var(--text-tertiary);margin-top:2px;}
-#mod-implantacao .impl-equip-status{margin-left:auto;flex-shrink:0;}
-#mod-implantacao .impl-check-ok{color:#2d8a4e;font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;}
-
-/* comparativo de produtos */
-#mod-implantacao .impl-resumo-comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px;}
-#mod-implantacao .impl-resumo-card{background:#F8F7F6;border:1px solid #E3E0DD;border-radius:8px;padding:11px 13px;text-align:center;}
-#mod-implantacao .impl-resumo-card .n{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;}
-#mod-implantacao .impl-resumo-card .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:700;margin-top:3px;}
-#mod-implantacao .impl-resumo-card.caiu .n{color:#A63936;}
-#mod-implantacao .impl-resumo-card.saiu .n{color:#A63936;}
-#mod-implantacao .impl-resumo-card.novo .n{color:#2d8a4e;}
-#mod-implantacao .impl-resumo-card.subiu .n{color:#2d8a4e;}
-#mod-implantacao .impl-resumo-card.estavel .n{color:var(--text-tertiary);}
-
-#mod-implantacao .impl-tab-wrap{overflow:auto;max-height:520px;border:1px solid #E3E0DD;border-radius:8px;background:#fff;}
-#mod-implantacao table.impl-t{width:100%;border-collapse:collapse;font-size:12.5px;}
-#mod-implantacao table.impl-t th{position:sticky;top:0;background:#F8F7F6;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);font-weight:700;padding:9px 12px;border-bottom:1px solid #E3E0DD;z-index:2;}
-#mod-implantacao table.impl-t th.num,#mod-implantacao table.impl-t td.num{text-align:right;}
-#mod-implantacao table.impl-t td{padding:9px 12px;border-bottom:1px solid #EFEDEB;color:var(--text);font-variant-numeric:tabular-nums;}
-#mod-implantacao table.impl-t tr:last-child td{border-bottom:none;}
-#mod-implantacao table.impl-t tr:hover td{background:#fdf6f6;}
-#mod-implantacao .impl-produto-nome{font-weight:600;}
-#mod-implantacao .impl-produto-secao{font-size:10px;color:#A9A19A;display:block;}
-#mod-implantacao .impl-pct{font-weight:700;}
-#mod-implantacao .impl-pct.pos{color:#2d8a4e;}
-#mod-implantacao .impl-pct.neg{color:#A63936;}
-#mod-implantacao .impl-mini-barra{display:inline-flex;align-items:center;gap:4px;width:70px;}
-#mod-implantacao .impl-mini-barra .trilho{flex:1;height:5px;background:#EFEDEB;border-radius:3px;overflow:hidden;}
-#mod-implantacao .impl-mini-barra .trilho i{display:block;height:100%;border-radius:3px;}
-#mod-implantacao .impl-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
-#mod-implantacao .impl-tag.caiu{background:#fbe4e1;color:#A63936;}
-#mod-implantacao .impl-tag.saiu_do_pedido{background:#f5d0cc;color:#7a1e15;}
-#mod-implantacao .impl-tag.subiu{background:#e7f5ec;color:#236b3c;}
-#mod-implantacao .impl-tag.novo_no_pedido{background:#d9f0e2;color:#1c5c33;}
-#mod-implantacao .impl-tag.estavel{background:#EFEDEB;color:var(--text-tertiary);}
-#mod-implantacao .impl-toggle-estaveis{font-size:11.5px;color:#CB6527;font-weight:700;cursor:pointer;text-align:center;padding:10px;background:#F8F7F6;border:1px dashed #E3E0DD;border-radius:8px;margin-top:8px;}
-#mod-implantacao .impl-toggle-estaveis:hover{background:#fdf6f6;}
-
-/* relatório (visão geral) */
-#mod-implantacao .impl-relatorio-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
-
-/* vínculo com sistema de vendas */
-#mod-implantacao .impl-vinculo-atual{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#e7f5ec;border:1px solid #bfe3cc;border-radius:8px;padding:11px 14px;font-size:13px;color:#1c5c33;}
-#mod-implantacao .impl-vinculo-dica{font-size:11px;color:var(--text-tertiary);margin-top:8px;line-height:1.5;}
-
-/* autocomplete */
-#mod-implantacao .impl-autocomplete{position:relative;}
-#mod-implantacao .impl-autocomplete-lista{display:none;position:absolute;z-index:40;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #CFC9C4;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.14);}
-#mod-implantacao .impl-autocomplete-item{padding:10px 13px;font-size:12.5px;color:var(--text);cursor:pointer;border-bottom:1px solid #EFEDEB;}
-#mod-implantacao .impl-autocomplete-item:last-child{border-bottom:none;}
-#mod-implantacao .impl-autocomplete-item:hover{background:#F9F1EA;}
-#mod-implantacao .impl-autocomplete-item.impl-autocomplete-loading,#mod-implantacao .impl-autocomplete-item.impl-autocomplete-vazio{color:var(--text-tertiary);cursor:default;}
-#mod-implantacao .impl-autocomplete-item.impl-autocomplete-loading:hover,#mod-implantacao .impl-autocomplete-item.impl-autocomplete-vazio:hover{background:none;}
-#mod-implantacao .impl-selecionado{display:flex;align-items:center;justify-content:space-between;background:#fdf6f6;border:1px solid #CB6527;border-radius:8px;padding:10px 13px;font-size:13px;color:var(--text);}
-#mod-implantacao .impl-remover-vinculo{cursor:pointer;opacity:.6;font-weight:700;color:var(--text-tertiary);}
-#mod-implantacao .impl-remover-vinculo:hover{opacity:1;color:#A63936;}
-
-@media(max-width:768px){
-  #mod-implantacao .impl-kanban{grid-template-columns:1fr;}
-  #mod-implantacao .impl-topbar{padding:10px 14px;}
-  #mod-implantacao .impl-page{padding:14px;}
-  #mod-implantacao .impl-form-grid{grid-template-columns:1fr;}
-  #mod-implantacao .impl-kpis{grid-template-columns:repeat(2,1fr);}
-}
-
-/* impressão do relatório individual */
-@media print{
-  body *{visibility:hidden;}
-  #impl-print-area, #impl-print-area *{visibility:visible;}
-  #impl-print-area{position:absolute;left:0;top:0;width:100%;padding:20px;}
-}
-
-/* análise de pedidos: seletor de modo + período personalizado + ledger */
-#mod-implantacao .impl-modos-analise{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-#mod-implantacao .impl-periodo-custom{background:#F8F7F6;border:1px solid #E3E0DD;border-radius:8px;padding:14px;margin-bottom:14px;}
-#mod-implantacao .impl-periodo-legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin-bottom:12px;}
-#mod-implantacao .impl-periodo-legenda b{color:var(--text);}
-#mod-implantacao tr.impl-pedido-linha{cursor:pointer;}
-#mod-implantacao tr.impl-pedido-linha:hover td{background:#fdf6f6;}
-#mod-implantacao .impl-grupo-titulo{font-size:12.5px;font-weight:700;color:#A9501C;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid #E3E0DD;}
-#mod-implantacao .impl-grupo-titulo:first-child{margin-top:0;}
-
-/* badge na aba principal (contagem de visitas pendentes) */
-#mod-implantacao .impl-aba-badge{background:#A63936;color:#fff;font-size:9px;font-weight:700;border-radius:20px;padding:1px 6px;margin-left:6px;vertical-align:2px;}
-
-/* breadcrumb de orientação no detalhe */
-#mod-implantacao .impl-breadcrumb{font-size:11.5px;color:var(--text-tertiary);margin-bottom:12px;}
-#mod-implantacao .impl-breadcrumb-link{color:#CB6527;font-weight:700;cursor:pointer;}
-#mod-implantacao .impl-breadcrumb-link:hover{text-decoration:underline;}
-
-/* sub-navegação interna (Visitas: Hoje/Agenda · Detalhe: Visão/Visitas/Análise/Histórico) */
-#mod-implantacao .impl-subnav{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid #E3E0DD;padding-bottom:0;flex-wrap:wrap;}
-#mod-implantacao .impl-subtab{padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;border:none;background:none;color:var(--text-tertiary);border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'Inter',sans-serif;transition:all .15s;}
-#mod-implantacao .impl-subtab:hover{color:#A9501C;}
-#mod-implantacao .impl-subtab-ativa{color:#CB6527;border-bottom-color:#CB6527;}
-#mod-implantacao .impl-subtab-badge{background:#A63936;color:#fff;font-size:9px;font-weight:700;border-radius:20px;padding:1px 6px;margin-left:6px;}
-
-</style>
 
 <div class="sys-module" id="mod-implantacao">
-  <div class="impl-topbar">
-    <div class="impl-titulo">🚀 Acompanhamento de Implantação</div>
-    <div class="impl-info" id="implInfoTopo">Carregando…</div>
-    <button class="impl-notif-btn" id="implNotifBtn" onclick="_IMPL.irParaVisitasHoje()">🔔 Visitas de hoje
-      <span class="impl-notif-badge" id="implNotifBadge" style="display:none">0</span>
-    </button>
-  </div>
-  <div class="impl-abas">
-    <button class="impl-aba impl-aba-ativa" id="impltab-kanban" onclick="_IMPL.tab('kanban',this)">📋 Painel</button>
-    <button class="impl-aba" id="impltab-pendentes" onclick="_IMPL.tab('pendentes',this)">🆕 Novos Clientes</button>
-    <button class="impl-aba" id="impltab-visitas" onclick="_IMPL.tab('visitas',this)">🗓️ Visitas<span class="impl-aba-badge" id="implAbaVisitasBadge" style="display:none">0</span></button>
-    <button class="impl-aba" id="impltab-relatorio" onclick="_IMPL.tab('relatorio',this)">📄 Relatórios</button>
-  </div>
-
-  <div class="impl-page" id="impl-page-kanban"><div id="implKanbanConteudo"></div></div>
-  <div class="impl-page" id="impl-page-pendentes" style="display:none"><div id="implPendentesConteudo"></div></div>
-
-  <div class="impl-page" id="impl-page-visitas" style="display:none">
-    <div class="impl-subnav">
-      <button class="impl-subtab impl-subtab-ativa" id="implsub-hoje" onclick="_IMPL.subTabVisitas('hoje')">🔔 Hoje<span class="impl-subtab-badge" id="implSubHojeBadge" style="display:none">0</span></button>
-      <button class="impl-subtab" id="implsub-agenda" onclick="_IMPL.subTabVisitas('agenda')">🗓️ Agenda de Visitas</button>
+  <div class="impl-scroll">
+  <div class="pg">
+    <div class="pg-head">
+      <div>
+        <h1 class="pg-title impl-titulo">Acompanhamento de implantação</h1>
+        <p class="pg-sub" id="implInfoTopo">Carregando…</p>
+      </div>
+      <div class="pg-actions">
+        <button class="btn btn-secondary btn-sm impl-notif-btn" id="implNotifBtn" onclick="_IMPL.irParaVisitasHoje()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> Visitas de hoje
+          <span class="impl-notif-badge" id="implNotifBadge" style="display:none">0</span>
+        </button>
+      </div>
     </div>
-    <div id="impl-sub-hoje"><div id="implNotifConteudo"></div></div>
-    <div id="impl-sub-agenda" style="display:none"><div id="implAgendaConteudo"></div></div>
-  </div>
+    <div class="tabs impl-abas">
+      <button class="tab impl-aba impl-aba-ativa" id="impltab-kanban" onclick="_IMPL.tab('kanban',this)">Painel</button>
+      <button class="tab impl-aba" id="impltab-pendentes" onclick="_IMPL.tab('pendentes',this)">Novos clientes</button>
+      <button class="tab impl-aba" id="impltab-visitas" onclick="_IMPL.tab('visitas',this)">Visitas<span class="impl-aba-badge" id="implAbaVisitasBadge" style="display:none">0</span></button>
+      <button class="tab impl-aba" id="impltab-relatorio" onclick="_IMPL.tab('relatorio',this)">Relatórios</button>
+    </div>
 
-  <div class="impl-page" id="impl-page-detalhe" style="display:none"><div id="implDetalheConteudo"></div></div>
-  <div class="impl-page" id="impl-page-relatorio" style="display:none"><div id="implRelatorioConteudo"></div></div>
+    <div class="impl-page" id="impl-page-kanban"><div id="implKanbanConteudo"></div></div>
+    <div class="impl-page" id="impl-page-pendentes" style="display:none"><div id="implPendentesConteudo"></div></div>
+
+    <div class="impl-page" id="impl-page-visitas" style="display:none">
+      <div class="seg impl-subseg">
+        <button class="impl-subtab impl-subtab-ativa" id="implsub-hoje" onclick="_IMPL.subTabVisitas('hoje')">Hoje<span class="impl-subtab-badge" id="implSubHojeBadge" style="display:none">0</span></button>
+        <button class="impl-subtab" id="implsub-agenda" onclick="_IMPL.subTabVisitas('agenda')">Agenda de visitas</button>
+      </div>
+      <div id="impl-sub-hoje"><div id="implNotifConteudo"></div></div>
+      <div id="impl-sub-agenda" style="display:none"><div id="implAgendaConteudo"></div></div>
+    </div>
+
+    <div class="impl-page" id="impl-page-detalhe" style="display:none"><div id="implDetalheConteudo"></div></div>
+    <div class="impl-page" id="impl-page-relatorio" style="display:none"><div id="implRelatorioConteudo"></div></div>
+  </div>
+  </div>
 </div>
 
 
@@ -28316,6 +28070,7 @@ const _COM = (function(){
   var _reps       = [];   // {cd, nm}
   var _clientes   = [];   // {cd, nm}
   var _abertos    = {};   // cod_cliente -> bool
+  var _sel        = {};   // cod_cliente -> true (seleção para ação em lote)
   var _carregado  = false;
   var _carregando = false;
   var _abaAtual   = 'vinculos';
@@ -28383,6 +28138,7 @@ const _COM = (function(){
       var bt = document.getElementById('cmtab-'+t);
       if(bt) bt.classList.toggle('cm-aba-ativa', t===nome);
     });
+    var ac = document.getElementById('cmAcoesVinc'); if(ac) ac.style.display = (nome==='vinculos' ? '' : 'none');
     if(nome==='relatorio' && !_relat.dados) _initRelatorio();
   }
 
@@ -28391,9 +28147,9 @@ const _COM = (function(){
     if(!_podeGerir()){
       var el = document.getElementById('cmVinculosConteudo');
       if(el) el.innerHTML =
-        '<div class="cm-bloqueado"><div style="font-size:34px">🔒</div>'+
+        '<div class="panel"><div class="empty cm-bloqueado">'+_ico('lock',36)+
         '<div style="font-size:15px;font-weight:600;color:var(--text)">Acesso restrito</div>'+
-        '<div style="max-width:420px;font-size:12.5px">Este módulo contém informações de comissionamento e está disponível apenas para a equipe comercial (gestor ou supervisor comercial).</div></div>';
+        '<div style="max-width:420px;font-size:12.5px">Este módulo contém informações de comissionamento e está disponível apenas para a equipe comercial (gestor ou supervisor comercial).</div></div></div>';
       var t = document.getElementById('cmInfoTopo'); if(t) t.textContent = 'Acesso restrito';
       var ab = document.getElementById('cmtab-relatorio'); if(ab) ab.style.display='none';
       return;
@@ -28408,7 +28164,7 @@ const _COM = (function(){
     var info = document.getElementById('cmInfoTopo');
     if(info) info.textContent = 'Carregando vínculos…';
     var alvo = document.getElementById('cmVinculosConteudo');
-    if(alvo) alvo.innerHTML = '<div class="cm-vazio">⏳ Carregando dados…</div>';
+    if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">Carregando dados…</div></div>';
     try{
       var vinc = await _rpc('vinculos_listar');
       _vinculos = Array.isArray(vinc) ? vinc : (vinc||[]);
@@ -28422,7 +28178,7 @@ const _COM = (function(){
       if(info) info.textContent = _vinculos.length + ' vínculos • ' + _clientes.length + ' clientes';
       _renderVinculos();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="cm-vazio">⚠️ Erro ao carregar: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('alert',36)+'<div>Erro ao carregar: '+_esc(e.message)+'</div></div></div>';
       if(info) info.textContent = 'Erro';
     }finally{
       _carregando = false;
@@ -28492,6 +28248,13 @@ const _COM = (function(){
     });
   }
 
+  function _ico(n, sz){ try{ return window.pnxIco ? window.pnxIco(n, sz) : ''; }catch(e){ return ''; } }
+  function _iniciais(nome){
+    var p = String(nome||'').trim().split(/\s+/).filter(Boolean);
+    if(!p.length) return '?';
+    return (p[0].charAt(0) + (p.length>1 ? p[p.length-1].charAt(0) : '')).toUpperCase();
+  }
+
   // ── render: aba vínculos ────────────────────────────────────
   function _renderVinculos(){
     var alvo = document.getElementById('cmVinculosConteudo');
@@ -28514,111 +28277,144 @@ const _COM = (function(){
       return '<option value="'+_esc(r.cd)+'"'+(_filtro.rep===r.cd?' selected':'')+'>'+_esc(r.nm)+'</option>';
     }).join('');
 
-    var html = '';
+    var segs = [['todos','Todos'],['com','Com vínculo'],['multi','Multi-rep'],['sem','Sem vínculo'],['novos','Novos sem vínculo']];
 
-    html += '<div class="cm-stats">'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Clientes</div><div class="cm-stat-val">'+_fmtNum(todos.length)+'</div><div class="cm-stat-sub">no universo do BI</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Vínculos ativos</div><div class="cm-stat-val">'+_fmtNum(totAtivos)+'</div><div class="cm-stat-sub">cliente ↔ representante</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Multi-representante</div><div class="cm-stat-val">'+_fmtNum(totMulti)+'</div><div class="cm-stat-sub">2 ou mais ativos</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Sem vínculo</div><div class="cm-stat-val" style="color:'+(totSem>0?'#a03030':'#211C19')+'">'+_fmtNum(totSem)+'</div><div class="cm-stat-sub">precisam atribuição</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">🆕 Novos sem vínculo</div><div class="cm-stat-val" style="color:'+(totNovos>0?'#b8860b':'#211C19')+'">'+_fmtNum(totNovos)+'</div><div class="cm-stat-sub">1ª venda há ≤ '+DIAS_NOVO+' dias</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Faturamento 12m</div><div class="cm-stat-val" style="font-size:16px">'+_fmtBRL(somaFat)+'</div><div class="cm-stat-sub">base dos vínculos</div></div>'
+    var html = '<div class="stack">';
+
+    // KPIs
+    html += '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Clientes</div><div class="kpi-v">'+_fmtNum(todos.length)+'</div><div class="kpi-d">no universo do BI</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Vínculos ativos</div><div class="kpi-v">'+_fmtNum(totAtivos)+'</div><div class="kpi-d">cliente e representante</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Multi-representante</div><div class="kpi-v">'+_fmtNum(totMulti)+'</div><div class="kpi-d">2 ou mais ativos</div></div>'
+      + '<div class="kpi'+(totSem>0?' accent':'')+'"><div class="kpi-l">Sem vínculo</div><div class="kpi-v"'+(totSem>0?' style="color:var(--red)"':'')+'>'+_fmtNum(totSem)+'</div><div class="kpi-d">precisam de atribuição</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Novos sem vínculo</div><div class="kpi-v"'+(totNovos>0?' style="color:var(--orange)"':'')+'>'+_fmtNum(totNovos)+'</div><div class="kpi-d">1ª venda há até '+DIAS_NOVO+' dias</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Faturamento 12m</div><div class="kpi-v" style="font-size:18px;line-height:1.4">'+_fmtBRL(somaFat)+'</div><div class="kpi-d">base dos vínculos</div></div>'
       + '</div>';
 
-    html += '<div class="cm-tools">'
-      + '<input class="cm-busca" id="cmBusca" placeholder="Buscar cliente, código ou representante…" value="'+_esc(_filtro.busca)+'" oninput="_COM.setBusca(this.value)">'
-      + '<select class="cm-sel" onchange="_COM.setRep(this.value)">'+optReps+'</select>'
-      + '<select class="cm-sel" onchange="_COM.setSituacao(this.value)">'
-        + '<option value="todos"'+(_filtro.situacao==='todos'?' selected':'')+'>Todas as situações</option>'
-        + '<option value="com"'+(_filtro.situacao==='com'?' selected':'')+'>Com vínculo ativo</option>'
-        + '<option value="multi"'+(_filtro.situacao==='multi'?' selected':'')+'>Multi-representante</option>'
-        + '<option value="sem"'+(_filtro.situacao==='sem'?' selected':'')+'>Sem vínculo</option>'
-        + '<option value="novos"'+(_filtro.situacao==='novos'?' selected':'')+'>🆕 Novos sem vínculo</option>'
-      + '</select>'
-      + '<button class="cm-btn sec" onclick="_COM.expandirTudo()">Expandir</button>'
-      + '<button class="cm-btn sec" onclick="_COM.recolherTudo()">Recolher</button>'
-      + '<button class="cm-btn sec" onclick="_COM.exportarCSV()">⬇ CSV</button>'
-      + '<button class="cm-btn sec" onclick="_COM.carregar()">🔄 Recarregar</button>'
+    // filtros
+    html += '<div class="pg-bar">'
+      + '<input class="cm-busca grow" id="cmBusca" style="max-width:340px" placeholder="Buscar cliente, código ou representante" value="'+_esc(_filtro.busca)+'" oninput="_COM.setBusca(this.value)">'
+      + '<select onchange="_COM.setRep(this.value)">'+optReps+'</select>'
+      + '<span class="sep"></span>'
+      + '<div class="seg">' + segs.map(function(s){
+          return '<button class="'+(_filtro.situacao===s[0]?'on':'')+'" onclick="_COM.setSituacao(\''+s[0]+'\')">'+s[1]+'</button>';
+        }).join('') + '</div>'
       + '</div>';
 
     if(totSem>0 && _filtro.situacao!=='sem' && _filtro.situacao!=='novos'){
-      html += '<div class="cm-alerta"><span>⚠️</span><div><strong>'+totSem+' cliente(s) sem representante vinculado.</strong> '
+      html += '<div class="cm-alerta">'+_ico('alert',16)+'<div class="grow"><b>'+totSem+' cliente(s) sem representante vinculado.</b> '
         + 'Vendas desses clientes não geram comissão para ninguém. '
-        + (totNovos>0 ? '<strong style="color:#8a5a00">'+totNovos+' são novos</strong> (1ª venda recente). ' : '')
-        + '<button class="cm-btn sec" style="margin-left:6px;padding:4px 9px;font-size:11.5px" onclick="_COM.setSituacao(\'sem\')">Ver todos</button>'
-        + (totNovos>0 ? '<button class="cm-btn sec" style="margin-left:4px;padding:4px 9px;font-size:11.5px" onclick="_COM.setSituacao(\'novos\')">Ver só os novos</button>' : '')
-        + '</div></div>';
+        + (totNovos>0 ? '<b>'+totNovos+' são novos</b> (1ª venda recente). ' : '')
+        + '</div>'
+        + '<button class="btn btn-secondary btn-sm" onclick="_COM.setSituacao(\'sem\')">Ver todos</button>'
+        + (totNovos>0 ? '<button class="btn btn-secondary btn-sm" onclick="_COM.setSituacao(\'novos\')">Ver só os novos</button>' : '')
+        + '</div>';
     }
 
-    html += '<div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px">Exibindo <strong>'+_fmtNum(lista.length)+'</strong> de '+_fmtNum(todos.length)+' clientes — ordenados por faturamento dos últimos 12 meses</div>';
+    // grade
+    var optR = '<option value="">Representante…</option>' + _reps.map(function(r){
+      return '<option value="'+_esc(r.cd)+'">'+_esc(r.nm)+'</option>';
+    }).join('');
+    var optT = TAXAS_PADRAO.map(function(t){
+      return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+_fmtPct(t)+'</option>';
+    }).join('') + '<option value="__outro">Outro valor…</option>';
 
-    if(!lista.length){
-      html += '<div class="cm-lista"><div class="cm-vazio">Nenhum cliente encontrado com os filtros atuais.</div></div>';
+    var visiveis = lista.slice(0,400);
+    var nSel = Object.keys(_sel).length;
+    var todosMarcados = visiveis.length>0 && visiveis.every(function(c){ return _sel[c.cod]; });
+
+    html += '<div class="panel">'
+      + '<div class="panel-h"><div><h3 class="panel-t">Grade de vínculos</h3>'
+      + '<div class="panel-s">Exibindo <b>'+_fmtNum(lista.length)+'</b> de '+_fmtNum(todos.length)+' clientes, ordenados por faturamento dos últimos 12 meses</div></div>'
+      + '</div>'
+      + '<div class="cm-lote">'
+        + '<b class="cm-lote-t">Ação em lote</b>'
+        + '<span class="cm-lote-n" id="cmLoteN">'+nSel+' selecionado(s)</span>'
+        + '<span class="muted">Vincular a</span>'
+        + '<select id="cmLoteRep">'+optR+'</select>'
+        + '<select id="cmLoteTaxa" onchange="_COM.onLoteTaxa(this)">'+optT+'</select>'
+        + '<input type="number" step="0.01" min="0" max="100" id="cmLoteOutro" placeholder="% manual" style="display:none;width:92px">'
+        + '<button class="btn btn-primary btn-sm" id="cmLoteBtn" onclick="_COM.adicionarLote()"'+(nSel?'':' disabled')+'>Vincular selecionados</button>'
+        + '<button class="btn btn-ghost btn-sm" onclick="_COM.limparSel()">Limpar seleção</button>'
+      + '</div>';
+
+    if(!visiveis.length){
+      html += '<div class="panel-b flush"><div class="empty">'+_ico('search',36)+'<div>Nenhum cliente encontrado com os filtros atuais.</div></div></div>';
     } else {
-      html += '<div class="cm-lista">';
-      lista.slice(0,400).forEach(function(c){
+      html += '<div class="dt-wrap cm-grid"><table class="dt"><thead><tr>'
+        + '<th style="width:34px"><input type="checkbox" id="cmSelTodos" title="Selecionar todos os exibidos" onchange="_COM.selTodos(this.checked)"'+(todosMarcados?' checked':'')+'></th>'
+        + '<th style="width:26px"></th>'
+        + '<th>Cliente</th><th>Representantes e comissão</th>'
+        + '<th class="num">Faturamento 12m</th><th>Situação</th><th class="act"></th>'
+        + '</tr></thead><tbody>';
+      visiveis.forEach(function(c){
         var ativos = c.itens.filter(function(i){ return i.ativo; });
         var aberto = !!_abertos[c.cod];
-        var chips;
+        var pills;
         if(!ativos.length){
-          chips = '<span class="cm-chip vazio">sem representante</span>'
-            + (c.novo ? '<span class="cm-chip novo" title="Primeira venda em '+_fmtData(c.primeiroMes)+'">🆕 novo</span>' : '');
+          pills = '<span class="muted">Nenhum representante</span>';
         } else {
-          chips = ativos.slice(0,3).map(function(i){
-            var cls = ativos.length>=2 ? 'cm-chip multi' : 'cm-chip';
-            return '<span class="'+cls+'">'+_esc(i.nome_rep)+' · '+_fmtPct(i.taxa_comissao)+'</span>';
+          pills = ativos.slice(0,4).map(function(i){
+            return '<span class="cm-pill'+(ativos.length>=2?' multi':'')+'">'+_esc(i.nome_rep)
+              + '<button class="cm-pct" title="Alterar comissão" onclick="event.stopPropagation();_COM.alterarTaxa('+i.id+')">'+_fmtPct(i.taxa_comissao)+'</button></span>';
           }).join('');
-          if(ativos.length>3) chips += '<span class="cm-chip">+'+(ativos.length-3)+'</span>';
+          if(ativos.length>4) pills += '<span class="cm-pill">+'+(ativos.length-4)+'</span>';
         }
-        html += '<div class="cm-cli'+((c.novo && !ativos.length)?' novo-cli':'')+'">'
-          + '<div class="cm-cli-head" onclick="_COM.toggleCli(\''+_esc(c.cod)+'\')">'
-            + '<span class="cm-cli-exp">'+(aberto?'▼':'▶')+'</span>'
-            + '<span class="cm-cli-nome" title="'+_esc(c.nome)+'">'+_esc(c.nome)+'</span>'
-            + '<span class="cm-cli-cod">'+_esc(c.cod)+'</span>'
-            + '<span class="cm-chips">'+chips+'</span>'
-            + '<span class="cm-cli-fat">'+_fmtBRL(c.fat)+'</span>'
-          + '</div>';
-        if(aberto) html += '<div class="cm-cli-body">'+_htmlDetalheCliente(c)+'</div>';
-        html += '</div>';
+        var sit;
+        if(!ativos.length) sit = c.novo ? '<span class="badge b-warn" title="Primeira venda em '+_fmtData(c.primeiroMes)+'"><span class="dot"></span>Novo sem vínculo</span>' : '<span class="badge b-err"><span class="dot"></span>Sem vínculo</span>';
+        else if(ativos.length>=2) sit = '<span class="badge b-info"><span class="dot"></span>Multi · '+ativos.length+'</span>';
+        else sit = '<span class="badge b-ok"><span class="dot"></span>Ativo</span>';
+        html += '<tr class="cm-row'+(aberto?' sel':'')+'" onclick="_COM.toggleCli(\''+_esc(c.cod)+'\')">'
+          + '<td onclick="event.stopPropagation()"><input type="checkbox"'+(_sel[c.cod]?' checked':'')+' onchange="_COM.toggleSel(\''+_esc(c.cod)+'\',this.checked)"></td>'
+          + '<td class="cm-exp'+(aberto?' open':'')+'">'+_ico('chevronR',14)+'</td>'
+          + '<td><span class="strong" title="'+_esc(c.nome)+'">'+_esc(c.nome)+'</span> <span class="mut cm-cod">'+_esc(c.cod)+'</span></td>'
+          + '<td><div class="cm-pills">'+pills+'</div></td>'
+          + '<td class="num">'+_fmtBRL(c.fat)+'</td>'
+          + '<td>'+sit+'</td>'
+          + '<td class="act"><button class="btn-icon" title="'+(aberto?'Recolher':'Detalhar e adicionar representante')+'">'+_ico(aberto?'chevronD':'plus',15)+'</button></td>'
+          + '</tr>';
+        if(aberto){
+          html += '<tr class="cm-det"><td colspan="7">'+_htmlDetalheCliente(c)+'</td></tr>';
+        }
       });
-      html += '</div>';
-      if(lista.length>400){
-        html += '<div style="font-size:11.5px;color:var(--text-tertiary);padding:10px 2px">Mostrando os 400 maiores. Use a busca para localizar clientes específicos.</div>';
-      }
+      html += '</tbody></table></div>';
+      html += '<div class="dt-foot"><span>'+_fmtNum(visiveis.length)+' cliente(s)'+(lista.length>400?' — mostrando os 400 maiores; use a busca para localizar outros':'')+'</span>'
+        + '<span>Faturamento exibido: <b>'+_fmtBRL(visiveis.reduce(function(s,c){ return s+c.fat; },0))+'</b></span></div>';
     }
+    html += '</div></div>';
 
     alvo.innerHTML = html;
   }
 
   function _htmlDetalheCliente(c){
-    var h = '';
+    var h = '<div class="cm-detalhe">';
     if(c.itens.length){
-      h += '<table class="cm-vt"><thead><tr>'
-        + '<th>Representante</th><th style="width:90px">Comissão</th>'
+      h += '<table class="dt cm-vt"><thead><tr>'
+        + '<th>Representante</th><th class="num" style="width:90px">Comissão</th>'
         + '<th style="width:110px">Início vigência</th><th style="width:110px">Fim vigência</th>'
-        + '<th style="width:80px">Situação</th><th style="width:70px">Ações</th>'
+        + '<th style="width:90px">Situação</th><th class="act" style="width:90px">Ações</th>'
         + '</tr></thead><tbody>';
       c.itens.slice().sort(function(a,b){
         if(a.ativo!==b.ativo) return a.ativo?-1:1;
         return String(b.vigencia_inicio).localeCompare(String(a.vigencia_inicio));
       }).forEach(function(i){
         h += '<tr class="'+(i.ativo?'':'inativo')+'">'
-          + '<td>'+_esc(i.nome_rep)+' <span style="color:var(--text-tertiary);font-size:11px">('+_esc(i.rep_id)+')</span></td>'
-          + '<td><strong>'+_fmtPct(i.taxa_comissao)+'</strong></td>'
+          + '<td>'+_esc(i.nome_rep)+' <span class="mut">('+_esc(i.rep_id)+')</span></td>'
+          + '<td class="num strong">'+_fmtPct(i.taxa_comissao)+'</td>'
           + '<td>'+_fmtData(i.vigencia_inicio)+'</td>'
           + '<td>'+_fmtData(i.vigencia_fim)+'</td>'
-          + '<td>'+(i.ativo?'<span class="cm-badge-ativo">ativo</span>':'<span class="cm-badge-fim">encerrado</span>')+'</td>'
-          + '<td>'
+          + '<td>'+(i.ativo?'<span class="badge b-ok">Ativo</span>':'<span class="badge">Encerrado</span>')+'</td>'
+          + '<td class="act">'
             + (i.ativo
-                ? '<button class="cm-acao" title="Alterar taxa" onclick="_COM.alterarTaxa('+i.id+')">✏️</button>'
-                + '<button class="cm-acao" title="Encerrar vínculo" onclick="_COM.encerrar('+i.id+')">⏹️</button>'
-                : '<button class="cm-acao" title="Remover registro" onclick="_COM.remover('+i.id+')">🗑️</button>')
+                ? '<button class="btn-icon" title="Alterar taxa" onclick="_COM.alterarTaxa('+i.id+')">'+_ico('edit',15)+'</button>'
+                + '<button class="btn-icon" title="Encerrar vínculo" onclick="_COM.encerrar('+i.id+')">'+_ico('x',15)+'</button>'
+                : '<button class="btn-icon danger" title="Remover registro" onclick="_COM.remover('+i.id+')">'+_ico('trash',15)+'</button>')
           + '</td>'
           + '</tr>';
       });
       h += '</tbody></table>';
     } else {
-      h += '<div style="font-size:12px;color:#a03030;padding:6px 0">Nenhum representante vinculado a este cliente.</div>';
+      h += '<div class="cm-sem-rep">Nenhum representante vinculado a este cliente.</div>';
     }
 
     var optR = '<option value="">Selecione…</option>' + _reps.map(function(r){
@@ -28629,18 +28425,85 @@ const _COM = (function(){
     }).join('') + '<option value="__outro">Outro valor…</option>';
 
     h += '<div class="cm-add-linha">'
-      + '<div class="cm-fld" style="min-width:230px"><label>Adicionar representante</label>'
+      + '<div class="field" style="min-width:230px"><label>Adicionar representante</label>'
         + '<select id="cmAddRep-'+_esc(c.cod)+'">'+optR+'</select></div>'
-      + '<div class="cm-fld" style="width:130px"><label>Comissão</label>'
+      + '<div class="field" style="width:130px"><label>Comissão</label>'
         + '<select id="cmAddTaxa-'+_esc(c.cod)+'" onchange="_COM.onTaxaChange(this,\''+_esc(c.cod)+'\')">'+optT+'</select></div>'
-      + '<div class="cm-fld" style="width:110px;display:none" id="cmAddOutroWrap-'+_esc(c.cod)+'"><label>% manual</label>'
+      + '<div class="field" style="width:110px;display:none" id="cmAddOutroWrap-'+_esc(c.cod)+'"><label>% manual</label>'
         + '<input type="number" step="0.01" min="0" max="100" id="cmAddOutro-'+_esc(c.cod)+'" placeholder="0,00"></div>'
-      + '<div class="cm-fld" style="width:140px"><label>Início vigência</label>'
+      + '<div class="field" style="width:150px"><label>Início vigência</label>'
         + '<input type="date" id="cmAddIni-'+_esc(c.cod)+'" value="'+_hoje()+'"></div>'
-      + '<button class="cm-btn" onclick="_COM.adicionar(\''+_esc(c.cod)+'\')">+ Vincular</button>'
+      + '<button class="btn btn-primary btn-sm" onclick="_COM.adicionar(\''+_esc(c.cod)+'\')">'+_ico('plus',14)+' Vincular</button>'
       + '</div>'
-      + '<div style="font-size:11px;color:var(--text-tertiary);margin-top:7px">💡 Um cliente pode ter vários representantes ativos. Cada um recebe comissão sobre 100% do faturamento do cliente conforme sua própria taxa.</div>';
+      + '<div class="cm-dica">Um cliente pode ter vários representantes ativos. Cada um recebe comissão sobre 100% do faturamento do cliente conforme sua própria taxa.</div>'
+      + '</div>';
     return h;
+  }
+
+  // ── seleção e ação em lote ──────────────────────────────────
+  function _atualizarLote(){
+    var n = Object.keys(_sel).length;
+    var el = document.getElementById('cmLoteN'); if(el) el.textContent = n + ' selecionado(s)';
+    var b = document.getElementById('cmLoteBtn'); if(b) b.disabled = !n;
+    var vis = _aplicarFiltro(_agrupar()).slice(0,400);
+    var t = document.getElementById('cmSelTodos');
+    if(t) t.checked = vis.length>0 && vis.every(function(c){ return _sel[c.cod]; });
+  }
+  function toggleSel(cod, on){
+    if(on) _sel[cod] = true; else delete _sel[cod];
+    _atualizarLote();
+  }
+  function selTodos(on){
+    _aplicarFiltro(_agrupar()).slice(0,400).forEach(function(c){ if(on) _sel[c.cod] = true; else delete _sel[c.cod]; });
+    _renderVinculos();
+  }
+  function limparSel(){ _sel = {}; _renderVinculos(); }
+  function onLoteTaxa(sel){
+    var i = document.getElementById('cmLoteOutro');
+    if(i) i.style.display = (sel.value==='__outro' ? '' : 'none');
+  }
+
+  async function adicionarLote(){
+    var cods = Object.keys(_sel);
+    if(!cods.length){ alert('Selecione ao menos um cliente na grade.'); return; }
+    var selR = document.getElementById('cmLoteRep');
+    var selT = document.getElementById('cmLoteTaxa');
+    var inpO = document.getElementById('cmLoteOutro');
+    if(!selR || !selR.value){ alert('Selecione o representante que será vinculado.'); return; }
+    var taxa;
+    if(selT.value==='__outro'){
+      taxa = parseFloat(String(inpO && inpO.value || '').replace(',','.'));
+      if(!isFinite(taxa) || taxa<0 || taxa>100){ alert('Informe uma comissão válida entre 0 e 100.'); return; }
+    } else { taxa = parseFloat(selT.value); }
+    var repNome = (_reps.find(function(r){ return r.cd===selR.value; })||{}).nm || selR.value;
+    var grupos = _agrupar();
+    var alvos = [], ignorados = 0;
+    cods.forEach(function(cod){
+      var g = grupos.find(function(c){ return c.cod===cod; });
+      if(!g) return;
+      if(g.itens.some(function(i){ return i.ativo && i.rep_id===selR.value; })){ ignorados++; return; }
+      alvos.push(g);
+    });
+    if(!alvos.length){ alert('Todos os clientes selecionados já possuem vínculo ativo com este representante.'); return; }
+    if(!confirm('Vincular '+repNome+' a '+alvos.length+' cliente(s) com comissão de '+_fmtPct(taxa)+', a partir de hoje?'
+      +(ignorados?'\n\n'+ignorados+' cliente(s) já têm este representante ativo e serão ignorados.':''))) return;
+    var ok = 0, erros = [];
+    for(var k=0;k<alvos.length;k++){
+      var g2 = alvos[k];
+      try{
+        await _sbReq('POST','/rest/v1/cliente_rep_mapeamento',{
+          cod_cliente: g2.cod, nome_cliente: g2.nome,
+          rep_id: selR.value, nome_rep: repNome,
+          taxa_comissao: taxa, vigencia_inicio: _hoje(),
+          vigencia_fim: null, origem: 'manual',
+          atualizado_por: _usuarioAtual()
+        });
+        ok++;
+      }catch(e){ erros.push(g2.nome+': '+e.message); }
+    }
+    _sel = {};
+    await carregar();
+    if(erros.length) alert(ok+' vínculo(s) criado(s). Falhas:\n'+erros.slice(0,5).join('\n'));
   }
 
   // ── interações de filtro/UI ─────────────────────────────────
@@ -28687,7 +28550,7 @@ const _COM = (function(){
     var grupo = _agrupar().find(function(c){ return c.cod===cod; });
     var jaAtivo = grupo && grupo.itens.some(function(i){ return i.ativo && i.rep_id===selR.value; });
     if(jaAtivo){
-      alert('Este representante já possui vínculo ativo com este cliente.\n\nPara alterar a comissão, use o botão ✏️ na linha correspondente.');
+      alert('Este representante já possui vínculo ativo com este cliente.\n\nPara alterar a comissão, use o botão de editar na linha correspondente.');
       return;
     }
 
@@ -28831,21 +28694,22 @@ const _COM = (function(){
     var alvo = document.getElementById('cmRelatorioConteudo');
     if(!alvo) return;
 
-    var html = '';
-    html += '<div class="cm-tools">'
-      + '<div class="cm-fld"><label>De</label><input type="date" class="cm-sel" id="cmRelIni" value="'+(_relat.ini||'')+'"></div>'
-      + '<div class="cm-fld"><label>Até</label><input type="date" class="cm-sel" id="cmRelFim" value="'+(_relat.fim||'')+'"></div>'
-      + '<button class="cm-btn" onclick="_COM.gerarRelatorio()">Calcular comissões</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'mes\')">Mês atual</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'mesant\')">Mês anterior</button>'
-      + '<button class="cm-btn sec" onclick="_COM.presetRel(\'ano\')">Ano</button>'
-      + '<button class="cm-btn sec" onclick="_COM.exportarRelCSV()">⬇ CSV</button>'
+    var html = '<div class="stack">';
+    html += '<div class="pg-bar">'
+      + '<label class="lbl" for="cmRelIni">De</label><input type="date" id="cmRelIni" value="'+(_relat.ini||'')+'">'
+      + '<label class="lbl" for="cmRelFim">Até</label><input type="date" id="cmRelFim" value="'+(_relat.fim||'')+'">'
+      + '<button class="btn btn-primary btn-sm" onclick="_COM.gerarRelatorio()">Calcular comissões</button>'
+      + '<span class="sep"></span>'
+      + '<div class="seg">'
+        + '<button onclick="_COM.presetRel(\'mes\')">Mês atual</button>'
+        + '<button onclick="_COM.presetRel(\'mesant\')">Mês anterior</button>'
+        + '<button onclick="_COM.presetRel(\'ano\')">Ano</button>'
+      + '</div>'
+      + '<span class="grow"></span>'
+      + '<span class="badge b-warn" title="Restrito à equipe comercial; não é visível para os representantes">'+_ico('lock',12)+' Confidencial</span>'
+      + '<button class="btn btn-secondary btn-sm" onclick="_COM.exportarRelCSV()">'+_ico('download',14)+' Exportar CSV</button>'
       + '</div>';
-
-    html += '<div class="cm-alerta"><span>🔒</span><div><strong>Informação confidencial.</strong> '
-      + 'Este relatório é restrito à equipe comercial e não é visível para os representantes.</div></div>';
-
-    html += '<div id="cmRelTabela"></div>';
+    html += '<div id="cmRelTabela"></div></div>';
     alvo.innerHTML = html;
   }
 
@@ -28874,7 +28738,7 @@ const _COM = (function(){
     if(_relat.ini > _relat.fim){ alert('A data inicial não pode ser maior que a final.'); return; }
 
     var alvo = document.getElementById('cmRelTabela');
-    if(alvo) alvo.innerHTML = '<div class="cm-vazio">⏳ Calculando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">Calculando…</div></div>';
     try{
       var r = await _rpc('comissao_calc', { p_ini:_relat.ini, p_fim:_relat.fim, p_reps:null });
       _relat.dados = Array.isArray(r) ? r : (r||[]);
@@ -28882,7 +28746,7 @@ const _COM = (function(){
       _relat.detalhe = null;
       _renderRelTabela();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="cm-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('alert',36)+'<div>Erro: '+_esc(e.message)+'</div></div></div>';
     }
   }
 
@@ -28891,75 +28755,90 @@ const _COM = (function(){
     if(!alvo) return;
     var d = _relat.dados || [];
     if(!d.length){
-      alvo.innerHTML = '<div class="cm-wrap-tab"><div class="cm-vazio">Nenhum vínculo vigente no período selecionado.</div></div>';
+      alvo.innerHTML = '<div class="panel"><div class="empty">'+_ico('dollar',36)+'<div>Nenhum vínculo vigente no período selecionado.</div></div></div>';
       return;
     }
     var totBase = 0, totCom = 0, totCli = 0;
     d.forEach(function(x){ totBase += Number(x.base_calculo)||0; totCom += Number(x.comissao)||0; totCli += Number(x.clientes)||0; });
+    var taxaPond = totBase>0 ? (totCom/totBase*100) : 0;
 
-    var h = '<div class="cm-stats">'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Período</div><div class="cm-stat-val" style="font-size:14px">'+_fmtData(_relat.ini)+' → '+_fmtData(_relat.fim)+'</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Base de cálculo</div><div class="cm-stat-val" style="font-size:16px">'+_fmtBRL(totBase)+'</div><div class="cm-stat-sub">soma por representante</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Total de comissões</div><div class="cm-stat-val" style="font-size:16px;color:#CB6527">'+_fmtBRL(totCom)+'</div></div>'
-      + '<div class="cm-stat"><div class="cm-stat-lbl">Representantes</div><div class="cm-stat-val">'+d.length+'</div><div class="cm-stat-sub">'+_fmtNum(totCli)+' vínculos</div></div>'
+    var h = '<div class="stack">';
+    h += '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Período</div><div class="kpi-v" style="font-size:16px">'+_fmtData(_relat.ini)+' a '+_fmtData(_relat.fim)+'</div><div class="kpi-d">apuração selecionada</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Base de cálculo</div><div class="kpi-v">'+_fmtBRL(totBase)+'</div><div class="kpi-d">soma por representante</div></div>'
+      + '<div class="kpi accent"><div class="kpi-l">Total de comissões</div><div class="kpi-v" style="color:var(--brand)">'+_fmtBRL(totCom)+'</div><div class="kpi-d">taxa média ponderada '+_fmtPct(taxaPond)+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Representantes</div><div class="kpi-v">'+d.length+'</div><div class="kpi-d">'+_fmtNum(totCli)+' vínculos vigentes</div></div>'
       + '</div>';
 
-    h += '<div class="cm-wrap-tab"><table class="cm-rt"><thead><tr>'
+    // KPIs por representante (maiores comissões)
+    var maxCom = Math.max.apply(null, d.map(function(x){ return Number(x.comissao)||0; })) || 1;
+    h += '<div class="cm-rep-kpis">' + d.slice(0,6).map(function(x, ix){
+      var pct = totCom>0 ? (Number(x.comissao)/totCom*100) : 0;
+      return '<div class="kpi cm-repkpi'+(_relat.repAberto===x.rep_id?' on':'')+'" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
+        + '<div class="row" style="flex-wrap:nowrap;gap:8px;margin-bottom:6px"><span class="avatar" style="width:26px;height:26px;font-size:11px">'+_esc(_iniciais(x.nome_rep))+'</span>'
+        + '<span class="strong cm-repkpi-n">'+_esc(x.nome_rep)+'</span><span class="badge" style="margin-left:auto">#'+(ix+1)+'</span></div>'
+        + '<div class="kpi-v" style="font-size:18px">'+_fmtBRL(x.comissao)+'</div>'
+        + '<div class="cm-bar"><i style="width:'+Math.max(2,Math.round((Number(x.comissao)||0)/maxCom*100))+'%"></i></div>'
+        + '<div class="kpi-d">'+_fmtNum(x.clientes)+' clientes · taxa média '+_fmtPct(x.taxa_media)+' · '+pct.toFixed(1)+'% do total</div>'
+        + '</div>';
+    }).join('') + '</div>';
+
+    h += '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Apuração por representante</h3>'
+      + '<div class="panel-s">Clique em uma linha para ver o detalhamento por cliente</div></div></div>'
+      + '<div class="dt-wrap"><table class="dt"><thead><tr>'
       + '<th>Representante</th><th class="num">Clientes</th><th class="num">Base de cálculo</th>'
-      + '<th class="num">Taxa média</th><th class="num">Comissão</th><th class="num">% do total</th><th></th>'
+      + '<th class="num">Taxa média</th><th class="num">Comissão</th><th style="width:190px">% do total</th><th class="act"></th>'
       + '</tr></thead><tbody>';
 
     d.forEach(function(x){
       var pct = totCom>0 ? (Number(x.comissao)/totCom*100) : 0;
       var aberto = _relat.repAberto===x.rep_id;
-      h += '<tr class="clicavel" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
-        + '<td><strong>'+_esc(x.nome_rep)+'</strong> <span style="color:var(--text-tertiary);font-size:11px">('+_esc(x.rep_id)+')</span></td>'
-        + '<td class="num val">'+_fmtNum(x.clientes)+'</td>'
-        + '<td class="num val">'+_fmtBRL(x.base_calculo)+'</td>'
-        + '<td class="num val">'+_fmtPct(x.taxa_media)+'</td>'
-        + '<td class="num val"><strong>'+_fmtBRL(x.comissao)+'</strong></td>'
-        + '<td class="num val">'+pct.toFixed(1)+'%</td>'
-        + '<td style="color:var(--text-tertiary);font-size:10px">'+(aberto?'▼':'▶')+'</td>'
+      h += '<tr class="cm-row'+(aberto?' sel':'')+'" onclick="_COM.toggleDetalhe(\''+_esc(x.rep_id)+'\')">'
+        + '<td><span class="strong">'+_esc(x.nome_rep)+'</span> <span class="mut">('+_esc(x.rep_id)+')</span></td>'
+        + '<td class="num">'+_fmtNum(x.clientes)+'</td>'
+        + '<td class="num">'+_fmtBRL(x.base_calculo)+'</td>'
+        + '<td class="num">'+_fmtPct(x.taxa_media)+'</td>'
+        + '<td class="num strong">'+_fmtBRL(x.comissao)+'</td>'
+        + '<td><div class="cm-share"><div class="cm-bar"><i style="width:'+Math.min(100,pct).toFixed(1)+'%"></i></div><span>'+pct.toFixed(1)+'%</span></div></td>'
+        + '<td class="act cm-exp'+(aberto?' open':'')+'">'+_ico('chevronR',14)+'</td>'
         + '</tr>';
       if(aberto){
-        h += '<tr><td colspan="7" style="padding:0;background:#FAF9F8">'
-          + '<div id="cmDetalheRep" style="padding:12px 16px">'+(_relat.detalhe===null?'⏳ Carregando detalhamento…':_htmlDetalheRep())+'</div>'
+        h += '<tr class="cm-det"><td colspan="7">'
+          + '<div id="cmDetalheRep" class="cm-detalhe">'+(_relat.detalhe===null?'<span class="muted">Carregando detalhamento…</span>':_htmlDetalheRep())+'</div>'
           + '</td></tr>';
       }
     });
 
-    h += '</tbody><tfoot><tr>'
-      + '<td>TOTAL</td><td class="num val">'+_fmtNum(totCli)+'</td>'
-      + '<td class="num val">'+_fmtBRL(totBase)+'</td><td class="num">—</td>'
-      + '<td class="num val">'+_fmtBRL(totCom)+'</td><td class="num">100,0%</td><td></td>'
-      + '</tr></tfoot></table></div>';
-
-    h += '<div style="font-size:11.5px;color:var(--text-secondary);margin-top:10px;line-height:1.6">'
-      + '<strong>Regra aplicada:</strong> cada representante com vínculo vigente no período recebe comissão sobre <strong>100% do faturamento do cliente</strong> '
-      + 'multiplicado pela sua própria taxa — não há rateio entre representantes que dividem o mesmo cliente. '
-      + 'Por isso a soma da coluna “Base de cálculo” pode ser maior que o faturamento total da empresa quando há clientes multi-representante.'
+    h += '</tbody></table></div>'
+      + '<div class="dt-foot"><span><b>Total</b> · '+d.length+' representante(s)</span>'
+      + '<span class="cm-foot-tot"><span>'+_fmtNum(totCli)+' clientes</span><span>Base <b>'+_fmtBRL(totBase)+'</b></span><span>Comissão <b>'+_fmtBRL(totCom)+'</b></span></span></div>'
       + '</div>';
+
+    h += '<div class="cm-regra">'+_ico('info',14)+'<div><b>Regra aplicada:</b> cada representante com vínculo vigente no período recebe comissão sobre <b>100% do faturamento do cliente</b> '
+      + 'multiplicado pela sua própria taxa, sem rateio entre representantes que dividem o mesmo cliente. '
+      + 'Por isso a soma da coluna Base de cálculo pode ser maior que o faturamento total da empresa quando há clientes multi-representante.</div></div>';
+    h += '</div>';
 
     alvo.innerHTML = h;
   }
 
   function _htmlDetalheRep(){
     var d = _relat.detalhe || [];
-    if(!d.length) return '<div style="font-size:12px;color:var(--text-tertiary)">Nenhum cliente com vínculo neste período.</div>';
-    var h = '<table class="cm-vt"><thead><tr>'
-      + '<th>Cliente</th><th style="width:80px">Taxa</th><th style="width:130px">Faturamento</th>'
-      + '<th style="width:120px">Comissão</th><th style="width:150px">Vigência</th><th style="width:90px">Reps no cliente</th>'
+    if(!d.length) return '<div class="muted">Nenhum cliente com vínculo neste período.</div>';
+    var h = '<table class="dt cm-vt"><thead><tr>'
+      + '<th>Cliente</th><th class="num" style="width:80px">Taxa</th><th class="num" style="width:140px">Faturamento</th>'
+      + '<th class="num" style="width:130px">Comissão</th><th style="width:170px">Vigência</th><th style="width:110px">Reps no cliente</th>'
       + '</tr></thead><tbody>';
     d.forEach(function(x){
       h += '<tr>'
-        + '<td>'+_esc(x.nome_cliente)+' <span style="color:var(--text-tertiary);font-size:11px">('+_esc(x.cod_cliente)+')</span></td>'
-        + '<td>'+_fmtPct(x.taxa_comissao)+'</td>'
-        + '<td class="val">'+_fmtBRL(x.valor)+'</td>'
-        + '<td class="val"><strong>'+_fmtBRL(x.comissao)+'</strong></td>'
-        + '<td style="font-size:11.5px">'+_fmtData(x.vigencia_inicio)+' → '+_fmtData(x.vigencia_fim)+'</td>'
+        + '<td>'+_esc(x.nome_cliente)+' <span class="mut">('+_esc(x.cod_cliente)+')</span></td>'
+        + '<td class="num">'+_fmtPct(x.taxa_comissao)+'</td>'
+        + '<td class="num">'+_fmtBRL(x.valor)+'</td>'
+        + '<td class="num strong">'+_fmtBRL(x.comissao)+'</td>'
+        + '<td>'+_fmtData(x.vigencia_inicio)+' a '+_fmtData(x.vigencia_fim)+'</td>'
         + '<td>'+(Number(x.reps_no_cliente)>1
-            ? '<span class="cm-chip multi">'+x.reps_no_cliente+' reps</span>'
-            : '<span class="cm-chip">exclusivo</span>')+'</td>'
+            ? '<span class="badge b-info">'+x.reps_no_cliente+' reps</span>'
+            : '<span class="badge">Exclusivo</span>')+'</td>'
         + '</tr>';
     });
     h += '</tbody></table>';
@@ -29014,6 +28893,11 @@ const _COM = (function(){
     setRep: setRep,
     setSituacao: setSituacao,
     toggleCli: toggleCli,
+    toggleSel: toggleSel,
+    selTodos: selTodos,
+    limparSel: limparSel,
+    onLoteTaxa: onLoteTaxa,
+    adicionarLote: adicionarLote,
     expandirTudo: expandirTudo,
     recolherTudo: recolherTudo,
     onTaxaChange: onTaxaChange,
@@ -29049,18 +28933,18 @@ const _IMPL = (function(){
   var _buscaSeq = 0; // evita respostas de busca fora de ordem (debounce)
 
   var STATUS_LABELS = {
-    aguardando_entrega_equip:'📦 Aguard. Equipamento',
-    aguardando_entrega_produtos:'🥐 Aguard. Produtos',
-    aguardando_inauguracao:'👷 Aguard. Técnico/Data',
-    em_inauguracao:'🚀 Em Inauguração',
-    acompanhamento:'📈 Acompanhamento',
-    concluido:'✅ Concluído'
+    aguardando_entrega_equip:'Aguardando equipamento',
+    aguardando_entrega_produtos:'Aguardando produtos',
+    aguardando_inauguracao:'Aguardando técnico e data',
+    em_inauguracao:'Em inauguração',
+    acompanhamento:'Acompanhamento',
+    concluido:'Concluído'
   };
   var STATUS_ORDEM = ['aguardando_entrega_equip','aguardando_entrega_produtos','aguardando_inauguracao','em_inauguracao','acompanhamento','concluido'];
   var STATUS_COR = {
-    aguardando_entrega_equip:'#CB6527', aguardando_entrega_produtos:'#CB6527',
-    aguardando_inauguracao:'#3A78A8', em_inauguracao:'#D9923F',
-    acompanhamento:'#3E9A6A', concluido:'#6b7280'
+    aguardando_entrega_equip:'var(--brand)', aguardando_entrega_produtos:'var(--gold)',
+    aguardando_inauguracao:'var(--blue)', em_inauguracao:'var(--orange)',
+    acompanhamento:'var(--green)', concluido:'var(--text-tertiary)'
   };
 
   function _esc(s){
@@ -29142,9 +29026,9 @@ const _IMPL = (function(){
     if(!_podeGerir()){
       var el = document.getElementById('implKanbanConteudo');
       if(el) el.innerHTML =
-        '<div class="impl-bloqueado"><div style="font-size:34px">🔒</div>'+
+        '<div class="panel"><div class="impl-vazio impl-bloqueado">'+_ico('lock',36)+
         '<div style="font-size:15px;font-weight:600;color:var(--text)">Acesso restrito</div>'+
-        '<div style="max-width:420px;font-size:12.5px;color:var(--muted)">Este módulo é destinado à equipe comercial (gestor ou supervisor comercial).</div></div>';
+        '<div style="max-width:420px;font-size:12.5px;color:var(--muted)">Este módulo é destinado à equipe comercial (gestor ou supervisor comercial).</div></div></div>';
       var t = document.getElementById('implInfoTopo'); if(t) t.textContent = 'Acesso restrito';
       return;
     }
@@ -29190,7 +29074,7 @@ const _IMPL = (function(){
 
   async function carregarVisitasDoDia(){
     var alvo = document.getElementById('implNotifConteudo');
-    if(alvo) alvo.innerHTML = '<div class="impl-vazio">⏳ Carregando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="impl-vazio">Carregando…</div>';
     await carregarNotificacoes();
     _renderNotificacoes();
   }
@@ -29204,55 +29088,116 @@ const _IMPL = (function(){
     });
   }
 
+  // ── etapas do acompanhamento (checklist derivado do status) ──
+  var ETAPAS = [
+    {k:'equip',   nome:'Equipamentos', ico:'box'},
+    {k:'prod',    nome:'Produtos',     ico:'tag'},
+    {k:'tecnico', nome:'Técnico',      ico:'user'},
+    {k:'inaug',   nome:'Inauguração',  ico:'flag'}
+  ];
+  function _ico(n, sz){ try{ return window.pnxIco ? window.pnxIco(n, sz) : ''; }catch(e){ return ''; } }
+  function _etapasCliente(c){
+    var idx = STATUS_ORDEM.indexOf(c.status); if(idx<0) idx = 0;
+    var feito = {
+      equip: idx>=1,
+      prod: idx>=2,
+      tecnico: idx>=3 || !!c.tecnico_nome,
+      inaug: idx>=4
+    };
+    var n = 0, atual = null;
+    ETAPAS.forEach(function(e){ if(feito[e.k]) n++; else if(!atual) atual = e.k; });
+    return {feito:feito, n:n, pct:Math.round(n/ETAPAS.length*100), atual:atual};
+  }
+  function _htmlSteps(c){
+    var et = _etapasCliente(c);
+    return '<div class="impl-steps" title="'+et.n+' de '+ETAPAS.length+' etapas concluídas">'
+      + ETAPAS.map(function(e){
+          var cls = et.feito[e.k] ? 'done' : (et.atual===e.k ? 'cur' : '');
+          return '<span class="impl-pip '+cls+'" title="'+e.nome+(et.feito[e.k]?' (concluído)':'')+'"></span>';
+        }).join('')
+      + '<span class="impl-steps-pct">'+et.pct+'%</span></div>';
+  }
+  function _htmlChecklist(c){
+    var et = _etapasCliente(c);
+    return '<div class="impl-check">' + ETAPAS.map(function(e){
+      var ok = et.feito[e.k], cur = !ok && et.atual===e.k;
+      return '<div class="impl-check-i'+(ok?' done':(cur?' cur':''))+'">'
+        + '<span class="impl-check-ic">'+(ok?_ico('check',13):_ico(e.ico,13))+'</span>'
+        + '<span>'+e.nome+'</span></div>';
+    }).join('') + '</div>';
+  }
+  function _badgeStatus(st){
+    var cls = {aguardando_entrega_equip:'b-warn',aguardando_entrega_produtos:'b-warn',aguardando_inauguracao:'b-info',em_inauguracao:'b-brand',acompanhamento:'b-ok',concluido:''}[st]||'';
+    return '<span class="badge '+cls+'"><span class="dot"></span>'+_esc(STATUS_LABELS[st]||st||'—')+'</span>';
+  }
+
   function _renderKpis(lista){
     var total = lista.length;
     var semTecnico = lista.filter(function(c){ return !c.tecnico_nome && c.status!=='concluido'; }).length;
     var emInauguracao = lista.filter(function(c){ return c.status==='em_inauguracao'; }).length;
     var pendencias = lista.reduce(function(s,c){ return s + Number(c.notificacoes_pendentes||0); }, 0);
     var vinculados = lista.filter(function(c){ return c.cliente_cod_canonico; }).length;
-    return '<div class="impl-kpis">'
-      + '<div class="impl-kpi"><div class="impl-kpi-val">'+total+'</div><div class="impl-kpi-lbl">Em implantação</div></div>'
-      + '<div class="impl-kpi'+(emInauguracao?' aten':'')+'"><div class="impl-kpi-val">'+emInauguracao+'</div><div class="impl-kpi-lbl">Em inauguração</div></div>'
-      + '<div class="impl-kpi'+(pendencias?' alerta':'')+'"><div class="impl-kpi-val">'+pendencias+'</div><div class="impl-kpi-lbl">Visitas pendentes hoje</div></div>'
-      + '<div class="impl-kpi'+(semTecnico?' aten':'')+'"><div class="impl-kpi-val">'+semTecnico+'</div><div class="impl-kpi-lbl">Sem técnico definido</div></div>'
-      + '<div class="impl-kpi"><div class="impl-kpi-val">'+vinculados+'/'+total+'</div><div class="impl-kpi-lbl">Vinculados ao BI</div></div>'
+    return '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Em implantação</div><div class="kpi-v">'+total+'</div><div class="kpi-d">clientes acompanhados</div></div>'
+      + '<div class="kpi'+(emInauguracao?' accent':'')+'"><div class="kpi-l">Em inauguração</div><div class="kpi-v">'+emInauguracao+'</div><div class="kpi-d">técnico em campo</div></div>'
+      + '<div class="kpi'+(pendencias?' accent':'')+'"><div class="kpi-l">Visitas pendentes hoje</div><div class="kpi-v"'+(pendencias?' style="color:var(--red)"':'')+'>'+pendencias+'</div><div class="kpi-d">contatos a registrar</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Sem técnico definido</div><div class="kpi-v"'+(semTecnico?' style="color:var(--orange)"':'')+'>'+semTecnico+'</div><div class="kpi-d">precisam de responsável</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Vinculados ao BI</div><div class="kpi-v">'+vinculados+'<span class="impl-kpi-de">/'+total+'</span></div><div class="kpi-d">vendas acompanhadas</div></div>'
       + '</div>';
+  }
+
+  function _renderFunil(lista){
+    var total = lista.length || 1;
+    return '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Funil de implantação</h3>'
+      + '<div class="panel-s">Distribuição dos clientes por etapa</div></div></div>'
+      + '<div class="panel-b"><div class="impl-funil">'
+      + STATUS_ORDEM.map(function(st){
+          var n = lista.filter(function(c){ return c.status===st; }).length;
+          return '<div class="impl-fase" style="flex:'+Math.max(n,.7)+' 1 0;--fc:'+STATUS_COR[st]+'">'
+            + '<div class="impl-fase-n">'+n+'</div>'
+            + '<div class="impl-fase-l">'+_esc(STATUS_LABELS[st])+'</div>'
+            + '<div class="impl-fase-p">'+Math.round(n/total*100)+'%</div></div>';
+        }).join('')
+      + '</div></div></div>';
   }
 
   function _renderKanban(){
     var alvo = document.getElementById('implKanbanConteudo');
     if(!alvo) return;
     var lista = _filtrarLista();
-    var html = '<div class="impl-toolbar">'
-      + '<input class="impl-search" id="implBuscaKanban" placeholder="Buscar cliente ou técnico…" value="'+_esc(_filtroBusca)+'" oninput="_IMPL._onBuscaKanban(this.value)">'
-      + '<button class="impl-btn sec" onclick="_IMPL.carregar()">↻ Atualizar</button>'
-      + '<button class="impl-btn ok" onclick="_IMPL.tab(\'pendentes\')">+ Novo Cliente</button>'
-      + '</div>';
+    var html = '<div class="stack">';
     html += _renderKpis(_lista);
+    html += '<div class="pg-bar">'
+      + '<input class="impl-search grow" id="implBuscaKanban" placeholder="Buscar cliente ou técnico" value="'+_esc(_filtroBusca)+'" oninput="_IMPL._onBuscaKanban(this.value)">'
+      + '<button class="btn btn-secondary btn-sm" onclick="_IMPL.carregar()">'+_ico('refresh',14)+' Atualizar</button>'
+      + '<button class="btn btn-primary btn-sm" onclick="_IMPL.tab(\'pendentes\')">'+_ico('plus',14)+' Novo cliente</button>'
+      + '</div>';
     if(!lista.length){
-      html += '<div class="impl-vazio">'+(_filtroBusca ? 'Nenhum cliente encontrado para "'+_esc(_filtroBusca)+'".' : 'Nenhum cliente em implantação. Clique em "+ Novo Cliente" para iniciar um acompanhamento a partir de um contrato de comodato.')+'</div>';
+      html += '<div class="panel"><div class="impl-vazio">'+(_filtroBusca ? 'Nenhum cliente encontrado para "'+_esc(_filtroBusca)+'".' : 'Nenhum cliente em implantação. Clique em "Novo cliente" para iniciar um acompanhamento a partir de um contrato de comodato.')+'</div></div></div>';
       alvo.innerHTML = html;
       return;
     }
+    html += _renderFunil(lista);
     html += '<div class="impl-kanban">';
     STATUS_ORDEM.forEach(function(st){
       var itens = lista.filter(function(c){ return c.status===st; });
-      html += '<div class="impl-coluna"><div class="impl-coluna-titulo" style="border-top:3px solid '+STATUS_COR[st]+'"><span>'+STATUS_LABELS[st]+'</span><span class="impl-coluna-contagem">'+itens.length+'</span></div>';
-      if(!itens.length) html += '<div class="impl-coluna-vazia">—</div>';
+      html += '<div class="impl-coluna" style="--fc:'+STATUS_COR[st]+'"><div class="impl-coluna-titulo"><span>'+_esc(STATUS_LABELS[st])+'</span><span class="impl-coluna-contagem">'+itens.length+'</span></div>';
+      if(!itens.length) html += '<div class="impl-coluna-vazia">Nenhum cliente</div>';
       itens.forEach(function(c){
         html += '<div class="impl-card" onclick="_IMPL.abrirDetalhe(\''+c.id+'\')">'
           + '<div class="impl-card-nome">'+_esc(c.cliente_nome||'Cliente sem nome')+'</div>'
-          + '<div class="impl-card-sub">'+(c.tecnico_nome?('👷 '+_esc(c.tecnico_nome)):'<span class="impl-card-alerta">Sem técnico</span>')+'</div>'
-          + (c.data_prevista_inauguracao ? '<div class="impl-card-sub">📅 '+_fmtData(c.data_prevista_inauguracao)+'</div>' : '')
+          + '<div class="impl-card-sub">'+_ico('user',12)+' '+(c.tecnico_nome?_esc(c.tecnico_nome):'<span class="impl-card-alerta">Sem técnico</span>')+'</div>'
+          + (c.data_prevista_inauguracao ? '<div class="impl-card-sub">'+_ico('calendar',12)+' Inauguração '+_fmtData(c.data_prevista_inauguracao)+'</div>' : '')
+          + _htmlSteps(c)
           + '<div class="impl-card-tags">'
-          + (c.cliente_cod_canonico ? '<span class="impl-mini-tag ok">🔗 Vinculado</span>' : '<span class="impl-mini-tag warn">Sem vínculo BI</span>')
-          + (c.tem_agenda_ativa ? '<span class="impl-mini-tag ok">🗓️ Agendado</span>' : (c.status==='acompanhamento' ? '<span class="impl-mini-tag warn">Sem agenda</span>' : ''))
-          + (Number(c.notificacoes_pendentes)>0 ? '<span class="impl-mini-tag alerta">🔔 '+c.notificacoes_pendentes+'</span>' : '')
+          + (c.cliente_cod_canonico ? '<span class="badge b-ok">Vinculado</span>' : '<span class="badge b-warn">Sem vínculo BI</span>')
+          + (c.tem_agenda_ativa ? '<span class="badge b-info">Agendado</span>' : (c.status==='acompanhamento' ? '<span class="badge b-warn">Sem agenda</span>' : ''))
+          + (Number(c.notificacoes_pendentes)>0 ? '<span class="badge b-err">'+_ico('bell',11)+' '+c.notificacoes_pendentes+'</span>' : '')
           + '</div></div>';
       });
       html += '</div>';
     });
-    html += '</div>';
+    html += '</div></div>';
     alvo.innerHTML = html;
   }
 
@@ -29262,39 +29207,67 @@ const _IMPL = (function(){
   // ── CONTRATOS NOVOS (pendentes de acompanhamento) ────────────
   async function carregarPendentes(){
     var alvo = document.getElementById('implPendentesConteudo');
-    if(alvo) alvo.innerHTML = '<div class="impl-vazio">⏳ Buscando contratos de comodato sem acompanhamento…</div>';
+    if(alvo) alvo.innerHTML = '<div class="impl-vazio">Buscando contratos de comodato sem acompanhamento…</div>';
     try{
       var r = await _rpc('impl_contratos_pendentes');
       _pendentes = Array.isArray(r) ? r : (r||[]);
       _renderPendentes();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
     }
   }
 
   function _renderPendentes(){
     var alvo = document.getElementById('implPendentesConteudo');
     if(!alvo) return;
+    var html = '<div class="stack">';
+
+    html += '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Contratos de comodato aguardando acompanhamento</h3>'
+      + '<div class="panel-s">Crie o acompanhamento e, se quiser, vincule o cliente ao sistema de vendas</div></div>'
+      + '<span class="badge'+(_pendentes.length?' b-warn':'')+'">'+_pendentes.length+' pendente(s)</span></div>';
     if(!_pendentes.length){
-      alvo.innerHTML = '<div class="impl-vazio">Nenhum contrato de comodato pendente. Todos já têm acompanhamento criado.</div>';
-      return;
+      html += '<div class="impl-vazio">Nenhum contrato de comodato pendente. Todos já têm acompanhamento criado.</div>';
+    } else {
+      html += '<div class="panel-b"><div class="impl-novos">' + _pendentes.map(function(p, idx){
+        var pid = 'pend'+idx;
+        var eqs = p.equipamentos || [];
+        return '<div class="impl-novo" id="'+pid+'">'
+          + '<div class="impl-novo-h"><div class="grow"><div class="impl-novo-n">'+_esc(p.razao_social||p.nome_fantasia||'Cliente')+'</div>'
+          + '<div class="impl-novo-s">'+_esc(p.tipo||'')+' · Vendedor: '+_esc(p.vendedor_nome||'—')+'</div></div>'
+          + '<span class="badge b-brand">'+eqs.length+' equipamento(s)</span></div>'
+          + _htmlChecklist({status:'aguardando_entrega_equip'})
+          + '<div class="field"><label>Vincular a cliente do sistema de vendas (opcional)</label>'
+          + '<div class="impl-autocomplete" data-target="'+pid+'">'
+          + '<input class="impl-search" placeholder="Digite o nome do cliente ou loja" oninput="_IMPL._onBuscaVinculo(this,\''+pid+'\')" autocomplete="off">'
+          + '<div class="impl-autocomplete-lista" id="'+pid+'-lista"></div>'
+          + '<div class="impl-selecionado" id="'+pid+'-selecionado" style="display:none"></div>'
+          + '</div></div>'
+          + '<div class="impl-novo-f"><button class="btn btn-primary btn-sm" onclick="_IMPL.criarAcompanhamento(\''+_esc(p.contrato_id)+'\',\''+pid+'\')">'+_ico('plus',14)+' Criar acompanhamento</button></div>'
+          + '</div>';
+      }).join('') + '</div></div>';
     }
-    alvo.innerHTML = _pendentes.map(function(p, idx){
-      var pid = 'pend'+idx;
-      return '<div class="impl-pendente-card" id="'+pid+'">'
-        + '<div class="impl-pendente-hdr">'
-        + '<div><div style="font-weight:700;font-size:13.5px">'+_esc(p.razao_social||p.nome_fantasia||'Cliente')+'</div>'
-        + '<div style="font-size:11px;color:var(--muted)">'+_esc(p.tipo||'')+' · Vendedor: '+_esc(p.vendedor_nome||'—')+' · '+((p.equipamentos||[]).length)+' equipamento(s)</div></div>'
-        + '</div>'
-        + '<div class="impl-form-row"><label>Vincular a cliente já existente no sistema de vendas (opcional)</label>'
-        + '<div class="impl-autocomplete" data-target="'+pid+'">'
-        + '<input class="impl-search" placeholder="Digite o nome do cliente/loja…" oninput="_IMPL._onBuscaVinculo(this,\''+pid+'\')" autocomplete="off">'
-        + '<div class="impl-autocomplete-lista" id="'+pid+'-lista"></div>'
-        + '<div class="impl-selecionado" id="'+pid+'-selecionado" style="display:none"></div>'
-        + '</div></div>'
-        + '<button class="impl-btn" onclick="_IMPL.criarAcompanhamento(\''+_esc(p.contrato_id)+'\',\''+pid+'\')">+ Criar acompanhamento</button>'
-        + '</div>';
-    }).join('');
+    html += '</div>';
+
+    var andamento = _lista.filter(function(c){ return c.status!=='concluido'; });
+    html += '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Clientes novos em implantação</h3>'
+      + '<div class="panel-s">Checklist de etapas de cada cliente</div></div>'
+      + '<span class="badge">'+andamento.length+' em andamento</span></div>';
+    if(!andamento.length){
+      html += '<div class="impl-vazio">Nenhum cliente em implantação no momento.</div>';
+    } else {
+      html += '<div class="panel-b"><div class="impl-novos">' + andamento.map(function(c){
+        return '<div class="impl-novo clic" onclick="_IMPL.abrirDetalhe(\''+c.id+'\')">'
+          + '<div class="impl-novo-h"><div class="grow"><div class="impl-novo-n">'+_esc(c.cliente_nome||'Cliente sem nome')+'</div>'
+          + '<div class="impl-novo-s">'+(c.tecnico_nome?('Técnico: '+_esc(c.tecnico_nome)):'Sem técnico definido')
+          + (c.data_prevista_inauguracao?' · Inauguração '+_fmtData(c.data_prevista_inauguracao):'')+'</div></div>'
+          + _badgeStatus(c.status)+'</div>'
+          + _htmlChecklist(c)
+          + _htmlSteps(c)
+          + '</div>';
+      }).join('') + '</div></div>';
+    }
+    html += '</div></div>';
+    alvo.innerHTML = html;
   }
 
   var _buscaVinculoSelecionado = {}; // pid -> {cd_canonico, nm_canonico}
@@ -29314,7 +29287,7 @@ const _IMPL = (function(){
       if(!rows.length){ listaEl.innerHTML = '<div class="impl-autocomplete-item impl-autocomplete-vazio">Nenhum cliente encontrado no BI.</div>'; return; }
       listaEl.innerHTML = rows.map(function(c){
         return '<div class="impl-autocomplete-item" onclick="_IMPL._selecionarVinculo(\''+pid+'\',\''+_esc(c.cd_canonico)+'\',\''+_esc(c.nm_canonico).replace(/'/g,"\\'")+'\')">'
-          + _esc(c.nm_canonico) + (c.ja_vinculado ? ' <span class="impl-mini-tag warn">já vinculado a outro</span>' : '')
+          + _esc(c.nm_canonico) + (c.ja_vinculado ? ' <span class="badge b-warn">já vinculado a outro</span>' : '')
           + '</div>';
       }).join('');
     }catch(e){
@@ -29333,7 +29306,7 @@ const _IMPL = (function(){
     if(wrap){ var inp = wrap.querySelector('input'); if(inp) inp.style.display='none'; }
     if(selEl){
       selEl.style.display='flex';
-      selEl.innerHTML = '<span>🔗 <b>'+_esc(nome)+'</b></span><span class="impl-remover-vinculo" onclick="_IMPL._removerSelecaoVinculo(\''+pid+'\')">✕</span>';
+      selEl.innerHTML = '<span><b>'+_esc(nome)+'</b></span><span class="impl-remover-vinculo" onclick="_IMPL._removerSelecaoVinculo(\''+pid+'\')">✕</span>';
     }
   }
   function _removerSelecaoVinculo(pid){
@@ -29357,7 +29330,7 @@ const _IMPL = (function(){
         p_criado_por: _usuarioAtual(),
         p_cliente_cod_canonico: vinc ? vinc.cd_canonico : null
       });
-      toast('✅ Acompanhamento criado!'+(vinc?' Já vinculado a "'+vinc.nm_canonico+'".':''),'ok',3500);
+      toast('Acompanhamento criado!'+(vinc?' Já vinculado a "'+vinc.nm_canonico+'".':''),'ok',3500);
       if(pid) delete _buscaVinculoSelecionado[pid];
       await carregarPendentes();
       await carregar();
@@ -29374,32 +29347,31 @@ const _IMPL = (function(){
     var alvo = document.getElementById('implNotifConteudo');
     if(!alvo) return;
     if(!_notificacoes.length){
-      alvo.innerHTML = '<div class="impl-vazio">Nenhuma visita pendente hoje. 🎉</div>';
+      alvo.innerHTML = '<div class="panel"><div class="impl-vazio">'+_ico('check',36)+'<div>Nenhuma visita pendente hoje.</div></div></div>';
       return;
     }
     var impl = _notificacoes.filter(function(n){ return n.origem==='implantacao'; });
     var agenda = _notificacoes.filter(function(n){ return n.origem==='agenda'; });
-    var html = '';
-    if(impl.length){
-      html += '<div class="impl-grupo-titulo">🚀 Inaugurações em andamento ('+impl.length+')</div>';
-      html += impl.map(function(n){
-        return '<div class="impl-pendente">'
-          + '<div><div style="font-weight:700">'+_esc(n.cliente_nome||'Cliente')+'</div>'
-          + '<div style="font-size:11px;color:var(--text-tertiary)">Técnico: '+_esc(n.tecnico_nome||'—')+' · '+(STATUS_LABELS[n.status_extra]||'')+'</div></div>'
-          + '<button class="impl-btn" onclick="_IMPL.abrirFormVisita(\''+n.impl_cliente_id+'\','+n.ocorrencia_id+')">📞 Registrar contato</button>'
-          + '</div>';
-      }).join('');
+    var html = '<div class="cols-2">';
+    function linha(n, acao, sub){
+      return '<div class="list-row" style="cursor:default">'
+        + '<span class="avatar">'+_esc((n.cliente_nome||'C').trim().charAt(0).toUpperCase())+'</span>'
+        + '<div class="grow"><div class="strong" style="font-weight:600">'+_esc(n.cliente_nome||'Cliente')+'</div>'
+        + '<div class="muted" style="font-size:12px">'+sub+'</div></div>'
+        + acao + '</div>';
     }
-    if(agenda.length){
-      html += '<div class="impl-grupo-titulo">🗓️ Visitas técnicas agendadas ('+agenda.length+')</div>';
-      html += agenda.map(function(n){
-        return '<div class="impl-pendente">'
-          + '<div><div style="font-weight:700">'+_esc(n.cliente_nome||'Cliente')+'</div>'
-          + '<div style="font-size:11px;color:var(--text-tertiary)">Técnico: '+_esc(n.tecnico_nome||'—')+' · Visita técnica de rotina</div></div>'
-          + '<button class="impl-btn" onclick="_IMPL.abrirFormVisitaAgenda('+n.ocorrencia_id+')">📞 Registrar contato</button>'
-          + '</div>';
-      }).join('');
-    }
+    html += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Inaugurações em andamento</h3><span class="badge b-brand">'+impl.length+'</span></div>';
+    html += impl.length ? '<div class="list">' + impl.map(function(n){
+      return linha(n, '<button class="btn btn-primary btn-sm" onclick="_IMPL.abrirFormVisita(\''+n.impl_cliente_id+'\','+n.ocorrencia_id+')">'+_ico('phone',14)+' Registrar contato</button>',
+        'Técnico: '+_esc(n.tecnico_nome||'—')+' · '+_esc(STATUS_LABELS[n.status_extra]||''));
+    }).join('') + '</div>' : '<div class="impl-vazio">Nada pendente nesta categoria.</div>';
+    html += '</div>';
+    html += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Visitas técnicas agendadas</h3><span class="badge b-info">'+agenda.length+'</span></div>';
+    html += agenda.length ? '<div class="list">' + agenda.map(function(n){
+      return linha(n, '<button class="btn btn-primary btn-sm" onclick="_IMPL.abrirFormVisitaAgenda('+n.ocorrencia_id+')">'+_ico('phone',14)+' Registrar contato</button>',
+        'Técnico: '+_esc(n.tecnico_nome||'—')+' · Visita técnica de rotina');
+    }).join('') + '</div>' : '<div class="impl-vazio">Nada pendente nesta categoria.</div>';
+    html += '</div></div>';
     alvo.innerHTML = html;
   }
 
@@ -29409,12 +29381,12 @@ const _IMPL = (function(){
     tab('detalhe');
     document.querySelectorAll('#mod-implantacao .impl-aba').forEach(function(b){ b.classList.remove('impl-aba-ativa'); });
     var alvo = document.getElementById('implDetalheConteudo');
-    if(alvo) alvo.innerHTML = '<div class="impl-vazio">⏳ Carregando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="impl-vazio">Carregando…</div>';
     try{
       var d = await _rpc('impl_detalhe', {p_impl_cliente_id:id});
       _renderDetalhe(d);
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
     }
   }
 
@@ -29434,122 +29406,150 @@ const _IMPL = (function(){
     var alvo = document.getElementById('implDetalheConteudo');
     if(!alvo || !d || !d.cliente) return;
     var c = d.cliente;
+    var et = _etapasCliente(c);
 
-    // ── Cabeçalho fixo: breadcrumb, nome, status, ação de impressão ──
-    var html = '<div class="impl-breadcrumb"><span class="impl-breadcrumb-link" onclick="_IMPL.tab(\'kanban\')">📋 Painel</span> › <span>'+_esc(c.cliente_nome)+'</span></div>';
-    html += '<div class="impl-detalhe-hdr">'
-      + '<div class="impl-detalhe-nome">'+_esc(c.cliente_nome)+'</div>'
-      + '<span class="impl-status-pill">'+STATUS_LABELS[c.status]+'</span>'
-      + (c.cliente_cod_canonico ? '<span class="impl-mini-tag ok">🔗 Vinculado ao BI</span>' : '<span class="impl-mini-tag warn">Sem vínculo BI</span>')
-      + '<button class="impl-btn sec" style="margin-left:auto" onclick="_IMPL.imprimirRelatorioCliente(\''+c.id+'\')">🖨️ Relatório</button>'
-      + '</div>';
+    // ── Cabeçalho: breadcrumb, nome, status, ações ──
+    var html = '<div class="stack">';
+    html += '<div class="impl-breadcrumb"><span class="impl-breadcrumb-link" onclick="_IMPL.tab(\'kanban\')">Painel</span> / <span>'+_esc(c.cliente_nome)+'</span></div>';
+    html += '<div class="pg-head" style="margin-top:-6px"><div class="row" style="gap:12px">'
+      + '<span class="avatar" style="width:38px;height:38px;font-size:15px">'+_esc((c.cliente_nome||'C').trim().charAt(0).toUpperCase())+'</span>'
+      + '<div><h2 class="pg-title">'+_esc(c.cliente_nome)+'</h2>'
+      + '<div class="row" style="margin-top:5px;gap:6px">'+_badgeStatus(c.status)
+      + (c.cliente_cod_canonico ? '<span class="badge b-ok">Vinculado ao BI</span>' : '<span class="badge b-warn">Sem vínculo BI</span>')
+      + '</div></div></div>'
+      + '<div class="pg-actions"><button class="btn btn-secondary btn-sm" onclick="_IMPL.tab(\'kanban\')">'+_ico('chevronL',14)+' Voltar ao painel</button>'
+      + '<button class="btn btn-secondary btn-sm" onclick="_IMPL.imprimirRelatorioCliente(\''+c.id+'\')">'+_ico('print',14)+' Relatório</button></div></div>';
+
+    // ── Etapas ──
+    html += '<div class="impl-stepper">' + ETAPAS.map(function(e, i){
+      var ok = et.feito[e.k], cur = !ok && et.atual===e.k;
+      return '<div class="impl-stp'+(ok?' done':(cur?' cur':''))+'">'
+        + '<span class="impl-stp-ic">'+(ok?_ico('check',15):_ico(e.ico,15))+'</span>'
+        + '<div><div class="impl-stp-n">'+e.nome+'</div><div class="impl-stp-s">'+(ok?'Concluído':(cur?'Etapa atual':'Pendente'))+'</div></div></div>';
+    }).join('') + '</div>';
 
     // ── Sub-navegação interna do detalhe ──
-    html += '<div class="impl-subnav">'
-      + '<button class="impl-subtab impl-subtab-ativa" id="implDetSub-visao" onclick="_IMPL.subTabDetalhe(\'visao\')">📌 Visão Geral</button>'
-      + '<button class="impl-subtab" id="implDetSub-visitas" onclick="_IMPL.subTabDetalhe(\'visitas\')">📝 Visitas</button>'
-      + '<button class="impl-subtab" id="implDetSub-analise" onclick="_IMPL.subTabDetalhe(\'analise\')">📊 Análise de Pedidos</button>'
-      + '<button class="impl-subtab" id="implDetSub-historico" onclick="_IMPL.subTabDetalhe(\'historico\')">🗂️ Histórico</button>'
+    html += '<div class="tabs impl-subnav">'
+      + '<button class="tab impl-subtab impl-subtab-ativa" id="implDetSub-visao" onclick="_IMPL.subTabDetalhe(\'visao\')">Visão geral</button>'
+      + '<button class="tab impl-subtab" id="implDetSub-visitas" onclick="_IMPL.subTabDetalhe(\'visitas\')">Visitas</button>'
+      + '<button class="tab impl-subtab" id="implDetSub-analise" onclick="_IMPL.subTabDetalhe(\'analise\')">Análise de pedidos</button>'
+      + '<button class="tab impl-subtab" id="implDetSub-historico" onclick="_IMPL.subTabDetalhe(\'historico\')">Histórico</button>'
       + '</div>';
 
-    // ══ SUB-ABA: VISÃO GERAL (vínculo BI + equipamentos + próxima ação) ══
-    var visao = '';
-    visao += '<div class="impl-secao"><div class="impl-secao-titulo">🔗 Cliente no Sistema de Vendas</div>';
-    if(c.cliente_cod_canonico){
-      visao += '<div class="impl-vinculo-atual"><span>✔ Vinculado a <b id="implVinculoNome">carregando…</b></span>'
-        + '<button class="impl-btn sec" onclick="_IMPL.desvincularCliente(\''+c.id+'\')">Desvincular</button></div>'
-        + '<div class="impl-vinculo-dica">As vendas deste cliente já aparecem na aba "Análise de Pedidos", mesmo durante a inauguração.</div>';
-    } else {
-      visao += '<div class="impl-vinculo-dica" style="margin-bottom:10px">Ainda não vinculado. Vincule agora para conectar as vendas deste cliente ao acompanhamento — não precisa esperar a primeira compra ser processada pelo BI.</div>'
-        + '<div class="impl-autocomplete" data-target="detalhe">'
-        + '<input class="impl-search" placeholder="Buscar cliente no sistema de vendas…" oninput="_IMPL._onBuscaVinculoDetalhe(this,\''+c.id+'\')" autocomplete="off">'
-        + '<div class="impl-autocomplete-lista" id="detalhe-lista"></div>'
-        + '</div>';
-    }
-    visao += '</div>';
+    // ══ SUB-ABA: VISÃO GERAL ══
+    var esq = '', dir = '';
 
     if(c.status==='aguardando_entrega_equip' || (d.equipamentos||[]).length){
       var equips = d.equipamentos||[];
       var confirmados = equips.filter(function(e){ return e.confirmado_em; }).length;
       var pct = equips.length ? Math.round((confirmados/equips.length)*100) : 100;
-      visao += '<div class="impl-secao"><div class="impl-secao-titulo">📦 Entrega de Equipamentos (Comodato)<span style="font-size:11px;color:var(--text-tertiary);font-weight:600">'+confirmados+' de '+equips.length+' confirmados</span></div>';
-      visao += '<div class="impl-progresso-wrap"><div class="impl-progresso-barra"><i style="width:'+pct+'%"></i></div></div>';
-      visao += equips.length ? equips.map(function(e){
-        return '<div class="impl-equip-item'+(e.confirmado_em?' done':'')+'">'
-          + '<div class="impl-equip-icon">'+_iconeEquip(e.equipamento_nome)+'</div>'
-          + '<div><div class="impl-equip-nome">'+_esc(e.equipamento_nome)+'</div>'
-          + '<div class="impl-equip-meta">Quantidade: '+e.quantidade+(e.confirmado_em?(' · Confirmado por '+_esc(e.confirmado_por||'—')+' em '+_fmtData(e.confirmado_em)):'')+'</div></div>'
-          + '<div class="impl-equip-status">'
-          + (e.confirmado_em ? '<span class="impl-check-ok">✔ Entregue</span>' : '<button class="impl-btn" onclick="_IMPL.confirmarEquip('+e.id+')">Confirmar entrega</button>')
-          + '</div></div>';
-      }).join('') : '<div class="impl-vazio" style="padding:10px">Nenhum equipamento vinculado a este contrato.</div>';
-      visao += '</div>';
+      esq += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Entrega de equipamentos (comodato)</h3>'
+        + '<span class="badge '+(pct===100?'b-ok':'b-warn')+'">'+confirmados+' de '+equips.length+' confirmados</span></div>'
+        + '<div class="panel-b" style="padding-bottom:6px"><div class="impl-progresso-barra"><i style="width:'+pct+'%"></i></div></div>';
+      esq += equips.length ? '<div class="list">' + equips.map(function(e){
+        return '<div class="list-row impl-equip'+(e.confirmado_em?' done':'')+'" style="cursor:default">'
+          + '<span class="impl-equip-icon">'+_ico('box',16)+'</span>'
+          + '<div class="grow"><div style="font-weight:600">'+_esc(e.equipamento_nome)+'</div>'
+          + '<div class="muted" style="font-size:12px">Quantidade: '+e.quantidade+(e.confirmado_em?(' · Confirmado por '+_esc(e.confirmado_por||'—')+' em '+_fmtData(e.confirmado_em)):'')+'</div></div>'
+          + (e.confirmado_em ? '<span class="badge b-ok">'+_ico('check',12)+' Entregue</span>' : '<button class="btn btn-primary btn-sm" onclick="_IMPL.confirmarEquip('+e.id+')">Confirmar entrega</button>')
+          + '</div>';
+      }).join('') + '</div>' : '<div class="impl-vazio">Nenhum equipamento vinculado a este contrato.</div>';
+      esq += '</div>';
     }
 
-    visao += '<div class="impl-secao"><div class="impl-secao-titulo">▶ Próxima Ação</div>';
+    esq += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Próxima ação</h3></div><div class="panel-b">';
     if(c.status==='aguardando_entrega_equip'){
-      visao += '<div class="impl-vazio" style="padding:10px">Confirme a entrega de todos os equipamentos acima para liberar a próxima etapa.</div>';
+      esq += '<div class="muted">Confirme a entrega de todos os equipamentos acima para liberar a próxima etapa.</div>';
     }
     if(c.status==='aguardando_entrega_produtos'){
-      visao += '<button class="impl-btn ok" onclick="_IMPL.confirmarProduto(\''+c.id+'\')">🥐 Confirmar entrega de produtos</button>';
+      esq += '<button class="btn btn-primary" onclick="_IMPL.confirmarProduto(\''+c.id+'\')">'+_ico('check',14)+' Confirmar entrega de produtos</button>';
     }
     if(c.status==='aguardando_inauguracao'){
-      visao += '<div class="impl-form-grid">'
-        + '<div class="impl-form-row"><label>Técnico responsável</label><input id="implTecnicoNome" placeholder="Nome do técnico"></div>'
-        + '<div class="impl-form-row"><label>Data prevista de inauguração</label><input id="implDataPrevista" type="date"></div>'
+      esq += '<div class="form-grid c2">'
+        + '<div class="field"><label>Técnico responsável</label><input id="implTecnicoNome" placeholder="Nome do técnico"></div>'
+        + '<div class="field"><label>Data prevista de inauguração</label><input id="implDataPrevista" type="date"></div>'
         + '</div>'
-        + '<button class="impl-btn ok" onclick="_IMPL.definirTecnico(\''+c.id+'\')">🚀 Definir técnico e iniciar inauguração</button>';
+        + '<div style="margin-top:12px"><button class="btn btn-primary" onclick="_IMPL.definirTecnico(\''+c.id+'\')">Definir técnico e iniciar inauguração</button></div>';
     }
     if(c.status==='em_inauguracao' || c.status==='acompanhamento'){
-      visao += '<button class="impl-btn" onclick="_IMPL.abrirFormVisita(\''+c.id+'\', null)">📝 Registrar visita</button> ';
+      esq += '<div class="row"><button class="btn btn-primary" onclick="_IMPL.abrirFormVisita(\''+c.id+'\', null)">'+_ico('edit',14)+' Registrar visita</button>';
       if(c.status==='em_inauguracao'){
-        visao += '<button class="impl-btn ok" onclick="_IMPL.concluirInauguracao(\''+c.id+'\')">✅ Concluir inauguração</button>';
+        esq += '<button class="btn btn-secondary" onclick="_IMPL.concluirInauguracao(\''+c.id+'\')">'+_ico('check',14)+' Concluir inauguração</button>';
       }
       if(c.status==='acompanhamento'){
-        visao += '<button class="impl-btn sec" onclick="_IMPL.irParaAgenda()">🗓️ Ver/ajustar agenda de visitas</button>'
-          + '<div style="font-size:11px;color:var(--text-tertiary);margin-top:8px">Ao concluir a inauguração, uma visita semanal foi agendada automaticamente com o técnico responsável. Ajuste o dia ou o técnico na Agenda de Visitas se necessário.</div>';
+        esq += '<button class="btn btn-secondary" onclick="_IMPL.irParaAgenda()">'+_ico('calendar',14)+' Ver ou ajustar agenda de visitas</button>';
+      }
+      esq += '</div>';
+      if(c.status==='acompanhamento'){
+        esq += '<div class="muted" style="font-size:12px;margin-top:10px">Ao concluir a inauguração, uma visita semanal foi agendada automaticamente com o técnico responsável. Ajuste o dia ou o técnico na Agenda de visitas se necessário.</div>';
       }
     }
     if(c.status==='concluido'){
-      visao += '<div class="impl-vazio" style="padding:10px">Implantação concluída. Acompanhamento periódico segue rodando via Agenda de Visitas.</div>';
+      esq += '<div class="muted">Implantação concluída. Acompanhamento periódico segue rodando via Agenda de visitas.</div>';
     }
-    visao += '</div>';
+    esq += '</div></div>';
+
+    dir += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Resumo</h3></div><div class="panel-b">'
+      + '<dl class="kv">'
+      + '<dt>Técnico</dt><dd>'+_esc(c.tecnico_nome||'—')+'</dd>'
+      + '<dt>Previsão de inauguração</dt><dd>'+_fmtData(c.data_prevista_inauguracao)+'</dd>'
+      + '<dt>Inauguração real</dt><dd>'+_fmtData(c.data_real_inauguracao)+'</dd>'
+      + '<dt>Visitas realizadas</dt><dd>'+(d.visitas||[]).length+'</dd>'
+      + '<dt>Progresso</dt><dd>'+et.n+' de '+ETAPAS.length+' etapas ('+et.pct+'%)</dd>'
+      + '</dl></div></div>';
+
+    dir += '<div class="panel"><div class="panel-h"><h3 class="panel-t">Cliente no sistema de vendas</h3></div><div class="panel-b">';
+    if(c.cliente_cod_canonico){
+      dir += '<div class="impl-vinculo-atual"><span>'+_ico('link',14)+' Vinculado a <b id="implVinculoNome">carregando…</b></span>'
+        + '<button class="btn btn-secondary btn-sm" onclick="_IMPL.desvincularCliente(\''+c.id+'\')">Desvincular</button></div>'
+        + '<div class="impl-vinculo-dica">As vendas deste cliente já aparecem na aba Análise de pedidos, mesmo durante a inauguração.</div>';
+    } else {
+      dir += '<div class="impl-vinculo-dica" style="margin:0 0 10px">Ainda não vinculado. Vincule agora para conectar as vendas deste cliente ao acompanhamento, sem esperar a primeira compra ser processada pelo BI.</div>'
+        + '<div class="impl-autocomplete" data-target="detalhe">'
+        + '<input class="impl-search" placeholder="Buscar cliente no sistema de vendas" oninput="_IMPL._onBuscaVinculoDetalhe(this,\''+c.id+'\')" autocomplete="off">'
+        + '<div class="impl-autocomplete-lista" id="detalhe-lista"></div>'
+        + '</div>';
+    }
+    dir += '</div></div>';
+
+    var visao = '<div class="split r"><div class="stack">'+esq+'</div><div class="stack">'+dir+'</div></div>';
 
     // ══ SUB-ABA: VISITAS ══
-    var visitasHtml = '<div class="impl-secao"><div class="impl-secao-titulo">📝 Histórico de Visitas</div>';
-    visitasHtml += (d.visitas||[]).length ? d.visitas.map(function(v){
-      return '<div class="impl-timeline-item"><b>'+_fmtData(v.data_visita)+'</b> · '+_esc(v.tipo==='inauguracao'?'Inauguração':'Visita esporádica')+' · Técnico: '+_esc(v.tecnico_nome||'—')
-        + '<br>Status da loja: '+_esc(v.status_loja||'—')+' · Desenvolvimento da equipe: '+_esc(v.desenvolvimento_equipe||'—')+' · Aproveitamento: '+_esc(v.aproveitamento_equipe||'—')
-        + (v.obs ? '<br>Obs: '+_esc(v.obs) : '') + '</div>';
-    }).join('') : '<div class="impl-vazio" style="padding:10px">Nenhuma visita registrada ainda.</div>';
-    visitasHtml += '</div>';
+    var visitasHtml = '<div class="panel"><div class="panel-h"><h3 class="panel-t">Histórico de visitas</h3><span class="badge">'+(d.visitas||[]).length+'</span></div><div class="panel-b">';
+    visitasHtml += (d.visitas||[]).length ? '<div class="timeline">' + d.visitas.map(function(v){
+      return '<div class="ev"><div><b>'+_fmtData(v.data_visita)+'</b> · '+_esc(v.tipo==='inauguracao'?'Inauguração':'Visita esporádica')+' · Técnico: '+_esc(v.tecnico_nome||'—')+'</div>'
+        + '<div class="muted" style="font-size:12.5px;margin-top:2px">Status da loja: '+_esc(v.status_loja||'—')+' · Desenvolvimento da equipe: '+_esc(v.desenvolvimento_equipe||'—')+' · Aproveitamento: '+_esc(v.aproveitamento_equipe||'—')
+        + (v.obs ? '<br>Obs: '+_esc(v.obs) : '') + '</div></div>';
+    }).join('') + '</div>' : '<div class="impl-vazio">Nenhuma visita registrada ainda.</div>';
+    visitasHtml += '</div></div>';
 
     // ══ SUB-ABA: ANÁLISE DE PEDIDOS ══
-    var analiseHtml = '<div class="impl-secao"><div class="impl-secao-titulo">📊 Análise de Pedidos</div>';
+    var analiseHtml = '<div class="panel"><div class="panel-h"><h3 class="panel-t">Análise de pedidos</h3></div><div class="panel-b">';
     if(c.cliente_cod_canonico){
-      analiseHtml += '<div class="impl-modos-analise">'
-        + '<button class="impl-btn sec" id="implModo-semana" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'semana\')">Semana a Semana</button>'
-        + '<button class="impl-btn sec" id="implModo-mes" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'mes\')">Mês a Mês</button>'
-        + '<button class="impl-btn sec" id="implModo-personalizado" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'personalizado\')">Período Personalizado</button>'
-        + '<button class="impl-btn sec" id="implModo-pedidos" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'pedidos\')">Pedido a Pedido</button>'
-        + '</div>'
+      analiseHtml += '<div class="impl-modos-analise"><div class="seg">'
+        + '<button id="implModo-semana" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'semana\')">Semana a semana</button>'
+        + '<button id="implModo-mes" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'mes\')">Mês a mês</button>'
+        + '<button id="implModo-personalizado" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'personalizado\')">Período personalizado</button>'
+        + '<button id="implModo-pedidos" onclick="_IMPL.mostrarModo(\''+c.id+'\',\'pedidos\')">Pedido a pedido</button>'
+        + '</div></div>'
         + '<div id="implAnaliseArea"></div>';
     } else {
-      analiseHtml += '<div class="impl-vazio" style="padding:10px">Vincule o cliente ao sistema de vendas (na aba Visão Geral) para liberar a análise de pedidos.</div>';
+      analiseHtml += '<div class="impl-vazio">Vincule o cliente ao sistema de vendas (na aba Visão geral) para liberar a análise de pedidos.</div>';
     }
-    analiseHtml += '</div>';
+    analiseHtml += '</div></div>';
 
     // ══ SUB-ABA: HISTÓRICO GERAL ══
-    var historicoHtml = '<div class="impl-secao"><div class="impl-secao-titulo">🗂️ Histórico do Acompanhamento</div>';
-    historicoHtml += (d.historico||[]).map(function(h){
-      return '<div class="impl-timeline-item">'+_fmtData(h.ts)+' — <b>'+_esc(h.usuario||'—')+'</b>: '+_esc(h.acao)+'</div>';
-    }).join('') || '<div class="impl-vazio" style="padding:10px">Sem histórico.</div>';
-    historicoHtml += '</div>';
+    var historicoHtml = '<div class="panel"><div class="panel-h"><h3 class="panel-t">Histórico do acompanhamento</h3></div><div class="panel-b">';
+    historicoHtml += (d.historico||[]).length ? '<div class="timeline">' + (d.historico||[]).map(function(h){
+      return '<div class="ev">'+_fmtData(h.ts)+' — <b>'+_esc(h.usuario||'—')+'</b>: '+_esc(h.acao)+'</div>';
+    }).join('') + '</div>' : '<div class="impl-vazio">Sem histórico.</div>';
+    historicoHtml += '</div></div>';
 
     html += '<div id="impl-det-visao">'+visao+'</div>'
       + '<div id="impl-det-visitas" style="display:none">'+visitasHtml+'</div>'
       + '<div id="impl-det-analise" style="display:none">'+analiseHtml+'</div>'
-      + '<div id="impl-det-historico" style="display:none">'+historicoHtml+'</div>';
+      + '<div id="impl-det-historico" style="display:none">'+historicoHtml+'</div>'
+      + '</div>';
 
     alvo.innerHTML = html;
     _detSubAtual = 'visao';
@@ -29565,6 +29565,7 @@ const _IMPL = (function(){
       mostrarModo(c.id, 'semana');
     }
   }
+
 
   var _detSubAtual = 'visao';
   function subTabDetalhe(nome){
@@ -29592,7 +29593,7 @@ const _IMPL = (function(){
       if(!rows.length){ listaEl.innerHTML = '<div class="impl-autocomplete-item impl-autocomplete-vazio">Nenhum cliente encontrado no BI.</div>'; return; }
       listaEl.innerHTML = rows.map(function(c){
         return '<div class="impl-autocomplete-item" onclick="_IMPL.vincularCliente(\''+implId+'\',\''+_esc(c.cd_canonico)+'\',\''+_esc(c.nm_canonico).replace(/'/g,"\\'")+'\')">'
-          + _esc(c.nm_canonico) + (c.ja_vinculado ? ' <span class="impl-mini-tag warn">já vinculado a outro</span>' : '')
+          + _esc(c.nm_canonico) + (c.ja_vinculado ? ' <span class="badge b-warn">já vinculado a outro</span>' : '')
           + '</div>';
       }).join('');
     }catch(e){
@@ -29605,7 +29606,7 @@ const _IMPL = (function(){
   async function vincularCliente(implId, cd, nome){
     try{
       await _rpc('impl_vincular_cliente_bi', {p_impl_cliente_id:implId, p_cd_canonico:cd, p_usuario:_usuarioAtual()});
-      toast('🔗 Vinculado a "'+nome+'"','ok',3000);
+      toast('Vinculado a "'+nome+'"','ok',3000);
       await abrirDetalhe(implId);
       await carregar();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
@@ -29624,7 +29625,7 @@ const _IMPL = (function(){
   async function confirmarEquip(equipId){
     try{
       await _rpc('impl_confirmar_entrega_equip', {p_id:equipId, p_confirmado_por:_usuarioAtual()});
-      toast('✅ Entrega confirmada','ok',2500);
+      toast('Entrega confirmada','ok',2500);
       await abrirDetalhe(_detalheAtual);
       await carregar();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
@@ -29633,7 +29634,7 @@ const _IMPL = (function(){
   async function confirmarProduto(implId){
     try{
       await _rpc('impl_confirmar_entrega_produto', {p_impl_cliente_id:implId, p_confirmado_por:_usuarioAtual()});
-      toast('✅ Entrega de produtos confirmada','ok',2500);
+      toast('Entrega de produtos confirmada','ok',2500);
       await abrirDetalhe(implId);
       await carregar();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
@@ -29645,29 +29646,32 @@ const _IMPL = (function(){
     if(!nome || !data){ toast('Informe técnico e data.','err',3000); return; }
     try{
       await _rpc('impl_definir_tecnico', {p_impl_cliente_id:implId, p_tecnico_nome:nome, p_data_prevista:data, p_definido_por:_usuarioAtual()});
-      toast('✅ Técnico definido, inauguração iniciada','ok',3000);
+      toast('Técnico definido, inauguração iniciada','ok',3000);
       await abrirDetalhe(implId);
       await carregar();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
   }
 
   function abrirFormVisita(implId, notificacaoId){
-    var html = '<div class="impl-secao">'
-      + '<div class="impl-secao-titulo">📞 Registrar contato com o técnico</div>'
-      + '<div class="impl-form-row"><label>Nome do técnico</label><input id="implVTecnico" placeholder="Quem está na loja hoje"></div>'
-      + '<div class="impl-form-row"><label>Tipo de visita</label><select id="implVTipo"><option value="inauguracao">Inauguração</option><option value="esporadica" selected>Visita esporádica</option></select></div>'
-      + '<div class="impl-form-row"><label>Status da loja</label><input id="implVStatusLoja" placeholder="Ex: vitrine montada, funcionando bem"></div>'
-      + '<div class="impl-form-row"><label>Desenvolvimento da equipe</label><input id="implVDesenv" placeholder="Ex: equipe já domina o cardápio"></div>'
-      + '<div class="impl-form-row"><label>Aproveitamento da equipe</label><input id="implVAproveit" placeholder="Ex: bom, precisa de reforço em X"></div>'
-      + '<div class="impl-form-row"><label>Observações</label><textarea id="implVObs" rows="3"></textarea></div>'
-      + '<button class="impl-btn" onclick="_IMPL.salvarVisita(\''+implId+'\','+(notificacaoId==null?'null':notificacaoId)+')">💾 Salvar visita</button>'
+    var html = '<div class="fieldset" style="margin-top:14px">'
+      + '<div class="legend">Registrar contato com o técnico</div>'
+      + '<div class="fs-body"><div class="form-grid c2">'
+      + '<div class="field"><label>Nome do técnico</label><input id="implVTecnico" placeholder="Quem está na loja hoje"></div>'
+      + '<div class="field"><label>Tipo de visita</label><select id="implVTipo"><option value="inauguracao">Inauguração</option><option value="esporadica" selected>Visita esporádica</option></select></div>'
+      + '<div class="field"><label>Status da loja</label><input id="implVStatusLoja" placeholder="Ex: vitrine montada, funcionando bem"></div>'
+      + '<div class="field"><label>Desenvolvimento da equipe</label><input id="implVDesenv" placeholder="Ex: equipe já domina o cardápio"></div>'
+      + '<div class="field"><label>Aproveitamento da equipe</label><input id="implVAproveit" placeholder="Ex: bom, precisa de reforço em X"></div>'
+      + '<div class="field full"><label>Observações</label><textarea id="implVObs" rows="3"></textarea></div>'
+      + '</div></div>'
+      + '<div class="form-bar"><button class="btn btn-primary" onclick="_IMPL.salvarVisita(\''+implId+'\','+(notificacaoId==null?'null':notificacaoId)+')">Salvar visita</button></div>'
       + '</div>';
     if(_abaAtual==='visitas'){
       document.getElementById('implNotifConteudo').innerHTML = html;
     } else {
       abrirDetalhe(implId).then(function(){
         document.getElementById('implDetalheConteudo').insertAdjacentHTML('beforeend', html);
-        document.getElementById('implDetalheConteudo').scrollTo({top:9999,behavior:'smooth'});
+        var sc = document.querySelector('#mod-implantacao .impl-scroll');
+        if(sc) sc.scrollTo({top:99999,behavior:'smooth'});
       });
     }
   }
@@ -29688,7 +29692,7 @@ const _IMPL = (function(){
         p_respondido_por: _usuarioAtual(),
         p_notificacao_id: notificacaoId
       });
-      toast('✅ Visita registrada','ok',3000);
+      toast('Visita registrada','ok',3000);
       await carregarNotificacoes();
       if(_abaAtual==='visitas'){ _renderNotificacoes(); } else { await abrirDetalhe(implId); }
       await carregar();
@@ -29697,13 +29701,15 @@ const _IMPL = (function(){
 
   // ── Registro de visita técnica agendada (origem = agenda, cliente ativo) ──
   function abrirFormVisitaAgenda(ocorrenciaId){
-    var html = '<div class="impl-secao">'
-      + '<div class="impl-secao-titulo">📞 Registrar visita técnica</div>'
-      + '<div class="impl-form-row"><label>Status da loja</label><input id="implVAgStatusLoja" placeholder="Ex: vitrine organizada, produção em dia"></div>'
-      + '<div class="impl-form-row"><label>Desenvolvimento da equipe</label><input id="implVAgDesenv" placeholder="Ex: equipe estável, sem trocas recentes"></div>'
-      + '<div class="impl-form-row"><label>Aproveitamento da equipe</label><input id="implVAgAproveit" placeholder="Ex: bom, sugerido reforço em atendimento"></div>'
-      + '<div class="impl-form-row"><label>Observações</label><textarea id="implVAgObs" rows="3"></textarea></div>'
-      + '<button class="impl-btn" onclick="_IMPL.salvarVisitaAgenda('+ocorrenciaId+')">💾 Salvar visita</button>'
+    var html = '<div class="fieldset">'
+      + '<div class="legend">Registrar visita técnica</div>'
+      + '<div class="fs-body"><div class="form-grid c2">'
+      + '<div class="field"><label>Status da loja</label><input id="implVAgStatusLoja" placeholder="Ex: vitrine organizada, produção em dia"></div>'
+      + '<div class="field"><label>Desenvolvimento da equipe</label><input id="implVAgDesenv" placeholder="Ex: equipe estável, sem trocas recentes"></div>'
+      + '<div class="field"><label>Aproveitamento da equipe</label><input id="implVAgAproveit" placeholder="Ex: bom, sugerido reforço em atendimento"></div>'
+      + '<div class="field full"><label>Observações</label><textarea id="implVAgObs" rows="3"></textarea></div>'
+      + '</div></div>'
+      + '<div class="form-bar"><button class="btn btn-primary" onclick="_IMPL.salvarVisitaAgenda('+ocorrenciaId+')">Salvar visita</button></div>'
       + '</div>';
     document.getElementById('implNotifConteudo').innerHTML = html;
   }
@@ -29718,7 +29724,7 @@ const _IMPL = (function(){
         p_obs: (document.getElementById('implVAgObs')||{}).value,
         p_concluido_por: _usuarioAtual()
       });
-      toast('✅ Visita técnica registrada','ok',3000);
+      toast('Visita técnica registrada','ok',3000);
       await carregarVisitasDoDia();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
   }
@@ -29730,60 +29736,84 @@ const _IMPL = (function(){
 
   async function carregarAgenda(){
     var alvo = document.getElementById('implAgendaConteudo');
-    if(alvo) alvo.innerHTML = '<div class="impl-vazio">⏳ Carregando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="impl-vazio">Carregando…</div>';
     try{
       var r = await _rpc('impl_agenda_listar');
       _agendaLista = Array.isArray(r) ? r : (r||[]);
       _renderAgenda();
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
     }
   }
 
   function _renderAgenda(){
     var alvo = document.getElementById('implAgendaConteudo');
     if(!alvo) return;
-    var html = '<div class="impl-secao"><div class="impl-secao-titulo">+ Nova visita agendada</div>'
-      + '<div class="impl-form-row"><label>Cliente (últimos 3 meses ativos)</label>'
+
+    // formulário (coluna direita)
+    var form = '<div class="fieldset"><div class="legend">Nova visita agendada</div><div class="fs-body"><div class="stack" style="gap:12px">'
+      + '<div class="field"><label>Cliente (últimos 3 meses ativos)</label>'
       + '<div class="impl-autocomplete" data-target="agenda">'
-      + '<input class="impl-search" id="implAgBuscaCliente" placeholder="Buscar loja/cliente ativo…" oninput="_IMPL._onBuscaClienteAgenda(this)" autocomplete="off">'
+      + '<input class="impl-search" id="implAgBuscaCliente" placeholder="Buscar loja ou cliente ativo" oninput="_IMPL._onBuscaClienteAgenda(this)" autocomplete="off">'
       + '<div class="impl-autocomplete-lista" id="agenda-lista"></div>'
       + '<div class="impl-selecionado" id="agenda-selecionado" style="display:none"></div>'
       + '</div></div>'
-      + '<div class="impl-form-grid">'
-      + '<div class="impl-form-row"><label>Técnico responsável</label><input id="implAgTecnico" placeholder="Nome do técnico"></div>'
-      + '<div class="impl-form-row"><label>Tipo de agendamento</label><select id="implAgTipo" onchange="_IMPL._alternarTipoAgenda()"><option value="fixa_semanal">Dia fixo na semana (recorrente)</option><option value="pontual">Data específica (pontual)</option></select></div>'
+      + '<div class="form-grid c2">'
+      + '<div class="field"><label>Técnico responsável</label><input id="implAgTecnico" placeholder="Nome do técnico"></div>'
+      + '<div class="field"><label>Tipo de agendamento</label><select id="implAgTipo" onchange="_IMPL._alternarTipoAgenda()"><option value="fixa_semanal">Dia fixo na semana</option><option value="pontual">Data específica</option></select></div>'
       + '</div>'
-      + '<div id="implAgCamposFixo" class="impl-form-grid">'
-      + '<div class="impl-form-row"><label>Dia da semana</label><select id="implAgDiaSemana">'+DIAS_SEMANA.map(function(d,i){ return '<option value="'+i+'">'+d+'</option>'; }).join('')+'</select></div>'
-      + '<div class="impl-form-row"><label>Vigência início</label><input type="date" id="implAgVigIni" value="'+_iso(new Date())+'"></div>'
-      + '<div class="impl-form-row"><label>Vigência fim (opcional)</label><input type="date" id="implAgVigFim"></div>'
+      + '<div id="implAgCamposFixo" class="form-grid c2">'
+      + '<div class="field full"><label>Dia da semana</label><select id="implAgDiaSemana">'+DIAS_SEMANA.map(function(d,i){ return '<option value="'+i+'">'+d+'</option>'; }).join('')+'</select></div>'
+      + '<div class="field"><label>Vigência início</label><input type="date" id="implAgVigIni" value="'+_iso(new Date())+'"></div>'
+      + '<div class="field"><label>Vigência fim</label><input type="date" id="implAgVigFim"></div>'
       + '</div>'
-      + '<div id="implAgCamposPontual" class="impl-form-grid" style="display:none">'
-      + '<div class="impl-form-row"><label>Data da visita</label><input type="date" id="implAgDataPontual" value="'+_iso(new Date())+'"></div>'
+      + '<div id="implAgCamposPontual" class="form-grid c2" style="display:none">'
+      + '<div class="field"><label>Data da visita</label><input type="date" id="implAgDataPontual" value="'+_iso(new Date())+'"></div>'
       + '</div>'
-      + '<div class="impl-form-row"><label>Observações</label><textarea id="implAgObs" rows="2"></textarea></div>'
-      + '<button class="impl-btn ok" onclick="_IMPL.criarAgenda()">🗓️ Agendar visita</button>'
-      + '</div>';
+      + '<div class="field"><label>Observações</label><textarea id="implAgObs" rows="2"></textarea></div>'
+      + '</div></div>'
+      + '<div class="form-bar"><button class="btn btn-primary" onclick="_IMPL.criarAgenda()">'+_ico('calendar',14)+' Agendar visita</button></div></div>';
 
-    html += '<div class="impl-secao"><div class="impl-secao-titulo">Visitas agendadas</div>';
-    if(!_agendaLista.length){
-      html += '<div class="impl-vazio">Nenhuma visita agendada ainda.</div>';
-    } else {
-      html += '<div class="impl-tab-wrap"><table class="impl-t"><thead><tr>'
-        + '<th>Cliente</th><th>Técnico</th><th>Padrão</th><th>Vigência</th><th>Status</th><th></th>'
-        + '</tr></thead><tbody>';
-      _agendaLista.forEach(function(a){
-        var padrao = a.tipo==='fixa_semanal' ? ('Toda '+DIAS_SEMANA[a.dia_semana]) : ('Em '+_fmtData(a.data_pontual));
-        var vigencia = a.tipo==='fixa_semanal' ? (_fmtData(a.vigencia_inicio)+' até '+(a.vigencia_fim?_fmtData(a.vigencia_fim):'indeterminado')) : '—';
-        html += '<tr><td>'+_esc(a.cliente_nome)+'</td><td>'+_esc(a.tecnico_nome)+'</td><td>'+padrao+'</td><td>'+vigencia+'</td>'
-          + '<td>'+(a.ativo?'<span class="impl-mini-tag ok">Ativa</span>':'<span class="impl-mini-tag neutro">Inativa</span>')+'</td>'
-          + '<td>'+(a.ativo?('<button class="impl-btn sec" onclick="_IMPL.desativarAgenda('+a.id+')">Desativar</button>'):'')+'</td></tr>';
-      });
-      html += '</tbody></table></div>';
+    // lista por dia (coluna esquerda)
+    var ativas = _agendaLista.filter(function(a){ return a.ativo; });
+    var inativas = _agendaLista.filter(function(a){ return !a.ativo; });
+    function linha(a){
+      var det = a.tipo==='fixa_semanal'
+        ? ('Toda '+DIAS_SEMANA[a.dia_semana].toLowerCase()+' · desde '+_fmtData(a.vigencia_inicio)+(a.vigencia_fim?(' até '+_fmtData(a.vigencia_fim)):''))
+        : ('Visita pontual em '+_fmtData(a.data_pontual));
+      return '<div class="list-row" style="cursor:default">'
+        + '<span class="avatar" style="width:28px;height:28px;font-size:11px">'+_esc((a.tecnico_nome||'?').trim().charAt(0).toUpperCase())+'</span>'
+        + '<div class="grow"><div style="font-weight:600">'+_esc(a.cliente_nome)+'</div>'
+        + '<div class="muted" style="font-size:12px">Técnico: '+_esc(a.tecnico_nome)+' · '+det+'</div></div>'
+        + (a.ativo?'<span class="badge b-ok">Ativa</span>':'<span class="badge">Inativa</span>')
+        + (a.ativo?('<button class="btn btn-secondary btn-sm" onclick="_IMPL.desativarAgenda('+a.id+')">Desativar</button>'):'')
+        + '</div>';
     }
-    html += '</div>';
-    alvo.innerHTML = html;
+    var lista = '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Agenda de visitas</h3>'
+      + '<div class="panel-s">Visitas agrupadas por dia da semana e datas pontuais</div></div><span class="badge b-info">'+ativas.length+' ativa(s)</span></div>';
+    if(!_agendaLista.length){
+      lista += '<div class="impl-vazio">Nenhuma visita agendada ainda.</div>';
+    } else {
+      var ordem = [1,2,3,4,5,6,0];
+      ordem.forEach(function(dia){
+        var itens = ativas.filter(function(a){ return a.tipo==='fixa_semanal' && Number(a.dia_semana)===dia; });
+        lista += '<div class="impl-dia'+(itens.length?'':' vazio')+'"><div class="impl-dia-h"><span>'+DIAS_SEMANA[dia]+'</span>'
+          + (itens.length ? '' : '<span class="impl-dia-vazio">Sem visitas</span>')
+          + '<span class="badge'+(itens.length?' b-brand':'')+'">'+itens.length+'</span></div>'
+          + (itens.length ? '<div class="list">'+itens.map(linha).join('')+'</div>' : '')
+          + '</div>';
+      });
+      var pontuais = ativas.filter(function(a){ return a.tipo!=='fixa_semanal'; }).sort(function(x,y){ return String(x.data_pontual).localeCompare(String(y.data_pontual)); });
+      if(pontuais.length){
+        lista += '<div class="impl-dia"><div class="impl-dia-h"><span>Datas específicas</span><span class="badge b-brand">'+pontuais.length+'</span></div><div class="list">'+pontuais.map(linha).join('')+'</div></div>';
+      }
+      if(inativas.length){
+        lista += '<div class="impl-dia"><div class="impl-dia-h"><span>Inativas</span><span class="badge">'+inativas.length+'</span></div><div class="list impl-inativas">'+inativas.map(linha).join('')+'</div></div>';
+      }
+    }
+    lista += '</div>';
+
+    alvo.innerHTML = '<div class="split r">'+lista+'<div class="stack">'+form+'</div></div>';
   }
 
   function _alternarTipoAgenda(){
@@ -29807,7 +29837,7 @@ const _IMPL = (function(){
       if(!rows.length){ listaEl.innerHTML = '<div class="impl-autocomplete-item impl-autocomplete-vazio">Nenhum cliente ativo encontrado.</div>'; return; }
       listaEl.innerHTML = rows.map(function(c){
         return '<div class="impl-autocomplete-item" onclick="_IMPL._selecionarClienteAgenda(\''+_esc(c.cd_canonico)+'\',\''+_esc(c.nm_canonico).replace(/'/g,"\\'")+'\')">'
-          + _esc(c.nm_canonico) + '<span class="impl-mini-tag neutro" style="margin-left:6px">última compra '+_fmtData(c.ultima_compra)+'</span></div>';
+          + _esc(c.nm_canonico) + '<span class="badge" style="margin-left:6px">última compra '+_fmtData(c.ultima_compra)+'</span></div>';
       }).join('');
     }catch(e){
       if(mySeq !== _buscaSeq) return;
@@ -29825,7 +29855,7 @@ const _IMPL = (function(){
     if(inp) inp.style.display='none';
     if(selEl){
       selEl.style.display='flex';
-      selEl.innerHTML = '<span>🏪 <b>'+_esc(nome)+'</b></span><span class="impl-remover-vinculo" onclick="_IMPL._limparClienteAgenda()">✕</span>';
+      selEl.innerHTML = '<span><b>'+_esc(nome)+'</b></span><span class="impl-remover-vinculo" onclick="_IMPL._limparClienteAgenda()">✕</span>';
     }
   }
   function _limparClienteAgenda(){
@@ -29862,7 +29892,7 @@ const _IMPL = (function(){
     }
     try{
       await _rpc('impl_agenda_criar', payload);
-      toast('✅ Visita agendada para '+_agendaClienteSelecionado.nm_canonico,'ok',3500);
+      toast('Visita agendada para '+_agendaClienteSelecionado.nm_canonico,'ok',3500);
       _limparClienteAgenda();
       document.getElementById('implAgTecnico').value = '';
       document.getElementById('implAgObs').value = '';
@@ -29883,7 +29913,7 @@ const _IMPL = (function(){
     if(!confirm('Concluir a inauguração e passar para acompanhamento periódico?')) return;
     try{
       await _rpc('impl_concluir_inauguracao', {p_impl_cliente_id:implId, p_concluido_por:_usuarioAtual()});
-      toast('✅ Inauguração concluída','ok',3000);
+      toast('Inauguração concluída','ok',3000);
       await abrirDetalhe(implId);
       await carregar();
     }catch(e){ toast('Erro: '+e.message,'err',4000); }
@@ -29898,7 +29928,7 @@ const _IMPL = (function(){
   function _marcarModoAtivo(modo){
     ['semana','mes','personalizado','pedidos'].forEach(function(m){
       var b = document.getElementById('implModo-'+m);
-      if(b) b.classList.toggle('sec', m!==modo);
+      if(b) b.classList.toggle('on', m===modo);
     });
   }
 
@@ -29919,7 +29949,7 @@ const _IMPL = (function(){
         f1 = new Date(i2); f1.setDate(f1.getDate()-1);
         i1 = new Date(f1.getFullYear(), f1.getMonth(), 1);
       }
-      area.innerHTML = '<div id="implCompResultado"><div class="impl-vazio">⏳ Calculando…</div></div>';
+      area.innerHTML = '<div id="implCompResultado"><div class="impl-vazio">Calculando…</div></div>';
       _compararPeriodos(implId, _iso(i1), _iso(f1), _iso(i2), _iso(f2));
     }
 
@@ -29931,13 +29961,13 @@ const _IMPL = (function(){
       var p1iniDef = _iso(new Date(p1fimTmp.getFullYear(), p1fimTmp.getMonth(), 1));
       var p1fimDef = _iso(p1fimTmp);
       area.innerHTML = '<div class="impl-periodo-custom">'
-        + '<div class="impl-form-grid">'
-        + '<div class="impl-form-row"><label>Período 1 · De</label><input type="date" id="implP1Ini" value="'+p1iniDef+'"></div>'
-        + '<div class="impl-form-row"><label>Período 1 · Até</label><input type="date" id="implP1Fim" value="'+p1fimDef+'"></div>'
-        + '<div class="impl-form-row"><label>Período 2 · De</label><input type="date" id="implP2Ini" value="'+p2iniDef+'"></div>'
-        + '<div class="impl-form-row"><label>Período 2 · Até</label><input type="date" id="implP2Fim" value="'+p2fimDef+'"></div>'
+        + '<div class="form-grid">'
+        + '<div class="field"><label>Período 1 · de</label><input type="date" id="implP1Ini" value="'+p1iniDef+'"></div>'
+        + '<div class="field"><label>Período 1 · até</label><input type="date" id="implP1Fim" value="'+p1fimDef+'"></div>'
+        + '<div class="field"><label>Período 2 · de</label><input type="date" id="implP2Ini" value="'+p2iniDef+'"></div>'
+        + '<div class="field"><label>Período 2 · até</label><input type="date" id="implP2Fim" value="'+p2fimDef+'"></div>'
         + '</div>'
-        + '<button class="impl-btn ok" onclick="_IMPL.aplicarPersonalizado(\''+implId+'\')">📊 Comparar períodos</button>'
+        + '<div style="margin-top:10px"><button class="btn btn-primary btn-sm" onclick="_IMPL.aplicarPersonalizado(\''+implId+'\')">'+_ico('chart',14)+' Comparar períodos</button></div>'
         + '</div><div id="implCompResultado"></div>';
     }
 
@@ -29945,12 +29975,11 @@ const _IMPL = (function(){
       var hj = new Date();
       var iniDef = new Date(hj); iniDef.setDate(iniDef.getDate()-30);
       area.innerHTML = '<div class="impl-periodo-custom">'
-        + '<div class="impl-form-grid">'
-        + '<div class="impl-form-row"><label>De</label><input type="date" id="implPedIni" value="'+_iso(iniDef)+'"></div>'
-        + '<div class="impl-form-row"><label>Até</label><input type="date" id="implPedFim" value="'+_iso(hj)+'"></div>'
-        + '</div>'
-        + '<button class="impl-btn ok" onclick="_IMPL.buscarPedidos(\''+implId+'\')">🔎 Buscar</button>'
-        + '</div><div id="implPedidosResultado"><div class="impl-vazio">⏳ Buscando…</div></div>';
+        + '<div class="row" style="align-items:flex-end">'
+        + '<div class="field"><label>De</label><input type="date" id="implPedIni" value="'+_iso(iniDef)+'"></div>'
+        + '<div class="field"><label>Até</label><input type="date" id="implPedFim" value="'+_iso(hj)+'"></div>'
+        + '<button class="btn btn-primary btn-sm" onclick="_IMPL.buscarPedidos(\''+implId+'\')">'+_ico('search',14)+' Buscar</button>'
+        + '</div></div><div id="implPedidosResultado"><div class="impl-vazio">Buscando…</div></div>';
       buscarPedidos(implId);
     }
   }
@@ -29967,7 +29996,7 @@ const _IMPL = (function(){
       var area = document.getElementById('implAnaliseArea');
       alvo = document.createElement('div'); alvo.id='implCompResultado'; area.appendChild(alvo);
     }
-    alvo.innerHTML = '<div class="impl-vazio">⏳ Calculando…</div>';
+    alvo.innerHTML = '<div class="impl-vazio">Calculando…</div>';
     await _compararPeriodos(implId, p1i, p1f, p2i, p2f);
   }
 
@@ -29983,7 +30012,7 @@ const _IMPL = (function(){
       _comparativoCache[implId] = {rows:rows, p1:[p1ini,p1fim], p2:[p2ini,p2fim]};
       _renderComparativo(implId, false);
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
     }
   }
 
@@ -30010,43 +30039,45 @@ const _IMPL = (function(){
       + '<span><b>Período 2:</b> '+_fmtData(cache.p2[0])+' a '+_fmtData(cache.p2[1])+'</span>'
       + '</div>';
 
-    html += '<div class="impl-resumo-comp">'
-      + '<div class="impl-resumo-card"><div class="n">'+_fmtBRL(totalVal2)+'</div><div class="l">Faturamento período 2'+(deltaValPct!==null?(' <span style="color:'+(deltaValPct>=0?'#2d8a4e':'#A63936')+'">('+(deltaValPct>=0?'+':'')+deltaValPct+'%)</span>'):'')+'</div></div>'
-      + '<div class="impl-resumo-card caiu"><div class="n">'+grupos.caiu.length+'</div><div class="l">Em queda</div></div>'
-      + '<div class="impl-resumo-card saiu"><div class="n">'+grupos.saiu_do_pedido.length+'</div><div class="l">Saíram do pedido</div></div>'
-      + '<div class="impl-resumo-card novo"><div class="n">'+grupos.novo_no_pedido.length+'</div><div class="l">Novos no pedido</div></div>'
-      + '<div class="impl-resumo-card subiu"><div class="n">'+grupos.subiu.length+'</div><div class="l">Em alta</div></div>'
-      + '<div class="impl-resumo-card estavel"><div class="n">'+grupos.estavel.length+'</div><div class="l">Estáveis</div></div>'
+    html += '<div class="kpis impl-resumo-comp">'
+      + '<div class="kpi"><div class="kpi-l">Faturamento período 2</div><div class="kpi-v" style="font-size:18px">'+_fmtBRL(totalVal2)+'</div>'
+      + (deltaValPct!==null?('<div class="kpi-d '+(deltaValPct>=0?'up':'down')+'">'+(deltaValPct>=0?'+':'')+deltaValPct+'% vs período 1</div>'):'<div class="kpi-d">sem base de comparação</div>')+'</div>'
+      + '<div class="kpi"><div class="kpi-l">Em queda</div><div class="kpi-v" style="color:var(--red)">'+grupos.caiu.length+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Saíram do pedido</div><div class="kpi-v" style="color:var(--red)">'+grupos.saiu_do_pedido.length+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Novos no pedido</div><div class="kpi-v" style="color:var(--green)">'+grupos.novo_no_pedido.length+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Em alta</div><div class="kpi-v" style="color:var(--green)">'+grupos.subiu.length+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Estáveis</div><div class="kpi-v" style="color:var(--text-tertiary)">'+grupos.estavel.length+'</div></div>'
       + '</div>';
 
     var visiveis = mostrarEstaveis ? rows : rows.filter(function(p){ return p.situacao!=='estavel'; });
 
     if(!visiveis.length){
-      html += '<div class="impl-vazio">Nenhuma variação relevante neste período — todos os '+rows.length+' produtos seguiram estáveis.</div>';
+      html += '<div class="impl-vazio">Nenhuma variação relevante neste período: todos os '+rows.length+' produtos seguiram estáveis.</div>';
     } else {
-      html += '<div class="impl-tab-wrap"><table class="impl-t"><thead><tr>'
+      html += '<div class="panel" style="margin-top:12px"><div class="dt-wrap impl-tab-wrap"><table class="dt"><thead><tr>'
         + '<th>Produto</th><th class="num">Período 1</th><th class="num">Período 2</th><th class="num">Variação</th><th class="num">Faturamento (P2)</th><th>Situação</th>'
         + '</tr></thead><tbody>';
       var maxQtd = Math.max.apply(null, rows.map(function(p){ return Math.max(Number(p.qtd_periodo1),Number(p.qtd_periodo2)); })) || 1;
-      var corSituacao = {caiu:'#A63936',saiu_do_pedido:'#A63936',novo_no_pedido:'#2d8a4e',subiu:'#2d8a4e',estavel:'#A9A19A'};
+      var corSituacao = {caiu:'var(--red)',saiu_do_pedido:'var(--red)',novo_no_pedido:'var(--green)',subiu:'var(--green)',estavel:'var(--text-tertiary)'};
+      var badgeSit = {caiu:'b-err',saiu_do_pedido:'b-err',novo_no_pedido:'b-ok',subiu:'b-ok',estavel:''};
       visiveis.forEach(function(p){
         var pct = p.pct_delta;
         var pctTxt = pct===null ? '—' : (pct>=0?'+':'')+pct+'%';
         var pctCls = pct===null ? '' : (pct>=0?'pos':'neg');
         var w2 = Math.round((Number(p.qtd_periodo2)/maxQtd)*100);
-        html += '<tr><td><span class="impl-produto-nome">'+_esc(p.nm_produto||p.referencia)+'</span>'+(p.nm_secao?('<span class="impl-produto-secao">'+_esc(p.nm_secao)+'</span>'):'')+'</td>'
+        html += '<tr><td><span class="impl-produto-nome strong">'+_esc(p.nm_produto||p.referencia)+'</span>'+(p.nm_secao?('<span class="impl-produto-secao">'+_esc(p.nm_secao)+'</span>'):'')+'</td>'
           + '<td class="num">'+Number(p.qtd_periodo1).toLocaleString('pt-BR')+'</td>'
           + '<td class="num"><span class="impl-mini-barra"><span class="trilho"><i style="width:'+w2+'%;background:'+corSituacao[p.situacao]+'"></i></span>'+Number(p.qtd_periodo2).toLocaleString('pt-BR')+'</span></td>'
           + '<td class="num impl-pct '+pctCls+'">'+pctTxt+'</td>'
           + '<td class="num">'+_fmtBRL(p.valor_periodo2)+'</td>'
-          + '<td><span class="impl-tag '+p.situacao+'">'+p.situacao.replace(/_/g,' ')+'</span></td></tr>';
+          + '<td><span class="badge '+(badgeSit[p.situacao]||'')+'">'+p.situacao.replace(/_/g,' ')+'</span></td></tr>';
       });
-      html += '</tbody></table></div>';
+      html += '</tbody></table></div></div>';
     }
 
     if(grupos.estavel.length){
       html += '<div class="impl-toggle-estaveis" onclick="_IMPL._toggleEstaveis(\''+implId+'\')">'
-        + (mostrarEstaveis ? '▲ Ocultar os '+grupos.estavel.length+' produtos estáveis' : '▼ Mostrar também os '+grupos.estavel.length+' produtos estáveis')
+        + (mostrarEstaveis ? 'Ocultar os '+grupos.estavel.length+' produtos estáveis' : 'Mostrar também os '+grupos.estavel.length+' produtos estáveis')
         + '</div>';
     }
     alvo.innerHTML = html;
@@ -30064,14 +30095,14 @@ const _IMPL = (function(){
     var fim = (document.getElementById('implPedFim')||{}).value;
     var alvo = document.getElementById('implPedidosResultado');
     if(!ini || !fim){ if(alvo) alvo.innerHTML = '<div class="impl-vazio">Informe o período.</div>'; return; }
-    if(alvo) alvo.innerHTML = '<div class="impl-vazio">⏳ Buscando…</div>';
+    if(alvo) alvo.innerHTML = '<div class="impl-vazio">Buscando…</div>';
     try{
       var r = await _rpc('impl_pedidos_cliente', {p_impl_cliente_id:implId, p_data_ini:ini, p_data_fim:fim});
       var rows = Array.isArray(r) ? r : (r||[]);
       _pedidosCache[implId] = rows;
       _renderPedidos(implId);
     }catch(e){
-      if(alvo) alvo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+      if(alvo) alvo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
     }
   }
 
@@ -30081,25 +30112,25 @@ const _IMPL = (function(){
     var rows = _pedidosCache[implId]||[];
     if(!rows.length){ alvo.innerHTML = '<div class="impl-vazio">Nenhum pedido faturado neste período.</div>'; return; }
     var totalVal = rows.reduce(function(s,p){ return s+Number(p.valor_total||0); },0);
-    var html = '<div class="impl-resumo-comp" style="margin-bottom:14px">'
-      + '<div class="impl-resumo-card"><div class="n">'+rows.length+'</div><div class="l">Dias com pedido</div></div>'
-      + '<div class="impl-resumo-card"><div class="n">'+_fmtBRL(totalVal)+'</div><div class="l">Total faturado</div></div>'
-      + '<div class="impl-resumo-card"><div class="n">'+_fmtBRL(totalVal/rows.length)+'</div><div class="l">Média por pedido</div></div>'
+    var html = '<div class="kpis impl-resumo-comp">'
+      + '<div class="kpi"><div class="kpi-l">Dias com pedido</div><div class="kpi-v">'+rows.length+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Total faturado</div><div class="kpi-v" style="font-size:18px">'+_fmtBRL(totalVal)+'</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Média por pedido</div><div class="kpi-v" style="font-size:18px">'+_fmtBRL(totalVal/rows.length)+'</div></div>'
       + '</div>';
-    html += '<div class="impl-tab-wrap"><table class="impl-t"><thead><tr>'
-      + '<th>Data</th><th class="num">Itens Diferentes</th><th class="num">Quantidade Total</th><th class="num">Valor do Pedido</th><th></th>'
+    html += '<div class="panel" style="margin-top:12px"><div class="dt-wrap impl-tab-wrap"><table class="dt"><thead><tr>'
+      + '<th>Data</th><th class="num">Itens diferentes</th><th class="num">Quantidade total</th><th class="num">Valor do pedido</th><th class="act"></th>'
       + '</tr></thead><tbody>';
     rows.forEach(function(p, idx){
       var rowId = 'pedrow'+idx;
       html += '<tr class="impl-pedido-linha" onclick="_IMPL.expandirPedido(\''+implId+'\',\''+p.data+'\',\''+rowId+'\')">'
-        + '<td><b>'+_fmtData(p.data)+'</b></td>'
+        + '<td class="strong">'+_fmtData(p.data)+'</td>'
         + '<td class="num">'+p.qtd_itens+'</td>'
         + '<td class="num">'+Number(p.quantidade_total).toLocaleString('pt-BR')+'</td>'
         + '<td class="num">'+_fmtBRL(p.valor_total)+'</td>'
-        + '<td style="text-align:right;color:#CB6527;font-size:11px">ver itens ▾</td></tr>'
-        + '<tr id="'+rowId+'" style="display:none"><td colspan="5" style="padding:0;background:#F8F7F6"><div id="'+rowId+'-conteudo" style="padding:10px 16px"></div></td></tr>';
+        + '<td class="act muted">Ver itens '+_ico('chevronD',12)+'</td></tr>'
+        + '<tr id="'+rowId+'" style="display:none" class="impl-ped-det"><td colspan="5" style="padding:0"><div id="'+rowId+'-conteudo" style="padding:10px 16px"></div></td></tr>';
     });
-    html += '</tbody></table></div>';
+    html += '</tbody></table></div></div>';
     alvo.innerHTML = html;
   }
 
@@ -30110,7 +30141,7 @@ const _IMPL = (function(){
     var abrindo = linha.style.display==='none';
     linha.style.display = abrindo ? '' : 'none';
     if(abrindo && !conteudo.innerHTML){
-      conteudo.innerHTML = '<div class="impl-vazio">⏳ Carregando itens…</div>';
+      conteudo.innerHTML = '<div class="impl-vazio">Carregando itens…</div>';
       try{
         var r = await _rpc('impl_pedido_itens', {p_impl_cliente_id:implId, p_data:data});
         var itens = Array.isArray(r) ? r : (r||[]);
@@ -30119,7 +30150,7 @@ const _IMPL = (function(){
             return '<tr><td>'+_esc(it.nm_produto||it.referencia)+'</td><td class="num">'+Number(it.quantidade).toLocaleString('pt-BR')+'</td><td class="num">'+_fmtBRL(it.valor)+'</td></tr>';
           }).join('') + '</tbody></table>') : '<div class="impl-vazio">Sem itens.</div>';
       }catch(e){
-        conteudo.innerHTML = '<div class="impl-vazio">⚠️ Erro: '+_esc(e.message)+'</div>';
+        conteudo.innerHTML = '<div class="impl-vazio">Erro: '+_esc(e.message)+'</div>';
       }
     }
   }
@@ -30128,28 +30159,47 @@ const _IMPL = (function(){
   function _renderRelatorio(){
     var alvo = document.getElementById('implRelatorioConteudo');
     if(!alvo) return;
-    if(!_lista.length){ alvo.innerHTML = '<div class="impl-vazio">Nenhum dado para relatório ainda.</div>'; return; }
-    var html = '<div class="impl-relatorio-hdr">'
-      + '<div style="font-size:13px;color:var(--text-secondary);font-weight:700">Visão geral de todos os clientes em implantação</div>'
-      + '<button class="impl-btn sec" onclick="_IMPL.exportarRelatorioCSV()">⬇ Exportar CSV</button>'
+    if(!_lista.length){ alvo.innerHTML = '<div class="panel"><div class="impl-vazio">Nenhum dado para relatório ainda.</div></div>'; return; }
+    var n = _lista.length;
+    var concl = _lista.filter(function(c){ return c.status==='concluido'; }).length;
+    var andamento = n - concl;
+    var totVis = _lista.reduce(function(s,c){ return s+Number(c.total_visitas||0); }, 0);
+    var totPend = _lista.reduce(function(s,c){ return s+Number(c.notificacoes_pendentes||0); }, 0);
+    var progMedio = Math.round(_lista.reduce(function(s,c){ return s+_etapasCliente(c).pct; }, 0)/n);
+    var vinc = _lista.filter(function(c){ return c.cliente_cod_canonico; }).length;
+
+    var html = '<div class="stack">';
+    html += '<div class="kpis">'
+      + '<div class="kpi"><div class="kpi-l">Clientes acompanhados</div><div class="kpi-v">'+n+'</div><div class="kpi-d">'+andamento+' em andamento · '+concl+' concluído(s)</div></div>'
+      + '<div class="kpi accent"><div class="kpi-l">Progresso médio</div><div class="kpi-v">'+progMedio+'%</div><div class="kpi-d">das 4 etapas de implantação</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Visitas realizadas</div><div class="kpi-v">'+totVis+'</div><div class="kpi-d">no total</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Pendências hoje</div><div class="kpi-v"'+(totPend?' style="color:var(--red)"':'')+'>'+totPend+'</div><div class="kpi-d">visitas a registrar</div></div>'
+      + '<div class="kpi"><div class="kpi-l">Vinculados ao BI</div><div class="kpi-v">'+vinc+'<span class="impl-kpi-de">/'+n+'</span></div><div class="kpi-d">vendas acompanhadas</div></div>'
       + '</div>';
-    html += '<div class="impl-tab-wrap"><table class="impl-t"><thead><tr>'
-      + '<th>Cliente</th><th>Status</th><th>Técnico</th><th>Previsão Inauguração</th><th>Última Visita</th><th class="num">Total Visitas</th><th class="num">Dias em Acompanhamento</th><th>Vínculo BI</th><th class="num">Pendências</th>'
+
+    html += '<div class="panel"><div class="panel-h"><div><h3 class="panel-t">Visão geral das implantações</h3>'
+      + '<div class="panel-s">Clique em uma linha para abrir o cliente</div></div>'
+      + '<button class="btn btn-secondary btn-sm" onclick="_IMPL.exportarRelatorioCSV()">'+_ico('download',14)+' Exportar CSV</button></div>'
+      + '<div class="dt-wrap"><table class="dt"><thead><tr>'
+      + '<th>Cliente</th><th>Status</th><th style="width:130px">Progresso</th><th>Técnico</th><th>Previsão inauguração</th><th>Última visita</th><th class="num">Visitas</th><th class="num">Dias em acomp.</th><th>Vínculo BI</th><th class="num">Pendências</th>'
       + '</tr></thead><tbody>';
     _lista.forEach(function(c){
+      var et = _etapasCliente(c);
       html += '<tr style="cursor:pointer" onclick="_IMPL.abrirDetalhe(\''+c.id+'\')">'
-        + '<td><span class="impl-produto-nome">'+_esc(c.cliente_nome)+'</span></td>'
-        + '<td>'+STATUS_LABELS[c.status]+'</td>'
-        + '<td>'+_esc(c.tecnico_nome||'—')+'</td>'
-        + '<td>'+_fmtData(c.data_prevista_inauguracao)+'</td>'
-        + '<td>'+_fmtData(c.ultima_visita)+'</td>'
+        + '<td class="strong nowrap">'+_esc(c.cliente_nome)+'</td>'
+        + '<td>'+_badgeStatus(c.status)+'</td>'
+        + '<td><div class="impl-share"><div class="impl-bar"><i style="width:'+et.pct+'%"></i></div><span>'+et.pct+'%</span></div></td>'
+        + '<td class="nowrap">'+_esc(c.tecnico_nome||'—')+'</td>'
+        + '<td class="nowrap">'+_fmtData(c.data_prevista_inauguracao)+'</td>'
+        + '<td class="nowrap">'+_fmtData(c.ultima_visita)+'</td>'
         + '<td class="num">'+(c.total_visitas||0)+'</td>'
         + '<td class="num">'+(c.dias_em_acompanhamento||0)+'</td>'
-        + '<td>'+(c.cliente_cod_canonico?'<span class="impl-mini-tag ok">🔗 Vinculado</span>':'<span class="impl-mini-tag warn">Sem vínculo</span>')+'</td>'
-        + '<td class="num">'+(Number(c.notificacoes_pendentes)>0?('<span class="impl-mini-tag alerta">'+c.notificacoes_pendentes+'</span>'):'—')+'</td>'
+        + '<td>'+(c.cliente_cod_canonico?'<span class="badge b-ok">Vinculado</span>':'<span class="badge b-warn">Sem vínculo</span>')+'</td>'
+        + '<td class="num">'+(Number(c.notificacoes_pendentes)>0?('<span class="badge b-err">'+c.notificacoes_pendentes+'</span>'):'—')+'</td>'
         + '</tr>';
     });
-    html += '</tbody></table></div>';
+    html += '</tbody></table></div>'
+      + '<div class="dt-foot"><span><b>'+n+'</b> cliente(s)</span><span>Total de visitas: <b>'+totVis+'</b></span></div></div></div>';
     alvo.innerHTML = html;
   }
 
