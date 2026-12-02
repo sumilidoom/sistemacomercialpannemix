@@ -1,1 +1,123 @@
-/* Estilos do módulo: receitas. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* Estilos do módulo: Receitas & Custos. Usa as classes de assets/pnx-ui.css; aqui só o que é específico. */
+
+/* ── Página ─────────────────────────────────────────────────────────────── */
+#mgr-receitas-mgr .pg{padding:16px 20px 32px;}
+#mgr-receitas-mgr .rc-search{flex:1 1 240px;max-width:380px;min-width:180px;}
+#mgr-receitas-mgr .pg-bar select{min-width:160px;}
+#mgr-receitas-mgr .rc-status{padding:10px 14px;border-radius:6px;font-size:12.5px;line-height:1.5;background:var(--s2);border:1px solid var(--border);color:var(--text-secondary);}
+#mgr-receitas-mgr .rc-status.ok{background:var(--green-glow);border-color:transparent;color:var(--green);}
+#mgr-receitas-mgr .rc-status.err{background:var(--red-glow);border-color:transparent;color:var(--red);}
+#mgr-receitas-mgr .rc-status.loading{background:var(--blue-glow);border-color:transparent;color:var(--blue);}
+#mgr-receitas-mgr .import-status{padding:10px 14px;border-radius:6px;font-size:12.5px;}
+#mgr-receitas-mgr .rc-note{font-size:12px;line-height:1.55;color:var(--text-secondary);background:var(--s2);border-left:3px solid var(--brand);border-radius:4px;padding:9px 12px;}
+#mgr-receitas-mgr .rc-big{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;}
+#mgr-receitas-mgr .rc-chart-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-tertiary);font-size:13px;text-align:center;}
+#mgr-receitas-mgr .hc-seg button{padding:6px 16px;}
+#mgr-receitas-mgr .tabs{margin-top:-2px;}
+
+/* ── Menu de ações (details) ────────────────────────────────────────────── */
+.rc-menu{position:relative;}
+.rc-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none;}
+.rc-menu>summary::-webkit-details-marker{display:none;}
+.rc-menu-list{position:absolute;right:0;top:calc(100% + 4px);min-width:240px;z-index:30;background:var(--s1);border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;}
+.rc-menu-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:4px;font-size:13px;color:var(--text);cursor:pointer;}
+.rc-menu-item:hover{background:var(--s3);}
+
+/* ── Fichas técnicas ────────────────────────────────────────────────────── */
+#mgr-receitas-mgr .rc-ing-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12.5px;}
+#mgr-receitas-mgr .rc-pct{display:flex;align-items:center;gap:8px;}
+#mgr-receitas-mgr .rc-pct span{width:34px;text-align:right;font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums;}
+#mgr-receitas-mgr .rc-pct-bar{flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden;min-width:50px;}
+#mgr-receitas-mgr .rc-pct-bar i{display:block;height:100%;background:var(--brand);border-radius:3px;}
+#mgr-receitas-mgr .rc-pct-bar i.pi{background:var(--purple);}
+#mgr-receitas-mgr .rc-cost-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+#mgr-receitas-mgr .rc-cost-main span{font-size:12px;color:var(--text-tertiary);}
+#mgr-receitas-mgr .rc-cost-main b{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;}
+#mgr-receitas-mgr .rc-ft-split{align-items:start;}
+#mgr-receitas-mgr .rc-ft-split .split-note{display:none;}
+
+/* ── Simulador de precificação ──────────────────────────────────────────── */
+#mgr-receitas-mgr .rc-sim{grid-template-columns:minmax(240px,280px) minmax(0,1fr);}
+#mgr-receitas-mgr #precifKpis[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));}
+#mgr-receitas-mgr #precifKpis[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr));}
+#mgr-receitas-mgr #precifKpis .kpi-v{font-size:20px;}
+#mgr-receitas-mgr #hcKpis .kpi{text-align:left;}
+#mgr-receitas-mgr .dt td.ctr .rc-markup{display:inline-block;}
+#mgr-receitas-mgr .dt td.ctr{white-space:nowrap;}
+#mgr-receitas-mgr .rc-sim-in{position:sticky;top:8px;}
+#mgr-receitas-mgr .rc-markup{width:62px;text-align:center;padding:3px 6px;font-variant-numeric:tabular-nums;}
+#mgr-receitas-mgr .rc-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;}
+#mgr-receitas-mgr .rc-mini{display:flex;flex-direction:column;gap:3px;}
+#mgr-receitas-mgr .rc-mini span{font-size:11.5px;color:var(--text-tertiary);}
+#mgr-receitas-mgr .rc-mini b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;}
+
+/* ── Histórico: painel lateral de impacto ───────────────────────────────── */
+.rc-drawer{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.35);}
+.rc-drawer-box{position:absolute;right:0;top:0;bottom:0;width:480px;max-width:100vw;background:var(--s1);border-left:1px solid var(--border);box-shadow:-8px 0 32px rgba(0,0,0,.25);display:flex;flex-direction:column;}
+#mgr-receitas-mgr #hcKpis .kpi{min-width:0;}
+
+/* ── Modais (matéria-prima, ficha, impressão) ───────────────────────────── */
+.rc-modal{padding:0 !important;display:flex;flex-direction:column;max-height:92vh;overflow:hidden;}
+.rc-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);}
+.rc-modal-b{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;flex:1;}
+.rc-modal-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:var(--s2);}
+.rc-ft-head{display:flex;gap:16px;align-items:flex-start;}
+.rc-foto{width:96px;height:96px;border-radius:6px;border:1.5px dashed var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;cursor:pointer;background:var(--s2);color:var(--text-tertiary);}
+.rc-foto:hover{border-color:var(--brand);}
+.rc-paste{border:1.5px dashed var(--border);border-radius:6px;padding:12px 14px;cursor:pointer;text-align:center;background:var(--s2);display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-secondary);}
+.rc-paste:hover{border-color:var(--brand);}
+.rc-paste b{font-size:12.5px;color:var(--text);}
+.rc-paste em{font-style:normal;color:var(--text);}
+.rc-ft-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:12.5px;}
+.rc-ft-sum>div{display:flex;flex-direction:column;gap:3px;}
+.rc-ft-sum span{color:var(--text-tertiary);font-size:12px;}
+.rc-ft-sum b{font-size:16px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;}
+.rc-ft-total{grid-column:1/-1;border-top:1px solid var(--border);padding-top:10px;flex-direction:row !important;align-items:baseline;justify-content:space-between;}
+.rc-ft-total b{font-size:22px !important;color:var(--green) !important;}
+.rc-opt{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;background:var(--s2);border-radius:6px;border:1px solid var(--border);}
+.rc-opt input{width:16px;height:16px;accent-color:var(--brand);}
+#ftPrintOptModal{z-index:9500 !important;}
+#modalFT .ing-input-row{grid-template-columns:minmax(0,1fr) 84px 72px 84px 34px !important;}
+#modalFT .ing-input-row input,#modalFT .ing-input-row select{min-height:30px;}
+
+/* ── Controles (inputs/selects sem classe) ──────────────────────────────── */
+#mgr-receitas-mgr :is(.pg-bar,.field,.panel-b,.panel-h,.dt) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+#modalMP .field :is(input,select,textarea),#modalFT .field :is(input,select,textarea){
+  box-sizing:border-box;height:32px;min-height:32px;padding:0 10px;border:1px solid var(--border) !important;border-radius:5px !important;
+  background-color:var(--s1) !important;color:var(--text);font-size:13px !important;line-height:1.2;box-shadow:none;}
+#mgr-receitas-mgr :is(.pg-bar,.field,.panel-b,.panel-h) select,#modalMP .field select,#modalFT .field select{
+  appearance:none;-webkit-appearance:none;padding-right:28px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d8279' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;background-position:right 9px center !important;background-size:12px !important;}
+#mgr-receitas-mgr :is(.pg-bar,.field,.panel-b,.panel-h) :is(input,select,textarea):hover,#modalMP .field :is(input,select):hover,#modalFT .field :is(input,select):hover{border-color:var(--border-hover) !important;}
+#mgr-receitas-mgr :is(.pg-bar,.field,.panel-b,.panel-h) :is(input,select,textarea):focus,#modalMP .field :is(input,select):focus,#modalFT .field :is(input,select):focus{border-color:var(--brand) !important;box-shadow:0 0 0 3px var(--gold-glow);outline:none;}
+#mgr-receitas-mgr .pg-bar input.rc-search{padding-left:32px;background-position:10px center !important;background-repeat:no-repeat !important;}
+#mgr-receitas-mgr input.rc-markup{height:28px;min-height:28px;width:64px;}
+#mgr-receitas-mgr .pg-bar .btn,#mgr-receitas-mgr .pg-actions .btn{min-height:32px;height:32px;padding:0 12px;font-size:13px;}
+#mgr-receitas-mgr summary.btn{display:inline-flex;align-items:center;}
+
+/* ── Tipografia da grade e selos (sentence case) ────────────────────────── */
+#mgr-receitas-mgr .dt thead th{text-transform:none;letter-spacing:0;font-size:11.5px;}
+#mgr-receitas-mgr .dt tbody td{padding:6px 12px;height:34px;line-height:1.3;font-size:12.5px;}
+#mgr-receitas-mgr .dt thead th{padding:8px 12px;background:var(--s2);}
+#mgr-receitas-mgr .badge{text-transform:none;letter-spacing:0;font-size:11.5px;}
+#mgr-receitas-mgr .kpi-l{text-transform:none;letter-spacing:0;}
+#mgr-receitas-mgr .tabs .tab{text-transform:none;letter-spacing:0;}
+
+/* o shell cobre o topo (barra + abas, ~82px) acima dos modais: mantém o conteúdo abaixo dele */
+@media(min-width:769px){
+  #modalMP .rc-modal,#modalFT .rc-modal{max-height:calc(100vh - 176px);}
+}
+
+@media(max-width:1100px){
+  #mgr-receitas-mgr .rc-sim{grid-template-columns:minmax(0,1fr);}
+  #mgr-receitas-mgr .rc-sim-in{position:static;}
+}
+@media(max-width:680px){
+  .rc-ft-head{flex-direction:column;}
+  .rc-ft-sum{grid-template-columns:minmax(0,1fr);}
+  .rc-menu-list{right:auto;left:0;}
+  #mgr-receitas-mgr .rc-search{max-width:none;flex-basis:100%;}
+  #modalFT .ing-input-row{grid-template-columns:minmax(0,1fr) 64px 60px 34px !important;}
+  #modalFT .ing-input-row>div{display:none;}
+}

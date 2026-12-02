@@ -1,1 +1,92 @@
-/* Estilos do módulo: precos. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* Estilos do módulo: Tabela de Preços (gestor #mgr-precos-mgr e app #mod-precos). Usa as classes de assets/pnx-ui.css. */
+
+.pr-pg{padding:16px 20px 32px;}
+.pr-search{flex:1 1 240px;max-width:380px;min-width:180px;}
+.pr-hint{font-size:12px;max-width:340px;}
+.pr-status{padding:10px 14px;border-radius:6px;font-size:12.5px;line-height:1.5;background:var(--s2);border:1px solid var(--border);color:var(--text-secondary);}
+.pr-status.import-status,.pr-pg .import-status{border-radius:6px;font-size:12.5px;}
+.pr-help{margin:0;font-size:12.5px;line-height:1.6;color:var(--text-secondary);}
+.pr-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary);white-space:nowrap;cursor:pointer;}
+
+/* ── Menu de ações (details) ────────────────────────────────────────────── */
+.pr-menu{position:relative;}
+.pr-menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;user-select:none;}
+.pr-menu>summary::-webkit-details-marker{display:none;}
+.pr-menu-list{position:absolute;right:0;top:calc(100% + 4px);min-width:310px;z-index:30;background:var(--s1);border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;}
+.pr-menu-item{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:4px;font-size:13px;color:var(--text);cursor:pointer;background:transparent;border:0;width:100%;text-align:left;box-sizing:border-box;}
+.pr-menu-item b{font-weight:600;font-size:13px;}
+.pr-menu-item small{font-size:11.5px;color:var(--text-tertiary);}
+.pr-menu-item:hover{background:var(--s3);}
+.pr-menu-sep{height:1px;background:var(--border);margin:4px 0;}
+
+/* ── Tabelas de preço: cartões ──────────────────────────────────────────── */
+.pr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;}
+.pr-card{background:var(--s1);border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;min-width:0;}
+.pr-card:hover{border-color:var(--border-hover);}
+.pr-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px 4px;}
+.pr-card-name{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.3;word-break:break-word;}
+.pr-card-desc{padding:0 14px;font-size:12.5px;color:var(--text-secondary);min-height:18px;}
+.pr-card-meta{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px 12px;font-size:12px;color:var(--text-tertiary);align-items:center;}
+.pr-card-meta b{color:var(--text);}
+.pr-card-f{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding:9px 12px;border-top:1px solid var(--border);background:var(--s2);border-radius:0 0 6px 6px;}
+
+/* ── Ordem das categorias ───────────────────────────────────────────────── */
+#mgr-precos-mgr .cat-order-list{max-width:none;gap:6px;}
+#mgr-precos-mgr .cat-order-item{padding:8px 12px;border-radius:5px;background:var(--s1);}
+#mgr-precos-mgr .cat-order-handle{display:inline-flex;color:var(--text-tertiary);}
+#mgr-precos-mgr .cat-order-name{font-size:13px;font-weight:500;}
+
+/* ── App: grupos por categoria ──────────────────────────────────────────── */
+.pr-groups{display:flex;flex-direction:column;gap:14px;}
+#mod-precos .pr-sub{background:var(--s2);color:var(--text-secondary);font-size:11.5px;font-weight:600;}
+#mod-precos .d-page{padding:0;}
+#prAppPg{gap:14px;}
+
+/* ── Controles (inputs/selects sem classe) ──────────────────────────────── */
+:is(#mgr-precos-mgr,#mod-precos) :is(.pg-bar,.field,.panel-b) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+:is(#modalTabela,#modalProduto,#modalPreco,#modalExportarProdutos) :is(.field,.pg-bar,.row) :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=file]){
+  box-sizing:border-box;height:32px;min-height:32px;padding:0 10px;border:1px solid var(--border) !important;border-radius:5px !important;
+  background-color:var(--s1) !important;color:var(--text);font-size:13px !important;line-height:1.2;box-shadow:none;}
+:is(#modalProduto) .field textarea{height:auto;min-height:64px;padding:8px 10px;}
+:is(#mgr-precos-mgr,#mod-precos) :is(.pg-bar,.field) select,:is(#modalTabela,#modalProduto,#modalPreco,#modalExportarProdutos) :is(.field,.row) select{
+  appearance:none;-webkit-appearance:none;padding-right:28px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238d8279' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;background-position:right 9px center !important;background-size:12px !important;}
+:is(#mgr-precos-mgr,#mod-precos) :is(.pg-bar,.field) :is(input,select):hover,:is(#modalTabela,#modalProduto,#modalPreco,#modalExportarProdutos) :is(.field,.row) :is(input,select):hover{border-color:var(--border-hover) !important;}
+:is(#mgr-precos-mgr,#mod-precos) :is(.pg-bar,.field) :is(input,select):focus,:is(#modalTabela,#modalProduto,#modalPreco,#modalExportarProdutos) :is(.field,.row) :is(input,select,textarea):focus{border-color:var(--brand) !important;box-shadow:0 0 0 3px var(--gold-glow);outline:none;}
+:is(#mgr-precos-mgr,#mod-precos) .pg-bar input.pr-search,#modalTabela input.pr-search{padding-left:32px;background-position:10px center !important;background-repeat:no-repeat !important;}
+#modalPreco input[readonly]{background-color:var(--s2) !important;color:var(--text-secondary);}
+:is(#mgr-precos-mgr,#mod-precos) :is(.pg-bar,.pg-actions) .btn{min-height:32px;height:32px;padding:0 12px;font-size:13px;}
+#mgr-precos-mgr .btn-sm,#mgr-precos-mgr .pr-card .btn{min-height:28px;height:28px;padding:0 10px;font-size:12.5px;}
+
+/* ── Grade e selos (sentence case) ──────────────────────────────────────── */
+:is(#mgr-precos-mgr,#mod-precos) .dt thead th{text-transform:none;letter-spacing:0;font-size:11.5px;padding:8px 12px;background:var(--s2);}
+:is(#mgr-precos-mgr,#mod-precos) .dt tbody td{padding:6px 12px;height:34px;line-height:1.3;font-size:12.5px;}
+:is(#mgr-precos-mgr,#mod-precos) .badge{text-transform:none;letter-spacing:0;font-size:11.5px;}
+:is(#mgr-precos-mgr,#mod-precos) .kpi-l{text-transform:none;letter-spacing:0;}
+:is(#mgr-precos-mgr,#mod-precos) .tabs .tab{text-transform:none;letter-spacing:0;}
+#mgr-precos-mgr .seg button{padding:6px 16px;}
+
+/* ── Modais ─────────────────────────────────────────────────────────────── */
+.pr-modal{padding:0 !important;display:flex;flex-direction:column;max-height:92vh;overflow:hidden;}
+.pr-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);}
+.pr-modal-b{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;}
+.pr-modal-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--border);background:var(--s2);}
+.pr-note{font-size:12.5px;line-height:1.6;color:var(--text-secondary);background:var(--s2);border-radius:6px;padding:10px 14px;}
+.pr-note b{color:var(--text);}
+.pr-note ul{margin:6px 0 0;padding-left:18px;}
+#modalTabela .tab-prod-sel{border:1px solid var(--border);border-radius:6px;}
+#modalTabela .tab-prod-row{padding:6px 12px;border-bottom:1px solid var(--s3);font-size:12.5px;}
+#modalTabela .tab-prod-row:hover{background:rgba(203,101,39,.06);}
+#modalTabela .tab-prod-row input[type=number]{height:28px;min-height:28px;width:100px;padding:0 8px;border:1px solid var(--border);border-radius:4px;background:var(--s1);color:var(--text);font-size:12.5px;}
+@media(min-width:769px){
+  :is(#modalTabela,#modalProduto,#modalPreco,#modalExportarProdutos) .pr-modal{max-height:calc(100vh - 176px);}
+}
+@media(max-width:680px){
+  .pr-menu-list{right:auto;left:0;min-width:260px;}
+  .pr-search{max-width:none;flex-basis:100%;}
+  .pr-cards{grid-template-columns:minmax(0,1fr);}
+}
+.pr-pg .pg-bar select{min-width:190px;}
+.pr-pg .pr-hint{display:none;}
+#modalTabela .row select{min-width:190px;}
