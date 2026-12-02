@@ -3534,176 +3534,6 @@ body.has-tabs .tabs-bar{display:flex;}
   #rcpanel-preco .table-modern td:nth-child(2){ display:none !important; }
 }
 
-/* ════════════════════════════════════════════
-   MÓDULO RASTREABILIDADE DE LOTES
-   Todos os estilos scoped em #mod-rastreabilidade
-════════════════════════════════════════════ */
-#mod-rastreabilidade { overflow: hidden; }
-#mod-rastreabilidade .rast-body { flex:1; overflow-y:auto; padding:14px 12px; -webkit-overflow-scrolling:touch; }
-#mod-rastreabilidade .rast-page { display:none; }
-#mod-rastreabilidade .rast-page.active { display:block; }
-
-/* Stats */
-#mod-rastreabilidade .rast-stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px;}
-#mod-rastreabilidade .rast-stat-card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;}
-#mod-rastreabilidade .rast-stat-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-#mod-rastreabilidade .rast-stat-num{font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--gold);line-height:1;}
-#mod-rastreabilidade .rast-stat-lbl{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;}
-#mod-rastreabilidade .rast-stat-card.rast-stat-alert .rast-stat-num{color:#e85c3c;}
-#mod-rastreabilidade .rast-stat-card.rast-stat-warn .rast-stat-num{color:var(--gold);}
-#mod-rastreabilidade .rast-stat-card.rast-stat-ok .rast-stat-num{color:var(--green);}
-
-/* Busca + filtros data */
-#mod-rastreabilidade .rast-search-wrap{position:relative;margin-bottom:10px;}
-#mod-rastreabilidade .rast-search-input{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px 10px 36px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
-#mod-rastreabilidade .rast-search-input:focus{border-color:var(--gold);}
-#mod-rastreabilidade .rast-search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);}
-#mod-rastreabilidade .rast-date-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
-#mod-rastreabilidade .rast-date-lbl{display:block;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;font-family:'Inter',sans-serif;}
-#mod-rastreabilidade .rast-date-inp{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--text);font-family:monospace;font-size:13px;outline:none;transition:border-color .2s;}
-#mod-rastreabilidade .rast-date-inp:focus{border-color:var(--gold);}
-#mod-rastreabilidade .rast-result-count{font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:8px;}
-
-/* Group label */
-#mod-rastreabilidade .rast-group-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 4px 5px;font-family:'Inter',sans-serif;}
-
-/* Reg item */
-#mod-rastreabilidade .rast-reg-item{background:var(--s1);border:1px solid var(--border);border-left:3px solid transparent;border-radius:8px;padding:13px 13px 13px 12px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .18s;margin-bottom:8px;}
-#mod-rastreabilidade .rast-reg-item:hover{border-color:rgba(203,101,39,.35);border-left-color:var(--gold);background:var(--s2);}
-#mod-rastreabilidade .rast-reg-item.item-ok{border-left-color:rgba(62,154,106,.5);}
-#mod-rastreabilidade .rast-reg-item.item-warn{border-left-color:rgba(203,101,39,.7);}
-#mod-rastreabilidade .rast-reg-item.item-bad{border-left-color:#e85c3c;}
-#mod-rastreabilidade .rast-reg-icon{width:38px;height:38px;background:var(--s2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-#mod-rastreabilidade .rast-reg-info{flex:1;min-width:0;}
-#mod-rastreabilidade .rast-reg-produto{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#mod-rastreabilidade .rast-reg-sub{font-size:11px;color:var(--muted);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;}
-#mod-rastreabilidade .rast-reg-lote{font-family:monospace;font-size:10px;color:var(--gold);background:rgba(203,101,39,.08);padding:2px 7px;border-radius:20px;border:1px solid rgba(203,101,39,.2);white-space:nowrap;}
-#mod-rastreabilidade .rast-alert-badge{font-size:9px;font-family:monospace;padding:2px 6px;border-radius:20px;margin-right:4px;}
-#mod-rastreabilidade .rast-alert-bad{background:rgba(232,92,60,.1);color:#e85c3c;border:1px solid rgba(232,92,60,.3);}
-#mod-rastreabilidade .rast-alert-warn{background:rgba(203,101,39,.1);color:var(--gold);border:1px solid rgba(203,101,39,.3);}
-
-/* Cards */
-#mod-rastreabilidade .rast-card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:15px;margin-bottom:12px;}
-
-/* Form */
-#mod-rastreabilidade .rast-form-lbl{display:block;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;}
-#mod-rastreabilidade .rast-form-inp,#mod-rastreabilidade .rast-form-sel{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
-#mod-rastreabilidade .rast-form-inp:focus,#mod-rastreabilidade .rast-form-sel:focus{border-color:var(--gold);}
-#mod-rastreabilidade .rast-form-inp.readonly{opacity:.6;cursor:default;}
-#mod-rastreabilidade .rast-form-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-#mod-rastreabilidade .rast-form-grp{margin-bottom:12px;}
-@media(max-width:520px){#mod-rastreabilidade .rast-form-row2{grid-template-columns:1fr;}}
-
-/* Steps */
-#mod-rastreabilidade .rast-steps{display:flex;gap:6px;margin-bottom:20px;}
-#mod-rastreabilidade .rast-step{flex:1;height:4px;border-radius:2px;background:var(--s3);}
-#mod-rastreabilidade .rast-step.done{background:var(--gold);}
-#mod-rastreabilidade .rast-step.active{background:rgba(203,101,39,.4);}
-
-/* Product grid */
-#mod-rastreabilidade .rast-prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
-#mod-rastreabilidade .rast-prod-btn{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 11px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;color:var(--text);text-align:left;transition:all .18s;display:flex;align-items:center;gap:8px;}
-#mod-rastreabilidade .rast-prod-btn:hover{border-color:rgba(203,101,39,.4);}
-#mod-rastreabilidade .rast-prod-btn.selected{border-color:var(--gold);background:rgba(203,101,39,.08);color:var(--gold);}
-#mod-rastreabilidade .rast-prod-search{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:9px 13px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;margin-bottom:10px;}
-#mod-rastreabilidade .rast-prod-search:focus{border-color:var(--gold);}
-
-/* Insumo form card */
-#mod-rastreabilidade .rast-insumo-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:10px;}
-#mod-rastreabilidade .rast-insumo-name{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;display:flex;align-items:center;gap:6px;}
-#mod-rastreabilidade .rast-insumo-num{background:rgba(203,101,39,.12);color:var(--gold);font-family:monospace;font-size:10px;padding:2px 7px;border-radius:20px;}
-
-/* Detalhe */
-#mod-rastreabilidade .rast-detail-header{background:linear-gradient(135deg,var(--s2),var(--s3));border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;}
-#mod-rastreabilidade .rast-detail-nome{font-family:'Inter',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
-#mod-rastreabilidade .rast-meta-row{display:flex;gap:8px;flex-wrap:wrap;}
-#mod-rastreabilidade .rast-meta-pill{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:12px;}
-#mod-rastreabilidade .rast-meta-pill.gold{border-color:rgba(203,101,39,.4);color:var(--gold);}
-
-/* Insumo table */
-#mod-rastreabilidade .rast-table{width:100%;border-collapse:collapse;font-size:13px;}
-#mod-rastreabilidade .rast-table th{text-align:left;padding:7px 9px;font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--border);}
-#mod-rastreabilidade .rast-table td{padding:9px;border-bottom:1px solid rgba(45,53,72,.5);vertical-align:top;}
-#mod-rastreabilidade .rast-table tr:last-child td{border-bottom:none;}
-#mod-rastreabilidade .rast-insumo-lbl{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--gold);}
-#mod-rastreabilidade .rast-mono{font-family:monospace;font-size:12px;}
-#mod-rastreabilidade .rast-tag-val{font-family:monospace;font-size:11px;padding:2px 7px;border-radius:20px;}
-#mod-rastreabilidade .rast-tag-ok{background:rgba(62,154,106,.1);color:var(--green);border:1px solid rgba(62,154,106,.3);}
-#mod-rastreabilidade .rast-tag-warn{background:rgba(203,101,39,.1);color:var(--gold);border:1px solid rgba(203,101,39,.3);}
-#mod-rastreabilidade .rast-tag-bad{background:rgba(232,92,60,.1);color:#e85c3c;border:1px solid rgba(232,92,60,.3);}
-
-/* Busca por insumo */
-#mod-rastreabilidade .rast-busca-result{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:13px;margin-bottom:8px;cursor:pointer;transition:border-color .18s;}
-#mod-rastreabilidade .rast-busca-result:hover{border-color:rgba(203,101,39,.4);}
-#mod-rastreabilidade .rast-busca-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(203,101,39,.08);color:var(--gold);border:1px solid rgba(203,101,39,.2);border-radius:20px;padding:3px 10px;font-size:11px;font-family:monospace;}
-
-/* Fichas */
-#mod-rastreabilidade .rast-fichas-search{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:9px 13px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;margin-bottom:10px;}
-#mod-rastreabilidade .rast-fichas-search:focus{border-color:var(--gold);}
-#mod-rastreabilidade .rast-cat-bar{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;padding-bottom:2px;}
-#mod-rastreabilidade .rast-cat-bar::-webkit-scrollbar{display:none;}
-#mod-rastreabilidade .rast-cat-chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--s2);font-size:12px;cursor:pointer;transition:all .18s;white-space:nowrap;flex-shrink:0;}
-#mod-rastreabilidade .rast-cat-chip.active{background:rgba(203,101,39,.1);border-color:rgba(203,101,39,.5);color:var(--gold);font-weight:600;}
-#mod-rastreabilidade .rast-ficha-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-@media(min-width:600px){#mod-rastreabilidade .rast-ficha-grid{grid-template-columns:repeat(3,1fr);}}
-#mod-rastreabilidade .rast-ficha-card{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:all .18s;position:relative;}
-#mod-rastreabilidade .rast-ficha-card:hover{border-color:rgba(203,101,39,.4);background:var(--s2);}
-#mod-rastreabilidade .rast-ficha-card.selected{border-color:var(--gold);background:rgba(203,101,39,.06);}
-#mod-rastreabilidade .rast-ficha-check{position:absolute;top:9px;right:9px;width:19px;height:19px;border-radius:50%;border:2px solid var(--border);background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .18s;}
-#mod-rastreabilidade .rast-ficha-card.selected .rast-ficha-check{background:var(--gold);border-color:var(--gold);color:#000;}
-#mod-rastreabilidade .rast-select-bar{background:var(--s2);border:1px solid rgba(203,101,39,.3);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;}
-#mod-rastreabilidade .rast-select-count{color:var(--gold);font-weight:700;font-family:monospace;}
-#mod-rastreabilidade .rast-fonte-badge{font-size:9px;font-family:monospace;padding:2px 6px;border-radius:20px;margin-top:4px;display:inline-block;}
-#mod-rastreabilidade .rast-fonte-live{background:rgba(58,120,168,.1);color:var(--blue);border:1px solid rgba(58,120,168,.3);}
-#mod-rastreabilidade .rast-fonte-local{background:rgba(62,154,106,.1);color:var(--green);border:1px solid rgba(62,154,106,.3);}
-
-/* Ficha detalhe */
-#mod-rastreabilidade .rast-ficha-dh{background:linear-gradient(135deg,var(--s2),var(--s3));border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;}
-#mod-rastreabilidade .rast-ficha-nome{font-family:'Inter',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;}
-#mod-rastreabilidade .rast-ficha-id-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
-#mod-rastreabilidade .rast-id-cell{padding:10px 0;border-bottom:1px solid rgba(45,53,72,.5);}
-#mod-rastreabilidade .rast-id-cell.pad-left{padding-left:16px;}
-#mod-rastreabilidade .rast-id-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-family:monospace;margin-bottom:3px;}
-#mod-rastreabilidade .rast-id-val{font-size:13px;font-weight:600;}
-#mod-rastreabilidade .rast-id-val.gold{font-family:monospace;color:var(--gold);font-size:14px;}
-#mod-rastreabilidade .rast-insumo-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(45,53,72,.5);}
-#mod-rastreabilidade .rast-insumo-row:last-child{border-bottom:none;}
-#mod-rastreabilidade .rast-insumo-idx{font-family:monospace;font-size:10px;color:var(--muted);width:22px;flex-shrink:0;text-align:right;}
-#mod-rastreabilidade .rast-insumo-nome-lbl{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;}
-
-/* Sync status */
-#mod-rastreabilidade .rast-sync{display:flex;align-items:center;gap:6px;font-family:monospace;font-size:10px;color:var(--muted);background:var(--s2);padding:4px 10px;border-radius:20px;border:1px solid var(--border);cursor:pointer;transition:all .2s;float:right;}
-#mod-rastreabilidade .rast-sync:hover{border-color:var(--gold);}
-#mod-rastreabilidade .rast-sync-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s;}
-#mod-rastreabilidade .rast-sync-dot.ok{background:var(--green);}
-#mod-rastreabilidade .rast-sync-dot.loading{background:var(--gold);animation:rastPulse 1s infinite;}
-#mod-rastreabilidade .rast-sync-dot.err{background:#e85c3c;}
-@keyframes rastPulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-
-/* Assinaturas */
-#mod-rastreabilidade .rast-ass-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px;}
-@media(max-width:520px){#mod-rastreabilidade .rast-ass-row{grid-template-columns:1fr;}}
-#mod-rastreabilidade .rast-ass-box{text-align:center;border-top:1px solid var(--border);padding-top:7px;}
-#mod-rastreabilidade .rast-ass-nome{font-size:11px;font-weight:600;}
-#mod-rastreabilidade .rast-ass-cargo{font-size:10px;color:var(--muted);}
-
-/* Empty state */
-#mod-rastreabilidade .rast-empty{text-align:center;padding:40px 20px;color:var(--muted);}
-#mod-rastreabilidade .rast-empty-icon{font-size:40px;margin-bottom:10px;}
-#mod-rastreabilidade .rast-empty p{font-size:13px;line-height:1.6;}
-
-/* Modal */
-#rast-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:flex-end;justify-content:center;}
-#rast-modal-overlay.open{display:flex;}
-#rast-modal-box{background:var(--s1);border:1px solid var(--border);border-radius:14px 14px 0 0;width:100%;max-width:560px;padding:22px;}
-@media(min-width:640px){#rast-modal-overlay{align-items:center;}#rast-modal-box{border-radius:10px;}}
-
-/* Print fichas */
-@media print {
-  #rast-ficha-print-doc{font-family:Arial,sans-serif;color:#000;}
-  .rast-print-page{page-break-after:always;padding:18mm 20mm;}
-  .rast-print-page:last-child{page-break-after:auto;}
-}
 
 </style>
 </head>
@@ -4817,13 +4647,14 @@ body.has-tabs .tabs-bar{display:flex;}
        MÓDULO RASTREABILIDADE DE LOTES
   ════════════════════════════════════════ -->
   <div class="sys-module" id="mod-rastreabilidade">
-    <!-- Tabs de navegação internas -->
-    <div style="display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;padding:0 12px;flex-shrink:0;">
-      <button class="sys-tab active" id="rtab-lista"  onclick="_RAST.navTab('lista',this)">📋 Registros <span id="rast-pend-badge" style="display:none;background:#e85c3c;color:#fff;font-size:9px;font-weight:700;border-radius:20px;padding:1px 6px;font-family:monospace;margin-left:3px;"></span></button>
-      <button class="sys-tab"        id="rtab-novo"   onclick="_RAST.navTab('novo',this)">➕ Novo</button>
-      <button class="sys-tab"        id="rtab-busca"  onclick="_RAST.navTab('busca',this)">🔍 Rastrear</button>
-      <button class="sys-tab"        id="rtab-fichas" onclick="_RAST.navTab('fichas',this)">📄 Fichas</button>
-      <div style="flex:1;"></div>
+    <!-- Barra de abas -->
+    <div class="rast-top">
+      <div class="tabs rast-tabs">
+        <button class="sys-tab tab active" id="rtab-lista"  onclick="_RAST.navTab('lista',this)">Registros <span class="badge b-err" id="rast-pend-badge" style="display:none;"></span></button>
+        <button class="sys-tab tab"        id="rtab-novo"   onclick="_RAST.navTab('novo',this)">Novo</button>
+        <button class="sys-tab tab"        id="rtab-busca"  onclick="_RAST.navTab('busca',this)">Rastrear</button>
+        <button class="sys-tab tab"        id="rtab-fichas" onclick="_RAST.navTab('fichas',this)">Fichas</button>
+      </div>
       <div class="rast-sync" id="rast-sync-status" onclick="_RAST.sincronizarProdutos()" title="Sincronizar produtos">
         <div class="rast-sync-dot" id="rast-sync-dot"></div>
         <span id="rast-sync-txt">—</span>
@@ -4833,131 +4664,192 @@ body.has-tabs .tabs-bar{display:flex;}
     <!-- Corpo scrollável -->
     <div class="rast-body" id="rast-body">
 
-      <!-- ── LISTA ── -->
-      <div class="rast-page active" id="rast-page-lista">
-        <div class="rast-stats-row" id="rast-stats-row"></div>
-        <div class="rast-search-wrap">
-          <svg class="rast-search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input class="rast-search-input" id="rast-lista-search" placeholder="Buscar produto, lote, responsável..." oninput="_RAST.renderLista()">
+      <!-- ── REGISTROS ── -->
+      <div class="rast-page active" id="rast-page-lista"><div class="pg">
+        <div class="pg-head">
+          <div>
+            <h2 class="pg-title">Lotes de produção</h2>
+            <p class="pg-sub">Origem dos insumos de cada lote produzido, com controle de validade.</p>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-secondary btn-sm" onclick="_RAST.navTab('busca',document.getElementById('rtab-busca'))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Rastrear insumo</button>
+            <button class="btn btn-primary btn-sm" onclick="_RAST.navTab('novo',document.getElementById('rtab-novo'))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Novo lote</button>
+          </div>
         </div>
-        <div class="rast-date-row">
-          <div><label class="rast-date-lbl">De</label><input class="rast-date-inp" id="rast-filtro-ini" type="date" onchange="_RAST.renderLista()"></div>
-          <div><label class="rast-date-lbl">Até</label><input class="rast-date-inp" id="rast-filtro-fim" type="date" onchange="_RAST.renderLista()"></div>
+
+        <div class="kpis" id="rast-stats-row"></div>
+
+        <div class="pg-bar">
+          <div class="rast-search grow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="rast-lista-search" placeholder="Buscar produto, lote, responsável, marca..." oninput="_RAST.renderLista()">
+          </div>
+          <span class="sep"></span>
+          <label class="lbl" for="rast-filtro-ini">Período</label>
+          <input id="rast-filtro-ini" type="date" onchange="_RAST.renderLista()" title="De">
+          <label class="lbl" for="rast-filtro-fim">até</label>
+          <input id="rast-filtro-fim" type="date" onchange="_RAST.renderLista()" title="Até">
+          <span class="sep"></span>
+          <label class="lbl" for="rast-filtro-status">Validade</label>
+          <select id="rast-filtro-status" onchange="_RAST.renderLista()">
+            <option value="">Todas</option>
+            <option value="ok">Em dia</option>
+            <option value="warn">A vencer (30 dias)</option>
+            <option value="bad">Com insumo vencido</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="_RAST.limparFiltros()">Limpar</button>
         </div>
-        <div class="rast-result-count" id="rast-result-count"></div>
-        <div id="rast-reg-list"></div>
-      </div>
+
+        <div class="panel">
+          <div class="panel-h"><h3 class="panel-t">Registros</h3><span class="panel-s" id="rast-result-count"></span></div>
+          <div class="panel-b flush" id="rast-reg-list"></div>
+        </div>
+      </div></div>
 
       <!-- ── NOVO ── -->
-      <div class="rast-page" id="rast-page-novo">
-        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;margin-bottom:3px;">Novo Registro</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Preencha os dados do lote de produção</div>
-        <div class="rast-steps">
-          <div class="rast-step active" id="rast-step-0"></div>
-          <div class="rast-step" id="rast-step-1"></div>
-          <div class="rast-step" id="rast-step-2"></div>
+      <div class="rast-page" id="rast-page-novo"><div class="pg">
+        <div class="pg-head">
+          <div>
+            <h2 class="pg-title">Novo registro de lote</h2>
+            <p class="pg-sub">Informe o produto, o lote interno e os lotes de origem de cada insumo.</p>
+          </div>
+          <div class="rast-steps">
+            <div class="rast-step active" id="rast-step-0"><i>1</i><span>Produto e lote</span></div>
+            <div class="rast-step" id="rast-step-1"><i>2</i><span>Insumos e validades</span></div>
+            <div class="rast-step" id="rast-step-2"><i>3</i><span>Revisão</span></div>
+          </div>
         </div>
 
-        <div id="rast-form-s0">
-          <div class="rast-card">
-            <div class="rast-form-grp">
-              <label class="rast-form-lbl">Buscar Produto</label>
-              <input class="rast-prod-search" id="rast-prod-search" placeholder="Digite para filtrar..." oninput="_RAST.filtrarProdGrid()">
-            </div>
-            <div class="rast-form-grp" style="margin-bottom:0;">
-              <label class="rast-form-lbl">Selecione o Produto <span id="rast-prod-count" style="font-weight:400;color:var(--muted);"></span></label>
+        <div id="rast-form-s0" class="stack">
+          <div class="fieldset">
+            <div class="legend">Produto</div>
+            <div class="fs-body">
+              <div class="row" style="margin-bottom:10px;">
+                <div class="rast-search grow" style="max-width:420px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="rast-prod-search" placeholder="Filtrar produtos..." oninput="_RAST.filtrarProdGrid()">
+                </div>
+                <span class="muted" id="rast-prod-count"></span>
+              </div>
               <div id="rast-prod-grid" class="rast-prod-grid"></div>
             </div>
           </div>
+
           <div id="rast-header-fields" style="display:none;">
-            <div class="rast-card">
-              <div class="rast-form-row2">
-                <div class="rast-form-grp"><label class="rast-form-lbl">Data de Produção</label><input class="rast-form-inp" id="rast-f-data" type="date" onchange="_RAST.gerarLoteInterno()"></div>
-                <div class="rast-form-grp"><label class="rast-form-lbl">Quantidade</label><input class="rast-form-inp" id="rast-f-qtde" type="text" placeholder="Ex: 50 kg"></div>
+            <div class="fieldset">
+              <div class="legend">Identificação do lote e responsável</div>
+              <div class="fs-body">
+                <div class="form-grid">
+                  <div class="field"><label for="rast-f-data">Data de produção</label><input id="rast-f-data" type="date" onchange="_RAST.gerarLoteInterno()"></div>
+                  <div class="field"><label for="rast-f-qtde">Quantidade</label><input id="rast-f-qtde" type="text" placeholder="Ex: 50 kg"></div>
+                  <div class="field"><label for="rast-f-lote">Lote interno</label><input id="rast-f-lote" type="text" placeholder="Ex: PNX-20260525-COC-001"></div>
+                  <div class="field"><label for="rast-f-resp">Responsável pelo lote</label><input id="rast-f-resp" type="text" placeholder="Nome do responsável"></div>
+                </div>
               </div>
-              <div class="rast-form-grp"><label class="rast-form-lbl">Lote Interno</label><input class="rast-form-inp" id="rast-f-lote" type="text" placeholder="Ex: PNX-20260525-COC-001"></div>
-              <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Responsável pelo Lote</label><input class="rast-form-inp" id="rast-f-resp" type="text" placeholder="Nome do responsável"></div>
+              <div class="form-bar"><button class="btn btn-primary" onclick="_RAST.irS1()">Próximo: insumos</button></div>
             </div>
-            <button class="action-btn" style="width:100%;justify-content:center;" onclick="_RAST.irS1()">Próximo: Insumos →</button>
           </div>
         </div>
 
         <div id="rast-form-s1" style="display:none;">
           <div id="rast-insumos-wrap"></div>
-          <div style="display:flex;gap:8px;margin-top:14px;">
-            <button class="action-btn" style="flex:1;" onclick="_RAST.irS0()">← Voltar</button>
-            <button class="action-btn" style="flex:2;" onclick="_RAST.irS2()">Revisar →</button>
+          <div class="form-bar rast-formbar">
+            <button class="btn btn-secondary" onclick="_RAST.irS0()">Voltar</button>
+            <button class="btn btn-primary" onclick="_RAST.irS2()">Revisar</button>
           </div>
         </div>
 
         <div id="rast-form-s2" style="display:none;">
           <div id="rast-revisao-wrap"></div>
-          <div style="display:flex;gap:8px;margin-top:14px;">
-            <button class="action-btn" style="flex:1;" onclick="_RAST.irS1()">← Editar</button>
-            <button class="action-btn" style="flex:2;background:var(--green);color:#000;" onclick="_RAST.salvarRegistro()">✓ Salvar Registro</button>
+          <div class="form-bar rast-formbar">
+            <button class="btn btn-secondary" onclick="_RAST.irS1()">Editar</button>
+            <button class="btn btn-primary" onclick="_RAST.salvarRegistro()">Salvar registro</button>
           </div>
         </div>
-      </div>
+      </div></div>
 
       <!-- ── DETALHE ── -->
-      <div class="rast-page" id="rast-page-detalhe">
-        <button class="action-btn" style="margin-bottom:14px;" onclick="_RAST.voltarLista()">← Voltar</button>
+      <div class="rast-page" id="rast-page-detalhe"><div class="pg">
+        <div class="pg-head">
+          <div class="row">
+            <button class="btn btn-secondary btn-sm" onclick="_RAST.voltarLista()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Registros</button>
+            <h2 class="pg-title">Detalhe do lote</h2>
+          </div>
+          <div class="pg-actions" id="rast-detalhe-acoes"></div>
+        </div>
         <div id="rast-detalhe-content"></div>
-        <div id="rast-detalhe-acoes" style="display:flex;gap:8px;margin-top:14px;"></div>
-      </div>
+      </div></div>
 
-      <!-- ── BUSCA POR INSUMO ── -->
-      <div class="rast-page" id="rast-page-busca">
-        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;margin-bottom:3px;">Rastrear por Insumo</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Encontre todos os lotes que usaram um insumo específico</div>
-        <div class="rast-form-row2" style="margin-bottom:10px;">
-          <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Insumo</label><select class="rast-form-sel" id="rast-busca-insumo"><option value="">— Qualquer insumo —</option></select></div>
-          <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Lote do Fornecedor</label><input class="rast-form-inp" id="rast-busca-lote" type="text" placeholder="Nº do lote"></div>
+      <!-- ── RASTREAR ── -->
+      <div class="rast-page" id="rast-page-busca"><div class="pg">
+        <div class="pg-head">
+          <div>
+            <h2 class="pg-title">Rastrear por insumo</h2>
+            <p class="pg-sub">Do lote do fornecedor aos lotes produzidos: encontre onde cada insumo foi usado.</p>
+          </div>
         </div>
-        <div class="rast-form-row2" style="margin-bottom:14px;">
-          <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Marca</label><input class="rast-form-inp" id="rast-busca-marca" type="text" placeholder="Filtrar por marca"></div>
-          <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Data (a partir de)</label><input class="rast-form-inp" id="rast-busca-data" type="date"></div>
+        <div class="pg-bar rast-busca-bar">
+          <div class="field"><label for="rast-busca-insumo">Insumo</label><select id="rast-busca-insumo"><option value="">— Qualquer insumo —</option></select></div>
+          <div class="field"><label for="rast-busca-lote">Lote do fornecedor</label><input id="rast-busca-lote" type="text" placeholder="Nº do lote"></div>
+          <div class="field"><label for="rast-busca-marca">Marca</label><input id="rast-busca-marca" type="text" placeholder="Filtrar por marca"></div>
+          <div class="field"><label for="rast-busca-data">Produzido a partir de</label><input id="rast-busca-data" type="date"></div>
+          <div class="field"><label>&nbsp;</label><button class="btn btn-primary" onclick="_RAST.executarBusca()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Rastrear</button></div>
         </div>
-        <button class="action-btn" style="width:100%;justify-content:center;" onclick="_RAST.executarBusca()">🔍 Rastrear</button>
-        <div id="rast-busca-results" style="margin-top:16px;"></div>
-      </div>
+        <div id="rast-busca-results"></div>
+      </div></div>
 
       <!-- ── FICHAS TÉCNICAS ── -->
-      <div class="rast-page" id="rast-page-fichas">
-        <div id="rast-fichas-lista">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-            <input class="rast-fichas-search" id="rast-fichas-search" style="flex:1;margin:0;" placeholder="Buscar produto..." oninput="_RAST.renderFichasGrid()">
-            <button class="action-btn" id="rast-btn-sel-all" onclick="_RAST.toggleSelTodos()" style="white-space:nowrap;flex-shrink:0;">Selecionar todos</button>
+      <div class="rast-page" id="rast-page-fichas"><div class="pg">
+        <div id="rast-fichas-lista" class="stack">
+          <div class="pg-head">
+            <div>
+              <h2 class="pg-title">Fichas técnicas</h2>
+              <p class="pg-sub">Composição e rendimento dos produtos, para consulta e impressão.</p>
+            </div>
           </div>
-          <div class="rast-cat-bar" id="rast-cat-bar"></div>
+          <div class="pg-bar">
+            <div class="rast-search grow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="rast-fichas-search" placeholder="Buscar produto..." oninput="_RAST.renderFichasGrid()">
+            </div>
+            <span class="sep"></span>
+            <div class="rast-cat-bar" id="rast-cat-bar"></div>
+            <span class="sep"></span>
+            <button class="btn btn-secondary btn-sm" id="rast-btn-sel-all" onclick="_RAST.toggleSelTodos()">Selecionar todos</button>
+          </div>
           <div class="rast-select-bar" id="rast-select-bar" style="display:none;">
-            <span>🖨</span>
-            <span><span class="rast-select-count" id="rast-sel-count">0</span> produto(s)</span>
-            <div style="flex:1;"></div>
-            <button class="action-btn" onclick="_RAST.imprimirSelecionados()">Imprimir</button>
-            <button class="action-btn" style="background:var(--s3);" onclick="_RAST.limparSelFichas()">✕</button>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span><b id="rast-sel-count">0</b> produto(s) selecionado(s)</span>
+            <div class="grow"></div>
+            <button class="btn btn-primary btn-sm" onclick="_RAST.imprimirSelecionados()">Imprimir</button>
+            <button class="btn btn-secondary btn-sm" onclick="_RAST.limparSelFichas()">Limpar seleção</button>
           </div>
           <div class="rast-ficha-grid" id="rast-ficha-grid"></div>
         </div>
         <div id="rast-fichas-detalhe" style="display:none;">
-          <button class="action-btn" style="margin-bottom:14px;" onclick="_RAST.voltarFichasLista()">← Voltar</button>
-          <div id="rast-ficha-detalhe-content"></div>
-          <div style="margin-top:14px;">
-            <button class="action-btn" onclick="_RAST.imprimirFichaAtual()">🖨 Imprimir ficha</button>
+          <div class="pg-head" style="margin-bottom:14px;">
+            <div class="row">
+              <button class="btn btn-secondary btn-sm" onclick="_RAST.voltarFichasLista()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Fichas</button>
+              <h2 class="pg-title">Ficha técnica</h2>
+            </div>
+            <div class="pg-actions">
+              <button class="btn btn-primary btn-sm" onclick="_RAST.imprimirFichaAtual()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir ficha</button>
+            </div>
           </div>
+          <div id="rast-ficha-detalhe-content"></div>
         </div>
-      </div>
+      </div></div>
 
     </div><!-- /rast-body -->
 
     <!-- Modal confirmação -->
     <div id="rast-modal-overlay">
       <div id="rast-modal-box">
-        <div style="font-family:'Inter',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px;" id="rast-modal-title"></div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:18px;" id="rast-modal-sub"></div>
-        <div style="display:flex;gap:8px;">
-          <button class="action-btn" style="flex:1;background:var(--s3);" onclick="_RAST.fecharModal()">Cancelar</button>
-          <button class="action-btn" style="flex:1;background:rgba(232,92,60,.15);color:#e85c3c;border:1px solid rgba(232,92,60,.3);" id="rast-modal-btn">Confirmar</button>
+        <div class="rast-modal-t" id="rast-modal-title"></div>
+        <div class="rast-modal-s" id="rast-modal-sub"></div>
+        <div class="rast-modal-f">
+          <button class="btn btn-secondary" onclick="_RAST.fecharModal()">Cancelar</button>
+          <button class="btn btn-primary" id="rast-modal-btn">Confirmar</button>
         </div>
       </div>
     </div>
@@ -5054,126 +4946,44 @@ body.has-tabs .tabs-bar{display:flex;}
 
   <!-- ── VITRINES MODULE (Gerador de Layout de Vitrine, integrado) ── -->
   <div class="sys-module" id="mod-vitrines">
-    <style>
-      #mod-vitrines{
-        --vl-bg:#F4EFE4; --vl-panel:#FFFFFF; --vl-ink:#2C2118; --vl-muted:#8A7A66;
-        --vl-line:#E1D6C4; --vl-accent:#9C3E20; --vl-accent-ink:#FFFFFF; --vl-accent-soft:#F3E3D8;
-        --vl-danger:#B23A2E; --vl-radius:10px;
-      }
-      #mod-vitrines .vl-serif{font-family:'Fraunces','Inter',serif;}
-      #mod-vitrines .vl-app{display:flex;flex-direction:row;width:100%;height:100%;min-height:0;min-width:0;background:var(--vl-bg);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
-      #mod-vitrines .vl-sidebar{width:250px;flex:0 0 250px;flex-shrink:0;background:#FBF8F2;border-right:1px solid var(--vl-line);display:flex;flex-direction:column;overflow:hidden;}
-      #mod-vitrines .vl-sidebar-section{padding:12px 12px 4px;}
-      #mod-vitrines .vl-sidebar-section h2{font-size:11px;letter-spacing:.2px;color:var(--vl-muted);margin:0 0 6px;font-weight:700;}
-      #mod-vitrines .vl-page-list{flex:1;overflow-y:auto;padding:0 8px;}
-      #mod-vitrines .vl-page-item{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent;cursor:pointer;}
-      #mod-vitrines .vl-page-item:hover{background:#F1E9DB;}
-      #mod-vitrines .vl-page-item.active{background:var(--vl-accent-soft);border-color:var(--vl-accent);}
-      #mod-vitrines .vl-page-item .vl-pnum{width:20px;height:20px;border-radius:5px;background:var(--vl-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none;}
-      #mod-vitrines .vl-page-item.active .vl-pnum{background:var(--vl-accent);}
-      #mod-vitrines .vl-page-item .vl-ptitle{flex:1;min-width:0;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--vl-ink);}
-      #mod-vitrines .vl-page-item .vl-ptitle b{display:block;font-size:12px;}
-      #mod-vitrines .vl-page-item .vl-ptitle span{display:block;color:var(--vl-muted);font-size:10.5px;}
-      #mod-vitrines .vl-btn{border:1px solid var(--vl-line);background:#fff;color:var(--vl-ink);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
-      #mod-vitrines .vl-btn:hover{border-color:var(--vl-accent);}
-      #mod-vitrines .vl-btn.vl-primary{background:var(--vl-accent);color:var(--vl-accent-ink);border-color:var(--vl-accent);}
-      #mod-vitrines .vl-btn.vl-primary:hover{background:#82311a;}
-      #mod-vitrines .vl-btn.vl-ghost{background:transparent;}
-      #mod-vitrines .vl-btn.vl-danger{color:var(--vl-danger);border-color:#ecd3ce;}
-      #mod-vitrines .vl-btn.vl-danger:hover{background:#FBEAE6;}
-      #mod-vitrines .vl-btn.vl-block{width:100%;}
-      #mod-vitrines .vl-btn:disabled{opacity:.4;cursor:not-allowed;}
-      #mod-vitrines .vl-sidebar-footer{padding:10px 12px 12px;border-top:1px solid var(--vl-line);display:flex;flex-direction:column;gap:7px;}
-      #mod-vitrines .vl-row2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-      #mod-vitrines .vl-stage-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
-      #mod-vitrines .vl-toolbar{background:var(--vl-panel);border-bottom:1px solid var(--vl-line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;}
-      #mod-vitrines .vl-field{display:flex;flex-direction:column;gap:3px;}
-      #mod-vitrines .vl-field label{font-size:10px;font-weight:700;color:var(--vl-muted);}
-      #mod-vitrines .vl-field input[type=text]{border:1px solid var(--vl-line);border-radius:7px;padding:6px 8px;font-size:12.5px;min-width:170px;background:#FBF9F5;color:var(--vl-ink);}
-      #mod-vitrines .vl-field select{border:1px solid var(--vl-line);border-radius:7px;padding:6px 8px;font-size:12.5px;background:#FBF9F5;color:var(--vl-ink);}
-      #mod-vitrines .vl-toolbar .vl-spacer{flex:1;}
-      #mod-vitrines .vl-file-btn{position:relative;overflow:hidden;}
-      #mod-vitrines .vl-file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
-      #mod-vitrines .vl-stage-scroll{flex:1;overflow:auto;display:flex;justify-content:flex-start;align-items:flex-start;padding:14px;background:radial-gradient(circle at 1px 1px, #00000009 1px, transparent 0) 0 0/16px 16px, var(--vl-bg);}
-      #mod-vitrines .vl-stage-frame{box-shadow:0 10px 30px rgba(30,20,10,.18), 0 0 0 1px rgba(30,20,10,.06);background:#fff;width:100%;}
-      /* Wrapper fluido: ocupa 100% da largura da coluna central e mantém a
-         proporção A4 (1000x1414). O template interno (tamanho fixo de projeto)
-         é escalado por container-query, então acompanha QUALQUER nível de zoom
-         sem depender de recálculo em JavaScript. */
-      #mod-vitrines .vl-page-fluid{position:relative;width:100%;aspect-ratio:1000/1414;overflow:hidden;container-type:inline-size;background:#fff;}
-      #mod-vitrines .vl-page-fluid > .vl-page-template{position:absolute;top:0;left:0;transform-origin:top left;transform:scale(calc(100cqw / 1000px));}
-      #mod-vitrines .vl-hint-empty{margin:60px auto;text-align:center;color:var(--vl-muted);max-width:280px;font-size:13px;}
-      #mod-vitrines .vl-legend-panel{width:290px;flex:0 0 290px;flex-shrink:0;background:#FBF8F2;border-left:1px solid var(--vl-line);display:flex;flex-direction:column;overflow:hidden;}
-      #mod-vitrines .vl-legend-head{padding:12px 12px 8px;border-bottom:1px solid var(--vl-line);}
-      #mod-vitrines .vl-legend-head h2{font-size:13px;margin:0 0 3px;font-weight:700;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-head p{margin:0;font-size:11px;color:var(--vl-muted);line-height:1.4;}
-      #mod-vitrines .vl-legend-list{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:6px;}
-      #mod-vitrines .vl-legend-row{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--vl-line);border-radius:8px;padding:5px 5px 5px 7px;}
-      #mod-vitrines .vl-legend-row .vl-badge{width:20px;height:20px;border-radius:5px;border:2px solid var(--vl-ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none;background:#fff;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row input{flex:1;min-width:0;border:none;outline:none;font-size:12px;padding:3px 2px;background:transparent;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row .vl-mini{border:none;background:transparent;color:var(--vl-muted);padding:2px 4px;font-size:11px;border-radius:5px;cursor:pointer;}
-      #mod-vitrines .vl-legend-row .vl-mini:hover{background:#F1E9DB;color:var(--vl-ink);}
-      #mod-vitrines .vl-legend-row .vl-mini.vl-del:hover{background:#FBEAE6;color:var(--vl-danger);}
-      #mod-vitrines .vl-legend-empty{color:var(--vl-muted);font-size:12px;text-align:center;padding:20px 8px;line-height:1.5;}
-      #mod-vitrines .vl-legend-foot{padding:10px 12px 12px;border-top:1px solid var(--vl-line);display:flex;flex-direction:column;gap:7px;}
-      #mod-vitrines .vl-page-template{width:1000px;height:1414px;position:relative;background:#fff;overflow:hidden;font-family:'Fraunces',serif;color:#111;}
-      #mod-vitrines .vl-page-template .vl-bg-layer{position:absolute;inset:0;background-repeat:repeat;background-size:300px 300px;pointer-events:none;}
-      #mod-vitrines .vl-page-template .vl-title-block{position:relative;text-align:center;padding-top:56px;padding-bottom:8px;}
-      #mod-vitrines .vl-page-template .vl-title-block .vl-t1, #mod-vitrines .vl-page-template .vl-title-block .vl-t2{font-size:34px;font-weight:600;letter-spacing:.3px;line-height:1.25;}
-      #mod-vitrines .vl-page-template .vl-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:10px 0 0;}
-      #mod-vitrines .vl-img-box{width:660px;height:300px;border:2px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
-      #mod-vitrines .vl-img-box img{display:block;position:absolute;}
-      #mod-vitrines .vl-img-box.vl-placeholder{color:#B8A98F;font-family:'Inter',sans-serif;font-size:13px;text-align:center;padding:20px;cursor:pointer;}
-      #mod-vitrines .vl-bw-box{cursor:crosshair;}
-      #mod-vitrines .vl-marker{position:absolute;width:26px;height:26px;background:#fff;border:2px solid #111;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:'Inter',sans-serif;transform:translate(-50%,-50%);user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.25);touch-action:none;}
-      #mod-vitrines .vl-marker:hover{cursor:grab;border-color:var(--vl-accent);}
-      #mod-vitrines .vl-marker.vl-dragging{cursor:grabbing;z-index:5;}
-      #mod-vitrines .vl-legend-box-print{width:840px;border:2px solid #111;padding:16px 22px;font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;box-sizing:border-box;}
-      #mod-vitrines .vl-legend-box-print.vl-cols-2{column-count:2;column-gap:34px;}
-      #mod-vitrines .vl-legend-box-print .vl-li{break-inside:avoid;display:flex;gap:5px;}
-      #mod-vitrines .vl-legend-box-print .vl-li b{font-weight:700;white-space:nowrap;}
-      #mod-vitrines #vl-exportHost{position:fixed;left:-10000px;top:0;pointer-events:none;}
-      #mod-vitrines .vl-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--vl-ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:999;}
-      #mod-vitrines .vl-toast.vl-show{opacity:1;}
-      #mod-vitrines .vl-proj-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
-      #mod-vitrines .vl-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;}
-      @media (max-width:980px){
-        #mod-vitrines .vl-app{flex-direction:column;height:auto;}
-        #mod-vitrines .vl-sidebar, #mod-vitrines .vl-legend-panel{width:auto;}
-        #mod-vitrines .vl-stage-scroll{padding:14px;}
-      }
-    </style>
-    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;height:100%;">
-      <!-- Header com sub-abas -->
-      <div style="flex-shrink:0;padding:14px 16px 0;border-bottom:1px solid var(--border);background:var(--s1);">
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
-          <h1 style="font-family:'Inter',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin:0;">🪟 Gerador de Layout de Vitrine</h1>
-          <span style="font-size:11px;color:var(--muted);">Monte, numere e exporte os quadros de exposição em PDF</span>
-          <div style="flex:1;"></div>
-          <button onclick="_VITRINES.novoLayout()" style="background:var(--gold);color:#000;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;">+ Novo Layout</button>
+    <div class="vl-shell">
+      <!-- Cabeçalho da tela + sub-abas -->
+      <div class="vl-head">
+        <div class="vl-head-row">
+          <div>
+            <h2 class="pg-title">Layout de vitrines</h2>
+            <p class="pg-sub">Monte, numere e exporte em PDF os quadros de exposição de cada loja.</p>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-primary btn-sm" onclick="_VITRINES.novoLayout()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Novo layout</button>
+          </div>
         </div>
-        <div style="display:flex;gap:4px;">
-          <button class="vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')" style="background:transparent;border:none;padding:8px 14px;font-size:12px;font-weight:700;color:var(--gold);cursor:pointer;border-bottom:2px solid var(--gold);">📋 Meus Layouts</button>
-          <button class="vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')" style="background:transparent;border:none;padding:8px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;">✏️ Editor</button>
+        <div class="tabs">
+          <button class="tab vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')">Meus layouts</button>
+          <button class="tab vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')">Editor</button>
         </div>
       </div>
 
       <!-- Corpo -->
-      <div style="flex:1;overflow-y:auto;padding:14px 16px;" id="vit-body">
+      <div class="vl-body" id="vit-body">
         <!-- LISTA -->
-        <div class="vit-page active" id="vit-page-lista">
-          <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-            <input type="text" id="vit-lista-search" placeholder="Buscar loja ou layout..." oninput="_VITRINES._filtrarLista()" style="flex:1;min-width:240px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);">
+        <div class="vit-page active" id="vit-page-lista"><div class="pg">
+          <div class="pg-bar">
+            <div class="vl-search grow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="vit-lista-search" placeholder="Buscar loja ou layout..." oninput="_VITRINES._filtrarLista()">
+            </div>
+            <span class="panel-s" id="vit-lista-count"></span>
           </div>
           <div id="vit-lista-grid" class="vl-proj-grid"></div>
-        </div>
+        </div></div>
 
         <!-- EDITOR -->
         <div class="vit-page" id="vit-page-editor" style="display:none;height:100%;min-height:0;">
-          <div id="vit-editor-empty" style="text-align:center;padding:60px 20px;color:var(--muted);">
-            <div style="font-size:48px;margin-bottom:12px;">🪟</div>
-            <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Nenhum layout selecionado</div>
-            <div style="font-size:12px;">Selecione um layout em <strong>Meus Layouts</strong> ou crie um <strong>Novo</strong>.</div>
+          <div id="vit-editor-empty" class="empty" style="padding:70px 16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <div style="font-size:14px;font-weight:600;color:var(--text);">Nenhum layout selecionado</div>
+            <div>Selecione um layout em <strong>Meus layouts</strong> ou crie um <strong>novo</strong>.</div>
           </div>
           <div id="vit-editor-wrap" style="display:none;flex:1;height:100%;min-height:0;width:100%;"></div>
         </div>
@@ -7699,15 +7509,13 @@ async function loadActivityLog(){
   }catch(e){}
 }
 function fecharModal(id){document.getElementById(id).classList.remove('open');}
-function abrirModal(id){document.getElementById(id).classList.add('open');}
-
-// ════════════════════════════════════════════
-// LOADING BAR & TOAST SYSTEM
-// ════════════════════════════════════════════
-var _loadCount=0;
-var _loadTimer=null;
-var _loadProgress=0;
-
+function abrirModal(titulo,sub,cb){
+  el('rast-modal-title').textContent=titulo;
+  el('rast-modal-sub').innerHTML=sub;
+  const b=el('rast-modal-btn'); b.className='btn btn-primary'; b.removeAttribute('style'); b.textContent='Confirmar';
+  b.onclick=cb;
+  el('rast-modal-overlay').classList.add('open');
+}
 function showLoadBar(){
   _loadCount++;
   if(_loadCount>1)return; // already running
@@ -23560,11 +23368,11 @@ const PRODUTOS_PADRAO = {
 };
 const CATEGORIAS=[
   {id:'todas',label:'Todas'},
-  {id:'panetone',label:'🎄 Panetones',match:n=>n.includes('PANETONE')},
-  {id:'especial',label:'🍞 Especiais',match:n=>['COCO','BRIOCHE','MILHO','BATATA','AMOR','CIABATA'].some(k=>n.includes(k))},
-  {id:'doce',label:'💛 Pães Doces',match:n=>['DOCE','LEITE','HAM','HOT'].some(k=>n.includes(k))},
-  {id:'basico',label:'🫓 Pães Básicos',match:n=>['VERMELHO','AZUL','ROXO','SOVADO','BOLÃO','CARTEIRA','INTEGRAL'].some(k=>n.includes(k))},
-  {id:'intermediario',label:'🔩 Intermediários',match:(n,t)=>t==='intermediario'}
+  {id:'panetone',label:'Panetones',match:n=>n.includes('PANETONE')},
+  {id:'especial',label:'Especiais',match:n=>['COCO','BRIOCHE','MILHO','BATATA','AMOR','CIABATA'].some(k=>n.includes(k))},
+  {id:'doce',label:'Pães doces',match:n=>['DOCE','LEITE','HAM','HOT'].some(k=>n.includes(k))},
+  {id:'basico',label:'Pães básicos',match:n=>['VERMELHO','AZUL','ROXO','SOVADO','BOLÃO','CARTEIRA','INTEGRAL'].some(k=>n.includes(k))},
+  {id:'intermediario',label:'Intermediários',match:(n,t)=>t==='intermediario'}
 ];
 
 /* ── Estado ── */
@@ -23613,27 +23421,37 @@ function _calcPesos(insList){
   const total=bases.reduce(function(s,v){return s+v;},0);
   return {bases,total};
 }
-function getEmoji(nome,tipo){
-  const n=(nome||'').toLowerCase();
-  if(n.includes('panetone'))return'🎄';if(n.includes('chocolate')||n.includes('cacau'))return'🍫';
-  if(n.includes('coco'))return'🥥';if(n.includes('brioche'))return'🧈';
-  if(n.includes('milho'))return'🌽';if(n.includes('batata'))return'🥔';
-  if(n.includes('integral'))return'🌾';if(n.includes('ciabata'))return'🇮🇹';
-  if(n.includes('hot')||n.includes('ham')||n.includes('leite'))return'🌭';
-  if(n.includes('doce')||n.includes('amor'))return'💛';
-  if(n.includes('sovado')||n.includes('bolão'))return'🍞';
-  if(n.includes('vermelho')||n.includes('azul')||n.includes('roxo'))return'🍞';
-  if(n.includes('carteira'))return'🫓';if(tipo==='intermediario')return'🔩';return'🍞';
-}
+function _e(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function _ico(n,sz){ return window.pnxIco?window.pnxIco(n,sz):''; }
+function _diasVal(v){ return (new Date(v+'T00:00:00')-new Date())/864e5; }
 function getCat(nome,tipo){
   const n=(nome||'').toUpperCase();
   for(const c of CATEGORIAS.slice(1)){ if(c.match(n,tipo)) return c.id; } return 'basico';
 }
 function validadeTag(val){
-  const diff=(new Date(val+'T00:00:00')-new Date())/864e5;
-  if(diff<0) return`<span class="rast-tag-val rast-tag-bad">⚠ ${fmtData(val)}</span>`;
-  if(diff<30) return`<span class="rast-tag-val rast-tag-warn">${fmtData(val)}</span>`;
-  return`<span class="rast-tag-val rast-tag-ok">${fmtData(val)}</span>`;
+  const diff=_diasVal(val);
+  const cls=diff<0?'b-err':diff<30?'b-warn':'b-ok';
+  return`<span class="badge ${cls}"><span class="dot"></span>${fmtData(val)}</span>`;
+}
+/* Resumo de validade de um registro: contagens e badges */
+function _resumoValidade(r){
+  let venc=0,al=0,semLote=0,prox='';
+  (r.insumos||[]).forEach(function(i){
+    if(!i.lote) semLote++;
+    if(!i.validade) return;
+    const d=_diasVal(i.validade);
+    if(d<0) venc++; else if(d<30) al++;
+    if(!prox||i.validade<prox) prox=i.validade;
+  });
+  return {venc,al,semLote,prox};
+}
+function _badgesValidade(rs){
+  const out=[];
+  if(rs.venc>0) out.push(`<span class="badge b-err"><span class="dot"></span>${rs.venc} vencido${rs.venc>1?'s':''}</span>`);
+  if(rs.al>0) out.push(`<span class="badge b-warn"><span class="dot"></span>${rs.al} a vencer</span>`);
+  if(!rs.venc&&!rs.al) out.push(`<span class="badge b-ok"><span class="dot"></span>Em dia</span>`);
+  if(rs.semLote>0) out.push(`<span class="badge" title="Insumos sem nº de lote do fornecedor">${rs.semLote} sem lote</span>`);
+  return out.join(' ');
 }
 function statusValidade(r){
   let pior='ok';
@@ -23705,7 +23523,7 @@ async function _resolverSolicitacao(reqId, aprovado){
   const req=pendentes.find(p=>p.id===reqId); if(!req) return;
   if(aprovado){
     await _excluirRegistroSB(req.registroId);
-    _toast('Registro excluído ✓','success');
+    _toast('Registro excluído','success');
   } else {
     _toast('Solicitação rejeitada','info');
   }
@@ -23725,13 +23543,13 @@ function _notificarGestores(req){
   const reg=registros.find(r=>r.id===req.registroId);
   const nomeProd=reg?reg.produto:'lote desconhecido';
   if(typeof _addNotif==='function')
-    _addNotif(req.id||null, 'update', '🔬 Solicitação de exclusão', `${req.solicitanteNome} solicitou excluir o lote de ${nomeProd}`, gestorIds);
+    _addNotif(req.id||null, 'update', 'Solicitação de exclusão', `${req.solicitanteNome} solicitou excluir o lote de ${nomeProd}`, gestorIds);
 }
 function _notificarOperador(req, aprovado){
   if(typeof _usersCache==='undefined'||!_usersCache) return;
   if(typeof _addNotif==='function')
     _addNotif(req.id||null, 'update',
-      aprovado?'✅ Exclusão aprovada':'❌ Exclusão rejeitada',
+      aprovado?'Exclusão aprovada':'Exclusão rejeitada',
       aprovado?'Sua solicitação de exclusão foi aprovada pelo gestor.':'Sua solicitação de exclusão foi rejeitada pelo gestor.',
       [req.solicitanteId]);
 }
@@ -23771,7 +23589,7 @@ async function sincronizarProdutos(silencioso=false){
     localStorage.setItem(CACHE_KEY_PROD,JSON.stringify({ts:Date.now(),produtos:produtosMap,meta:produtoMeta}));
     const total=Object.keys(produtosMap).length;
     setSyncStatus('ok',`${total} produtos`);
-    if(!silencioso) _toast(`✓ ${total} produtos sincronizados`,'success');
+    if(!silencioso) _toast(`${total} produtos sincronizados`,'success');
     renderProdGrid(); popularBuscaInsumos(); renderCatBar(); renderFichasGrid();
   }catch(err){ console.error('[_RAST]',err); setSyncStatus('err','Offline'); carregarCacheProdutos(); if(!silencioso) _toast('Offline','error'); }
 }
@@ -23797,14 +23615,12 @@ async function init(){
   }
   // Badge de papel no header
   const syncEl=el('rast-sync-status');
-  if(syncEl){
-    const papelLabel={gestor_qualidade:'🛡️ Gestor',operador_qualidade:'🔧 Operador'}[papel]||'';
+  if(syncEl&&!el('rast-papel-pill')){
+    const papelLabel={gestor_qualidade:'Gestor',operador_qualidade:'Operador'}[papel]||'';
     if(papelLabel){
       const pill=document.createElement('span');
-      pill.style.cssText='font-size:10px;font-family:monospace;padding:2px 8px;border-radius:20px;margin-right:6px;';
-      pill.style.background=_isGestor()?'rgba(45,212,154,.12)':'rgba(203,101,39,.12)';
-      pill.style.color=_isGestor()?'var(--green)':'var(--gold)';
-      pill.style.border=_isGestor()?'1px solid rgba(45,212,154,.3)':'1px solid rgba(203,101,39,.3)';
+      pill.id='rast-papel-pill';
+      pill.className='badge '+(_isGestor()?'b-ok':'b-brand');
       pill.textContent=papelLabel;
       syncEl.parentElement.insertBefore(pill,syncEl);
     }
@@ -23841,91 +23657,85 @@ function renderStats(){
   const alertas=registros.filter(r=>statusValidade(r)==='warn').length;
   const e=el('rast-stats-row'); if(!e) return;
   e.innerHTML=`
-    <div class="rast-stat-card"><div class="rast-stat-icon" style="background:rgba(203,101,39,.1);">📦</div><div><div class="rast-stat-num">${registros.length}</div><div class="rast-stat-lbl">Total de lotes</div></div></div>
-    <div class="rast-stat-card rast-stat-ok"><div class="rast-stat-icon" style="background:rgba(62,154,106,.1);">📅</div><div><div class="rast-stat-num">${hoje>0?hoje:semana}</div><div class="rast-stat-lbl">${hoje>0?'Hoje':'Últimos 7 dias'}</div></div></div>
-    <div class="rast-stat-card ${venc>0?'rast-stat-alert':''}"><div class="rast-stat-icon" style="background:rgba(232,92,60,.1);">⚠️</div><div><div class="rast-stat-num">${venc}</div><div class="rast-stat-lbl">Insumos vencidos</div></div></div>
-    <div class="rast-stat-card ${alertas>0?'rast-stat-warn':''}"><div class="rast-stat-icon" style="background:rgba(203,101,39,.1);">🔔</div><div><div class="rast-stat-num">${alertas}</div><div class="rast-stat-lbl">Alertas 30 dias</div></div></div>`;
+    <div class="kpi accent"><div class="kpi-l">${_ico('box',14)} Total de lotes</div><div class="kpi-v">${registros.length}</div><div class="kpi-d">registros cadastrados</div></div>
+    <div class="kpi"><div class="kpi-l">${_ico('calendar',14)} Últimos 7 dias</div><div class="kpi-v">${semana}</div><div class="kpi-d">${hoje>0?hoje+' produzido(s) hoje':'nenhum lote hoje'}</div></div>
+    <div class="kpi ${venc>0?'rast-kpi-err':''}"><div class="kpi-l">${_ico('alert',14)} Insumos vencidos</div><div class="kpi-v">${venc}</div><div class="kpi-d">${venc>0?'lotes com insumo vencido':'nenhuma pendência'}</div></div>
+    <div class="kpi ${alertas>0?'rast-kpi-warn':''}"><div class="kpi-l">${_ico('bell',14)} Alertas 30 dias</div><div class="kpi-v">${alertas}</div><div class="kpi-d">insumos a vencer em até 30 dias</div></div>`;
 }
-
 /* ════════════════════════════════════════════
    LISTA — inclui seção de pendências para gestor
 ════════════════════════════════════════════ */
 function renderLista(){
   const q=(el('rast-lista-search').value||'').toLowerCase();
   const dIni=el('rast-filtro-ini').value, dFim=el('rast-filtro-fim').value;
+  const stF=(el('rast-filtro-status')||{}).value||'';
   let lista=[...registros].reverse();
   if(dIni) lista=lista.filter(r=>r.data>=dIni);
   if(dFim) lista=lista.filter(r=>r.data<=dFim);
+  if(stF) lista=lista.filter(r=>statusValidade(r)===stF);
   if(q) lista=lista.filter(r=>r.produto.toLowerCase().includes(q)||r.loteInterno.toLowerCase().includes(q)||(r.responsavelLote||'').toLowerCase().includes(q)||r.insumos.some(i=>(i.marca||'').toLowerCase().includes(q)||(i.lote||'').toLowerCase().includes(q)));
-  const cnt=el('rast-result-count'); if(cnt) cnt.textContent=lista.length<registros.length?`${lista.length} de ${registros.length} registros`:'';
+  const cnt=el('rast-result-count'); if(cnt) cnt.textContent=lista.length<registros.length?`${lista.length} de ${registros.length} registros`:`${registros.length} registro${registros.length!==1?'s':''}`;
   const container=el('rast-reg-list'); if(!container) return;
 
   // Seção de pendências (visível para ambos os papéis, conteúdo diferente)
   let pendHtml='';
   const pendVisiveis=_isGestor()?pendentes:pendentes.filter(p=>p.solicitanteId===(loginTarget||''));
   if(pendVisiveis.length>0){
-    const titulo=_isGestor()?`⚠️ Solicitações de Exclusão Pendentes (${pendVisiveis.length})`:`⏳ Suas Solicitações de Exclusão (${pendVisiveis.length})`;
-    pendHtml=`<div style="background:rgba(232,92,60,.07);border:1px solid rgba(232,92,60,.25);border-radius:8px;padding:14px;margin-bottom:16px;">
-      <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:#e85c3c;margin-bottom:10px;">${titulo}</div>
+    const titulo=_isGestor()?`Solicitações de exclusão pendentes (${pendVisiveis.length})`:`Suas solicitações de exclusão (${pendVisiveis.length})`;
+    pendHtml=`<div class="rast-pend">
+      <div class="rast-pend-h">${_ico('alert',15)} ${titulo}</div>
       ${pendVisiveis.map(req=>{
         const reg=registros.find(r=>r.id===req.registroId);
         const nomeProd=reg?reg.produto:'Lote removido';
         const dataReq=fmtData((req.criadoEm||'').split('T')[0]);
-        return`<div style="background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;">
-          <div style="flex:1;">
-            <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;">${nomeProd}</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">
-              ${_isGestor()?`Solicitado por: <b>${req.solicitanteNome}</b> · `:''}${dataReq}
-              ${req.motivo?`<br>Motivo: <i>${req.motivo}</i>`:''}
-            </div>
+        return`<div class="rast-pend-row">
+          <div class="grow">
+            <div class="strong">${_e(nomeProd)}${reg?` <span class="rast-lote">${_e(reg.loteInterno)}</span>`:''}</div>
+            <div class="muted small">${_isGestor()?`Solicitado por <b>${_e(req.solicitanteNome)}</b> · `:''}${dataReq}${req.motivo?` · Motivo: <i>${_e(req.motivo)}</i>`:''}</div>
           </div>
           ${_isGestor()?`
-          <div style="display:flex;gap:6px;flex-shrink:0;">
-            <button onclick="_RAST.aprovarExclusao('${req.id}')" style="background:rgba(45,212,154,.12);color:var(--green);border:1px solid rgba(45,212,154,.3);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600;">✓ Aprovar</button>
-            <button onclick="_RAST.rejeitarExclusao('${req.id}')" style="background:rgba(232,92,60,.1);color:#e85c3c;border:1px solid rgba(232,92,60,.3);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600;">✕ Rejeitar</button>
+          <div class="row" style="flex:none;">
+            <button class="btn btn-primary btn-sm" onclick="_RAST.aprovarExclusao('${req.id}')">Aprovar</button>
+            <button class="btn btn-secondary btn-sm" onclick="_RAST.rejeitarExclusao('${req.id}')">Rejeitar</button>
           </div>`:
-          `<span style="font-size:10px;font-family:monospace;padding:3px 8px;background:rgba(203,101,39,.1);color:var(--gold);border:1px solid rgba(203,101,39,.3);border-radius:20px;">Aguardando</span>`}
+          `<span class="badge b-warn">Aguardando</span>`}
         </div>`;
       }).join('')}
     </div>`;
   }
 
   if(lista.length===0){
-    container.innerHTML=pendHtml+`<div class="rast-empty"><div class="rast-empty-icon">📋</div><p>${registros.length===0?'Nenhum registro ainda.<br>Toque em <b>Novo</b> para começar.':'Nenhum resultado.'}</p></div>`;
+    container.innerHTML=pendHtml+`<div class="empty">${_ico('inbox',36)}<div>${registros.length===0?'Nenhum registro ainda. Use <b>Novo lote</b> para começar.':'Nenhum registro encontrado para os filtros aplicados.'}</div></div>`;
     return;
   }
-  const today=new Date().toISOString().split('T')[0];
-  const sem7=new Date(Date.now()-7*864e5).toISOString().split('T')[0];
-  let html=''; let grpAtual=null;
-  lista.forEach(r=>{
-    const grp=r.data===today?'Hoje':r.data>=sem7?'Esta semana':'Anteriores';
-    if(grp!==grpAtual){grpAtual=grp;html+=`<div class="rast-group-lbl">${grp}</div>`;}
-    const st=statusValidade(r);
-    const venc=r.insumos.filter(i=>i.validade&&(new Date(i.validade+'T00:00:00')-new Date())/864e5<0).length;
-    const al=r.insumos.filter(i=>i.validade&&((d=>(d<30&&d>=0))((new Date(i.validade+'T00:00:00')-new Date())/864e5))).length;
-    const semLote=r.insumos.filter(i=>!i.lote).length;
-    const badges=[
-      venc>0?`<span class="rast-alert-badge rast-alert-bad">⚠ ${venc} vencido${venc>1?'s':''}</span>`:'',
-      al>0&&venc===0?`<span class="rast-alert-badge rast-alert-warn">⏰ ${al} a vencer</span>`:'',
-      semLote>0?`<span class="rast-alert-badge" style="background:var(--s3);color:var(--muted);border:1px solid var(--border);">∅ ${semLote} sem lote</span>`:''
-    ].filter(Boolean).join('');
-    // Indica se há solicitação de exclusão pendente para este registro
+  let totIns=0,totVenc=0,totAl=0;
+  const rows=lista.map(r=>{
+    const rs=_resumoValidade(r);
+    totIns+=r.insumos.length; totVenc+=rs.venc; totAl+=rs.al;
     const temPend=pendentes.some(p=>p.registroId===r.id);
-    html+=`<div class="rast-reg-item item-${st}" onclick="_RAST.verRegistro('${r.id}')">
-      <div class="rast-reg-icon">${getEmoji(r.produto,(produtoMeta[r.produto]||{}).tipo)}</div>
-      <div class="rast-reg-info">
-        <div class="rast-reg-produto">${r.produto}${temPend?'<span style="font-size:9px;font-family:monospace;padding:1px 6px;background:rgba(232,92,60,.1);color:#e85c3c;border:1px solid rgba(232,92,60,.3);border-radius:20px;margin-left:6px;">Excl. solicitada</span>':''}</div>
-        <div class="rast-reg-sub"><span>${fmtData(r.data)}</span>${r.qtde?`<span>·</span><span>${r.qtde}</span>`:''} ${r.responsavelLote?`<span>· ${r.responsavelLote}</span>`:''}</div>
-        ${badges?`<div style="margin-top:5px;">${badges}</div>`:''}
-      </div>
-      <div style="text-align:right;flex-shrink:0;"><div class="rast-reg-lote">${r.loteInterno}</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">${r.insumos.length} insumos</div></div>
-    </div>`;
-  });
-  container.innerHTML=pendHtml+html;
+    return`<tr onclick="_RAST.verRegistro('${r.id}')" style="cursor:pointer;">
+      <td class="nowrap">${fmtData(r.data)}</td>
+      <td><span class="rast-lote">${_e(r.loteInterno)}</span></td>
+      <td class="strong">${_e(r.produto)}${temPend?' <span class="badge b-err">Exclusão solicitada</span>':''}</td>
+      <td class="nowrap">${_e(r.qtde)||'<span class="mut">—</span>'}</td>
+      <td class="nowrap">${_e(r.responsavelLote)||'<span class="mut">—</span>'}</td>
+      <td class="num">${r.insumos.length}</td>
+      <td class="nowrap">${rs.prox?fmtData(rs.prox):'<span class="mut">—</span>'}</td>
+      <td class="nowrap">${_badgesValidade(rs)}</td>
+      <td class="act"><button class="btn-icon" title="Ver detalhes" onclick="event.stopPropagation();_RAST.verRegistro('${r.id}')">${_ico('eye',15)}</button></td>
+    </tr>`;
+  }).join('');
+  container.innerHTML=pendHtml+`<div class="dt-wrap"><table class="dt">
+    <thead><tr><th>Data</th><th>Lote interno</th><th>Produto</th><th>Quantidade</th><th>Responsável</th><th class="num">Insumos</th><th>Menor validade</th><th>Situação</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <div class="dt-foot"><span><b>${lista.length}</b> lote${lista.length!==1?'s':''} · <b>${totIns}</b> insumos registrados</span><span>Vencidos: <b>${totVenc}</b> · A vencer em 30 dias: <b>${totAl}</b></span></div>`;
 }
-
+function limparFiltros(){
+  ['rast-lista-search','rast-filtro-ini','rast-filtro-fim','rast-filtro-status'].forEach(id=>{ const e=el(id); if(e) e.value=''; });
+  renderLista();
+}
 async function aprovarExclusao(reqId){
-  abrirModal('Aprovar Exclusão','Confirma a exclusão deste registro? Esta ação não pode ser desfeita.',async()=>{
+  abrirModal('Aprovar exclusão','Confirma a exclusão deste registro? Esta ação não pode ser desfeita.',async()=>{
     fecharModal(); await _resolverSolicitacao(reqId,true); renderLista();
   });
 }
@@ -23937,17 +23747,15 @@ async function rejeitarExclusao(reqId){
 function renderProdGrid(filtro=''){
   const grid=el('rast-prod-grid'); if(!grid) return;
   const nomes=Object.keys(produtosMap).filter(n=>!filtro||n.toLowerCase().includes(filtro.toLowerCase())).sort((a,b)=>a.localeCompare(b));
-  const cnt=el('rast-prod-count'); if(cnt) cnt.textContent=`(${nomes.length} disponíveis)`;
-  if(nomes.length===0){grid.innerHTML=`<div style="grid-column:1/-1;color:var(--muted);font-size:13px;padding:10px 0;">Nenhum produto encontrado.</div>`;return;}
+  const cnt=el('rast-prod-count'); if(cnt) cnt.textContent=`${nomes.length} produto${nomes.length!==1?'s':''} disponíve${nomes.length!==1?'is':'l'}`;
+  if(nomes.length===0){grid.innerHTML=`<div class="muted" style="grid-column:1/-1;padding:10px 0;">Nenhum produto encontrado.</div>`;return;}
   grid.innerHTML=nomes.map(nome=>{
     const meta=produtoMeta[nome]||{}, ins=produtosMap[nome]||[], sel=produtoSel===nome;
     const nomeEsc=nome.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-    return`<button class="rast-prod-btn${sel?' selected':''}" data-prod-nome="${nomeEsc}">
-      <span style="font-size:18px;flex-shrink:0;">${getEmoji(nome,meta.tipo)}</span>
-      <div><div style="font-weight:700;font-size:12px;line-height:1.3;">${nome}</div>
-      <div style="font-size:10px;color:var(--muted);margin-top:2px;">${meta.tipo==='intermediario'?'Intermediário':'Final'} · ${ins.length} insumos
-        <span class="rast-fonte-badge ${meta.fonte==='live'?'rast-fonte-live':'rast-fonte-local'}">${meta.fonte==='live'?'Sistema':'Padrão'}</span>
-      </div></div>
+    return`<button type="button" class="rast-prod-btn${sel?' selected':''}" data-prod-nome="${nomeEsc}">
+      <span class="rast-prod-ic">${_ico(meta.tipo==='intermediario'?'flask':'box',16)}</span>
+      <span class="rast-prod-tx"><span class="rast-prod-n">${_e(nome)}</span>
+      <span class="rast-prod-m">${meta.tipo==='intermediario'?'Intermediário':'Final'} · ${ins.length} insumos · ${meta.fonte==='live'?'Sistema':'Padrão'}</span></span>
     </button>`;
   }).join('');
   // Event delegation — usa data-prod-nome para evitar problemas de escape no onclick inline
@@ -23989,20 +23797,27 @@ function irS1(){
   if(!el('rast-f-data').value){_toast('Informe a data','error');return;}
   if(!el('rast-f-qtde').value.trim()){_toast('Informe a quantidade','error');return;}
   const insumos=produtosMap[produtoSel]||[], resp=el('rast-f-resp').value;
-  el('rast-insumos-wrap').innerHTML=`<div style="margin-top:4px;">
-    <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;">Insumos de <b>${produtoSel}</b> (${insumos.length})<span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
-    ${insumos.map((ins,i)=>{const nome=_iNome(ins),qtd=_iQtd(ins);return`<div class="rast-insumo-card">
-      <div class="rast-insumo-name"><span class="rast-insumo-num">${String(i+1).padStart(2,'0')}</span>${nome}${qtd?` <span style="font-size:10px;color:var(--muted);font-family:monospace;">(${qtd})</span>`:''}</div>
-      <div class="rast-form-row2">
-        <div class="rast-form-grp"><label class="rast-form-lbl">Marca</label><input class="rast-form-inp" id="ri-marca-${i}" type="text"></div>
-        <div class="rast-form-grp"><label class="rast-form-lbl">Lote</label><input class="rast-form-inp" id="ri-lote-${i}" type="text" placeholder="Nº do lote"></div>
-      </div>
-      <div class="rast-form-row2">
-        <div class="rast-form-grp"><label class="rast-form-lbl">Fabricação</label><input class="rast-form-inp" id="ri-fab-${i}" type="date"></div>
-        <div class="rast-form-grp"><label class="rast-form-lbl">Validade</label><input class="rast-form-inp" id="ri-val-${i}" type="date"></div>
-      </div>
-      <div class="rast-form-grp" style="margin-bottom:0;"><label class="rast-form-lbl">Responsável</label><input class="rast-form-inp" id="ri-resp-${i}" type="text" placeholder="Quem conferiu" value="${resp}"></div>
-    </div>`;}).join('')}
+  el('rast-insumos-wrap').innerHTML=`<div class="stack">
+    <div class="rast-resumo">
+      <span class="strong">${_e(produtoSel)}</span>
+      <span class="rast-lote">${_e(el('rast-f-lote').value)}</span>
+      <span class="muted">${fmtData(el('rast-f-data').value)} · ${_e(el('rast-f-qtde').value)}</span>
+    </div>
+    <div class="fieldset">
+      <div class="legend">Insumos e lotes de origem (${insumos.length})</div>
+      <div class="dt-wrap"><table class="dt rast-ins-form">
+        <thead><tr><th style="width:34px;">#</th><th>Insumo</th><th>Marca</th><th>Lote do fornecedor</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
+        <tbody>${insumos.map((ins,i)=>{const nome=_iNome(ins),qtd=_iQtd(ins);return`<tr>
+          <td class="mut">${String(i+1).padStart(2,'0')}</td>
+          <td><div class="strong">${_e(nome)}</div>${qtd?`<div class="muted small">${_e(qtd)}</div>`:''}</td>
+          <td><input id="ri-marca-${i}" type="text" placeholder="Marca"></td>
+          <td><input id="ri-lote-${i}" type="text" placeholder="Nº do lote"></td>
+          <td><input id="ri-fab-${i}" type="date"></td>
+          <td><input id="ri-val-${i}" type="date"></td>
+          <td><input id="ri-resp-${i}" type="text" placeholder="Quem conferiu" value="${_e(resp)}"></td>
+        </tr>`;}).join('')}</tbody>
+      </table></div>
+    </div>
   </div>`;
   mostrarStep(1);
 }
@@ -24024,23 +23839,24 @@ function irS2(){
   });
   const vazios=_insumosColetados.filter(c=>!c.lote).length;
   const lote=el('rast-f-lote').value,data=el('rast-f-data').value,qtde=el('rast-f-qtde').value,resp=el('rast-f-resp').value;
-  el('rast-revisao-wrap').innerHTML=`
-    <div class="rast-detail-header">
-      <div style="font-size:28px;margin-bottom:6px;">${getEmoji(produtoSel,(produtoMeta[produtoSel]||{}).tipo)}</div>
-      <div class="rast-detail-nome">${produtoSel}</div>
-      <div class="rast-meta-row" style="margin-top:8px;">
-        <div class="rast-meta-pill gold">📦 ${lote}</div>
-        <div class="rast-meta-pill">📅 ${fmtData(data)}</div>
-        <div class="rast-meta-pill">⚖️ ${qtde}</div>
-        ${resp?`<div class="rast-meta-pill">👤 ${resp}</div>`:''}
+  el('rast-revisao-wrap').innerHTML=`<div class="stack">
+    <div class="panel"><div class="panel-b">
+      <div class="rast-sumgrid">
+        <div><span>Produto</span><b>${_e(produtoSel)}</b></div>
+        <div><span>Lote interno</span><b><span class="rast-lote">${_e(lote)}</span></b></div>
+        <div><span>Data de produção</span><b>${fmtData(data)}</b></div>
+        <div><span>Quantidade</span><b>${_e(qtde)||'—'}</b></div>
+        <div><span>Responsável</span><b>${_e(resp)||'—'}</b></div>
       </div>
+    </div></div>
+    ${vazios>0?`<div class="rast-warn">${_ico('alert',15)} ${vazios} insumo(s) sem nº de lote do fornecedor.</div>`:''}
+    <div class="panel"><div class="panel-h"><h3 class="panel-t">Insumos e lotes de origem</h3><span class="panel-s">${_insumosColetados.length} itens</span></div>
+      <div class="dt-wrap"><table class="dt">
+        <thead><tr><th>Insumo</th><th>Marca</th><th>Lote</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
+        <tbody>${_insumosColetados.map(c=>`<tr><td><div class="strong">${_e(c.nome)}</div>${c.quantidade?`<div class="muted small">${_e(c.quantidade)}</div>`:''}</td><td class="nowrap">${_e(c.marca)||'<span class="mut">—</span>'}</td><td><span class="rast-mono">${_e(c.lote)||'—'}</span></td><td class="nowrap">${c.fabricacao?fmtData(c.fabricacao):'<span class="mut">—</span>'}</td><td>${c.validade?validadeTag(c.validade):'<span class="mut">—</span>'}</td><td class="nowrap">${_e(c.responsavel)||'<span class="mut">—</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
     </div>
-    ${vazios>0?`<div style="background:rgba(203,101,39,.08);border:1px solid rgba(203,101,39,.3);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--gold);margin-bottom:12px;">⚠️ ${vazios} insumo(s) sem nº de lote.</div>`:''}
-    <div class="rast-card" style="overflow-x:auto;">
-      <table class="rast-table"><thead><tr><th>Insumo</th><th>Marca</th><th>Lote</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
-      <tbody>${_insumosColetados.map(c=>`<tr><td><div class="rast-insumo-lbl">${c.nome}</div>${c.quantidade?`<div style="font-size:10px;color:var(--muted);font-family:monospace;">${c.quantidade}</div>`:''}</td><td>${c.marca||'—'}</td><td><span class="rast-mono">${c.lote||'—'}</span></td><td class="rast-mono">${c.fabricacao?fmtData(c.fabricacao):'—'}</td><td>${c.validade?validadeTag(c.validade):'—'}</td><td>${c.responsavel||'—'}</td></tr>`).join('')}</tbody>
-      </table>
-    </div>`;
+  </div>`;
   mostrarStep(2);
 }
 async function salvarRegistro(){
@@ -24052,7 +23868,7 @@ async function salvarRegistro(){
   try{
     await _salvarRegistroSB(reg); registros.push(reg);
     _insumosColetados=[];
-    _toast('Registro salvo ✓','success'); setTimeout(()=>voltarLista(),600);
+    _toast('Registro salvo','success'); setTimeout(()=>voltarLista(),600);
   }catch(err){ console.error(err); _toast('Erro ao salvar: '+err.message,'error'); btns?.forEach(b=>b.disabled=false); }
 }
 
@@ -24067,46 +23883,63 @@ function verRegistro(id){
   // Botões de ação conforme papel
   const acoes=el('rast-detalhe-acoes');
   if(acoes){
+    const bPrint=`<button class="btn btn-secondary btn-sm" onclick="_RAST.imprimirRegistroAtual()">${_ico('print',14)} Imprimir</button>`;
     if(_isGestor()){
-      acoes.innerHTML=`<button class="action-btn" onclick="_RAST.imprimirRegistroAtual()">🖨 Imprimir</button>
-        <button class="action-btn" style="background:rgba(232,92,60,.12);color:#e85c3c;border:1px solid rgba(232,92,60,.3);" onclick="_RAST.excluirAtual()">🗑 Excluir</button>`;
+      acoes.innerHTML=bPrint+`<button class="btn btn-secondary btn-sm rast-btn-danger" onclick="_RAST.excluirAtual()">${_ico('trash',14)} Excluir</button>`;
     } else if(_isOperador()){
       const jaSolicitou=pendentes.some(p=>p.registroId===id);
-      acoes.innerHTML=`<button class="action-btn" onclick="_RAST.imprimirRegistroAtual()">🖨 Imprimir</button>
-        ${jaSolicitou?
-          `<button class="action-btn" style="background:var(--s3);color:var(--muted);" disabled>⏳ Exclusão solicitada</button>`:
-          `<button class="action-btn" style="background:rgba(203,101,39,.1);color:var(--gold);border:1px solid rgba(203,101,39,.3);" onclick="_RAST.solicitarExclusao()">📤 Solicitar exclusão</button>`}`;
-    }
+      acoes.innerHTML=bPrint+(jaSolicitou?
+          `<button class="btn btn-secondary btn-sm" disabled>${_ico('clock',14)} Exclusão solicitada</button>`:
+          `<button class="btn btn-secondary btn-sm rast-btn-danger" onclick="_RAST.solicitarExclusao()">${_ico('mail',14)} Solicitar exclusão</button>`);
+    } else acoes.innerHTML='';
   }
 }
 function buildRegistroHtml(r){
-  return`
-    <div class="rast-detail-header">
-      <div style="font-size:30px;margin-bottom:6px;">${getEmoji(r.produto,(produtoMeta[r.produto]||{}).tipo)}</div>
-      <div class="rast-detail-nome">${r.produto}</div>
-      <div class="rast-meta-row" style="margin-top:8px;">
-        <div class="rast-meta-pill gold">📦 ${r.loteInterno}</div>
-        <div class="rast-meta-pill">📅 ${fmtData(r.data)}</div>
-        <div class="rast-meta-pill">⚖️ ${r.qtde||'—'}</div>
-        ${r.responsavelLote?`<div class="rast-meta-pill">👤 ${r.responsavelLote}</div>`:''}
+  const meta=produtoMeta[r.produto]||{};
+  const rs=_resumoValidade(r);
+  const emissao=fmtData((r.criadoEm||'').split('T')[0]||r.data);
+  return`<div class="stack">
+    <div class="panel"><div class="panel-b rast-hero">
+      <div class="rast-hero-ic">${_ico(meta.tipo==='intermediario'?'flask':'box',22)}</div>
+      <div class="grow">
+        <h3 class="rast-hero-n">${_e(r.produto)}</h3>
+        <div class="row" style="gap:8px;margin-top:4px;"><span class="rast-lote">${_e(r.loteInterno)}</span><span class="muted">Produzido em ${fmtData(r.data)}</span></div>
+      </div>
+      <div class="row" style="gap:6px;flex:none;">${_badgesValidade(rs)}</div>
+    </div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-l">Quantidade</div><div class="kpi-v rast-kpi-t">${_e(r.qtde)||'—'}</div></div>
+      <div class="kpi"><div class="kpi-l">Responsável pelo lote</div><div class="kpi-v rast-kpi-t">${_e(r.responsavelLote)||'—'}</div></div>
+      <div class="kpi"><div class="kpi-l">Insumos rastreados</div><div class="kpi-v rast-kpi-t">${r.insumos.length}</div></div>
+      <div class="kpi ${rs.venc>0?'rast-kpi-err':rs.al>0?'rast-kpi-warn':''}"><div class="kpi-l">Menor validade</div><div class="kpi-v rast-kpi-t">${rs.prox?fmtData(rs.prox):'—'}</div></div>
+    </div>
+    <div class="split r">
+      <div class="panel">
+        <div class="panel-h"><h3 class="panel-t">Insumos e lotes de origem</h3><span class="panel-s">${r.insumos.length} itens</span></div>
+        <div class="dt-wrap"><table class="dt">
+          <thead><tr><th>Insumo</th><th>Marca</th><th>Lote do fornecedor</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
+          <tbody>${r.insumos.map(c=>`<tr><td><div class="strong">${_e(c.nome)}</div>${c.quantidade?`<div class="muted small">${_e(c.quantidade)}</div>`:''}</td><td class="nowrap">${_e(c.marca)||'<span class="mut">—</span>'}</td><td><span class="rast-mono">${_e(c.lote)||'—'}</span></td><td class="nowrap">${c.fabricacao?fmtData(c.fabricacao):'<span class="mut">—</span>'}</td><td>${c.validade?validadeTag(c.validade):'<span class="mut">—</span>'}</td><td class="nowrap">${_e(c.responsavel)||'<span class="mut">—</span>'}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+      <div class="stack">
+        <div class="panel"><div class="panel-h"><h3 class="panel-t">Documento</h3></div><div class="panel-b">
+          <dl class="kv">
+            <dt>Código</dt><dd>PC2</dd>
+            <dt>Emissão</dt><dd>${emissao}</dd>
+            <dt>Revisão</dt><dd>0</dd>
+            <dt>Lançado por</dt><dd>${_e(r.lancadoPor)||'—'}</dd>
+          </dl>
+        </div></div>
+        <div class="panel"><div class="panel-h"><h3 class="panel-t">Assinaturas</h3></div><div class="panel-b">
+          <div class="rast-ass-row">${ASSINATURAS.map(([n,c])=>`<div class="rast-ass-box"><div class="rast-ass-nome">${n}</div><div class="rast-ass-cargo">${c}</div></div>`).join('')}</div>
+        </div></div>
       </div>
     </div>
-    <div class="rast-card">
-      <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;margin-bottom:12px;">🧪 Insumos — ${r.insumos.length} itens</div>
-      <div style="overflow-x:auto;"><table class="rast-table">
-        <thead><tr><th>Insumo</th><th>Marca</th><th>Lote</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
-        <tbody>${r.insumos.map(c=>`<tr><td><div class="rast-insumo-lbl">${c.nome}</div>${c.quantidade?`<div style="font-size:10px;color:var(--muted);font-family:monospace;">${c.quantidade}</div>`:''}</td><td>${c.marca||'—'}</td><td><span class="rast-mono">${c.lote||'—'}</span></td><td class="rast-mono">${c.fabricacao?fmtData(c.fabricacao):'—'}</td><td>${c.validade?validadeTag(c.validade):'—'}</td><td>${c.responsavel||'—'}</td></tr>`).join('')}</tbody>
-      </table></div>
-    </div>
-    <div class="rast-card">
-      <div style="font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:14px;">Código: PC2 · Emissão: ${fmtData((r.criadoEm||'').split('T')[0]||r.data)} · Revisão: 0</div>
-      <div class="rast-ass-row">${ASSINATURAS.map(([n,c])=>`<div class="rast-ass-box"><div class="rast-ass-nome">${n}</div><div class="rast-ass-cargo">${c}</div></div>`).join('')}</div>
-    </div>`;
+  </div>`;
 }
-
 /* Botões de ação no HTML da página detalhe precisam de container com id */
 function excluirAtual(){
-  abrirModal('Excluir Registro','Tem certeza? Esta ação não pode ser desfeita.',async()=>{
+  abrirModal('Excluir registro','Tem certeza? Esta ação não pode ser desfeita.',async()=>{
     fecharModal();
     try{ await _excluirRegistroSB(registroAtualId); _toast('Registro excluído','error'); setTimeout(voltarLista,400); }
     catch(err){ _toast('Erro ao excluir: '+err.message,'error'); }
@@ -24116,17 +23949,16 @@ function excluirAtual(){
 function solicitarExclusao(){
   // Abre modal com campo de motivo
   const overlay=el('rast-modal-overlay');
-  el('rast-modal-title').textContent='Solicitar Exclusão de Registro';
-  el('rast-modal-sub').innerHTML=`<div style="margin-bottom:12px;">Informe o motivo da solicitação. O gestor de qualidade será notificado para aprovar.</div>
-    <textarea id="rast-motivo-excl" rows="3" style="width:100%;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;resize:vertical;" placeholder="Descreva o motivo..."></textarea>`;
-  el('rast-modal-btn').style.cssText='flex:1;background:rgba(203,101,39,.12);color:var(--gold);border:1px solid rgba(203,101,39,.3);border-radius:8px;padding:12px;cursor:pointer;font-weight:600;';
-  el('rast-modal-btn').textContent='Enviar solicitação';
-  el('rast-modal-btn').onclick=async()=>{
+  el('rast-modal-title').textContent='Solicitar exclusão de registro';
+  el('rast-modal-sub').innerHTML=`<div style="margin-bottom:10px;">Informe o motivo da solicitação. O gestor de qualidade será notificado para aprovar.</div>
+    <textarea id="rast-motivo-excl" rows="3" style="width:100%;box-sizing:border-box;resize:vertical;" placeholder="Descreva o motivo..."></textarea>`;
+  const btn=el('rast-modal-btn'); btn.className='btn btn-primary'; btn.textContent='Enviar solicitação';
+  btn.onclick=async()=>{
     const motivo=(el('rast-motivo-excl')?.value||'').trim();
     fecharModal();
     try{
       await _criarSolicitacao(registroAtualId,motivo);
-      _toast('Solicitação enviada ao gestor ✓','success');
+      _toast('Solicitação enviada ao gestor','success');
       verRegistro(registroAtualId); // re-render com botão atualizado
     }catch(err){ _toast('Erro: '+err.message,'error'); }
   };
@@ -24140,7 +23972,7 @@ function imprimirRegistroAtual(){
   win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Lote ${r.loteInterno} · PNX</title><style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:Arial,sans-serif;color:#000;padding:20mm;}h1{font-size:22px;font-weight:700;letter-spacing:.08em;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:4px;}h2{font-size:18px;font-weight:700;margin:14px 0 4px;}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;}th{background:#f0f0f0;text-align:left;padding:7px 9px;border:1px solid #ccc;font-size:10px;text-transform:uppercase;}td{padding:8px 9px;border:1px solid #ddd;}tr:nth-child(even) td{background:#fafafa;}.meta{font-size:11px;color:#555;margin-bottom:14px;display:flex;gap:14px;flex-wrap:wrap;}.ass{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;}.ab{text-align:center;border-top:1px solid #000;padding-top:6px;font-size:11px;}.ref{font-size:10px;color:#888;font-family:monospace;margin-bottom:14px;}</style></head><body>
     <h1>PNX <span style="font-size:13px;font-weight:400;letter-spacing:.05em;">RASTREABILIDADE</span></h1>
     <div class="ref">Código: PC2 · Emissão: ${hoje} · Revisão: 0</div>
-    <h2>${getEmoji(r.produto,(produtoMeta[r.produto]||{}).tipo)} ${r.produto}</h2>
+    <h2>${r.produto}</h2>
     <div class="meta"><span>Lote: <b>${r.loteInterno}</b></span><span>Data: <b>${fmtData(r.data)}</b></span><span>Qtde: <b>${r.qtde||'—'}</b></span>${r.responsavelLote?`<span>Responsável: <b>${r.responsavelLote}</b></span>`:''}</div>
     <table><thead><tr><th>Insumo</th><th>Qtde Receita</th><th>Marca</th><th>Lote</th><th>Fabricação</th><th>Validade</th><th>Responsável</th></tr></thead>
     <tbody>${r.insumos.map(c=>`<tr><td><b>${c.nome}</b></td><td style="font-family:monospace;">${c.quantidade||'—'}</td><td>${c.marca||'—'}</td><td>${c.lote||'—'}</td><td>${c.fabricacao?fmtData(c.fabricacao):'—'}</td><td>${c.validade?fmtData(c.validade):'—'}</td><td>${c.responsavel||'—'}</td></tr>`).join('')}</tbody></table>
@@ -24168,19 +24000,49 @@ function executarBusca(){
     if(matches.length>0) resultados.push({registro:r,insumos:matches});
   });
   const e=el('rast-busca-results');
-  if(resultados.length===0){e.innerHTML=`<div class="rast-empty"><div class="rast-empty-icon">🔍</div><p>Nenhum lote encontrado.</p></div>`;return;}
-  e.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${resultados.length} lote(s) encontrado(s)</div>`+
-    resultados.map(({registro:r,insumos})=>`
-      <div class="rast-busca-result" onclick="_RAST.verRegistro('${r.id}')">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <span style="font-size:20px;">${getEmoji(r.produto,(produtoMeta[r.produto]||{}).tipo)}</span>
-          <div><div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;">${r.produto}</div><div style="font-size:11px;color:var(--muted);">${fmtData(r.data)} · ${r.qtde||''}</div></div>
-          <div style="margin-left:auto;"><span class="rast-busca-tag">${r.loteInterno}</span></div>
+  if(resultados.length===0){e.innerHTML=`<div class="panel"><div class="empty">${_ico('search',36)}<div>Nenhum lote encontrado para os critérios informados.</div></div></div>`;return;}
+  // Agrupa por origem (insumo + marca + lote do fornecedor) → lotes produzidos
+  const grupos={};
+  resultados.forEach(({registro:r,insumos})=>insumos.forEach(i=>{
+    const k=[i.nome,i.marca||'',i.lote||''].join('|');
+    (grupos[k]=grupos[k]||{ins:i,destinos:[]}).destinos.push(r);
+  }));
+  const lista=Object.values(grupos).sort((a,b)=>a.ins.nome.localeCompare(b.ins.nome)||(a.ins.lote||'').localeCompare(b.ins.lote||''));
+  const vencidas=lista.filter(g=>g.ins.validade&&_diasVal(g.ins.validade)<0).length;
+  e.innerHTML=`<div class="stack">
+    <div class="kpis">
+      <div class="kpi accent"><div class="kpi-l">Origens encontradas</div><div class="kpi-v">${lista.length}</div><div class="kpi-d">insumo + lote do fornecedor</div></div>
+      <div class="kpi"><div class="kpi-l">Lotes produzidos</div><div class="kpi-v">${resultados.length}</div><div class="kpi-d">que usaram esses insumos</div></div>
+      <div class="kpi ${vencidas>0?'rast-kpi-err':''}"><div class="kpi-l">Origens vencidas</div><div class="kpi-v">${vencidas}</div><div class="kpi-d">validade anterior a hoje</div></div>
+    </div>
+    ${lista.map(g=>{
+      const i=g.ins; g.destinos.sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+      return`<div class="panel rast-trace">
+        <div class="panel-h rast-origem">
+          <div class="rast-origem-l">
+            <span class="rast-origem-ic">${_ico('box',16)}</span>
+            <div><div class="rast-origem-k">Origem</div><div class="strong">${_e(i.nome)}</div></div>
+            ${i.marca?`<span class="badge">${_e(i.marca)}</span>`:''}
+            <span class="rast-lote" title="Lote do fornecedor">${i.lote?_e(i.lote):'Sem lote'}</span>
+            ${i.validade?validadeTag(i.validade):''}
+          </div>
+          <span class="panel-s">${g.destinos.length} lote${g.destinos.length!==1?'s':''} produzido${g.destinos.length!==1?'s':''}</span>
         </div>
-        ${insumos.map(i=>`<div style="background:var(--s1);border-radius:8px;padding:8px 11px;font-size:12px;margin-top:4px;"><div style="color:var(--gold);font-weight:700;font-family:'Inter',sans-serif;">${i.nome}</div><div style="color:var(--muted);margin-top:2px;">${i.marca?`Marca: <b>${i.marca}</b> · `:''}Lote: <span class="rast-mono">${i.lote||'—'}</span>${i.validade?` · Val: ${fmtData(i.validade)}`:''}</div></div>`).join('')}
-      </div>`).join('');
+        <div class="panel-b">
+          <div class="rast-origem-k" style="margin-bottom:8px;">Destino: lotes que usaram este insumo</div>
+          <div class="timeline">${g.destinos.map(r=>`<div class="ev rast-dest" onclick="_RAST.verRegistro('${r.id}')">
+            <span class="nowrap strong">${fmtData(r.data)}</span>
+            <span class="rast-lote">${_e(r.loteInterno)}</span>
+            <span class="grow">${_e(r.produto)}</span>
+            <span class="muted nowrap">${_e(r.qtde)}</span>
+            <span class="muted nowrap">${_e(r.responsavelLote)}</span>
+            <span class="muted">${_ico('chevronR',14)}</span>
+          </div>`).join('')}</div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
 }
-
 /* ════════════════════════════════════════════
    FICHAS TÉCNICAS
 ════════════════════════════════════════════ */
@@ -24189,7 +24051,8 @@ function renderCatBar(){
   bar.innerHTML=CATEGORIAS.map(cat=>{
     const count=cat.id==='todas'?Object.keys(produtosMap).length:Object.entries(produtoMeta).filter(([n,m])=>getCat(n,m.tipo)===cat.id).length;
     if(count===0&&cat.id!=='todas') return'';
-    return`<div class="rast-cat-chip${fichasCatAtiva===cat.id?' active':''}" onclick="_RAST.setCatFichas('${cat.id}')">${cat.label} <span style="opacity:.5;font-size:10px;">${count}</span></div>`;
+    const on=fichasCatAtiva===cat.id;
+    return`<span class="chip rast-cat-chip${on?' on active':''}" onclick="_RAST.setCatFichas('${cat.id}')">${cat.label} <span class="muted">${count}</span></span>`;
   }).join('');
 }
 function setCatFichas(cat){ fichasCatAtiva=cat; fichasSelecionadas.clear(); renderCatBar(); renderFichasGrid(); atualizarSelBar(); }
@@ -24199,17 +24062,16 @@ function renderFichasGrid(){
   let nomes=Object.keys(produtosMap).sort((a,b)=>a.localeCompare(b));
   if(fichasCatAtiva!=='todas') nomes=nomes.filter(n=>getCat(n,(produtoMeta[n]||{}).tipo)===fichasCatAtiva);
   if(q) nomes=nomes.filter(n=>n.toLowerCase().includes(q.toLowerCase()));
-  if(nomes.length===0){grid.innerHTML=`<div class="rast-empty" style="grid-column:1/-1;"><div class="rast-empty-icon">📄</div><p>Nenhum produto encontrado.</p></div>`;return;}
+  if(nomes.length===0){grid.innerHTML=`<div class="empty" style="grid-column:1/-1;">${_ico('file',36)}<div>Nenhum produto encontrado.</div></div>`;return;}
   // Operador: cards sem checkbox (só visualização), Gestor: com seleção
   grid.innerHTML=nomes.map(nome=>{
     const meta=produtoMeta[nome]||{}, ins=produtosMap[nome]||[], sel=fichasSelecionadas.has(nome);
     return`<div class="rast-ficha-card${sel?' selected':''}" onclick="_RAST.toggleFichaCard('${nome.replace(/'/g,"\\'")}',event)">
-      ${_isGestor()?`<div class="rast-ficha-check">${sel?'✓':''}</div>`:''}
-      <div style="font-size:24px;margin-bottom:7px;">${getEmoji(nome,meta.tipo)}</div>
-      <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;line-height:1.3;margin-bottom:3px;">${nome}</div>
-      <div style="font-size:10px;color:var(--muted);">${ins.length} insumo${ins.length!==1?'s':''}</div>
-      ${meta.rendimento?`<div style="font-size:10px;color:var(--gold);margin-top:2px;">Rend: ${meta.rendimento}${meta.unidade?' '+meta.unidade:''}</div>`:''}
-      <div style="margin-top:5px;"><span class="rast-fonte-badge ${meta.fonte==='live'?'rast-fonte-live':'rast-fonte-local'}">${meta.fonte==='live'?'Sistema':'Padrão'}</span></div>
+      ${_isGestor()?`<div class="rast-ficha-check">${sel?_ico('check',12):''}</div>`:''}
+      <div class="rast-ficha-ic">${_ico(meta.tipo==='intermediario'?'flask':'file',18)}</div>
+      <div class="rast-ficha-n">${_e(nome)}</div>
+      <div class="rast-ficha-m">${ins.length} insumo${ins.length!==1?'s':''}${meta.rendimento?' · Rend. '+_e(meta.rendimento)+(meta.unidade?' '+_e(meta.unidade):''):''}</div>
+      <div class="rast-ficha-b"><span class="badge ${meta.tipo==='intermediario'?'b-info':'b-ok'}">${meta.tipo==='intermediario'?'Intermediário':'Produto final'}</span><span class="badge">${meta.fonte==='live'?'Sistema':'Padrão'}</span></div>
     </div>`;
   }).join('');
 }
@@ -24261,56 +24123,51 @@ function buildFichaHtml(nome){
     if(_EMBF.includes(u)) return;
     pesoTotalG+=(u==='KG'||u==='L')?q*1000:q;
   });
-  const pesoLabel=pesoTotalG>=1000?(pesoTotalG/1000).toFixed(3).replace(/\.?0+$/,'')+' KG':pesoTotalG.toFixed(1).replace(/\.0$/,'')+' G';
+  const pesoLabel=pesoTotalG>=1000?(pesoTotalG/1000).toFixed(3).replace(/\.?0+$/,'')+' kg':pesoTotalG.toFixed(1).replace(/\.0$/,'')+' g';
   const pesoStr=pesoTotalG>0?pesoLabel:null;
-  return`
-    <div class="rast-ficha-dh">
-      <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;">
-        <div style="font-size:38px;line-height:1;">${getEmoji(nome,meta.tipo)}</div>
-        <div style="flex:1;min-width:0;">
-          <div class="rast-ficha-nome">${nome}</div>
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
-            <span style="background:rgba(62,154,106,.12);color:var(--green);border:1px solid rgba(62,154,106,.25);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:600;">${meta.tipo==='intermediario'?'Intermediário':'Produto Final'}</span>
-            ${qtdStr?`<span style="background:var(--s3);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:11px;">Rend: ${qtdStr}</span>`:''}
-            ${meta.codProd?`<span style="background:rgba(203,101,39,.1);color:var(--gold);border:1px solid rgba(203,101,39,.25);border-radius:20px;padding:3px 11px;font-size:11px;font-family:monospace;">Cód. ${meta.codProd}</span>`:''}
-            ${loteStr?`<span style="background:var(--s3);border:1px solid var(--border);border-radius:20px;padding:3px 11px;font-size:11px;">Lote padrão: ${loteStr}</span>`:''}
-            ${pesoStr?`<span style="background:rgba(58,120,168,.1);color:var(--blue);border:1px solid rgba(58,120,168,.25);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:600;">⚖️ Peso: ${pesoStr}</span>`:''}
-          </div>
+  const {bases,total}=_calcPesos(ins);
+  return`<div class="stack">
+    <div class="panel"><div class="panel-b rast-hero">
+      <div class="rast-hero-ic">${_ico(meta.tipo==='intermediario'?'flask':'file',22)}</div>
+      <div class="grow">
+        <h3 class="rast-hero-n">${_e(nome)}</h3>
+        <div class="row" style="gap:6px;margin-top:6px;">
+          <span class="badge ${meta.tipo==='intermediario'?'b-info':'b-ok'}">${meta.tipo==='intermediario'?'Intermediário':'Produto final'}</span>
+          ${meta.codProd?`<span class="badge b-brand">Cód. ${_e(meta.codProd)}</span>`:''}
+          <span class="badge">${meta.fonte==='live'?'Sistema':'Padrão'}</span>
         </div>
       </div>
+    </div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-l">Insumos</div><div class="kpi-v">${ins.length}</div></div>
+      <div class="kpi"><div class="kpi-l">Rendimento</div><div class="kpi-v rast-kpi-t">${qtdStr?_e(qtdStr):'—'}</div></div>
+      <div class="kpi"><div class="kpi-l">Lote padrão</div><div class="kpi-v rast-kpi-t">${loteStr?_e(loteStr):'—'}</div></div>
+      <div class="kpi accent"><div class="kpi-l">Peso total</div><div class="kpi-v rast-kpi-t">${pesoStr||'—'}</div></div>
     </div>
-    <div class="rast-card" style="padding:0;overflow:hidden;">
-      <div style="display:flex;align-items:center;padding:14px 16px 12px;border-bottom:1px solid var(--border);">
-        <div style="width:3px;height:16px;background:var(--gold);border-radius:2px;margin-right:10px;"></div>
-        <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);">COMPOSIÇÃO</div>
-        <div style="flex:1;height:1px;background:var(--border);margin:0 12px;"></div>
-        <div style="font-size:11px;color:var(--muted);">${ins.length} item${ins.length!==1?'s':''}</div>
+    <div class="split r">
+      <div class="panel">
+        <div class="panel-h"><h3 class="panel-t">Composição</h3><span class="panel-s">${ins.length} ite${ins.length!==1?'ns':'m'}</span></div>
+        <div class="dt-wrap"><table class="dt">
+          <thead><tr><th style="width:44px;">#</th><th>Insumo / matéria-prima</th><th>Quantidade</th><th style="width:34%;">% do peso</th></tr></thead>
+          <tbody>${ins.map((item,i)=>{
+            const nm=_iNome(item),qtd=_iQtd(item);
+            const pct=total>0?Math.round(bases[i]/total*100):0;
+            const isPI=nm.startsWith('[PI]');
+            return`<tr><td class="mut">${String(i+1).padStart(2,'0')}</td><td class="strong">${_e(nm)}</td><td class="nowrap">${qtd?_e(qtd):'<span class="mut">—</span>'}</td>
+              <td>${pct>0?`<div class="rast-pct"><div class="rast-pct-bar"><i class="${isPI?'pi':''}" style="width:${pct}%"></i></div><span>${pct}%</span></div>`:'<span class="mut">—</span>'}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>
       </div>
-      ${(()=>{
-        const {bases,total}=_calcPesos(ins);
-        return ins.map((item,i)=>{
-          const nm=_iNome(item),qtd=_iQtd(item);
-          const pct=total>0?Math.round(bases[i]/total*100):0;
-          const isPI=nm.startsWith('[PI]');
-          const barCol=isPI?'var(--purple)':'var(--gold)';
-          return`<div style="padding:12px 16px;border-bottom:1px solid rgba(45,53,72,.4);transition:background .15s;" onmouseover="this.style.background='var(--s2)'" onmouseout="this.style.background=''">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:${pct>0?'7':'0'}px;">
-              <div style="width:24px;height:24px;border-radius:7px;background:var(--s2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-family:monospace;color:var(--muted);flex-shrink:0;">${String(i+1).padStart(2,'0')}</div>
-              <div style="flex:1;min-width:0;">
-                <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nm}</div>
-                ${qtd?`<div style="font-size:10px;color:var(--muted);font-family:monospace;margin-top:1px;">${qtd}</div>`:''}
-              </div>
-              ${pct>0?`<div style="flex-shrink:0;text-align:right;"><div style="font-family:monospace;font-size:13px;font-weight:700;color:${barCol};">${pct}%</div></div>`:''}
-            </div>
-            ${pct>0?`<div style="margin-left:34px;height:3px;background:var(--s3);border-radius:2px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:${barCol};border-radius:2px;opacity:.75;"></div></div>`:''}
-          </div>`;
-        }).join('');
-      })()}
-      <div style="padding:14px 16px;border-top:1px solid var(--border);">
-        <div style="font-size:11px;color:var(--muted);font-family:monospace;">Código: PC2-FT · Emissão: ${hoje} · Revisão: 0</div>
-        <div class="rast-ass-row" style="margin-top:14px;">${ASSINATURAS.map(([n,c])=>`<div class="rast-ass-box"><div class="rast-ass-nome">${n}</div><div class="rast-ass-cargo">${c}</div></div>`).join('')}</div>
+      <div class="stack">
+        <div class="panel"><div class="panel-h"><h3 class="panel-t">Documento</h3></div><div class="panel-b">
+          <dl class="kv"><dt>Código</dt><dd>PC2-FT</dd><dt>Emissão</dt><dd>${hoje}</dd><dt>Revisão</dt><dd>0</dd></dl>
+        </div></div>
+        <div class="panel"><div class="panel-h"><h3 class="panel-t">Assinaturas</h3></div><div class="panel-b">
+          <div class="rast-ass-row">${ASSINATURAS.map(([n,c])=>`<div class="rast-ass-box"><div class="rast-ass-nome">${n}</div><div class="rast-ass-cargo">${c}</div></div>`).join('')}</div>
+        </div></div>
       </div>
-    </div>`;
+    </div>
+  </div>`;
 }
 function buildFichaPrintPage(nome, comAssinaturas){
   const meta=produtoMeta[nome]||{},ins=produtosMap[nome]||[];
@@ -24330,14 +24187,13 @@ function buildFichaPrintPage(nome, comAssinaturas){
     <div style="font-size:22px;font-weight:700;letter-spacing:.08em;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:4px;">PNX <span style="font-size:12px;font-weight:400;">RASTREABILIDADE</span></div>
     <div style="font-size:10px;color:#888;margin-bottom:18px;font-family:monospace;">Código: PC2-FT · Emissão: ${hoje} · Revisão: 0</div>
     <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:2px solid #eee;">
-      <div style="font-size:36px;">${getEmoji(nome,meta.tipo)}</div>
       <div><div style="font-size:22px;font-weight:700;margin-bottom:6px;">${nome}</div>
         <div style="display:flex;gap:14px;font-size:11px;flex-wrap:wrap;">
           <div><span style="font-size:9px;color:#888;text-transform:uppercase;display:block;">Código</span><b>${meta.codProd||'—'}</b></div>
           <div><span style="font-size:9px;color:#888;text-transform:uppercase;display:block;">Tipo</span><b>${meta.tipo==='intermediario'?'Intermediário':'Produto Final'}</b></div>
           <div><span style="font-size:9px;color:#888;text-transform:uppercase;display:block;">Rendimento</span><b>${qtdStr}</b></div>
           <div><span style="font-size:9px;color:#888;text-transform:uppercase;display:block;">Lote Padrão</span><b>${loteStr}</b></div>
-        <div><span style="font-size:9px;color:#3A78A8;text-transform:uppercase;display:block;">⚖️ Peso Total</span><b style="color:#3A78A8;">${pesoStr}</b></div>
+        <div><span style="font-size:9px;color:#3A78A8;text-transform:uppercase;display:block;">Peso total</span><b style="color:#3A78A8;">${pesoStr}</b></div>
         </div>
       </div>
     </div>
@@ -24388,19 +24244,19 @@ function _rastPrintOpcoes(nomes){
   var label=nomes.length===1?nomes[0]:nomes.length+' fichas selecionadas';
   var m=document.createElement('div');
   m.id='rastPrintOptModal';
-  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:900;display:flex;align-items:center;justify-content:center;';
-  m.innerHTML='<div style="background:var(--s1);border:1px solid var(--border);border-radius:10px;width:min(92vw,420px);padding:24px;">'
-    +'<div style="font-family:Inter,sans-serif;font-size:17px;font-weight:700;margin-bottom:4px;">🖨 Opções de Impressão</div>'
-    +'<div style="font-size:12px;color:var(--muted);margin-bottom:20px;">'+label+'</div>'
-    +'<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;background:var(--s2);border-radius:10px;border:1px solid var(--border);margin-bottom:8px;">'
-      +'<input type="checkbox" id="rastOptAss" checked style="width:16px;height:16px;cursor:pointer;accent-color:var(--gold);">'
-      +'<div><div style="font-size:13px;font-weight:600;">Incluir assinaturas</div>'
-        +'<div style="font-size:11px;color:var(--muted);">Caroline Moreira · Marisa Alencar · Jean Carlos</div>'
+  m.className='rast-pm';
+  m.innerHTML='<div class="rast-pm-box">'
+    +'<div class="rast-modal-t">Opções de impressão</div>'
+    +'<div class="rast-modal-s">'+_e(label)+'</div>'
+    +'<label class="rast-pm-opt">'
+      +'<input type="checkbox" id="rastOptAss" checked>'
+      +'<div><div class="strong">Incluir assinaturas</div>'
+        +'<div class="muted small">Caroline Moreira · Marisa Alencar · Jean Carlos</div>'
       +'</div>'
     +'</label>'
-    +'<div style="display:flex;gap:8px;margin-top:18px;">'
-      +'<button onclick="document.getElementById(&quot;rastPrintOptModal&quot;).remove()" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;font-size:13px;">Cancelar</button>'
-      +'<button id="rastPrintGoBtn" style="flex:2;background:var(--gold);color:#000;border:none;border-radius:8px;padding:10px;cursor:pointer;font-size:13px;font-weight:700;">🖨 Imprimir</button>'
+    +'<div class="rast-modal-f">'
+      +'<button class="btn btn-secondary" onclick="document.getElementById(&quot;rastPrintOptModal&quot;).remove()">Cancelar</button>'
+      +'<button class="btn btn-primary" id="rastPrintGoBtn">Imprimir</button>'
     +'</div>'
   +'</div>';
   m.onclick=function(e){if(e.target===m)m.remove();};
@@ -24431,7 +24287,7 @@ return {
   init, navTab, voltarLista, renderLista, renderStats,
   verRegistro, excluirAtual, solicitarExclusao, aprovarExclusao, rejeitarExclusao, imprimirRegistroAtual,
   salvarRegistro, irS0, irS1, irS2, filtrarProdGrid, selecionarProduto, gerarLoteInterno,
-  executarBusca, sincronizarProdutos,
+  executarBusca, sincronizarProdutos, limparFiltros,
   renderFichasGrid, setCatFichas, toggleFichaCard, toggleSelTodos, limparSelFichas,
   imprimirFichaAtual, imprimirSelecionados, voltarFichasLista, fecharModal
 };

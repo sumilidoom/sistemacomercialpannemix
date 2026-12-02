@@ -1,1 +1,164 @@
-/* Estilos do módulo: rastreab. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* Estilos do módulo: Rastreabilidade de lotes. Usa os primitivos de assets/pnx-ui.css; aqui só o que é específico. */
+
+#mod-rastreabilidade{overflow:hidden;}
+#mod-rastreabilidade .rast-top{display:flex;align-items:center;gap:12px;flex-shrink:0;background:var(--s1);border-bottom:1px solid var(--border);padding:0 20px;}
+#mod-rastreabilidade .rast-tabs{flex:1;border-bottom:0;}
+#mod-rastreabilidade .rast-tabs .sys-tab.tab{padding:11px 14px;font-size:13px;font-weight:500;color:var(--text-secondary);background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:6px;}
+#mod-rastreabilidade .rast-tabs .sys-tab.tab:hover{color:var(--text);}
+#mod-rastreabilidade .rast-tabs .sys-tab.tab.active{color:var(--gold-dark);border-bottom-color:var(--brand);font-weight:600;}
+#mod-rastreabilidade .rast-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);}
+#mod-rastreabilidade .rast-page{display:none;}
+#mod-rastreabilidade .rast-page.active{display:block;}
+#mod-rastreabilidade .small{font-size:11.5px;}
+#mod-rastreabilidade .strong{font-weight:600;color:var(--text);}
+
+/* Sincronização */
+#mod-rastreabilidade .rast-sync{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-secondary);background:var(--s2);padding:3px 10px;border-radius:999px;border:1px solid var(--border);cursor:pointer;}
+#mod-rastreabilidade .rast-sync:hover{border-color:var(--border-hover);}
+#mod-rastreabilidade .rast-sync-dot{width:7px;height:7px;border-radius:50%;background:var(--text-tertiary);flex:none;}
+#mod-rastreabilidade .rast-sync-dot.ok{background:var(--green);}
+#mod-rastreabilidade .rast-sync-dot.loading{background:var(--orange);animation:rastPulse 1s infinite;}
+#mod-rastreabilidade .rast-sync-dot.err{background:var(--red);}
+@keyframes rastPulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* Barra de filtros */
+#mod-rastreabilidade .rast-search{position:relative;display:flex;align-items:center;min-width:220px;}
+#mod-rastreabilidade .rast-search svg{position:absolute;left:10px;color:var(--text-tertiary);pointer-events:none;}
+#mod-rastreabilidade .rast-search input{width:100%;padding-left:30px;}
+#mod-rastreabilidade .pg-bar input[type=date]{width:auto;}
+#mod-rastreabilidade .rast-busca-bar{align-items:flex-end;gap:12px;}
+#mod-rastreabilidade .rast-busca-bar .field{min-width:150px;}
+#mod-rastreabilidade .rast-busca-bar .field:first-child{min-width:220px;}
+
+/* KPIs com alerta */
+#mod-rastreabilidade .kpi.rast-kpi-err{border-left:3px solid var(--red);}
+#mod-rastreabilidade .kpi.rast-kpi-err .kpi-v{color:var(--red);}
+#mod-rastreabilidade .kpi.rast-kpi-warn{border-left:3px solid var(--orange);}
+#mod-rastreabilidade .kpi.rast-kpi-warn .kpi-v{color:var(--orange);}
+#mod-rastreabilidade .kpi-v.rast-kpi-t{font-size:16px;line-height:1.4;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* Chips de lote */
+#mod-rastreabilidade .rast-lote,
+.rast-pm .rast-lote{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--gold-dark);background:var(--gold-glow);padding:1px 8px;border-radius:4px;white-space:nowrap;}
+#mod-rastreabilidade .rast-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;}
+
+/* Pendências de exclusão */
+#mod-rastreabilidade .rast-pend{margin:12px;border:1px solid var(--red);border-radius:6px;background:var(--red-glow);}
+#mod-rastreabilidade .rast-pend-h{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--red);}
+#mod-rastreabilidade .rast-pend-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-top:1px solid var(--border);background:var(--s1);}
+#mod-rastreabilidade .rast-pend-row:last-child{border-radius:0 0 6px 6px;}
+#mod-rastreabilidade .rast-btn-danger{color:var(--red) !important;}
+#mod-rastreabilidade .rast-btn-danger:hover{background:var(--red-glow) !important;border-color:var(--red) !important;}
+
+/* Etapas do formulário */
+#mod-rastreabilidade .rast-steps{display:flex;gap:6px;flex-wrap:wrap;}
+#mod-rastreabilidade .rast-step{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid var(--border);border-radius:999px;background:var(--s1);font-size:12.5px;color:var(--text-tertiary);}
+#mod-rastreabilidade .rast-step i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--s3);color:var(--text-secondary);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
+#mod-rastreabilidade .rast-step.active{border-color:var(--brand);color:var(--text);font-weight:600;}
+#mod-rastreabilidade .rast-step.active i{background:var(--brand);color:#fff;}
+#mod-rastreabilidade .rast-step.done{color:var(--text-secondary);}
+#mod-rastreabilidade .rast-step.done i{background:var(--green);color:#fff;}
+#mod-rastreabilidade .rast-formbar{border:1px solid var(--border);border-radius:6px;margin-top:14px;}
+
+/* Grade de produtos */
+#mod-rastreabilidade .rast-prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:340px;overflow-y:auto;padding:2px;}
+#mod-rastreabilidade .rast-prod-btn{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:0 !important;background:var(--s1);border:1px solid var(--border);border-radius:6px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;}
+#mod-rastreabilidade .rast-prod-btn:hover{border-color:var(--border-hover);background:var(--s2);}
+#mod-rastreabilidade .rast-prod-btn.selected{border-color:var(--brand);background:var(--gold-glow);box-shadow:inset 3px 0 0 var(--brand);}
+#mod-rastreabilidade .rast-prod-ic{width:30px;height:30px;border-radius:6px;background:var(--s3);color:var(--text-secondary);display:inline-flex;align-items:center;justify-content:center;flex:none;}
+#mod-rastreabilidade .rast-prod-btn.selected .rast-prod-ic{background:var(--brand);color:#fff;}
+#mod-rastreabilidade .rast-prod-tx{display:flex;flex-direction:column;min-width:0;}
+#mod-rastreabilidade .rast-prod-n{font-size:12.5px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-rastreabilidade .rast-prod-m{font-size:11px;color:var(--text-tertiary);}
+
+/* Passo 2: insumos */
+#mod-rastreabilidade .rast-resumo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 14px;background:var(--s1);border:1px solid var(--border);border-radius:6px;}
+#mod-rastreabilidade .rast-ins-form tbody td{padding:5px 8px;height:auto;vertical-align:middle;}
+#mod-rastreabilidade .rast-ins-form tbody tr:hover td{background:transparent;}
+#mod-rastreabilidade .rast-ins-form input{width:100%;min-width:104px;box-sizing:border-box;}
+#mod-rastreabilidade .rast-ins-form td:nth-child(2){min-width:180px;}
+#mod-rastreabilidade .rast-warn{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--orange);border-radius:6px;background:rgba(217,146,63,.12);color:var(--orange);font-size:12.5px;}
+#mod-rastreabilidade .rast-sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;}
+#mod-rastreabilidade .rast-sumgrid span{display:block;font-size:11.5px;color:var(--text-tertiary);margin-bottom:2px;}
+#mod-rastreabilidade .rast-sumgrid b{font-weight:600;color:var(--text);}
+
+/* Cabeçalho do detalhe / ficha */
+#mod-rastreabilidade .rast-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+#mod-rastreabilidade .rast-hero-ic{width:44px;height:44px;border-radius:8px;background:var(--gold-glow);color:var(--gold-dark);display:inline-flex;align-items:center;justify-content:center;flex:none;}
+#mod-rastreabilidade .rast-hero-n{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--text);}
+
+/* Assinaturas */
+#mod-rastreabilidade .rast-ass-row{display:grid;grid-template-columns:1fr;gap:18px;}
+#mod-rastreabilidade .rast-ass-box{border-top:1px solid var(--text-tertiary);padding-top:6px;}
+#mod-rastreabilidade .rast-ass-nome{font-size:12px;font-weight:600;color:var(--text);}
+#mod-rastreabilidade .rast-ass-cargo{font-size:11.5px;color:var(--text-tertiary);}
+
+/* Rastreio: origem -> destino */
+#mod-rastreabilidade .rast-origem{flex-wrap:wrap;background:var(--s2);border-radius:6px 6px 0 0;}
+#mod-rastreabilidade .rast-origem-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#mod-rastreabilidade .rast-origem-ic{width:30px;height:30px;border-radius:6px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+#mod-rastreabilidade .rast-origem-k{font-size:10.5px;font-weight:600;color:var(--text-tertiary);letter-spacing:.02em;}
+#mod-rastreabilidade .rast-trace .timeline{padding-left:22px;}
+#mod-rastreabilidade .rast-dest{display:flex;align-items:center;gap:12px;padding:6px 10px;margin-bottom:6px;border:1px solid var(--border);border-radius:6px;background:var(--s1);cursor:pointer;font-size:12.5px;}
+#mod-rastreabilidade .rast-dest:last-child{margin-bottom:0;}
+#mod-rastreabilidade .rast-dest:hover{border-color:var(--brand);background:var(--gold-glow);}
+#mod-rastreabilidade .timeline .ev.rast-dest{padding:6px 10px;}
+#mod-rastreabilidade .timeline .ev.rast-dest::before{left:-22px;top:50%;margin-top:-5px;}
+
+/* Fichas */
+#mod-rastreabilidade .rast-cat-bar{display:flex;gap:6px;flex-wrap:wrap;}
+#mod-rastreabilidade .rast-select-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--gold-glow);border:1px solid var(--brand);border-radius:6px;font-size:12.5px;color:var(--text);}
+#mod-rastreabilidade .rast-ficha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+#mod-rastreabilidade .rast-ficha-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--s1);border:1px solid var(--border);border-radius:6px;cursor:pointer;}
+#mod-rastreabilidade .rast-ficha-card:hover{border-color:var(--border-hover);background:var(--s2);}
+#mod-rastreabilidade .rast-ficha-card.selected{border-color:var(--brand);background:var(--gold-glow);}
+#mod-rastreabilidade .rast-ficha-ic{width:32px;height:32px;border-radius:6px;background:var(--s3);color:var(--text-secondary);display:inline-flex;align-items:center;justify-content:center;margin-bottom:4px;}
+#mod-rastreabilidade .rast-ficha-n{font-size:13px;font-weight:600;line-height:1.3;color:var(--text);padding-right:24px;}
+#mod-rastreabilidade .rast-ficha-m{font-size:11.5px;color:var(--text-tertiary);}
+#mod-rastreabilidade .rast-ficha-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+#mod-rastreabilidade .rast-ficha-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border-hover);background:var(--s1);display:flex;align-items:center;justify-content:center;color:#fff;}
+#mod-rastreabilidade .rast-ficha-card.selected .rast-ficha-check{background:var(--brand);border-color:var(--brand);}
+#mod-rastreabilidade .rast-pct{display:flex;align-items:center;gap:8px;}
+#mod-rastreabilidade .rast-pct span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-secondary);min-width:32px;text-align:right;}
+#mod-rastreabilidade .rast-pct-bar{flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden;}
+#mod-rastreabilidade .rast-pct-bar i{display:block;height:100%;background:var(--brand);border-radius:3px;}
+#mod-rastreabilidade .rast-pct-bar i.pi{background:var(--purple);}
+
+/* Modais */
+#rast-modal-overlay,.rast-pm{display:none;position:fixed;inset:0;background:rgba(20,16,14,.55);z-index:900;align-items:center;justify-content:center;padding:16px;}
+#rast-modal-overlay.open{display:flex;}
+.rast-pm{display:flex;}
+#rast-modal-box,.rast-pm-box{background:var(--s1);border:1px solid var(--border);border-radius:8px;width:100%;max-width:440px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.25);}
+.rast-modal-t{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.rast-modal-s{font-size:13px;color:var(--text-secondary);margin-bottom:16px;}
+.rast-modal-f{display:flex;justify-content:flex-end;gap:8px;}
+.rast-pm-opt{display:flex;align-items:center;gap:10px;padding:10px;background:var(--s2);border:1px solid var(--border);border-radius:6px;margin-bottom:16px;cursor:pointer;}
+.rast-pm-opt input{width:16px;height:16px;accent-color:var(--brand);}
+.rast-pm .strong{font-weight:600;color:var(--text);}
+.rast-pm .muted{color:var(--text-tertiary);}
+.rast-pm .small{font-size:11.5px;}
+
+@media(max-width:1100px){
+  #mod-rastreabilidade .rast-top{padding:0 10px;}
+  #mod-rastreabilidade .rast-ass-row{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:680px){
+  #mod-rastreabilidade .rast-ass-row{grid-template-columns:1fr;}
+  #mod-rastreabilidade .rast-search{min-width:100%;}
+}
+
+/* Controles de formulário do módulo */
+#mod-rastreabilidade input:not([type=checkbox]):not([type=radio]):not([type=range]),
+#mod-rastreabilidade select,
+#mod-rastreabilidade textarea,
+#rast-modal-box textarea{box-sizing:border-box;height:32px;padding:4px 10px;background:var(--s1);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;}
+#mod-rastreabilidade textarea,#rast-modal-box textarea{height:auto;padding:8px 10px;}
+#mod-rastreabilidade select{padding-right:26px;}
+#mod-rastreabilidade input:not([type=checkbox]):not([type=radio]):hover,#mod-rastreabilidade select:hover{border-color:var(--border-hover);}
+#mod-rastreabilidade input:focus,#mod-rastreabilidade select:focus,#mod-rastreabilidade textarea:focus,#rast-modal-box textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--gold-glow);}
+#mod-rastreabilidade .badge{text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;font-weight:500;}
+#mod-rastreabilidade .dt thead th{text-transform:none;letter-spacing:0;}
+#mod-rastreabilidade .dt .nowrap{white-space:nowrap;}
+#mod-rastreabilidade .rast-search input{background-image:none !important;}
+#mod-rastreabilidade .rast-search input{padding-left:30px !important;}
+#mod-rastreabilidade .dt td.mut{white-space:nowrap;}
