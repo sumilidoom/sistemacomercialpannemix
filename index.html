@@ -4950,17 +4950,13 @@ body.has-tabs .tabs-bar{display:flex;}
       <!-- Cabeçalho da tela + sub-abas -->
       <div class="vl-head">
         <div class="vl-head-row">
-          <div>
-            <h2 class="pg-title">Layout de vitrines</h2>
-            <p class="pg-sub">Monte, numere e exporte em PDF os quadros de exposição de cada loja.</p>
+          <div class="tabs">
+            <button class="tab vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')">Meus layouts</button>
+            <button class="tab vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')">Editor</button>
           </div>
           <div class="pg-actions">
             <button class="btn btn-primary btn-sm" onclick="_VITRINES.novoLayout()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Novo layout</button>
           </div>
-        </div>
-        <div class="tabs">
-          <button class="tab vit-tab active" data-vtab="lista" onclick="_VITRINES.tab('lista')">Meus layouts</button>
-          <button class="tab vit-tab" data-vtab="editor" onclick="_VITRINES.tab('editor')">Editor</button>
         </div>
       </div>
 
@@ -4968,6 +4964,12 @@ body.has-tabs .tabs-bar{display:flex;}
       <div class="vl-body" id="vit-body">
         <!-- LISTA -->
         <div class="vit-page active" id="vit-page-lista"><div class="pg">
+          <div class="pg-head">
+            <div>
+              <h2 class="pg-title">Meus layouts</h2>
+              <p class="pg-sub">Quadros de exposição por loja: monte, numere os itens e exporte em PDF.</p>
+            </div>
+          </div>
           <div class="pg-bar">
             <div class="vl-search grow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -24382,15 +24384,19 @@ async function _carregarProjetos(){
   }catch(e){ console.warn('layout-vitrine: carregar projetos', e); _projects = []; }
 }
 
+function _thumbOf(p){
+  const pg = p && p.pages && p.pages[0];
+  return pg ? {title1:pg.title1, colorImg:pg.colorImg||null, markers:(pg.markers||[]).map(function(m){ return {x:m.x,y:m.y}; })} : null;
+}
+
 async function _salvarProjetoResumo(p){
   // Grava só os metadados leves na lista em memória (o registro completo
   // já foi persistido por _persistirAgora). Mantém _projects em sincronia
   // sem precisar re-ler tudo do Supabase.
   const idx = _projects.findIndex(function(x){ return x.id===p.id; });
-  const resumo = {id:p.id, cliente:p.cliente, nome:p.nome, updatedAt:p.updatedAt, totalPaginas:(p.pages||[]).length};
+  const resumo = {id:p.id, cliente:p.cliente, nome:p.nome, updatedAt:p.updatedAt, totalPaginas:(p.pages||[]).length, thumbPage:_thumbOf(p)};
   if(idx>=0) _projects[idx] = resumo; else _projects.push(resumo);
 }
-
 function _dataUrlToRawBase64(dataUrl){
   if(!dataUrl || typeof dataUrl!=='string') return null;
   const idx = dataUrl.indexOf(',');
@@ -24504,7 +24510,7 @@ async function _seedSeVazio(){
     if(typeof _sbWrite==='function'){
       await _sbWrite(SHEET, projeto.id, projeto);
     }
-    _projects.push({id:projeto.id, cliente:projeto.cliente, nome:projeto.nome, updatedAt:projeto.updatedAt, totalPaginas:projeto.pages.length});
+    _projects.push({id:projeto.id, cliente:projeto.cliente, nome:projeto.nome, updatedAt:projeto.updatedAt, totalPaginas:projeto.pages.length, thumbPage:_thumbOf(projeto)});
   }catch(e){ console.warn('layout-vitrine: seed', e); }
 }
 
@@ -24519,10 +24525,7 @@ async function init(){
 
 function tab(name){
   document.querySelectorAll('#mod-vitrines .vit-tab').forEach(function(b){
-    const on = b.getAttribute('data-vtab')===name;
-    b.classList.toggle('active', on);
-    b.style.color = on ? 'var(--gold)' : 'var(--muted)';
-    b.style.borderBottomColor = on ? 'var(--gold)' : 'transparent';
+    b.classList.toggle('active', b.getAttribute('data-vtab')===name);
   });
   document.getElementById('vit-page-lista').style.display = (name==='lista') ? 'block' : 'none';
   document.getElementById('vit-page-editor').style.display = (name==='editor') ? 'flex' : 'none';
@@ -24531,10 +24534,32 @@ function tab(name){
   if(body) body.style.overflowY = (name==='editor') ? 'hidden' : 'auto';
   if(name==='editor') setTimeout(renderStage, 30);
 }
-
 /* =================================================================
    LISTA DE PROJETOS
 ================================================================= */
+function _fmtDataProj(ts){
+  if(!ts) return '—';
+  try{ return new Date(ts).toLocaleDateString('pt-BR'); }catch(e){ return '—'; }
+}
+
+// Miniatura da primeira página: folha branca com título, foto, marcadores e legenda
+function _thumbHtml(p){
+  const pg = (p.pages && p.pages[0]) || p.thumbPage || null;
+  if(!pg){
+    return '<div class="vl-thumb-empty">'+(window.pnxIco?window.pnxIco('grid',28):'')+'</div>';
+  }
+  const dots = (pg.markers||[]).slice(0,40).map(function(m,i){
+    return '<i class="vl-th-dot" style="left:'+m.x+'%;top:'+m.y+'%;"></i>';
+  }).join('');
+  const photo = pg.colorImg ? '<div class="vl-th-box vl-th-photo"><img src="'+escapeHtml(pg.colorImg)+'" alt=""></div>' : '<div class="vl-th-box vl-th-photo vl-th-ph"></div>';
+  return '<div class="vl-th-sheet">'
+    +'<div class="vl-th-title">'+escapeHtml(pg.title1||'')+'</div>'
+    +photo
+    +'<div class="vl-th-box vl-th-bw">'+dots+'</div>'
+    +'<div class="vl-th-legend"><b></b><b></b><b></b><b></b></div>'
+    +'</div>';
+}
+
 function _renderLista(filtro){
   const grid = document.getElementById('vit-lista-grid');
   if(!grid) return;
@@ -24544,25 +24569,33 @@ function _renderLista(filtro){
     return (p.cliente||'').toLowerCase().indexOf(f)>=0 || (p.nome||'').toLowerCase().indexOf(f)>=0;
   }).sort(function(a,b){ return (b.updatedAt||0)-(a.updatedAt||0); });
 
+  const cnt = document.getElementById('vit-lista-count');
+  if(cnt) cnt.textContent = lista.length + ' layout' + (lista.length!==1?'s':'') + (lista.length<_projects.length ? ' de '+_projects.length : '');
+
   if(!lista.length){
-    grid.innerHTML = '<div style="text-align:center;padding:50px 20px;color:var(--muted);grid-column:1/-1;">'
-      +'<div style="font-size:40px;margin-bottom:10px;">🪟</div>'
-      +'<div style="font-size:13px;">Nenhum layout ainda. Clique em <strong>+ Novo Layout</strong> para começar.</div></div>';
+    grid.innerHTML = '<div class="panel" style="grid-column:1/-1;"><div class="empty">'+(window.pnxIco?window.pnxIco('grid',36):'')
+      +'<div>'+(_projects.length ? 'Nenhum layout encontrado para a busca.' : 'Nenhum layout ainda. Use <strong>Novo layout</strong> para começar.')+'</div></div></div>';
     return;
   }
 
+  const ico = function(n,sz){ return window.pnxIco ? window.pnxIco(n,sz) : ''; };
   grid.innerHTML = lista.map(function(p){
-    return '<div class="vl-proj-card">'
-      +'<div style="font-size:13px;font-weight:700;color:var(--text);">'+escapeHtml(p.nome||p.cliente||'Sem nome')+'</div>'
-      +'<div style="font-size:11px;color:var(--muted);">'+escapeHtml(p.cliente||'')+' · '+(p.totalPaginas||0)+' página(s)</div>'
-      +'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">'
-      +'<button onclick="_VITRINES.abrir(\''+p.id+'\')" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:6px;font-size:11px;cursor:pointer;color:var(--text);font-weight:600;">✏️ Abrir</button>'
-      +'<button onclick="_VITRINES.duplicar(\''+p.id+'\')" style="flex:1;background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:6px;font-size:11px;cursor:pointer;color:var(--text);font-weight:600;">⧉ Copiar</button>'
-      +'<button onclick="_VITRINES.excluir(\''+p.id+'\')" style="background:rgba(194,69,63,.06);border:1px solid rgba(194,69,63,.2);border-radius:7px;padding:6px 10px;font-size:11px;cursor:pointer;color:var(--red);font-weight:600;">✕</button>'
+    const nPag = p.totalPaginas || (p.pages ? p.pages.length : 0);
+    return '<div class="vl-card">'
+      +'<div class="vl-card-thumb" onclick="_VITRINES.abrir(\''+p.id+'\')" title="Abrir layout">'+_thumbHtml(p)+'</div>'
+      +'<div class="vl-card-body">'
+        +'<div class="vl-card-name">'+escapeHtml(p.nome||p.cliente||'Sem nome')+'</div>'
+        +'<div class="vl-card-loja">'+ico('map',13)+'<span>'+escapeHtml(p.cliente||'Sem loja')+'</span></div>'
+        +'<div class="vl-card-meta"><span class="badge">'+nPag+' página'+(nPag!==1?'s':'')+'</span><span class="muted">'+ico('clock',12)+' '+_fmtDataProj(p.updatedAt)+'</span></div>'
+      +'</div>'
+      +'<div class="vl-card-act">'
+        +'<button class="btn btn-primary btn-sm" onclick="_VITRINES.abrir(\''+p.id+'\')">'+ico('edit',13)+' Abrir</button>'
+        +'<span class="grow"></span>'
+        +'<button class="btn-icon" title="Duplicar layout" onclick="_VITRINES.duplicar(\''+p.id+'\')">'+ico('copy',15)+'</button>'
+        +'<button class="btn-icon danger" title="Excluir layout" onclick="_VITRINES.excluir(\''+p.id+'\')">'+ico('trash',15)+'</button>'
       +'</div></div>';
   }).join('');
 }
-
 function _filtrarLista(){
   const el = document.getElementById('vit-lista-search');
   _renderLista(el ? el.value : '');
@@ -24572,7 +24605,7 @@ function novoLayout(){
   const nome = prompt('Nome da loja / cliente para este layout:');
   if(nome===null) return;
   _state = newProject(nome.trim());
-  _projects.push({id:_state.id, cliente:_state.cliente, nome:_state.nome, updatedAt:_state.updatedAt, totalPaginas:1});
+  _projects.push({id:_state.id, cliente:_state.cliente, nome:_state.nome, updatedAt:_state.updatedAt, totalPaginas:1, thumbPage:_thumbOf(_state)});
   _persistirAgora();
   tab('editor');
   _abrirEditor();
@@ -24613,7 +24646,7 @@ async function duplicar(id){
     copy.activePageId = copy.pages.length ? copy.pages[0].id : null;
     copy.updatedAt = Date.now();
     if(typeof _sbWrite==='function') await _sbWrite(SHEET, copy.id, copy);
-    _projects.push({id:copy.id, cliente:copy.cliente, nome:copy.nome, updatedAt:copy.updatedAt, totalPaginas:copy.pages.length});
+    _projects.push({id:copy.id, cliente:copy.cliente, nome:copy.nome, updatedAt:copy.updatedAt, totalPaginas:copy.pages.length, thumbPage:_thumbOf(copy)});
     _renderLista();
     showToast('Layout duplicado.');
   }catch(e){ console.warn('layout-vitrine: duplicar', e); showToast('Erro ao duplicar layout.'); }
@@ -24668,50 +24701,69 @@ function _abrirEditor(){
 let _vlResizeTimer = null;
 
 function _skeletonHtml(){
+  const I = function(n,sz){ return window.pnxIco ? window.pnxIco(n,sz||14) : ''; };
   return ''
   +'<div class="vl-app">'
-    +'<aside class="vl-sidebar">'
-      +'<div class="vl-sidebar-section"><h2>Páginas do documento</h2></div>'
-      +'<div class="vl-page-list" id="vlPageList"></div>'
-      +'<div style="padding:8px 12px;"><button class="vl-btn vl-block" id="vlBtnAddPage">+ Nova página</button></div>'
-      +'<div class="vl-sidebar-footer">'
-        +'<div style="font-size:10px;color:var(--vl-muted);" id="vl-save-status">—</div>'
-        +'<label class="vl-btn vl-file-btn vl-block" style="justify-content:center;">Marca d\'água personalizada<input type="file" id="vlInputBg" accept="image/*"></label>'
-        +'<div class="vl-row2">'
-          +'<button class="vl-btn vl-ghost" id="vlBtnBgDefault">Padrão</button>'
-          +'<button class="vl-btn vl-ghost vl-danger" id="vlBtnBgClear">Remover</button>'
-        +'</div>'
-        +'<button class="vl-btn vl-primary vl-block" id="vlBtnExportPdf">Baixar PDF (todas as páginas)</button>'
-        +'<button class="vl-btn vl-block" id="vlBtnVoltarLista">← Meus Layouts</button>'
-      +'</div>'
+    // ── Esquerda: paleta de itens (marcadores numerados da página)
+    +'<aside class="vl-palette">'
+      +'<div class="vl-pane-h"><span>Itens da vitrine</span><span class="badge" id="vlItemCount">0</span></div>'
+      +'<div class="vl-pane-hint">Clique na imagem em preto e branco para posicionar um item numerado. Arraste para mover; duplo clique remove.</div>'
+      +'<div class="vl-legend-list" id="vlLegendList"></div>'
+      +'<div class="vl-pane-f"><button class="btn btn-secondary btn-sm vl-btn-danger vl-block" id="vlBtnClearMarkers">Limpar marcadores desta página</button></div>'
     +'</aside>'
+    // ── Centro: tela de edição
     +'<div class="vl-stage-wrap">'
-      +'<div class="vl-toolbar" id="vlToolbar">'
-        +'<div class="vl-field"><label>Título — linha 1</label><input type="text" id="vlInputTitle1" placeholder="LAYOUT VITRINE PÃES"></div>'
-        +'<div class="vl-field"><label>Título — linha 2</label><input type="text" id="vlInputTitle2" placeholder="NOME DA LOJA"></div>'
-        +'<label class="vl-btn vl-file-btn">Carregar imagem<input type="file" id="vlInputImage" accept="image/*"></label>'
-        +'<div class="vl-field"><label>Colunas da legenda</label><select id="vlSelectCols"><option value="auto">Automático</option><option value="1">1 coluna</option><option value="2">2 colunas</option></select></div>'
-        +'<div class="vl-spacer"></div>'
-        +'<button class="vl-btn" id="vlBtnMoveUp" title="Mover página para cima">↑</button>'
-        +'<button class="vl-btn" id="vlBtnMoveDown" title="Mover página para baixo">↓</button>'
-        +'<button class="vl-btn" id="vlBtnDuplicatePage">Duplicar página</button>'
-        +'<button class="vl-btn vl-danger" id="vlBtnDeletePage">Excluir página</button>'
+      +'<div class="vl-stage-bar">'
+        +'<button class="btn btn-secondary btn-sm" id="vlBtnVoltarLista">'+I('chevronL')+' Meus layouts</button>'
+        +'<div class="vl-stage-name"><b id="vlLayoutName"></b><span id="vl-save-status">—</span></div>'
+        +'<div class="grow"></div>'
+        +'<button class="btn btn-primary btn-sm" id="vlBtnExportPdf">Baixar PDF (todas as páginas)</button>'
+      +'</div>'
+      +'<div class="vl-pages-strip">'
+        +'<div class="vl-page-list" id="vlPageList"></div>'
+        +'<button class="btn btn-secondary btn-sm" id="vlBtnAddPage">'+I('plus')+' Nova página</button>'
       +'</div>'
       +'<div class="vl-stage-scroll" id="vlStageScroll">'
-        +'<div id="vlStageEmpty" class="vl-hint-empty">Nenhuma página ainda. Clique em "Nova página" na barra lateral para começar.</div>'
+        +'<div id="vlStageEmpty" class="vl-hint-empty">Nenhuma página ainda. Clique em "Nova página" para começar.</div>'
         +'<div class="vl-stage-frame" id="vlStageFrame" style="display:none;"><div class="vl-page-fluid" id="vlPageFluid"></div></div>'
       +'</div>'
     +'</div>'
-    +'<aside class="vl-legend-panel">'
-      +'<div class="vl-legend-head"><h2>Legenda dos marcadores</h2><p>Clique na imagem em preto e branco para adicionar um marcador numerado. Escreva o produto correspondente aqui.</p></div>'
-      +'<div class="vl-legend-list" id="vlLegendList"></div>'
-      +'<div class="vl-legend-foot"><button class="vl-btn vl-danger vl-block" id="vlBtnClearMarkers">Limpar marcadores desta página</button></div>'
+    // ── Direita: propriedades
+    +'<aside class="vl-props">'
+      +'<div class="vl-pane-h"><span>Propriedades</span></div>'
+      +'<div class="vl-props-body">'
+        +'<div id="vlToolbar">'
+          +'<div class="vl-sec">'
+            +'<div class="vl-sec-t">Página</div>'
+            +'<div class="field"><label for="vlInputTitle1">Título, linha 1</label><input type="text" id="vlInputTitle1" placeholder="LAYOUT VITRINE PÃES"></div>'
+            +'<div class="field"><label for="vlInputTitle2">Título, linha 2</label><input type="text" id="vlInputTitle2" placeholder="NOME DA LOJA"></div>'
+            +'<div class="field"><label for="vlSelectCols">Colunas da legenda</label><select id="vlSelectCols"><option value="auto">Automático</option><option value="1">1 coluna</option><option value="2">2 colunas</option></select></div>'
+            +'<label class="btn btn-secondary btn-sm vl-file-btn vl-block">'+I('upload')+' Carregar imagem<input type="file" id="vlInputImage" accept="image/*"></label>'
+          +'</div>'
+          +'<div class="vl-sec">'
+            +'<div class="vl-sec-t">Ordem e ações da página</div>'
+            +'<div class="vl-btn-row">'
+              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveUp" title="Mover página para cima">'+I('chevronL',14).replace('<svg ','<svg style="transform:rotate(90deg)" ')+'</button>'
+              +'<button class="btn btn-secondary btn-sm" id="vlBtnMoveDown" title="Mover página para baixo">'+I('chevronL',14).replace('<svg ','<svg style="transform:rotate(-90deg)" ')+'</button>'
+              +'<button class="btn btn-secondary btn-sm grow" id="vlBtnDuplicatePage">Duplicar</button>'
+              +'<button class="btn btn-secondary btn-sm grow vl-btn-danger" id="vlBtnDeletePage">Excluir</button>'
+            +'</div>'
+          +'</div>'
+        +'</div>'
+        +'<div class="vl-sec">'
+          +'<div class="vl-sec-t">Fundo do documento (marca d\'água)</div>'
+          +'<label class="btn btn-secondary btn-sm vl-file-btn vl-block">Personalizada...<input type="file" id="vlInputBg" accept="image/*"></label>'
+          +'<div class="vl-btn-row">'
+            +'<button class="btn btn-secondary btn-sm grow" id="vlBtnBgDefault">Padrão</button>'
+            +'<button class="btn btn-secondary btn-sm grow vl-btn-danger" id="vlBtnBgClear">Remover</button>'
+          +'</div>'
+        +'</div>'
+      +'</div>'
     +'</aside>'
   +'</div>'
   +'<div id="vl-exportHost"></div>'
   +'<div class="vl-toast" id="vlToast"></div>';
 }
-
 function _wireSkeletonEvents(){
   const root = document.getElementById('vit-editor-wrap');
   root.querySelector('#vlBtnAddPage').addEventListener('click', function(){
@@ -24945,7 +24997,7 @@ function buildPageTemplate(page, opts){
     const img = document.createElement('img'); img.src = page.colorImg; img.crossOrigin='anonymous'; colorBox.appendChild(img);
   } else {
     colorBox.classList.add('vl-placeholder');
-    colorBox.textContent = 'Clique em "Carregar imagem" na barra superior para adicionar a foto da vitrine.';
+    colorBox.textContent = 'Use "Carregar imagem" em Propriedades para adicionar a foto da vitrine.';
   }
   content.appendChild(colorBox);
 
@@ -25036,6 +25088,7 @@ function renderStage(){
   const frame = root.querySelector('#vlStageFrame');
   const empty = root.querySelector('#vlStageEmpty');
   const fluid = root.querySelector('#vlPageFluid');
+  if(!frame||!empty||!fluid) return;
   if(!p){ frame.style.display='none'; empty.style.display='block'; return; }
   empty.style.display='none'; frame.style.display='block';
   // A folha é montada em tamanho de projeto fixo (1000x1414) e o CSS
@@ -25056,18 +25109,21 @@ function renderLegendPanel(){
   const p = activePage();
   const list = root.querySelector('#vlLegendList');
   list.innerHTML = '';
+  const cnt = root.querySelector('#vlItemCount');
+  if(cnt) cnt.textContent = p ? p.markers.length : 0;
   if(!p || p.markers.length===0){
     const d = document.createElement('div'); d.className = 'vl-legend-empty';
-    d.textContent = p ? 'Nenhum marcador ainda. Clique na imagem em preto e branco, no centro da tela, para adicionar o primeiro produto.' : 'Selecione ou crie uma página para começar.';
+    d.textContent = p ? 'Nenhum item ainda. Clique na imagem em preto e branco, no centro da tela, para adicionar o primeiro produto.' : 'Selecione ou crie uma página para começar.';
     list.appendChild(d); return;
   }
+  const I = function(n){ return window.pnxIco ? window.pnxIco(n,13) : ''; };
   p.markers.forEach(function(m, idx){
     const row = document.createElement('div'); row.className = 'vl-legend-row';
     row.innerHTML = '<div class="vl-badge">'+(idx+1)+'</div>'
       +'<input type="text" placeholder="Nome do produto" value="'+escapeHtml(m.label||'')+'">'
-      +'<button class="vl-mini vl-up" title="Mover para cima">↑</button>'
-      +'<button class="vl-mini vl-down" title="Mover para baixo">↓</button>'
-      +'<button class="vl-mini vl-del" title="Remover">✕</button>';
+      +'<button class="vl-mini vl-up" title="Mover para cima">'+I('chevronL').replace('<svg ','<svg style="transform:rotate(90deg)" ')+'</button>'
+      +'<button class="vl-mini vl-down" title="Mover para baixo">'+I('chevronL').replace('<svg ','<svg style="transform:rotate(-90deg)" ')+'</button>'
+      +'<button class="vl-mini vl-del" title="Remover">'+I('x')+'</button>';
     const input = row.querySelector('input');
     input.addEventListener('input', function(){ m.label = input.value; updatePrintLegendOnly(p); _persistirDebounced(); });
     row.querySelector('.vl-up').addEventListener('click', function(){
@@ -25086,7 +25142,6 @@ function renderLegendPanel(){
     list.appendChild(row);
   });
 }
-
 function updatePrintLegendOnly(p){
   const root = document.getElementById('vit-editor-wrap');
   const items = root.querySelectorAll('#vlStageFrame .vl-legend-box-print .vl-li span');
@@ -25095,9 +25150,10 @@ function updatePrintLegendOnly(p){
 
 function renderAll(){
   if(!_state) return;
+  const nm = document.getElementById('vlLayoutName');
+  if(nm) nm.textContent = _state.nome || _state.cliente || 'Layout';
   renderPageList(); renderToolbar(); renderStage(); renderLegendPanel();
 }
-
 /* =================================================================
    EXPORTAR PDF
 ================================================================= */

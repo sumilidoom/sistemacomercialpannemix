@@ -1,1 +1,141 @@
-/* Estilos do módulo: vitrines. Use as classes de assets/pnx-ui.css e acrescente aqui só o que for específico. */
+/* Estilos do módulo: Layout de vitrines. Usa os primitivos de assets/pnx-ui.css; aqui só o que é específico.
+   Atenção: o template da página (.vl-page-template) representa a FOLHA IMPRESSA/EXPORTADA em PDF: cores fixas de papel
+   (branco/preto) são intencionais ali e não devem seguir o tema. */
+
+#mod-vitrines{overflow:hidden;}
+#mod-vitrines .vl-shell{flex:1;min-height:0;display:flex;flex-direction:column;height:100%;}
+#mod-vitrines .vl-head{flex:none;background:var(--s1);border-bottom:1px solid var(--border);padding:0 20px;}
+#mod-vitrines .vl-head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#mod-vitrines .vl-head .tabs{border-bottom:0;}
+#mod-vitrines .vl-head .tabs .tab{background:transparent;}
+#mod-vitrines .vl-body{flex:1;min-height:0;overflow-y:auto;background:var(--bg);}
+#mod-vitrines .vit-page.active{display:block;}
+#mod-vitrines .badge{text-transform:none;letter-spacing:0;font-family:inherit;font-size:11.5px;font-weight:500;}
+
+/* Controles de formulário */
+#mod-vitrines input:not([type=checkbox]):not([type=radio]):not([type=file]),
+#mod-vitrines select{box-sizing:border-box;height:32px;padding:4px 10px;background:var(--s1);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;}
+#mod-vitrines input:focus,#mod-vitrines select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--gold-glow);}
+#mod-vitrines .vl-search{position:relative;display:flex;align-items:center;min-width:240px;}
+#mod-vitrines .vl-search svg{position:absolute;left:10px;color:var(--text-tertiary);pointer-events:none;}
+#mod-vitrines .vl-search input{width:100%;padding-left:30px !important;background-image:none !important;}
+#mod-vitrines .vl-block{width:100%;}
+#mod-vitrines .vl-btn-danger{color:var(--red) !important;}
+#mod-vitrines .vl-btn-danger:hover{background:var(--red-glow) !important;border-color:var(--red) !important;}
+#mod-vitrines .vl-file-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
+#mod-vitrines .vl-file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+/* ── LISTA: grade de cartões ── */
+#mod-vitrines .vl-proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px;}
+#mod-vitrines .vl-card{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--border);border-radius:6px;overflow:hidden;min-width:0;}
+#mod-vitrines .vl-card:hover{border-color:var(--border-hover);}
+#mod-vitrines .vl-card-thumb{position:relative;aspect-ratio:4/3;background:var(--s2);border-bottom:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px 0;box-sizing:border-box;}
+#mod-vitrines .vl-thumb-empty{color:var(--text-tertiary);opacity:.6;}
+#mod-vitrines .vl-th-sheet{height:100%;aspect-ratio:1000/1414;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:5%;padding:6% 8% 5%;box-sizing:border-box;overflow:hidden;}
+#mod-vitrines .vl-th-title{font-size:6px;font-weight:700;color:#111;text-align:center;line-height:1.2;max-height:14%;overflow:hidden;font-family:'Fraunces','Inter',serif;}
+#mod-vitrines .vl-th-box{width:100%;border:1px solid #111;box-sizing:border-box;position:relative;flex:none;height:21%;overflow:hidden;}
+#mod-vitrines .vl-th-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+#mod-vitrines .vl-th-ph{background:repeating-linear-gradient(45deg,#e9e3d8,#e9e3d8 4px,#f4efe6 4px,#f4efe6 8px);}
+#mod-vitrines .vl-th-bw{background:#d9d9d9;}
+#mod-vitrines .vl-th-dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;border:1px solid #111;border-radius:1px;}
+#mod-vitrines .vl-th-legend{width:100%;border:1px solid #111;box-sizing:border-box;padding:4% 6%;display:flex;flex-direction:column;gap:3px;}
+#mod-vitrines .vl-th-legend b{display:block;height:2px;background:#bbb;border-radius:1px;}
+#mod-vitrines .vl-th-legend b:nth-child(2n){width:70%;}
+#mod-vitrines .vl-card-body{padding:10px 12px 4px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+#mod-vitrines .vl-card-name{font-size:13.5px;font-weight:600;color:var(--text);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-vitrines .vl-card-loja{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);min-width:0;}
+#mod-vitrines .vl-card-loja span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-vitrines .vl-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;font-size:11.5px;}
+#mod-vitrines .vl-card-meta .muted{display:inline-flex;align-items:center;gap:4px;}
+#mod-vitrines .vl-card-act{display:flex;align-items:center;gap:4px;padding:8px 12px 12px;}
+
+/* ── EDITOR: três áreas ── */
+#mod-vitrines .vl-app{flex:1;min-width:0;height:100%;min-height:0;display:grid;grid-template-columns:264px minmax(0,1fr) 300px;background:var(--s1);border-top:0;overflow:hidden;}
+#mod-vitrines .vl-palette,#mod-vitrines .vl-props{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--s1);overflow:hidden;}
+#mod-vitrines .vl-palette{border-right:1px solid var(--border);}
+#mod-vitrines .vl-props{border-left:1px solid var(--border);}
+#mod-vitrines .vl-pane-h{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;min-height:42px;box-sizing:border-box;border-bottom:1px solid var(--border);background:var(--s2);font-size:13px;font-weight:600;color:var(--text);}
+#mod-vitrines .vl-pane-hint{flex:none;padding:8px 14px;font-size:11.5px;line-height:1.45;color:var(--text-tertiary);border-bottom:1px solid var(--border);}
+#mod-vitrines .vl-pane-f{flex:none;padding:10px 14px;border-top:1px solid var(--border);background:var(--s2);}
+#mod-vitrines .vl-props-body{flex:1;min-height:0;overflow-y:auto;}
+#mod-vitrines .vl-sec{padding:12px 14px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+#mod-vitrines #vlToolbar{display:block;}
+#mod-vitrines #vlToolbar .vl-sec:last-child{border-bottom:1px solid var(--border);}
+#mod-vitrines .vl-sec-t{font-size:11.5px;font-weight:600;color:var(--text-tertiary);}
+#mod-vitrines .vl-btn-row{display:flex;gap:6px;flex-wrap:wrap;}
+#mod-vitrines .vl-btn-row .btn{flex:none;}
+#mod-vitrines .vl-btn-row .btn.grow{flex:1 1 auto;}
+#mod-vitrines .vl-sec .btn:disabled,#mod-vitrines input:disabled,#mod-vitrines select:disabled{opacity:.45;cursor:not-allowed;}
+
+/* Paleta: itens numerados */
+#mod-vitrines .vl-legend-list{flex:1;min-height:0;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+#mod-vitrines .vl-legend-row{display:flex;align-items:center;gap:4px;background:var(--s1);border:1px solid var(--border);border-radius:5px;padding:3px 4px 3px 6px;}
+#mod-vitrines .vl-legend-row:hover{border-color:var(--border-hover);}
+#mod-vitrines .vl-legend-row .vl-badge{width:22px;height:22px;border-radius:4px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none;font-variant-numeric:tabular-nums;}
+#mod-vitrines .vl-legend-row input{flex:1;min-width:0;border:0 !important;box-shadow:none !important;background:transparent !important;height:26px !important;padding:0 4px !important;font-size:12.5px;}
+#mod-vitrines .vl-legend-row .vl-mini{border:0;background:transparent;color:var(--text-tertiary);width:22px;height:22px;min-height:0 !important;padding:0 !important;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+#mod-vitrines .vl-legend-row .vl-mini:hover{background:var(--s3);color:var(--text);}
+#mod-vitrines .vl-legend-row .vl-mini.vl-del:hover{background:var(--red-glow);color:var(--red);}
+#mod-vitrines .vl-legend-empty{color:var(--text-tertiary);font-size:12px;text-align:center;padding:24px 10px;line-height:1.5;}
+
+/* Centro: barra, faixa de páginas e tela */
+#mod-vitrines .vl-stage-wrap{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:var(--s2);}
+#mod-vitrines .vl-stage-bar{flex:none;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--s1);border-bottom:1px solid var(--border);}
+#mod-vitrines .vl-stage-name{display:flex;flex-direction:column;min-width:0;line-height:1.25;}
+#mod-vitrines .vl-stage-name b{font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-vitrines .vl-stage-name span{font-size:11px;color:var(--text-tertiary);}
+#mod-vitrines .vl-pages-strip{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--s1);border-bottom:1px solid var(--border);}
+#mod-vitrines .vl-page-list{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;}
+#mod-vitrines .vl-page-item{flex:none;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:1px solid var(--border);border-radius:5px;cursor:pointer;background:var(--s1);max-width:210px;}
+#mod-vitrines .vl-page-item:hover{border-color:var(--border-hover);background:var(--s2);}
+#mod-vitrines .vl-page-item.active{border-color:var(--brand);background:var(--gold-glow);}
+#mod-vitrines .vl-page-item .vl-pnum{width:20px;height:20px;border-radius:4px;background:var(--s3);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none;}
+#mod-vitrines .vl-page-item.active .vl-pnum{background:var(--brand);color:#fff;}
+#mod-vitrines .vl-page-item .vl-ptitle{min-width:0;line-height:1.25;}
+#mod-vitrines .vl-page-item .vl-ptitle b{display:block;font-size:12px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-vitrines .vl-page-item .vl-ptitle span{display:block;font-size:10.5px;color:var(--text-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mod-vitrines .vl-stage-scroll{flex:1;min-height:0;overflow:auto;display:flex;justify-content:flex-start;align-items:flex-start;padding:18px;background:radial-gradient(circle at 1px 1px,var(--border) 1px,transparent 0) 0 0/16px 16px,var(--s2);}
+#mod-vitrines .vl-stage-frame{box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px var(--border);background:#fff;width:100%;max-width:780px;margin:0 auto;}
+/* Wrapper fluido: ocupa 100% da largura da coluna central e mantém a proporção A4 (1000x1414).
+   O template interno (tamanho fixo de projeto) é escalado por container-query. */
+#mod-vitrines .vl-page-fluid{position:relative;width:100%;aspect-ratio:1000/1414;overflow:hidden;container-type:inline-size;background:#fff;}
+#mod-vitrines .vl-page-fluid > .vl-page-template{position:absolute;top:0;left:0;transform-origin:top left;transform:scale(calc(100cqw / 1000px));}
+#mod-vitrines .vl-hint-empty{margin:60px auto;text-align:center;color:var(--text-tertiary);max-width:280px;font-size:13px;}
+
+/* ── Folha (documento impresso / exportado em PDF): cores de papel fixas ── */
+#mod-vitrines .vl-page-template{width:1000px;height:1414px;position:relative;background:#fff;overflow:hidden;font-family:'Fraunces',serif;color:#111;}
+#mod-vitrines .vl-page-template .vl-bg-layer{position:absolute;inset:0;background-repeat:repeat;background-size:300px 300px;pointer-events:none;}
+#mod-vitrines .vl-page-template .vl-title-block{position:relative;text-align:center;padding-top:56px;padding-bottom:8px;}
+#mod-vitrines .vl-page-template .vl-title-block .vl-t1,#mod-vitrines .vl-page-template .vl-title-block .vl-t2{font-size:34px;font-weight:600;letter-spacing:.3px;line-height:1.25;}
+#mod-vitrines .vl-page-template .vl-content{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:10px 0 0;}
+#mod-vitrines .vl-img-box{width:660px;height:300px;border:2px solid #111;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+#mod-vitrines .vl-img-box img{display:block;position:absolute;}
+#mod-vitrines .vl-img-box.vl-placeholder{color:#B8A98F;font-family:'Inter',sans-serif;font-size:13px;text-align:center;padding:20px;cursor:pointer;}
+#mod-vitrines .vl-bw-box{cursor:crosshair;}
+#mod-vitrines .vl-marker{position:absolute;width:26px;height:26px;background:#fff;border:2px solid #111;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:'Inter',sans-serif;transform:translate(-50%,-50%);user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.25);touch-action:none;}
+#mod-vitrines .vl-marker:hover{cursor:grab;border-color:var(--brand);}
+#mod-vitrines .vl-marker.vl-dragging{cursor:grabbing;z-index:5;}
+#mod-vitrines .vl-legend-box-print{width:840px;border:2px solid #111;padding:16px 22px;font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;box-sizing:border-box;}
+#mod-vitrines .vl-legend-box-print.vl-cols-2{column-count:2;column-gap:34px;}
+#mod-vitrines .vl-legend-box-print .vl-li{break-inside:avoid;display:flex;gap:5px;}
+#mod-vitrines .vl-legend-box-print .vl-li b{font-weight:700;white-space:nowrap;}
+#mod-vitrines #vl-exportHost{position:fixed;left:-10000px;top:0;pointer-events:none;}
+
+#mod-vitrines .vl-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--s1);padding:10px 18px;border-radius:6px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:999;}
+#mod-vitrines .vl-toast.vl-show{opacity:1;}
+
+/* Responsivo: abaixo de 1100px o editor empilha */
+@media(max-width:1100px){
+  #mod-vitrines .vl-app{grid-template-columns:minmax(0,1fr);height:auto;overflow:visible;}
+  #mod-vitrines .vl-palette,#mod-vitrines .vl-props{border:0;border-top:1px solid var(--border);}
+  #mod-vitrines .vl-stage-wrap{order:-1;}
+  #mod-vitrines .vl-legend-list{max-height:320px;}
+  #mod-vitrines .vl-head{padding:12px 12px 0;}
+}
+@media(max-width:1100px){
+  #mod-vitrines .vl-body{overflow-y:auto !important;}
+  #mod-vitrines #vit-page-editor{height:auto !important;}
+  #mod-vitrines #vit-editor-wrap{height:auto !important;}
+}
+#mod-vitrines .vl-stage-bar .btn{white-space:nowrap;}
+#mod-vitrines .vl-stage-bar{min-width:0;}
