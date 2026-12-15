@@ -7652,13 +7652,15 @@ async function loadActivityLog(){
   }catch(e){}
 }
 function fecharModal(id){document.getElementById(id).classList.remove('open');}
-function abrirModal(titulo,sub,cb){
-  el('rast-modal-title').textContent=titulo;
-  el('rast-modal-sub').innerHTML=sub;
-  const b=el('rast-modal-btn'); b.className='btn btn-primary'; b.removeAttribute('style'); b.textContent='Confirmar';
-  b.onclick=cb;
-  el('rast-modal-overlay').classList.add('open');
-}
+function abrirModal(id){document.getElementById(id).classList.add('open');}
+
+// ════════════════════════════════════════════
+// LOADING BAR & TOAST SYSTEM
+// ════════════════════════════════════════════
+var _loadCount=0;
+var _loadTimer=null;
+var _loadProgress=0;
+
 function showLoadBar(){
   _loadCount++;
   if(_loadCount>1)return; // already running
@@ -23819,7 +23821,8 @@ function _tryParse(v){ try{ return typeof v==='string'?JSON.parse(v):v; }catch(e
 function abrirModal(titulo,sub,cb){
   el('rast-modal-title').textContent=titulo;
   el('rast-modal-sub').innerHTML=sub;
-  el('rast-modal-btn').onclick=cb;
+  const b=el('rast-modal-btn'); b.className='btn btn-primary'; b.removeAttribute('style'); b.textContent='Confirmar';
+  b.onclick=cb;
   el('rast-modal-overlay').classList.add('open');
 }
 function fecharModal(){ el('rast-modal-overlay').classList.remove('open'); }
@@ -33886,6 +33889,9 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 #modGrid .hm-search input#hmFilter,#modGrid .hm-search input#hmFilter:focus{border:0 !important;box-shadow:none !important;background:transparent !important;min-height:0 !important;padding:0 !important;}
 @media (max-width:900px){.pg-head>*{flex:0 0 auto !important;}}
 .hm-search input::-webkit-search-cancel-button{display:none;}
+
+/* ── v6.2: módulos mais altos que a tela precisam rolar (regra antiga forçava overflow:hidden) ── */
+#sc-app .sys-module.active{overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;}
 </style>
 </body>
 </html>
