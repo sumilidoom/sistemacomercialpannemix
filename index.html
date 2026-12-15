@@ -3934,7 +3934,7 @@ body.has-tabs .tabs-bar{display:flex;}
           </select>
         </div>
         <div class="field"><label>Prazo de pagamento</label><input class="form-input" id="fPrazo" placeholder="Ex: 30 dias"></div>
-        <div class="field"><label>Tabela de preços</label><input class="form-input" id="fTabela" placeholder="Ex: Tabela Capital"></div>
+        <div class="field"><label>Tabela de preços (Sankhya)</label><select class="form-select" id="fTabela"><option value="">Selecione...</option></select></div>
         <div class="field s2"><label>Interesse / produtos</label><input class="form-input" id="fInteresse" placeholder="Produtos de interesse"></div>
         <div class="field s2"><label>Volume estimado</label>
           <select class="form-select" id="fVolume">
@@ -5571,6 +5571,57 @@ body.has-tabs .tabs-bar{display:flex;}
 
 <!-- Produto Modal -->
 <!-- Modal Filtro PDF -->
+<div class="modal-backdrop" id="modalVerTabela">
+  <div class="modal vt-modal">
+    <div class="vt-head">
+      <div style="min-width:0">
+        <div class="modal-title" id="vtTitulo" style="margin:0">Tabela de preço</div>
+        <div class="modal-sub" id="vtSub" style="margin:4px 0 0"></div>
+      </div>
+      <button class="btn-icon" title="Fechar" onclick="fecharModal('modalVerTabela')" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="vt-bar">
+      <input class="form-input" id="vtBusca" type="search" placeholder="Buscar produto ou código..." oninput="renderVerTabela()">
+      <select class="form-select" id="vtCat" onchange="renderVerTabela()"></select>
+    </div>
+    <div class="vt-body" id="vtCorpo"></div>
+    <div class="modal-footer vt-foot">
+      <span class="muted" id="vtConta" style="margin-right:auto;font-size:12px"></span>
+      <button class="btn btn-secondary btn-sm" onclick="fecharModal('modalVerTabela')">Fechar</button>
+      <button class="btn btn-primary btn-sm" id="vtPdf">Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+<style>
+.vt-modal{max-width:980px !important;width:96vw;padding:0 !important;display:flex;flex-direction:column;max-height:90vh;overflow:hidden !important}
+.vt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--border)}
+.vt-head .btn-icon{font-size:22px;line-height:1}
+.vt-bar{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.vt-bar #vtBusca{flex:1;min-width:0}
+.vt-bar #vtCat{width:240px;flex:0 0 auto}
+.vt-body{overflow:auto;flex:1;padding:0 20px 8px}
+.vt-foot{padding:12px 20px !important;margin:0 !important;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.vt-tab{width:100%;border-collapse:collapse;font-size:13px}
+.vt-tab th{position:sticky;top:0;background:var(--s1);text-align:left;font-weight:600;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--border);z-index:1}
+.vt-tab td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.vt-tab tr.vt-cat td{background:var(--s2);font-weight:600;font-size:12px;padding:8px;color:var(--text)}
+.vt-tab tr.vt-sub td{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px}
+.vt-tab .vt-cod{width:90px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vt-tab .vt-ncm{width:110px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vt-tab .vt-preco{width:120px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vt-tab th.vt-preco{text-align:right}
+body:has(#modalVerTabela.open) #ai-fab{display:none !important}
+#modalVerTabela .vt-tab th,#modalVerTabela .vt-tab td{display:table-cell !important;position:static !important}
+#modalVerTabela .vt-tab thead th{position:sticky !important;top:0}
+@media (max-width:700px){
+  #modalVerTabela .vt-tab .vt-ncm{display:none !important}
+  .vt-modal{width:100vw;max-height:100vh;height:100vh;border-radius:0 !important}
+  .vt-bar{flex-direction:column}
+  .vt-bar #vtCat{width:100%}
+  .vt-tab .vt-ncm{display:none}
+  .vt-tab .vt-cod{width:64px}
+}
+</style>
 <div class="modal-backdrop" id="modalPdfFiltro">
   <div class="modal" style="max-width:460px">
     <div class="modal-title">🖨️ Exportar PDF</div>
@@ -11312,6 +11363,7 @@ function renderTabelasGrid(){
     }
     const temPdfOk=(t.pdfUrl||t.pdfBase64)?'<span class="badge b-info">PDF disponível</span>':'';
 
+    pdfBtn=`<button class="btn btn-secondary btn-sm" onclick="verTabela('${t.id}')">${ico('eye',14)} Visualizar</button>`+pdfBtn;
     return`<div class="pr-card">
       <div class="pr-card-h">
         <div class="pr-card-name">${t.nome}</div>
@@ -11446,6 +11498,61 @@ function imprimirTabela(id){
   }).join('');
   pdfFiltroUpdateCount();
   abrirModal('modalPdfFiltro');
+}
+
+// ── Visualizar tabela na tela, sem baixar ─────────────────────────────────
+var _vtTabId=null;
+function verTabela(id){
+  if(!_tabelaPermitida(id)){ _avisoTabelaBloqueada(); return; }
+  const tab=_tabelasPreco.find(t=>t.id===id);
+  if(!tab){alert('Tabela não encontrada.');return;}
+  _vtTabId=id;
+  const n=(tab.itens||[]).length;
+  document.getElementById('vtTitulo').textContent=tab.nome||'Tabela de preço';
+  document.getElementById('vtSub').textContent=n+' produto'+(n!==1?'s':'')+' · atualizada em '+new Date(tab.updatedAt||0).toLocaleDateString('pt-BR')+(tab.status==='inativa'?' · inativa':'');
+  const cats=getCatsOrdenadas(tab.itens||[]);
+  const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  document.getElementById('vtCat').innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+  document.getElementById('vtBusca').value='';
+  const isGestor=_tipoUsuario==='gestor'||_tipoUsuario==='supervisor_comercial';
+  const bPdf=document.getElementById('vtPdf');
+  if(isGestor){ bPdf.style.display=''; bPdf.textContent='Imprimir / PDF'; bPdf.onclick=()=>{fecharModal('modalVerTabela');imprimirTabela(id);}; }
+  else if(tab.pdfUrl||tab.pdfBase64){ bPdf.style.display=''; bPdf.textContent='Baixar PDF'; bPdf.onclick=()=>baixarPdfTabela(id); }
+  else bPdf.style.display='none';
+  renderVerTabela();
+  abrirModal('modalVerTabela');
+  setTimeout(()=>{const b=document.getElementById('vtBusca'); if(b&&window.innerWidth>700) b.focus();},50);
+}
+function renderVerTabela(){
+  const tab=_tabelasPreco.find(t=>t.id===_vtTabId); if(!tab) return;
+  const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const q=norm(document.getElementById('vtBusca').value.trim());
+  const catF=document.getElementById('vtCat').value;
+  const itens=(tab.itens||[]).filter(it=>(!catF||(it.categoria||'Outros')===catF)&&(!q||norm(it.nome).includes(q)||String(it.codigo||'').includes(q)));
+  const cats=getCatsOrdenadas(tab.itens||[]).filter(c=>!catF||c===catF);
+  let rows='';
+  cats.forEach(cat=>{
+    const doCat=itens.filter(it=>(it.categoria||'Outros')===cat);
+    if(!doCat.length) return;
+    rows+='<tr class="vt-cat"><td colspan="4">'+esc(cat)+' <span class="muted" style="font-weight:400">· '+doCat.length+'</span></td></tr>';
+    const subs=[...new Set(doCat.map(it=>it.subcategoria||''))];
+    subs.forEach(sub=>{
+      if(sub&&subs.length>1) rows+='<tr class="vt-sub"><td colspan="4">'+esc(sub)+'</td></tr>';
+      doCat.filter(it=>(it.subcategoria||'')===sub).forEach(it=>{
+        const prod=(_produtos||[]).find(p=>String(p.codigo)===String(it.codigo));
+        const ncm=(prod&&prod.ncm)||it.ncm||'';
+        rows+='<tr><td class="vt-cod">'+esc(it.codigo)+'</td><td>'+esc(it.nome)+'</td><td class="vt-ncm">'+esc(ncm)+'</td><td class="vt-preco">R$ '+Number(it.preco||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>';
+      });
+    });
+  });
+  // itens sem categoria conhecida
+  const semCat=itens.filter(it=>!cats.includes(it.categoria||'Outros'));
+  semCat.forEach(it=>{rows+='<tr><td class="vt-cod">'+esc(it.codigo)+'</td><td>'+esc(it.nome)+'</td><td class="vt-ncm"></td><td class="vt-preco">R$ '+Number(it.preco||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>';});
+  document.getElementById('vtCorpo').innerHTML=itens.length
+    ?'<table class="vt-tab"><thead><tr><th class="vt-cod">Código</th><th>Produto</th><th class="vt-ncm">NCM</th><th class="vt-preco">Preço</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    :'<div class="empty" style="padding:40px 0;text-align:center">Nenhum produto encontrado.</div>';
+  document.getElementById('vtConta').textContent=itens.length+' de '+(tab.itens||[]).length+' produtos';
 }
 
 function pdfFiltroUpdateCount(){
@@ -19307,6 +19414,7 @@ function renderDetalheContrato(ct){
   var tabelaVal=(function(){
     var nome=ct.tabela||'—';
     if(nome==='—') return '—';
+    if(ct.tabelaSankhyaCod) return _ctEsc(nome)+' <span class="badge b-info">Sankhya</span><div class="mut ctx-sm">Código '+_ctEsc(ct.tabelaSankhyaCod)+'</div>';
     var tab=(_tabelasPreco||[]).find(function(t){return t.nome===nome||(ct.tabelaPrecoId&&t.id===ct.tabelaPrecoId);});
     var badge=tab&&tab.status==='inativa'
       ?' <span class="badge b-err">Inativa</span>'
@@ -19914,24 +20022,8 @@ function editarContrato(id){
     } else if(key==='tabela'){
       input=document.createElement('select');
       input.className='form-select';
-      var optDefault=document.createElement('option');
-      optDefault.value='';optDefault.textContent='Selecione a tabela...';
-      input.appendChild(optDefault);
-      var tabelasAtivas=getTabelasAtivasDoUsuario();
-      // Pegar nome real da tabela do objeto ct, não do textContent (que tem badges)
-      var tabelaAtual=ct.tabela||'';
-      tabelasAtivas.forEach(function(t){
-        var o=document.createElement('option');
-        o.value=t.nome;
-        o.dataset.id=t.id;
-        o.textContent=t.nome+' ('+(t.itens||[]).length+' itens)';
-        if(t.nome===tabelaAtual || (ct.tabelaPrecoId&&t.id===ct.tabelaPrecoId)) o.selected=true;
-        input.appendChild(o);
-      });
-      input.addEventListener('change',function(){
-        var sel=this.options[this.selectedIndex];
-        ct.tabelaPrecoId=sel?sel.dataset.id||'':'';
-      });
+      // Tabelas de preço do Sankhya (nome real em ct.tabela, código em ct.tabelaSankhyaCod)
+      preencherSelectTabelaSankhya(input, ct.tabela||'', ct.tabelaSankhyaCod||'');
     } else if(key==='vendedor'){
       input=document.createElement('select');
       input.className='form-select';
@@ -20027,15 +20119,11 @@ async function salvarEdicaoCt(id){
     else if(key==='tipo')ct.tipo=val;
     else if(key==='prazo')ct.prazo=val;
     else if(key==='tabela'){
+      if(inp.disabled) return; // lista do Sankhya ainda carregando: mantém a tabela atual
       ct.tabela=val;
-      var _tMatch=(_tabelasPreco||[]).find(function(t){return t.nome===val;});
-      ct.tabelaPrecoId=_tMatch?_tMatch.id:'';
-      // Also try to get id from the select's data-id
-      var selEl=document.querySelector('[data-ctkey="tabela"]');
-      if(selEl&&selEl.tagName==='SELECT'){
-        var selOpt=selEl.options[selEl.selectedIndex];
-        if(selOpt&&selOpt.dataset.id) ct.tabelaPrecoId=selOpt.dataset.id;
-      }
+      var selEl=inp;
+      var _cod=(selEl&&selEl.tagName==='SELECT')?_codtabSelecionado(selEl):'';
+      if(_cod||!val){ ct.tabelaSankhyaCod=_cod; ct.tabelaPrecoId=''; }
     }
     else if(key==='vendedor'){
       ct.vendedor=val;
@@ -20230,7 +20318,8 @@ function initNovoContrato(){
       tipo:(document.getElementById('ctTipo')||{}).value||'',
       prazo:(document.getElementById('ctPrazo')||{}).value||'',
       tabela:(document.getElementById('ctTabela')||{}).value||'',
-      tabelaPrecoId:(function(){var s=document.getElementById('ctTabela');return s?s.options[s.selectedIndex]?.dataset?.id||'':'';})(),
+      tabelaPrecoId:'',
+      tabelaSankhyaCod:_codtabSelecionado(document.getElementById('ctTabela')),
       obs:(document.getElementById('ctObs')||{}).value||'',
       vendedor:_nomeUsuario,vendedorId:loginTarget,vendedorNome:_nomeUsuario,
       equipamentos:equips,
@@ -20262,16 +20351,7 @@ function initNovoContrato(){
   els.forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   // Popular tabelas
   var tabSel=document.getElementById('ctTabela');
-  if(tabSel){
-    var h='<option value="">Selecione a tabela de preço...</option>';
-    var tabelasAtivas=getTabelasAtivasDoUsuario();
-    tabelasAtivas.forEach(function(t){
-      var qtd=(t.itens||[]).length;
-      h+='<option data-id="'+t.id+'">'+t.nome+' ('+qtd+' itens)</option>';
-    });
-    if(!tabelasAtivas.length) h+='<option disabled>Nenhuma tabela ativa encontrada</option>';
-    tabSel.innerHTML=h;
-  }
+  if(tabSel) preencherSelectTabelaSankhya(tabSel,'','');
   // Popular vendedores
   var vendSel=document.getElementById('ctVendedor');
   if(vendSel){
@@ -20617,6 +20697,10 @@ async function emitirContratoDocx(ctId){
     await _loadJSZip();
   }catch(e){
     alert('Falha ao carregar bibliotecas. Verifique sua conexão.');return;
+  }
+  if(ct.tabelaSankhyaCod){
+    try{ await carregarItensSankhya(ct.tabelaSankhyaCod); }
+    catch(e){ if(!confirm('Não consegui ler os preços da tabela no Sankhya ('+e.message+'). Os preços sairão em branco no contrato. Continuar?')) return; }
   }
 
   var tipo=(ct.tipo||'').trim();
@@ -20998,10 +21082,80 @@ function _gerarContratoComodatoWrapper(ct){
 }
 
 // Versão que retorna Promise<Blob> para uso sequencial
+// ── Tabelas de preço do Sankhya (função sankhya-tabelas-preco, só leitura) ──
+var _skTabelas=null, _skTabelasEm=0, _skTabelasProm=null, _skItens={};
+function _skChamar(corpo){
+  return fetch(SUPABASE_URL+'/functions/v1/sankhya-tabelas-preco',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
+    body:JSON.stringify(corpo||{})
+  }).then(function(r){return r.json().catch(function(){return null;}).then(function(d){
+    if(!r.ok||!d||!d.ok) throw new Error((d&&d.erro)||('HTTP '+r.status));
+    return d;
+  });});
+}
+function carregarTabelasSankhya(forcar){
+  if(!forcar&&_skTabelas&&Date.now()-_skTabelasEm<30*60*1000) return Promise.resolve(_skTabelas);
+  if(_skTabelasProm) return _skTabelasProm;
+  _skTabelasProm=_skChamar({}).then(function(d){
+    _skTabelas=d.tabelas||[]; _skTabelasEm=Date.now(); _skTabelasProm=null; return _skTabelas;
+  },function(e){ _skTabelasProm=null; throw e; });
+  return _skTabelasProm;
+}
+function carregarItensSankhya(codtab){
+  codtab=Number(codtab); if(!codtab) return Promise.resolve([]);
+  var c=_skItens[codtab];
+  if(c&&c.itens&&Date.now()-c.em<30*60*1000) return Promise.resolve(c.itens);
+  if(c&&c.prom) return c.prom;
+  var prom=_skChamar({codtab:codtab}).then(function(d){ _skItens[codtab]={itens:d.itens||[],em:Date.now()}; return _skItens[codtab].itens; },
+    function(e){ delete _skItens[codtab]; throw e; });
+  _skItens[codtab]={prom:prom};
+  return prom;
+}
+// Monta as opções do <select> de tabela de preço com as tabelas do Sankhya
+function preencherSelectTabelaSankhya(sel, nomeAtual, codAtual){
+  if(!sel) return;
+  sel.innerHTML='<option value="">Carregando tabelas do Sankhya...</option>';
+  sel.disabled=true;
+  carregarTabelasSankhya().then(function(tabs){
+    var ativas=tabs.filter(function(t){return t.ativa;}).sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR');});
+    var inativas=tabs.filter(function(t){return !t.ativa;}).sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR');});
+    var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
+    var achou=false;
+    var opt=function(t){
+      var marcado=(codAtual&&Number(codAtual)===t.codtab)||(!codAtual&&nomeAtual&&nomeAtual===t.nome);
+      if(marcado) achou=true;
+      return '<option value="'+esc(t.nome)+'" data-codtab="'+t.codtab+'"'+(marcado?' selected':'')+'>'+esc(t.nome)+' · cód. '+t.codtab+(t.parceiros?' · '+t.parceiros+' cliente'+(t.parceiros>1?'s':''):'')+'</option>';
+    };
+    var h='<option value="">Selecione a tabela do Sankhya...</option>';
+    if(nomeAtual&&!ativas.concat(inativas).some(function(t){return (codAtual&&Number(codAtual)===t.codtab)||(!codAtual&&nomeAtual===t.nome);})){
+      h+='<option value="'+esc(nomeAtual)+'" selected>'+esc(nomeAtual)+' (atual, fora do Sankhya)</option>'; achou=true;
+    }
+    h+='<optgroup label="Ativas no Sankhya">'+ativas.map(opt).join('')+'</optgroup>';
+    if(inativas.length) h+='<optgroup label="Inativas no Sankhya">'+inativas.map(opt).join('')+'</optgroup>';
+    sel.innerHTML=h; sel.disabled=false;
+  }).catch(function(e){
+    var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
+    sel.innerHTML='<option value="">Não foi possível carregar as tabelas do Sankhya ('+esc(e.message)+')</option>'
+      +(nomeAtual?'<option value="'+esc(nomeAtual)+'" selected>'+esc(nomeAtual)+'</option>':'');
+    sel.disabled=false;
+  });
+}
+function _codtabSelecionado(sel){
+  if(!sel||sel.selectedIndex<0) return '';
+  var o=sel.options[sel.selectedIndex];
+  return o&&o.dataset&&o.dataset.codtab?o.dataset.codtab:'';
+}
+
 // ── Helper: busca preços dos produtos-chave para o contrato de fornecimento ──
 function _getPrecoContrato(ct){
   var tab = null;
-  if(ct.tabelaPrecoId){
+  // Tabela do Sankhya (itens carregados antes da emissão)
+  var _sk=ct.tabelaSankhyaCod?_skItens[Number(ct.tabelaSankhyaCod)]:null;
+  if(_sk&&_sk.itens&&_sk.itens.length){
+    tab={nome:ct.tabela,itens:_sk.itens.map(function(it){return {codigo:it.codigo,nome:it.nome,preco:it.preco};})};
+  }
+  if(!tab && ct.tabelaPrecoId){
     tab = (_tabelasPreco||[]).find(function(t){return t.id===ct.tabelaPrecoId;});
   }
   if(!tab && ct.tabela){
@@ -21500,6 +21654,7 @@ function initFormularioPublico(){
   var subEl=document.getElementById('formBannerSub');
   var submitBtn=document.getElementById('fSubmitBtn');
   if(_formOrigin==='contracts'){
+    preencherSelectTabelaSankhya(document.getElementById('fTabela'),'','');
     if(titleEl)titleEl.textContent='Novo contrato';
     if(subEl)subEl.textContent='Preencha os dados do cliente para criar o contrato.';
     if(submitBtn){submitBtn.textContent='Criar contrato';submitBtn.disabled=false;}
@@ -21776,6 +21931,7 @@ async function enviarFormulario(){
     tipo:tipo||'Sou Cliente (Formulário)',
     prazo:(document.getElementById('fPrazo')?.value||'').trim(),
     tabela:(document.getElementById('fTabela')?.value||'').trim(),
+    tabelaSankhyaCod:_codtabSelecionado(document.getElementById('fTabela')),
     interesse:(document.getElementById('fInteresse')?.value||'').trim(),
     volume:(document.getElementById('fVolume')?.value||''),
     obs:(document.getElementById('fObs')?.value||'').trim(),
