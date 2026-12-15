@@ -11334,8 +11334,7 @@ function filtrarTabelasLista(){renderTabelasGrid();}
 
 // ── Mini-tabs internas (Lista / Config) ──────────────────────────────────
 function tabelaInnerTab(tab){
-  document.getElementById('ttab-lista').classList.toggle('active', tab==='lista');
-  document.getElementById('ttab-config').classList.toggle('active', tab==='config');
+  ['lista','config'].forEach(function(k){var e=document.getElementById('ttab-'+k);if(e){e.classList.toggle('active',tab===k);e.classList.toggle('on',tab===k);}});
   document.getElementById('ttanel-lista').style.display = tab==='lista'?'':'none';
   document.getElementById('ttanel-config').style.display = tab==='config'?'':'none';
   if(tab==='config') renderCatOrderList();
@@ -12054,7 +12053,7 @@ function precSubTab(id){
   ['produtos','tabelas','precos'].forEach(function(t){
     var btn=document.getElementById('pstab-'+t);
     var panel=document.getElementById('pspanel-'+t);
-    if(btn)  btn.classList.toggle('active', t===id);
+    if(btn){ btn.classList.toggle('active', t===id); btn.classList.toggle('on', t===id); }
     if(panel)panel.style.display = t===id ? '' : 'none';
   });
   // Renderiza o conteúdo da aba selecionada
@@ -33892,6 +33891,10 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 
 /* ── v6.2: módulos mais altos que a tela precisam rolar (regra antiga forçava overflow:hidden) ── */
 #sc-app .sys-module.active{overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;}
+
+/* ── v6.3: texto legível no botão ativo de controles segmentados ── */
+.seg button.on,.seg button.active,.seg .prec-subtab.active,.seg .prec-subtab.on{background:var(--text) !important;color:var(--s1) !important;border-bottom-color:transparent !important;}
+[data-theme="dark"] .seg button.on,[data-theme="dark"] .seg button.active,[data-theme="dark"] .seg .prec-subtab.active{background:#F5F5F5 !important;color:#0A0A0A !important;}
 </style>
 </body>
 </html>
