@@ -24683,36 +24683,8 @@ function imprimirFichaAtual(){ if(!fichaAtualNome||!_isGestor()) return; _rastPr
 function imprimirSelecionados(){ if(!fichasSelecionadas.size||!_isGestor()) return; _rastPrintOpcoes([...fichasSelecionadas].sort()); }
 
 function _rastPrintOpcoes(nomes){
-  var old=document.getElementById('rastPrintOptModal');
-  if(old) old.remove();
-  var label=nomes.length===1?nomes[0]:nomes.length+' fichas selecionadas';
-  var m=document.createElement('div');
-  m.id='rastPrintOptModal';
-  m.className='rast-pm';
-  m.innerHTML='<div class="rast-pm-box">'
-    +'<div class="rast-modal-t">Opções de impressão</div>'
-    +'<div class="rast-modal-s">'+_e(label)+'</div>'
-    +'<label class="rast-pm-opt">'
-      +'<input type="checkbox" id="rastOptAss" checked>'
-      +'<div><div class="strong">Incluir assinaturas</div>'
-        +'<div class="muted small">Caroline Moreira · Marisa Alencar · Jean Carlos</div>'
-      +'</div>'
-    +'</label>'
-    +'<div class="rast-modal-f">'
-      +'<button class="btn btn-secondary" onclick="document.getElementById(&quot;rastPrintOptModal&quot;).remove()">Cancelar</button>'
-      +'<button class="btn btn-primary" id="rastPrintGoBtn">Imprimir</button>'
-    +'</div>'
-  +'</div>';
-  m.onclick=function(e){if(e.target===m)m.remove();};
-  document.body.appendChild(m);
-  var rastGoBtn=document.getElementById('rastPrintGoBtn');
-  var rastNomes=nomes;
-  if(rastGoBtn) rastGoBtn.onclick=function(){
-    var ass=document.getElementById('rastOptAss');
-    _doImprimirNomes(rastNomes,ass?ass.checked:true);
-    var modal=document.getElementById('rastPrintOptModal');
-    if(modal) modal.remove();
-  };
+  // Fichas da rastreabilidade são impressas sempre sem assinaturas
+  _doImprimirNomes(nomes,false);
 }
 
 function _doImprimirNomes(nomes, comAssinaturas){
