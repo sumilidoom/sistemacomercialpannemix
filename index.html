@@ -29316,7 +29316,7 @@ const _TEC = (function(){
               '#6d4c41','#f4511e','#5e35b1','#43a047','#039be5','#fb8c00','#8e24aa','#00acc1','#7cb342','#e53935','#3f51b5','#00796b'];
   var LIM_LOJAS=5, LIM_KM=60, FATOR_RUA=1.25, CENTRO=[-3.76,-38.54];
 
-  var _entry=null, _d=null, _ini=false, _aba='mapa';
+  var _entry=null, _d=null, _ini=false, _aba='escala';
   var _tecById={}, _locById={}, _escLocal={}, _escTec={}, _cor={};
   var _mapa=null, _base='g', _baseLayer=null, _cluster=null, _rotaLayer=null, _dia=0, _filtro='ativas', _rotaTec=null, _selLoja=null;
   var _idleT=null, _mover=null, _poll=null, _geoSt=null;
@@ -29426,7 +29426,7 @@ const _TEC = (function(){
   async function recarregar(){ _ini=false; if(_mapa){ _mapa.remove(); _mapa=null; } await init(); }
 
   function _montar(){
-    var A=[['mapa','Mapa','map'],['escala','Escala semanal','grid'],['cal','Calendário','calendar'],['tecnicos','Técnicos','users'],['lojas','Lojas','list'],['pend','Pendências','alert']];
+    var A=[['escala','Escala','grid'],['cal','Calendário','calendar'],['mapa','Mapa','map'],['tecnicos','Técnicos','users'],['lojas','Lojas','list'],['pend','Pendências','alert']];
     _el('tcRoot').innerHTML='<div class="tq">'
       +'<div class="tq-nav"><div class="tabs tq-tabs" role="tablist">'+A.map(function(a){ return '<button class="tab tq-tab" role="tab" id="tqTab-'+a[0]+'" onclick="_TEC.aba(\''+a[0]+'\')">'+_ic(a[2],14)+'<span>'+a[1]+'</span>'+(a[0]==='pend'?'<b class="badge b-err" id="tqPendN"></b>':'')+'</button>'; }).join('')+'</div>'
       +'<div class="tq-navr"><span id="tqSync" class="tq-sync"></span>'+(_pode()?'<button class="btn btn-secondary btn-sm" id="tqBtSync" onclick="_TEC.sincronizar()" title="Buscar técnicos e lojas no Sankhya">'+_ic('refresh',13)+' Sincronizar Sankhya</button>':'')+'</div></div>'
@@ -29714,17 +29714,19 @@ const _TEC = (function(){
       +(t.ce||t.cc?_esc(t.ce||'')+(t.cc?' · '+_esc(_cap(t.cc)):''):'<span class="tq-neg">Sem endereço no cadastro do Sankhya</span>')
       +'<br>'+(t.cs==='google'?'<span class="tq-pos">Localizada no Google Maps</span>':(t.cs==='manual'?'<span class="tq-pos">Posicionada manualmente</span>':(t.cs==='aguardando'?'<span class="tq-warn">Aguardando localização pelo Google</span>':'<span class="tq-neg">Casa não localizada — posicione no mapa</span>')))+'</div>'
       +(pode?'<button class="btn btn-secondary btn-sm" style="margin-top:8px" onclick="_TEC.moverCasa(\''+tid+'\')">'+_ic('home',13)+' '+(casa?'Ajustar casa no mapa':'Posicionar casa no mapa')+'</button>':'')+'</div>';
-    var ag='', diasRota=[];
-    for(var d=1;d<=7;d++){ var r=_roteiro(_lojasTD(tid,d),casa); if(!r.ordem.length&&d===7) continue; tl+=r.ordem.length; tk+=r.km+(r.kmCasa||0);
+    if(!_wk.dados){ _carregarSemana().then(function(){ abrirTec(tid); }).catch(function(){}); }
+    var ag='', diasRota=[], wds=_wkDatas();
+    wds.forEach(function(iso){ var dd=_wk.dados?_diaSem(t,iso):{ ordem:[], km:0, tipo:{}, dow:_dowIso(iso) }, d=dd.dow, r={ ordem:dd.ordem, km:dd.km };
+      if(!r.ordem.length&&d===7) return; tl+=r.ordem.length; tk+=r.km;
       if(r.ordem.length) diasRota.push({ d:d, pts:(casa?[casa]:[]).concat(r.ordem.filter(_geo)) });
-      ag+='<div class="d'+(d===_dia?' on':'')+'"><b>'+DIAS[d]+'</b><div>'+(r.ordem.length?r.ordem.map(function(l,i){
-        return '<div class="lj"><em>'+(i+1)+'</em><span onclick="_TEC.focarLoja(\''+l.id+'\')">'+_esc(l.n)+(_geo(l)?'':' · sem localização')+'</span>'+(pode?'<button class="tq-x" title="Tirar desta '+DIA_L[d].toLowerCase()+'" onclick="_TEC.tirarDia(\''+tid+'\',\''+l.id+'\','+d+').then(function(){_TEC.abrirTec(\''+tid+'\')})">'+_ic('x',12)+'</button>':'')+'</div>'; }).join('')
-        +(r.ordem.length&&(casa||r.ordem.length>1)?'<div class="km" id="tqAgKm'+d+'">'+(casa?'Casa → lojas ≈ '+_num(r.km+r.kmCasa)+' km':'≈ '+_num(r.km)+' km entre lojas')+(r.km>LIM_KM?' · rota longa':'')+(r.ordem.length>LIM_LOJAS?' · dia carregado':'')+'</div>':'')
+      ag+='<div class="d'+(iso===_hojeIso()?' on':'')+'"><b>'+DIAS[d]+'<small>'+_dtBR(iso).slice(0,5)+'</small></b><div>'+(r.ordem.length?r.ordem.map(function(l,i){
+        return '<div class="lj"><em>'+(i+1)+'</em><span onclick="_TEC.focarLoja(\''+l.id+'\')">'+_esc(l.n)+(_geo(l)?'':' · sem localização')+'</span>'+(dd.tipo[l.id]==='data'?'<span class="badge b-warn" title="Escalado só nesta data">data</span>':'')+(pode?'<button class="tq-x" title="Remover" onclick="_TEC.semTirar(\''+tid+'\',\''+l.id+'\',\''+iso+'\').then(function(){_TEC.abrirTec(\''+tid+'\')})">'+_ic('x',12)+'</button>':'')+'</div>'; }).join('')
+        +(r.ordem.length&&(casa||r.ordem.length>1)?'<div class="km" id="tqAgKm'+d+'">'+(casa?'Casa → lojas ≈ '+_num(r.km)+' km':'≈ '+_num(r.km)+' km entre lojas')+(r.km>LIM_KM?' · rota longa':'')+(r.ordem.length>LIM_LOJAS?' · dia carregado':'')+'</div>':'')
         :'<span class="tq-mut">Sem lojas</span>')+'</div></div>';
-    }
+    });
     h+='<div class="tq-ds"><div class="tq-facts"><div><b>'+tl+'</b><span>visitas na semana</span></div><div><b id="tqAgTot">≈ '+_num(tk)+' km</b><span>'+(casa?'casa → lojas na semana':'entre lojas na semana')+'</span></div></div>'
-      +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="_TEC.verRota(\''+tid+'\')">Ver rota no mapa</button><button class="btn btn-secondary" onclick="_TEC.relatorio(\''+tid+'\')">'+_ic('file',14)+' Enviar escala</button></div></div>';
-    h+='<div class="tq-ds tq-ag"><h4>Agenda da semana '+(casa?'(saindo de casa, roteiro mais curto)':'(ordem do roteiro mais curto)')+'</h4>'+ag+'</div>';
+      +'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="_TEC.verRota(\''+tid+'\')">Ver rota no mapa</button><button class="btn btn-secondary" onclick="_TEC.relatorio(\''+tid+'\',true)">'+_ic('image',14)+' Enviar escala</button></div></div>';
+    h+='<div class="tq-ds tq-ag"><h4>Agenda de '+_dtBR(wds[0]).slice(0,5)+' a '+_dtBR(wds[5]).slice(0,5)+' <small class="tq-mut" style="font-weight:400">'+(casa?'saindo de casa, roteiro mais curto':'roteiro mais curto')+'</small></h4>'+ag+'</div>';
     _drawer(h+'</div>');
     // completa com a distância e o tempo reais pelas ruas
     (async function(){ var soma=0, ok=true;
@@ -29749,33 +29751,119 @@ const _TEC = (function(){
     try{ await _rpc('tec_local_coord',{ p_local:lid, p_lat:ll.lat, p_lng:ll.lng }); var l=_locById[lid]; l.la=ll.lat; l.lo=ll.lng; l.g='manual'; l.gn='manual'; _avisar('Posição salva','ok'); _selLoja=lid; _renderPinos(); abrirLoja(lid,true); }
     catch(e){ _avisar('Erro: '+e.message,'err'); } }
 
-  // ═══ ESCALA SEMANAL ════════════════════════════════════════
-  function _renderEscala(){
-    var box=_el('tqV-escala'), pode=_pode(), q=_norm(_bEsc.q);
-    var tecs=_tecsEmUso().filter(function(t){ return t.rg!=='rotativa'&&(!q||_norm(t.nome).indexOf(q)>=0); });
-    var nRot=_tecsEmUso().filter(function(t){ return t.rg==='rotativa'; }).length;
-    var dias=[1,2,3,4,5,6]; if((_d.escala||[]).some(function(e){ return e.d===7; })) dias.push(7);
-    var tv=0, tk=0, pesados=0, h='';
-    var rows=tecs.map(function(t){ var rl=0, rk=0, cells='';
-      var cs=_casa(t);
-      dias.forEach(function(d){ var r=_roteiro(_lojasTD(t.id,d),cs); rl+=r.ordem.length; rk+=r.km+(r.kmCasa||0); var alto=r.ordem.length>LIM_LOJAS||r.km>LIM_KM; if(alto) pesados++;
-        cells+='<td><div class="tq-cell">'+r.ordem.map(function(l,i){ return '<div class="tq-st"><em>'+(i+1)+'</em><span onclick="_TEC.abrirLoja(\''+l.id+'\')" title="'+_esc(l.n+' · '+(l.c||''))+'">'+_esc(l.n)+'</span>'
-            +(pode?'<button class="tq-x" title="Tirar deste dia" onclick="_TEC.tirarDia(\''+t.id+'\',\''+l.id+'\','+d+')">'+_ic('x',12)+'</button>':'')+'</div>'; }).join('')
-          +(r.ordem.length?'<div class="tq-cf'+(alto?' alto':'')+'"><span>'+r.ordem.length+' loja'+(r.ordem.length>1?'s':'')+'</span><span title="'+(r.kmCasa!=null?'Estimativa casa → lojas':'Estimativa entre lojas')+'">'+(r.kmCasa!=null?'≈ '+_num(r.km+r.kmCasa)+' km':(r.ordem.length>1?'≈ '+_num(r.km)+' km':''))+'</span></div>':'')
-          +(pode?'<button class="tq-add" onclick="_TEC.adicionar(\''+t.id+'\','+d+')">'+_ic('plus',11)+' loja</button>':'')+'</div></td>'; });
-      tv+=rl; tk+=rk;
-      return '<tr><td><div class="tq-tn"><span class="avatar" style="background:'+_cr(t.id)+'">'+_esc(_iniciais(t.nome))+'</span><div><b>'+_esc(_cap(t.nome))+'</b><small>'+rl+' visitas · ≈ '+_num(rk)+' km/semana'+(cs?' (saindo de casa)':'')+'</small>'+(t.ce?'<small title="Casa">'+_ic('home',11)+' '+_esc(t.ce)+'</small>':'')
-        +'<span class="tq-links"><span class="lnk" onclick="_TEC.verRota(\''+t.id+'\')">Ver rota</span><span class="lnk" onclick="_TEC.abrirTec(\''+t.id+'\')">Agenda</span></span></div></div></td>'+cells+'</tr>'; }).join('');
-    h+='<div class="tq-scroll"><div class="pg"><div class="pg-head"><div><h2 class="pg-title">Escala semanal</h2><p class="pg-sub">Grade técnico por dia da semana. A ordem de cada dia segue o roteiro mais curto.'+(nRot?' '+nRot+' técnico(s) de escala rotativa são escalados por data na aba Calendário.':'')+'</p></div>'
-      +'<div class="pg-actions"><button class="btn btn-primary" onclick="_TEC.relatorio()">'+_ic('file',14)+' Relatório</button></div></div>'
-      +'<div class="kpis">'+_kpi('Técnicos em uso',tecs.length,'com escala semanal fixa','accent')+_kpi('Visitas na semana',_num(tv),'lojas por dia somadas')+_kpi('Km estimados',_num(tk),'entre lojas, por semana')+_kpi('Dias sobrecarregados',pesados,'acima de '+LIM_LOJAS+' lojas ou '+LIM_KM+' km')+'</div>'
-      +'<div class="pg-bar"><span class="muted">'+(pode?'Use "+ loja" em cada dia para atribuir lojas ao técnico.':'Somente leitura.')+'</span><span class="grow"></span>'
-      +'<input class="tq-in tq-w220" placeholder="Filtrar técnico" value="'+_esc(_bEsc.q)+'" oninput="_TEC.filtroEsc(this.value)"></div>';
-    h+=tecs.length?'<div class="panel"><div class="tq-gridwrap"><table class="tq-grid"><thead><tr><th>Técnico</th>'+dias.map(function(d){ return '<th>'+DIA_L[d]+'</th>'; }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>'
-      :'<div class="panel">'+_vazio('users','Nenhum técnico em uso. Marque técnicos como "Em uso" na aba Técnicos.')+'</div>';
+  // ═══ ESCALA (semana com datas) ═════════════════════════════
+  // Junta a escala fixa (toda semana) e a escala por data numa só grade.
+  var _wk={ seg:null, dados:null, chave:'' }, _wkAdd=null;
+  function _wkSeg(){ if(!_wk.seg) _wk.seg=_segunda(new Date()); return _wk.seg; }
+  function _wkDatas(){ var r=[]; for(var i=0;i<7;i++){ var d=new Date(_wkSeg()); d.setDate(d.getDate()+i); r.push(_isoD(d)); } return r; }
+  async function _carregarSemana(forcar){
+    var ds=_wkDatas(), k=ds[0]+ds[6];
+    if(!forcar&&_wk.chave===k&&_wk.dados) return;
+    _wk.dados=_um(await _rpc('tec_mes',{ p_ini:ds[0], p_fim:ds[6] }))||{ escala_data:[], eventos:[] }; _wk.chave=k;
+  }
+  // lojas do técnico numa data: fixa (se o regime for fixo) + por data, sem repetir loja
+  function _itensSem(t,iso){
+    var it=(_escalaDia(iso,_wk.dados)[t.id]||[]), vis={}, r=[];
+    it.forEach(function(x){ if(vis[x.l]) return; vis[x.l]=1; r.push(x); });
+    return r;
+  }
+  function _diaSem(t,iso){
+    var it=_itensSem(t,iso), tu={}, tipo={}, id={};
+    it.forEach(function(x){ tu[x.l]=x.tu; tipo[x.l]=x.tipo; id[x.l]=x.id; });
+    var r=_roteiro(it.map(function(x){ return _locById[x.l]; }).filter(Boolean),_casa(t));
+    return { iso:iso, dow:_dowIso(iso), ordem:r.ordem, km:r.km+(r.kmCasa||0), tu:tu, tipo:tipo, id:id };
+  }
+  function semNav(p){ var d=new Date(_wkSeg()); if(p===0) d=_segunda(new Date()); else d.setDate(d.getDate()+7*p); _wk.seg=d; _renderEscala(); }
+  async function _renderEscala(){
+    var box=_el('tqV-escala'); if(!box) return;
+    if(!_wk.dados) box.innerHTML='<div class="tq-vazio" style="padding:80px">Carregando a semana…</div>';
+    try{ await _carregarSemana(); }catch(e){ box.innerHTML='<div class="tq-vazio" style="padding:80px">Não foi possível carregar a semana: '+_esc(e.message)+'</div>'; return; }
+    var pode=_pode(), q=_norm(_bEsc.q), ds=_wkDatas(), hoje=_hojeIso();
+    var todos=_tecsEmUso(), tecs=todos.filter(function(t){ return !q||_norm(t.nome).indexOf(q)>=0; });
+    var dom=todos.some(function(t){ return _itensSem(t,ds[6]).length; });
+    // quem tem escala na semana vem primeiro
+    var nSem={}; tecs.forEach(function(t){ nSem[t.id]=ds.reduce(function(a,iso){ return a+_itensSem(t,iso).length; },0); });
+    tecs.sort(function(a,b){ return ((nSem[b.id]>0)-(nSem[a.id]>0))||a.nome.localeCompare(b.nome); });
+    var dias=dom?ds:ds.slice(0,6);
+    var evDia={}; ((_wk.dados&&_wk.dados.eventos)||[]).forEach(function(v){ (evDia[v.dt]=evDia[v.dt]||[]).push(v); });
+    var tv=0, pes=0, descA={}, lojasU={};
+    dias.forEach(function(iso){ var rr=_resumoDia(iso,_wk.dados); rr.desc.alta.forEach(function(l){ descA[l.id]=1; }); });
+    var f=new Date(_wkSeg()); f.setDate(f.getDate()+(dom?6:5));
+    var rows=tecs.map(function(t){
+      var cor=_cr(t.id), rv=0, rk=0, cells='';
+      dias.forEach(function(iso){
+        var d=_diaSem(t,iso), alto=d.ordem.length>LIM_LOJAS||d.km>LIM_KM; if(alto&&d.ordem.length) pes++;
+        rv+=d.ordem.length; rk+=d.km; d.ordem.forEach(function(l){ lojasU[l.id]=1; });
+        cells+='<td class="'+(iso===hoje?'hoje':'')+(d.dow>=6?' fds':'')+'"><div class="tw-cell">'
+          +d.ordem.map(function(l,i){ var dt=d.tipo[l.id]==='data', tu=d.tu[l.id];
+            return '<div class="tw-ch'+(dt?' dt':'')+'" style="--c:'+cor+'" title="'+_esc(l.n+(l.c?' · '+_cap(l.c):'')+(dt?' — só nesta data':' — toda '+DIA_L[d.dow].toLowerCase()))+'">'
+              +'<em>'+(i+1)+'</em><span onclick="_TEC.abrirLoja(\''+l.id+'\')">'+_esc(l.n)+'</span>'+(tu&&tu!=='integral'?'<i>'+(tu==='manha'?'M':'T')+'</i>':'')
+              +(pode?'<button class="tq-x" title="Remover" onclick="_TEC.semTirar(\''+t.id+'\',\''+l.id+'\',\''+iso+'\')">'+_ic('x',11)+'</button>':'')+'</div>'; }).join('')
+          +(d.ordem.length>1||alto?'<div class="tw-cf'+(alto?' alto':'')+'">'+(d.km?'≈ '+_num(d.km)+' km':'')+(alto?(d.ordem.length>LIM_LOJAS?' · dia cheio':' · rota longa'):'')+'</div>':'')
+          +(pode?'<button class="tw-add" onclick="_TEC.semAdd(\''+t.id+'\',\''+iso+'\')" title="Adicionar loja">'+_ic('plus',12)+'</button>':'')
+          +'</div></td>';
+      });
+      tv+=rv;
+      return '<tr><td class="tw-tc"><div class="tw-tn"><span class="av" style="background:'+cor+'">'+_esc(_iniciais(t.nome))+'</span><div class="i">'
+        +'<b onclick="_TEC.abrirTec(\''+t.id+'\')">'+_esc(_curto(t.nome))+'</b>'
+        +'<small>'+(t.rg==='rotativa'?'Rotativa':'Fixa')+' · '+rv+' visita'+(rv===1?'':'s')+(rk?' · ≈ '+_num(rk)+' km':'')+'</small>'
+        +(rv?'<span class="tw-ac"><button onclick="_TEC.verRota(\''+t.id+'\')" title="Ver a rota no mapa">Rota</button><button onclick="_TEC.relatorio(\''+t.id+'\',true)" title="Imagem e texto para o WhatsApp">Enviar</button></span>':'')+'</div></div></td>'+cells+'</tr>';
+    }).join('');
+    var nDesc=Object.keys(descA).length;
+    var h='<div class="tq-scroll"><div class="pg tw">'
+      +'<div class="tw-top"><div><h2 class="pg-title">Escala da semana</h2><p class="pg-sub">'+_dtBR(ds[0]).slice(0,5)+' a '+_dtBR(_isoD(f))+'</p></div>'
+      +'<div class="tw-topr"><div class="tq-navm"><button onclick="_TEC.semNav(-1)" aria-label="Semana anterior">'+_ic('chevronL',15)+'</button><button onclick="_TEC.semNav(0)">Esta semana</button><button onclick="_TEC.semNav(1)" aria-label="Próxima semana">'+_ic('chevronR',15)+'</button></div>'
+      +'<input class="tq-in tq-w220" id="tqEscQ" placeholder="Filtrar técnico" value="'+_esc(_bEsc.q)+'" oninput="_TEC.filtroEsc(this.value)">'
+      +'<button class="btn btn-primary" onclick="_TEC.relatorio(\'\',true)">'+_ic('image',14)+' Enviar escala</button></div></div>'
+      +'<div class="tw-sum"><span><b>'+tecs.length+'</b> técnicos</span><span><b>'+_num(tv)+'</b> visitas</span><span><b>'+Object.keys(lojasU).length+'</b> lojas atendidas</span>'
+        +'<span class="'+(nDesc?'neg':'')+'" title="Lojas de prioridade alta que ficam sem técnico em algum dia da semana"><b>'+nDesc+'</b> prioritárias sem técnico</span>'
+        +(pes?'<span class="neg"><b>'+pes+'</b> dias sobrecarregados</span>':'')
+        +'<span class="grow"></span><span class="tw-leg"><i class="fx"></i>toda semana <i class="dt"></i>só nesta data <i class="tu">M/T</i>manhã/tarde</span></div>';
+    h+=tecs.length?'<div class="panel tw-wrap"><table class="tw-g"><thead><tr><th class="tw-tc">Técnico</th>'+dias.map(function(iso){ var dw=_dowIso(iso), e=evDia[iso]||[];
+        return '<th class="'+(iso===hoje?'hoje':'')+(dw>=6?' fds':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="Ver o dia: eventos, técnicos e lojas sem cobertura"><span>'+DIAS[dw]+'</span><b>'+_dtBR(iso).slice(0,5)+'</b>'
+          +(e.length?'<i title="'+_esc(e.map(function(v){ return (EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||''); }).join(' | '))+'">'+_ic((EVT[e[0].tipo]||EVT.outro)[0],12)+'</i>':'')+'</th>'; }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+      :'<div class="panel">'+_vazio('users',q?'Nenhum técnico com esse nome.':'Nenhum técnico em uso. Marque técnicos como "Em uso" na aba Técnicos.')+'</div>';
+    h+=pode?'<p class="tw-tip">Clique em <b>+</b> no dia para escalar uma loja. Para técnicos de escala fixa, você escolhe se a loja vale <b>toda semana</b> ou <b>só naquela data</b>. Clique no dia do cabeçalho para ver eventos e lojas sem cobertura.</p>':'';
     box.innerHTML=h+'</div></div>';
   }
-  function filtroEsc(q){ _bEsc.q=q; _renderEscala(); var i=document.querySelector('#tqV-escala .tq-in'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length); } }
+  function filtroEsc(q){ _bEsc.q=q; _renderEscala().then(function(){ var i=_el('tqEscQ'); if(i){ i.focus(); i.setSelectionRange(q.length,q.length); } }); }
+  // adicionar loja num dia da semana: escolhe "toda semana" (fixa) ou "só nesta data"
+  function semAdd(tid,iso){
+    var t=_tecById[tid]; if(!t) return; var dow=_dowIso(iso);
+    var ref=_itensSem(t,iso).map(function(x){ return _locById[x.l]; }).filter(function(l){ return l&&_geo(l); });
+    if(!ref.length) ref=(_escTec[tid]||[]).map(function(e){ return _locById[e.l]; }).filter(function(l){ return l&&_geo(l); });
+    var cen=ref.length?{ la:ref.reduce(function(a,l){ return a+l.la; },0)/ref.length, lo:ref.reduce(function(a,l){ return a+l.lo; },0)/ref.length }:_casa(t);
+    _wkAdd={ rep:t.rg==='rotativa'?'data':'fixa', tu:'integral' };
+    _modalCtx={ modo:'sem', tid:tid, iso:iso, d:dow, cen:cen };
+    _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox"><div class="tq-mh">'
+      +'<h3>'+_esc(_curto(t.nome))+' · '+DIA_L[dow]+', '+_dtBR(iso).slice(0,5)+'</h3>'
+      +'<div class="tw-opt" id="tqWkOpt"></div>'
+      +'<input class="tq-in" style="width:100%;margin-top:10px" id="tqMQ" placeholder="Buscar loja, código ou cidade" oninput="_TEC.filtrarModal(this.value)" autocomplete="off">'
+      +'<div class="tq-hint" style="margin-top:8px">'+(ref.length?'Ordenadas pela distância das lojas que ele já atende.':(cen?'Ordenadas pela distância da casa do técnico.':'Ordenadas pelo volume comprado.'))+' Ponto vermelho: loja ativa sem técnico.</div></div><div class="tq-ml" id="tqML"></div></div></div>';
+    _semOpt(); filtrarModal(''); setTimeout(function(){ var i=_el('tqMQ'); if(i) i.focus(); },50);
+  }
+  function _semOpt(){
+    var c=_modalCtx, b=_el('tqWkOpt'); if(!c||!b) return; var t=_tecById[c.tid];
+    b.innerHTML='<div class="tq-field" style="margin:0"><label>Vale para</label><div class="seg">'
+      +(t.rg==='rotativa'?'':'<button class="'+(_wkAdd.rep==='fixa'?'on':'')+'" onclick="_TEC.semOpt(\'rep\',\'fixa\')">Toda '+DIA_L[c.d].toLowerCase()+'</button>')
+      +'<button class="'+(_wkAdd.rep==='data'?'on':'')+'" onclick="_TEC.semOpt(\'rep\',\'data\')">Só '+_dtBR(c.iso).slice(0,5)+'</button></div></div>'
+      +'<div class="tq-field" style="margin:0"><label>Turno</label><div class="seg">'+Object.keys(TURNO).map(function(k){ return '<button class="'+(_wkAdd.tu===k?'on':'')+'" onclick="_TEC.semOpt(\'tu\',\''+k+'\')">'+TURNO[k]+'</button>'; }).join('')+'</div></div>'
+      +(t.rg==='rotativa'?'<small class="tq-hint" style="grid-column:1/-1;margin:0">Técnico de escala rotativa: a loja entra só nesta data.</small>':'');
+  }
+  function semOpt(k,v){ if(_wkAdd){ _wkAdd[k]=v; _semOpt(); } }
+  async function _semSalvarLoja(c,lid){
+    try{
+      if(_wkAdd.rep==='fixa'){ var dias=_diasPar(c.tid,lid); if(dias.indexOf(c.d)<0) dias.push(c.d); await _salvarPar(c.tid,lid,dias.sort(),_wkAdd.tu); }
+      else { await _rpc('tec_escala_data_add',{ p_tecnico:c.tid, p_local:lid, p_datas:[c.iso], p_turno:_wkAdd.tu, p_usuario:_usuario() }); _avisar((_locById[lid]||{}).n+' escalada em '+_dtBR(c.iso).slice(0,5),'ok'); }
+      _cal.chave=''; await _carregarSemana(true); _renderEscala(); _renderPendN();
+    }catch(e){ _avisar('Erro: '+e.message,'err'); }
+  }
+  async function semTirar(tid,lid,iso){
+    var t=_tecById[tid], d=_diaSem(t,iso), l=_locById[lid]||{};
+    if(d.tipo[lid]==='data'){ try{ await _rpc('tec_escala_data_remover',{ p_id:d.id[lid] }); _cal.chave=''; await _carregarSemana(true); _renderEscala(); }catch(e){ _avisar('Erro: '+e.message,'err'); } return; }
+    if(!confirm('Tirar '+l.n+' da escala fixa de '+_curto(t.nome)+'?\n\nA loja sai de TODA '+DIA_L[d.dow].toUpperCase()+', não só desta semana.')) return;
+    await tirarDia(tid,lid,d.dow); _cal.chave=''; await _carregarSemana(true); _renderEscala();
+  }
   // seletor de loja: ordena pela proximidade das lojas que o técnico já atende naquele dia
   function adicionar(tid,d){
     var ref=_lojasTD(tid,d).filter(_geo); if(!ref.length) ref=(_escTec[tid]||[]).map(function(e){ return _locById[e.l]; }).filter(function(l){ return l&&_geo(l); });
@@ -29790,8 +29878,9 @@ const _TEC = (function(){
   function filtrarModal(q){
     var c=_modalCtx; if(!c) return; var t=_norm(q);
     var jaNoDia={}; if(c.modo==='data') (_escalaDia(c.iso)[c.tid]||[]).forEach(function(x){ jaNoDia[x.l]=1; });
+    if(c.modo==='sem') _itensSem(_tecById[c.tid],c.iso).forEach(function(x){ jaNoDia[x.l]=1; });
     var ls=(_d.locais||[]).filter(function(l){ if(!(_ativa(l)||t||c.modo==='evento')||(t&&_norm(l.n+' '+l.cp+' '+l.c).indexOf(t)<0)) return false;
-      if(c.modo==='data') return !jaNoDia[l.id]; if(c.modo==='evento') return true; return !_diasPar(c.tid,l.id).includes(c.d); });
+      if(c.modo==='data'||c.modo==='sem') return !jaNoDia[l.id]; if(c.modo==='evento') return true; return !_diasPar(c.tid,l.id).includes(c.d); });
     if(c.modo==='evento'&&!t) ls=ls.filter(_ativa);
     ls.forEach(function(l){ l._dist=(c.cen&&_geo(l))?_km(c.cen,l)*FATOR_RUA:null; });
     ls.sort(function(a,b){ if(c.cen){ var x=a._dist==null?1e9:a._dist, y=b._dist==null?1e9:b._dist; return x-y; } return (b.v||0)-(a.v||0); });
@@ -29802,6 +29891,7 @@ const _TEC = (function(){
   }
   async function escolherModal(lid){ var c=_modalCtx; if(!c) return;
     if(c.modo==='data'){ fecharModal(); return _addData(c.tid,lid,c.iso,c.tu); }
+    if(c.modo==='sem'){ fecharModal(); return _semSalvarLoja(c,lid); }
     if(c.modo==='evento'){ fecharModal(); _evLocal=lid; var l=_locById[lid], i=_el('tqEvNome'), v=_el('tqEvVinc'); if(i) i.value=l.n; if(v) v.textContent='Vinculado ao cadastro: cód. '+l.cp+' · '+_cap(l.c||''); return; }
     var dias=_diasPar(c.tid,lid).concat([c.d]); var tu=((_escLocal[lid]||[]).find(function(e){ return e.t===c.tid; })||{}).tu; fecharModal(); await _salvarPar(c.tid,lid,dias,tu); }
   function fecharModal(){ _el('tqModal').innerHTML=''; _modalCtx=null; }
@@ -29825,19 +29915,19 @@ const _TEC = (function(){
     var r=_um(await _rpc('tec_mes',{ p_ini:ini, p_fim:fim })); _cal.dados=r||{ escala_data:[], eventos:[] }; _cal.chave=k;
   }
   // técnicos e lojas de um dia: escala fixa (técnicos de regime fixo) + escala por data
-  function _escalaDia(iso){
-    var dow=_dowIso(iso), por={};
+  function _escalaDia(iso,dd){
+    var dow=_dowIso(iso), por={}; dd=dd||_cal.dados;
     (_d.escala||[]).forEach(function(e){ var t=_tecById[e.t]; if(!t||t.rg==='rotativa'||e.d!==dow||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'fixa', tu:e.tu }); });
-    ((_cal.dados&&_cal.dados.escala_data)||[]).forEach(function(e){ if(e.dt!==iso||!_tecById[e.t]||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'data', tu:e.tu, id:e.id }); });
+    ((dd&&dd.escala_data)||[]).forEach(function(e){ if(e.dt!==iso||!_tecById[e.t]||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'data', tu:e.tu, id:e.id }); });
     return por;
   }
   function _exigeNoDia(l,dow){ return l.at==='continuo'?DIAS_CONTINUO.indexOf(dow)>=0:(l.at==='estacionario'?(l.ad||[]).indexOf(dow)>=0:false); }
-  function _resumoDia(iso){
-    var por=_escalaDia(iso), cob={}, dow=_dowIso(iso), desc={ alta:[], media:[], baixa:[] };
+  function _resumoDia(iso,dd){
+    var por=_escalaDia(iso,dd), cob={}, dow=_dowIso(iso), desc={ alta:[], media:[], baixa:[] };
     Object.keys(por).forEach(function(t){ por[t].forEach(function(x){ cob[x.l]=1; }); });
     (_d.locais||[]).forEach(function(l){ if(l.pr&&_exigeNoDia(l,dow)&&!cob[l.id]) desc[l.pr].push(l); });
     return { por:por, tecs:Object.keys(por).length, lojas:Object.keys(cob).length, desc:desc,
-             eventos:((_cal.dados&&_cal.dados.eventos)||[]).filter(function(v){ return v.dt===iso; }) };
+             eventos:(((dd||_cal.dados)&&(dd||_cal.dados).eventos)||[]).filter(function(v){ return v.dt===iso; }) };
   }
   var _calView='quadro', _calQ='', _sel=null, _pop=null, _arrastando=false;
   function _iniciais(n){ var p=_cap(n).split(/\s+/).filter(Boolean); return ((p[0]||'')[0]||'')+((p.length>1?p[p.length-1]:'')[0]||''); }
@@ -29855,8 +29945,8 @@ const _TEC = (function(){
     var semPrio=(_d.locais||[]).filter(function(l){ return _ativa(l)&&!l.pr; }).length;
     var h='<div class="pg"><div class="pg-head"><div><h2 class="pg-title">'+MESES[_cal.mes]+' <span class="muted">'+_cal.ano+'</span></h2><p class="pg-sub">Escala por data, eventos e lojas prioritárias sem cobertura.</p></div>'
       +'<div class="pg-actions"><div class="tq-navm"><button onclick="_TEC.mesNav(-1)" aria-label="Mês anterior">'+_ic('chevronL',15)+'</button><button onclick="_TEC.mesNav(0)">Hoje</button><button onclick="_TEC.mesNav(1)" aria-label="Próximo mês">'+_ic('chevronR',15)+'</button></div>'
-      +'<button class="btn btn-primary" onclick="_TEC.relatorio()">'+_ic('file',14)+' Relatório</button></div></div>'
-      +'<div class="kpis">'+_kpi('Técnicos em uso',_tecsEmUso().length,'no quadro do mês','accent')+_kpi('Eventos no mês',ev.length,'inaugurações, ações e visitas')+_kpi('Dias com descoberta alta',descAlta,'loja de alta prioridade sem técnico')+_kpi('Lojas ativas sem prioridade',semPrio,'defina no painel da loja')+'</div>'
+      +'<button class="btn btn-secondary" onclick="_TEC.relatorio()">'+_ic('image',14)+' Enviar escala</button></div></div>'
+      +'<div class="tw-sum"><span><b>'+_tecsEmUso().length+'</b> técnicos</span><span><b>'+ev.length+'</b> eventos no mês</span><span class="'+(descAlta?'neg':'')+'"><b>'+descAlta+'</b> dias com prioritária sem técnico</span>'+(semPrio?'<span class="tq-mut" title="Defina a prioridade no painel da loja">'+_num(semPrio)+' lojas ativas sem prioridade</span>':'')+'</div>'
       +'<div class="pg-bar"><div class="seg"><button class="'+(_calView==='quadro'?'on':'')+'" onclick="_TEC.calView(\'quadro\')">Quadro por técnico</button><button class="'+(_calView==='mes'?'on':'')+'" onclick="_TEC.calView(\'mes\')">Mês</button></div><span class="grow"></span>'
       +(_calView==='quadro'?'<input class="tq-in tq-w220" id="tqCalQ" placeholder="Filtrar técnico" value="'+_esc(_calQ)+'" oninput="_TEC.calBusca(this.value)">':'')+'</div>';
     h+=_calView==='quadro'?_quadroHtml(dias):_gradeHtml(dias);
@@ -29869,6 +29959,8 @@ const _TEC = (function(){
   function _quadroHtml(dias){
     var hoje=_hojeIso(), q=_norm(_calQ), pode=_pode();
     var tecs=_tecsEmUso().filter(function(t){ return !q||_norm(t.nome).indexOf(q)>=0; });
+    var nMes={}; tecs.forEach(function(t){ nMes[t.id]=dias.reduce(function(a,iso){ return a+_itensTD(t.id,iso).length; },0); });
+    tecs.sort(function(a,b){ return ((nMes[b.id]>0)-(nMes[a.id]>0))||a.nome.localeCompare(b.nome); });
     var evDia={}; (_cal.dados.eventos||[]).forEach(function(v){ (evDia[v.dt]=evDia[v.dt]||[]).push(v); });
     var h='<div class="tq-qwrap"><table class="tq-q" id="tqQ"><thead><tr><th class="tc">Técnico <small>'+(pode?'clique ou arraste nos dias para escalar':'')+'</small></th>';
     dias.forEach(function(iso){ var dw=_dowIso(iso), e=evDia[iso]||[];
@@ -30074,41 +30166,57 @@ const _TEC = (function(){
 
   // ═══ RELATÓRIO DA ESCALA SEMANAL (PDF / imagem) ═══════════
   var _rel=null;
-  var REL_CSS='.rx{font-family:"Segoe UI",Arial,sans-serif;color:#0A0A0A;background:#fff;width:720px;box-sizing:border-box;}'
-    +'.rx *{box-sizing:border-box;}'
-    +'.rx-hd{background:#9A3412;color:#fff;padding:22px 26px 18px;}'
-    +'.rx-mk{font-size:11px;font-weight:800;letter-spacing:3px;opacity:.85;}'
-    +'.rx-tt{font-size:22px;font-weight:800;margin-top:4px;line-height:1.2;}'
-    +'.rx-sb{font-size:13px;opacity:.9;margin-top:4px;}'
-    +'.rx-res{display:flex;gap:10px;padding:14px 26px;background:#FAFAFA;border-bottom:1px solid #F0F0F0;}'
-    +'.rx-res div{flex:1;background:#fff;border:1px solid #F0F0F0;border-radius:10px;padding:8px 12px;}'
-    +'.rx-res b{display:block;font-size:18px;}.rx-res span{font-size:11px;color:#737373;font-weight:600;}'
-    +'.rx-ev{margin:14px 26px 0;background:#fdf0d8;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#7a5200;}'
-    +'.rx-ev b{display:block;margin-bottom:4px;}'
-    +'.rx-dia{margin:14px 26px 0;border:1px solid #F0F0F0;border-radius:12px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;}'
-    +'.rx-dh{display:flex;align-items:center;justify-content:space-between;background:#f6f1eb;padding:9px 14px;font-weight:800;font-size:13.5px;}'
-    +'.rx-dh span{font-size:11.5px;font-weight:600;color:#737373;}'
-    +'.rx-lj{display:flex;gap:10px;padding:9px 14px;border-top:1px solid #F2F2F2;font-size:13px;}'
-    +'.rx-lj em{font-style:normal;flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#9A3412;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}'
-    +'.rx-lj b{display:block;}.rx-lj small{display:block;color:#737373;font-size:11.5px;margin-top:1px;}'
+  var REL_CSS='.rx{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#0A0A0A;background:#fff;width:720px;box-sizing:border-box;}'
+    +'.rx *{box-sizing:border-box;margin:0;padding:0;}'
+    +'.rx-hd{background:#0A0A0A;color:#fff;padding:26px 30px 24px;position:relative;}'
+    +'.rx-hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#EA580C;}'
+    +'.rx-top{display:flex;align-items:center;justify-content:space-between;}'
+    +'.rx-logo{height:34px;width:auto;display:block;}'
+    +'.rx-tag{font-size:11px;font-weight:700;letter-spacing:2.5px;color:#FB923C;}'
+    +'.rx-tt{font-size:30px;font-weight:800;margin-top:20px;line-height:1.1;letter-spacing:-.5px;}'
+    +'.rx-sb{font-size:15px;color:#D4D4D4;margin-top:6px;}'
+    +'.rx-res{display:flex;border-bottom:1px solid #EDEDED;}'
+    +'.rx-res div{flex:1;padding:14px 30px;border-right:1px solid #EDEDED;}'
+    +'.rx-res div:last-child{border-right:0;}'
+    +'.rx-res b{display:block;font-size:24px;font-weight:800;line-height:1.1;}'
+    +'.rx-res span{font-size:12px;color:#737373;font-weight:600;}'
+    +'.rx-ev{margin:18px 30px 0;border:1.5px solid #FDBA74;background:#FFF7ED;border-radius:10px;padding:12px 16px;font-size:13px;color:#7C2D12;line-height:1.5;}'
+    +'.rx-ev b{display:block;font-size:11px;letter-spacing:1.5px;color:#C2410C;margin-bottom:4px;}'
+    +'.rx-dias{padding:8px 30px 6px;}'
+    +'.rx-dia{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #EDEDED;break-inside:avoid;page-break-inside:avoid;}'
+    +'.rx-dia:last-child{border-bottom:0;}'
+    +'.rx-dt{flex:none;width:64px;height:64px;border-radius:12px;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}'
+    +'.rx-dt span{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#FB923C;}'
+    +'.rx-dt b{font-size:24px;font-weight:800;line-height:1.05;}'
+    +'.rx-dt2{width:96px;}.rx-dt2 b{font-size:20px;}'
+    +'.rx-ls{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;justify-content:center;}'
+    +'.rx-lj{display:flex;gap:10px;align-items:flex-start;}'
+    +'.rx-lj em{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#EA580C;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}'
+    +'.rx-lj div{flex:1;min-width:0;}'
+    +'.rx-lj b{display:block;font-size:15px;font-weight:700;line-height:1.3;}'
+    +'.rx-lj small{display:block;color:#737373;font-size:12.5px;margin-top:2px;line-height:1.35;}'
     +'.rx-lj a{color:#737373;text-decoration:none;}'
-    +'.rx-casa{padding:8px 14px;border-top:1px solid #F2F2F2;font-size:12px;color:#525252;background:#fcfaf7;}'
-    +'.rx-leg{color:#8a5a00!important;font-weight:600;}'
-    +'.rx-tu{margin-left:auto;font-size:11px;font-weight:700;color:#8a5a00;white-space:nowrap;}'
-    +'.rx-vz{padding:9px 14px;font-size:12.5px;color:#A3A3A3;border-top:1px solid #F2F2F2;}'
-    +'.rx-ft{padding:16px 26px 22px;font-size:10.5px;color:#A3A3A3;}'
-    +'@media print{@page{margin:10mm}.rx{width:100%;page-break-after:always}.rx:last-child{page-break-after:auto}.rx-hd,.rx-lj em,.rx-res,.rx-ev,.rx-dh{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
+    +'.rx-tu{flex:none;font-size:11px;font-weight:800;color:#C2410C;background:#FFEDD5;border-radius:999px;padding:3px 9px;margin-top:2px;}'
+    +'.rx-folga{margin:0 30px;padding:12px 16px;border-radius:10px;background:#F5F5F5;font-size:13px;color:#525252;}'
+    +'.rx-folga b{color:#0A0A0A;}'
+    +'.rx-ft{display:flex;justify-content:space-between;gap:12px;padding:16px 30px 20px;margin-top:18px;background:#FAFAFA;border-top:1px solid #EDEDED;font-size:11px;color:#8A8A8A;}'
+    +'@media print{@page{margin:10mm}.rx{width:100%;page-break-after:always}.rx:last-child{page-break-after:auto}.rx-hd,.rx-hd:after,.rx-dt,.rx-lj em,.rx-tu,.rx-ev,.rx-folga,.rx-ft{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
+  var MESES_C=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  function _relPeriodo(R){ var a=R.ini.split('-'), b=R.fim.split('-');
+    return (+a[2])+(a[1]!==b[1]?' de '+MESES[+a[1]-1].toLowerCase():'')+' a '+(+b[2])+' de '+MESES[+b[1]-1].toLowerCase()+' de '+b[0]; }
+  function _logoBranco(){ var i=document.querySelector('.sb-logo,.tb-logo'); return i&&i.src?i.src:''; }
   function _segunda(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); var w=x.getDay()||7; x.setDate(x.getDate()-w+1); return x; }
   function _isoD(d){ return _iso(d.getFullYear(),d.getMonth(),d.getDate()); }
-  function relatorio(tidPre){
+  function relatorio(tidPre,daSemana){
     var hoje=new Date(), seg=_segunda(hoje); if((hoje.getDay()||7)>=5) seg.setDate(seg.getDate()+7);   // a partir de sexta, sugere a próxima semana
+    if(daSemana&&_wk.seg) seg=new Date(_wk.seg);
     _rel={ seg:seg, tid:tidPre||'' };
     _renderRelModal();
   }
   function _renderRelModal(){
     var f=new Date(_rel.seg); f.setDate(f.getDate()+6);
     var tecs=_tecsEmUso();
-    _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox" style="max-width:460px"><div class="tq-mh"><h3>Relatório da escala semanal</h3>'
+    _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox" style="max-width:460px"><div class="tq-mh"><h3>Enviar escala</h3>'
       +'<div class="tq-hint" style="margin-top:-4px">Para enviar aos técnicos. Considera a escala fixa e as escalas por data da semana.</div></div>'
       +'<div style="padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px">'
       +'<div class="tq-field" style="margin:0"><label>Semana</label><div style="display:flex;align-items:center;gap:8px"><div class="tq-navm"><button onclick="_TEC.relSemana(-1)">'+_ic('chevronL',15)+'</button><button onclick="_TEC.relSemana(0)">Atual</button><button onclick="_TEC.relSemana(1)">'+_ic('chevronR',15)+'</button></div>'
@@ -30116,8 +30224,8 @@ const _TEC = (function(){
       +'<div class="tq-field" style="margin:0"><label>Técnico</label><select class="tq-in" id="tqRelT" onchange="_TEC.relTec(this.value)"><option value="">Todos os técnicos em uso ('+tecs.length+')</option>'
         +tecs.map(function(t){ return '<option value="'+t.id+'"'+(t.id===_rel.tid?' selected':'')+'>'+_esc(_cap(t.nome))+'</option>'; }).join('')+'</select></div>'
       +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
-        +'<button class="btn btn-primary" style="height:44px" onclick="_TEC.relPdf()">'+_ic('file',15)+' PDF</button>'
-        +'<button class="btn btn-secondary" style="height:44px" onclick="_TEC.relImagem()">'+_ic('image',15)+' Imagem (PNG)</button></div>'
+        +'<button class="btn btn-primary" style="height:44px" onclick="_TEC.relImagem()">'+_ic('image',15)+' Imagem para WhatsApp</button>'
+        +'<button class="btn btn-secondary" style="height:44px" onclick="_TEC.relPdf()">'+_ic('file',15)+' PDF para imprimir</button></div>'
       +'<div class="tq-hint">'+(_rel.tid?'Uma página / uma imagem para o técnico selecionado.':'PDF com uma página por técnico. Na imagem, é gerado um arquivo por técnico.')
         +' A imagem aparece na tela para copiar e colar no WhatsApp, ou baixar.</div>'
       +'<div id="tqRelSt" class="tq-hint"></div></div></div></div>';
@@ -30140,21 +30248,47 @@ const _TEC = (function(){
     return { datas:datas, eventos:dados.eventos||[], porTec:porTec, ini:ini, fim:fim };
   }
   function _relCard(R,x,comLinks){
-    var t=x.t, h='<div class="rx"><div class="rx-hd"><div class="rx-mk">PANNEMIX · ESCALA DOS TÉCNICOS</div><div class="rx-tt">'+_esc(_cap(t.nome))+'</div>'
-      +'<div class="rx-sb">Semana de '+_dtBR(R.ini)+' a '+_dtBR(R.fim)+'</div></div>'
-      +'<div class="rx-res"><div><b>'+x.vis+'</b><span>visitas na semana</span></div><div><b>'+x.dias.filter(function(d){ return d.ordem.length; }).length+'</b><span>dias em campo</span></div>'
-        +'<div><b>'+(function(){ var u={}; x.dias.forEach(function(d){ d.ordem.forEach(function(l){ u[l.id]=1; }); }); return Object.keys(u).length; })()+'</b><span>lojas atendidas</span></div></div>';
-    if(R.eventos.length) h+='<div class="rx-ev"><b>Eventos da semana</b>'+R.eventos.map(function(v){ var e=EVT[v.tipo]||EVT.outro; return _dtBR(v.dt).slice(0,5)+' · '+_esc(e[1])+' · '+_esc(v.nome||'')+(v.obs?' — '+_esc(v.obs):''); }).join('<br>')+'</div>';
-    x.dias.forEach(function(d){
-      if(!d.ordem.length&&d.dow===7) return;
-      h+='<div class="rx-dia"><div class="rx-dh">'+DIA_L[d.dow].toUpperCase()+' · '+_dtBR(d.iso).slice(0,5)+(d.ordem.length?'<span>'+d.ordem.length+' loja'+(d.ordem.length>1?'s':'')+'</span>':'')+'</div>';
-      if(!d.ordem.length) h+='<div class="rx-vz">Sem lojas programadas.</div>';
-      d.ordem.forEach(function(l,i){ var end=_esc(l.e||'')+(l.c?' · '+_esc(_cap(l.c)):''), tu=d.tu[l.id];
+    var t=x.t, logo=_logoBranco(), u={};
+    x.dias.forEach(function(d){ d.ordem.forEach(function(l){ u[l.id]=1; }); });
+    var emCampo=x.dias.filter(function(d){ return d.ordem.length; }), folga=x.dias.filter(function(d){ return !d.ordem.length&&d.dow!==7; });
+    var h='<div class="rx"><div class="rx-hd"><div class="rx-top">'+(logo?'<img class="rx-logo" src="'+logo+'" alt="Pannemix">':'<b style="font-size:20px">Pannemix</b>')+'<span class="rx-tag">ESCALA SEMANAL</span></div>'
+      +'<div class="rx-tt">'+_esc(_cap(t.nome))+'</div><div class="rx-sb">'+_relPeriodo(R)+'</div></div>'
+      +'<div class="rx-res"><div><b>'+x.vis+'</b><span>visitas</span></div><div><b>'+emCampo.length+'</b><span>dias em campo</span></div><div><b>'+Object.keys(u).length+'</b><span>lojas</span></div></div>';
+    var evs=R.eventos.filter(function(v){ return !v.l||u[v.l]; });
+    if(evs.length) h+='<div class="rx-ev"><b>EVENTOS DA SEMANA</b>'+evs.map(function(v){ var e=EVT[v.tipo]||EVT.outro; return DIAS[_dowIso(v.dt)]+' '+_dtBR(v.dt).slice(0,5)+' · '+_esc(e[1])+' · <b style="display:inline;letter-spacing:0;font-size:13px;color:#7C2D12">'+_esc(v.nome||'')+'</b>'+(v.obs?' — '+_esc(v.obs):''); }).join('<br>')+'</div>';
+    h+='<div class="rx-dias">';
+    if(!emCampo.length) h+='<div class="rx-dia"><div class="rx-ls" style="color:#737373;font-size:14px">Nenhuma loja programada nesta semana.</div></div>';
+    _relGrupos(x.dias).forEach(function(g){ var d=g[0], z=g[g.length-1];
+      h+='<div class="rx-dia"><div class="rx-dt'+(g.length>1?' rx-dt2':'')+'"><span>'+DIAS[d.dow].toUpperCase()+(g.length>1?'–'+DIAS[z.dow].toUpperCase():'')+'</span><b>'+(+d.iso.slice(8))+(g.length>1?'–'+(+z.iso.slice(8)):'')+'</b></div><div class="rx-ls">';
+      d.ordem.forEach(function(l,i){ var end=_esc(l.e||'')+(l.c?(l.e?' · ':'')+_esc(_cap(l.c)):''), tu=d.tu[l.id];
         var link=comLinks&&_geo(l)?'https://www.google.com/maps/search/?api=1&query='+l.la+','+l.lo:'';
-        h+='<div class="rx-lj"><em>'+(i+1)+'</em><div><b>'+_esc(l.n)+'</b><small>'+(link?'<a href="'+link+'">'+end+'</a>':end)+'</small></div>'+(tu&&tu!=='integral'?'<span class="rx-tu">'+TURNO[tu]+'</span>':'')+'</div>'; });
-      h+='</div>';
+        h+='<div class="rx-lj"><em>'+(i+1)+'</em><div><b>'+_esc(l.n)+'</b>'+(end?'<small>'+(link?'<a href="'+link+'">'+end+'</a>':end)+'</small>':'')+'</div>'+(tu&&tu!=='integral'?'<span class="rx-tu">'+TURNO[tu].toUpperCase()+'</span>':'')+'</div>'; });
+      h+='</div></div>';
     });
-    return h+'<div class="rx-ft">Ordem de visita sugerida para cada dia. Gerado em '+new Date().toLocaleString('pt-BR')+' · Sistema Comercial Pannemix</div></div>';
+    h+='</div>';
+    if(folga.length&&emCampo.length) h+='<div class="rx-folga"><b>Sem lojas programadas:</b> '+folga.map(function(d){ return DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5); }).join(' · ')+'</div>';
+    return h+'<div class="rx-ft"><span>Ordem de visita = roteiro mais curto'+(_casa(t)?' saindo de casa':'')+'.</span><span>Pannemix · '+new Date().toLocaleDateString('pt-BR')+'</span></div></div>';
+  }
+  // dias seguidos com as mesmas lojas, na mesma ordem e turno, viram um bloco só
+  function _relGrupos(dias){
+    var g=[], ult=null, chave=function(d){ return d.ordem.map(function(l){ return l.id+':'+(d.tu[l.id]||''); }).join('|'); };
+    dias.forEach(function(d){ if(!d.ordem.length){ ult=null; return; } var k=chave(d);
+      if(ult&&ult.k===k&&d.dow===ult.g[ult.g.length-1].dow+1) ult.g.push(d); else { ult={ k:k, g:[d] }; g.push(ult.g); } });
+    return g;
+  }
+  // texto para colar no WhatsApp (com link do mapa de cada loja)
+  function _relTexto(R,x){
+    var L=['*ESCALA PANNEMIX*','*'+_cap(x.t.nome)+'*','Semana: '+_relPeriodo(R),''];
+    _relGrupos(x.dias).forEach(function(g){ var d=g[0], z=g[g.length-1];
+      L.push('*'+(g.length>1?DIA_L[d.dow].toUpperCase()+' a '+DIA_L[z.dow].toUpperCase()+' ('+_dtBR(d.iso).slice(0,5)+' a '+_dtBR(z.iso).slice(0,5)+')':DIA_L[d.dow].toUpperCase()+' '+_dtBR(d.iso).slice(0,5))+'*');
+      d.ordem.forEach(function(l,i){ var tu=d.tu[l.id];
+        L.push((i+1)+'. '+l.n+(tu&&tu!=='integral'?' ('+TURNO[tu]+')':''));
+        if(l.e||l.c) L.push('   '+[l.e,_cap(l.c||'')].filter(Boolean).join(' · '));
+        if(_geo(l)) L.push('   https://maps.google.com/?q='+l.la+','+l.lo); });
+      L.push(''); });
+    var evs=R.eventos.filter(function(v){ return !v.l||x.dias.some(function(d){ return d.ordem.some(function(l){ return l.id===v.l; }); }); });
+    if(evs.length){ L.push('*Eventos*'); evs.forEach(function(v){ L.push(_dtBR(v.dt).slice(0,5)+' · '+(EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||'')+(v.obs?' — '+v.obs:'')); }); }
+    return L.join('\n').trim();
   }
   async function relPdf(){
     var st=_el('tqRelSt'); if(st) st.textContent='Montando o relatório…';
@@ -30169,7 +30303,12 @@ const _TEC = (function(){
     }catch(e){ if(st) st.textContent='Erro: '+e.message; }
   }
   // prévia das imagens geradas: copiar (para colar no WhatsApp) ou baixar
-  var _imgs=[];
+  var _imgs=[], _relUlt=null;
+  async function copiarTexto(i,bt){
+    var x=_relUlt&&_relUlt.porTec[i]; if(!x) return; var tx=_relTexto(_relUlt,x);
+    try{ await navigator.clipboard.writeText(tx); if(bt){ var o=bt.innerHTML; bt.textContent='Texto copiado'; setTimeout(function(){ bt.innerHTML=o; },2200); } _avisar('Texto copiado. Cole no WhatsApp.','ok'); }
+    catch(e){ window.prompt('Copie o texto:',tx); }
+  }
   function _mostrarImagens(arquivos,R){
     _imgs.forEach(function(x){ URL.revokeObjectURL(x.url); });
     _imgs=arquivos.map(function(f){ return { f:f, url:URL.createObjectURL(f) }; });
@@ -30182,7 +30321,8 @@ const _TEC = (function(){
       +_imgs.map(function(x,i){ return '<div class="tq-imgit"><div class="tq-imgprev"><img src="'+x.url+'" alt="'+_esc(x.f.name)+'"></div>'
         +'<div class="tq-imgnm">'+_esc(x.f.name.replace(/\.png$/,''))+'</div><div class="tq-imgac">'
         +(podeCopiar?'<button class="btn btn-primary" onclick="_TEC.copiarImagem('+i+',this)">'+_ic('copy',14)+' Copiar imagem</button>':'')
-        +'<button class="btn btn-secondary" onclick="_TEC.baixarImagem('+i+')">'+_ic('download',14)+' Baixar</button></div></div>'; }).join('')+'</div></div></div>';
+        +'<button class="btn btn-secondary" onclick="_TEC.baixarImagem('+i+')">'+_ic('download',14)+' Baixar</button>'
+        +'<button class="btn btn-secondary" onclick="_TEC.copiarTexto('+i+',this)" title="Texto com endereços e links do mapa">'+_ic('copy',14)+' Copiar texto</button></div></div>'; }).join('')+'</div></div></div>';
     _el('tqModal').innerHTML=h;
   }
   async function copiarImagem(i,bt){
@@ -30214,7 +30354,7 @@ const _TEC = (function(){
         arquivos.push(new File([blob],nome,{ type:'image/png' })); box.remove();
       }
       host.remove();
-      _mostrarImagens(arquivos, R);
+      _relUlt=R; _mostrarImagens(arquivos, R);
     }catch(e){ if(st) st.textContent='Erro ao gerar imagem: '+e.message; }
   }
   var _sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
@@ -30321,7 +30461,7 @@ const _TEC = (function(){
     calView:calView, calBusca:calBusca, popBuscar:popBuscar, popTurno:popTurno, popAdd:popAdd, popRemover:popRemover, fecharPop:fecharPop,
     mesNav:mesNav, abrirDia:abrirDia, diaEscalarLoja:diaEscalarLoja, diaEscolherLoja:diaEscolherLoja, removerData:removerData,
     evNomeLivre:evNomeLivre, evEscolherLoja:evEscolherLoja, salvarEvento:salvarEvento, removerEvento:removerEvento,
-    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime,
+    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime, semNav:semNav, semAdd:semAdd, semOpt:semOpt, semTirar:semTirar, copiarTexto:copiarTexto,
     init:init, recarregar:recarregar, setUsuario:setUsuario, aba:aba, setDia:setDia, setBase:setBase, setFiltro:setFiltro, menu:menu,
     telaCheia:telaCheia, enquadrar:enquadrar, buscar:buscar, focarLoja:focarLoja, verRota:verRota, sairRota:sairRota,
     abrirLoja:abrirLoja, abrirTec:abrirTec, fecharDrawer:fecharDrawer, formEscala:formEscala, salvarForm:salvarForm, tirar:tirar, tirarDia:tirarDia,
@@ -33958,6 +34098,73 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 /* ── v6.3: texto legível no botão ativo de controles segmentados ── */
 .seg button.on,.seg button.active,.seg .prec-subtab.active,.seg .prec-subtab.on{background:var(--text) !important;color:var(--s1) !important;border-bottom-color:transparent !important;}
 [data-theme="dark"] .seg button.on,[data-theme="dark"] .seg button.active,[data-theme="dark"] .seg .prec-subtab.active{background:#F5F5F5 !important;color:#0A0A0A !important;}
+</style>
+<style id="tec-v2">
+#mod-tecnicos .tw{max-width:none;}
+#mod-tecnicos .tw-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+#mod-tecnicos .tw-top .pg-title{margin:0;}
+#mod-tecnicos .tw-top .pg-sub{margin:2px 0 0;font-size:13px;}
+#mod-tecnicos .tw-topr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#mod-tecnicos .tw-sum{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--text-secondary);padding:9px 14px;margin-bottom:12px;background:var(--s1);border:1px solid var(--border);border-radius:8px;}
+#mod-tecnicos .tw-sum b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;margin-right:3px;}
+#mod-tecnicos .tw-sum .neg,#mod-tecnicos .tw-sum .neg b{color:var(--red);}
+#mod-tecnicos .tw-sum .grow{flex:1;}
+#mod-tecnicos .tw-leg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-tertiary);}
+#mod-tecnicos .tw-leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:8px;font-style:normal;}
+#mod-tecnicos .tw-leg i.fx{background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--brand);}
+#mod-tecnicos .tw-leg i.dt{background:var(--gold-glow);border:1px dashed var(--brand);}
+#mod-tecnicos .tw-leg i.tu{width:auto;height:auto;font-size:9.5px;font-weight:700;color:var(--brand);background:var(--gold-glow);padding:0 4px;}
+#mod-tecnicos .tw-wrap{overflow:auto;max-height:calc(100vh - 250px);padding:0;}
+#mod-tecnicos .tw-g{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:12px;min-width:980px;}
+#mod-tecnicos .tw-g th{position:sticky;top:0;z-index:3;background:var(--s2);border-bottom:1px solid var(--border);border-right:1px solid var(--s3);padding:8px 10px;text-align:left;cursor:pointer;font-weight:600;}
+#mod-tecnicos .tw-g th span{display:block;font-size:10.5px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;}
+#mod-tecnicos .tw-g th b{font-size:14px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+#mod-tecnicos .tw-g th i{float:right;color:var(--brand);margin-top:-14px;}
+#mod-tecnicos .tw-g th.hoje{box-shadow:inset 0 -2px 0 var(--brand);}
+#mod-tecnicos .tw-g th.hoje b{color:var(--brand);}
+#mod-tecnicos .tw-g th:hover{background:var(--s3);}
+#mod-tecnicos .tw-g td{vertical-align:top;padding:6px;border-bottom:1px solid var(--s3);border-right:1px solid var(--s3);background:var(--s1);}
+#mod-tecnicos .tw-g td.hoje{background:color-mix(in srgb,var(--brand) 4%,var(--s1));}
+#mod-tecnicos .tw-g td.fds,#mod-tecnicos .tw-g th.fds{background:color-mix(in srgb,var(--s2) 70%,var(--s1));}
+#mod-tecnicos .tw-g .tw-tc{position:sticky;left:0;z-index:2;width:210px;background:var(--s1);border-right:1px solid var(--border);}
+#mod-tecnicos .tw-g th.tw-tc{z-index:4;background:var(--s2);cursor:default;}
+#mod-tecnicos .tw-g tbody tr:hover td{background:color-mix(in srgb,var(--s2) 60%,var(--s1));}
+#mod-tecnicos .tw-tn{display:flex;gap:9px;align-items:flex-start;padding:2px;}
+#mod-tecnicos .tw-tn .av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
+#mod-tecnicos .tw-tn .i{min-width:0;}
+#mod-tecnicos .tw-tn b{display:block;font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer;}
+#mod-tecnicos .tw-tn b:hover{color:var(--brand);}
+#mod-tecnicos .tw-tn small{display:block;font-size:11px;color:var(--text-tertiary);margin-top:1px;}
+#mod-tecnicos .tw-g td.tw-tc{position:sticky;}
+#mod-tecnicos .tw-ac{position:absolute;right:6px;bottom:5px;display:flex;gap:4px;opacity:.0;transition:opacity .12s;background:var(--s1);}
+#mod-tecnicos tr:hover .tw-ac,#mod-tecnicos .tw-ac:focus-within{opacity:1;}
+@media(hover:none){#mod-tecnicos .tw-ac{opacity:1;}}
+#mod-tecnicos .tw-ac button{border:1px solid var(--border);background:var(--s1);color:var(--text-secondary);border-radius:4px;font-size:11px;font-weight:600;padding:2px 8px;cursor:pointer;}
+#mod-tecnicos .tw-ac button:hover{border-color:var(--brand);color:var(--brand);}
+#mod-tecnicos .tw-cell{display:flex;flex-direction:column;gap:3px;min-height:36px;position:relative;}
+#mod-tecnicos .tw-ch{display:flex;align-items:flex-start;gap:5px;background:var(--s2);border:1px solid var(--s3);border-left:3px solid var(--c);border-radius:4px;padding:3px 3px 3px 5px;font-size:11.5px;line-height:1.25;}
+#mod-tecnicos .tw-ch.dt{background:color-mix(in srgb,var(--c) 9%,var(--s1));border:1px dashed var(--c);border-left:3px dashed var(--c);}
+#mod-tecnicos .tw-ch em{font-style:normal;font-weight:700;font-size:10px;color:var(--text-tertiary);flex:none;width:10px;}
+#mod-tecnicos .tw-ch span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;cursor:pointer;}
+#mod-tecnicos .tw-ch span:hover{color:var(--brand);}
+#mod-tecnicos .tw-ch i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--brand);background:var(--gold-glow);border-radius:3px;padding:0 3px;flex:none;}
+#mod-tecnicos .tw-ch .tq-x{opacity:0;padding:1px;}
+#mod-tecnicos .tw-ch:hover .tq-x{opacity:1;}
+#mod-tecnicos .tw-cf{font-size:10.5px;color:var(--text-tertiary);padding:1px 2px;}
+#mod-tecnicos .tw-cf.alto{color:var(--red);font-weight:600;}
+#mod-tecnicos .tw-add{display:flex;align-items:center;justify-content:center;height:22px;border:1px dashed transparent;background:none;border-radius:4px;color:var(--text-tertiary);cursor:pointer;opacity:.0;transition:opacity .12s;}
+#mod-tecnicos .tw-cell:empty+.tw-add,#mod-tecnicos td:hover .tw-add,#mod-tecnicos .tw-add:focus{opacity:1;border-color:var(--border-hover);}
+#mod-tecnicos .tw-cell .tw-add:only-child{opacity:.5;border-color:var(--border);min-height:34px;}
+#mod-tecnicos .tw-add:hover{border-color:var(--brand)!important;color:var(--brand);background:var(--gold-glow);opacity:1;}
+#mod-tecnicos .tw-cell .tw-add:not(:only-child){position:absolute;right:-2px;bottom:-4px;width:22px;height:18px;background:var(--s1);}
+#mod-tecnicos .tw-g td{position:relative;}
+#mod-tecnicos .tw-g td.tw-tc{position:sticky;}
+#mod-tecnicos .tq-ag .lj .badge{flex:none;}
+#mod-tecnicos .tw-tip{font-size:12px;color:var(--text-tertiary);margin:10px 2px 0;}
+#mod-tecnicos .tw-opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+#mod-tecnicos .tq-ag .d b small{display:block;font-size:10.5px;font-weight:500;color:var(--text-tertiary);}
+#mod-tecnicos .tw-g th,#mod-tecnicos .tw-g td{display:table-cell!important;}
+@media(max-width:700px){#mod-tecnicos .tw-leg{display:none;} #mod-tecnicos .tw-opt{grid-template-columns:1fr;} #mod-tecnicos .tw-topr{width:100%;} #mod-tecnicos .tw-topr .tq-in{flex:1;width:auto;} #mod-tecnicos .tw-wrap{max-height:none;} #mod-tecnicos .tw-g .tw-tc{width:150px;} #mod-tecnicos .tw-add{opacity:.55;border-color:var(--border);}}
 </style>
 </body>
 </html>
