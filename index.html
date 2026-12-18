@@ -22538,26 +22538,32 @@ init();
             </div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px;border:1px solid rgba(45,138,78,.2);">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🩺</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Consultoria</span>
-          <select class="perm-select perm-level-none" id="uPerm-consultoria" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver laudos (sem registrar visitas)</option><option value="edit">✏️ Editar (registra visitas)</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px;border:1px solid rgba(66,212,244,.2);">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🛠️</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Técnicos</span>
-          <select class="perm-select perm-level-none" id="uPerm-tecnicos" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver mapa e escala</option><option value="edit">✏️ Editar escala</option>
-          </select>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--s2);border-radius:10px;border:1px solid rgba(232,184,75,.15);">
-          <span style="font-size:15px;width:24px;text-align:center;flex-shrink:0">🪟</span>
-          <span style="font-size:12px;font-weight:600;color:var(--dim);flex:1">Layout de Vitrines</span>
-          <select class="perm-select perm-level-none" id="uPerm-vitrines" onchange="this.className='perm-select perm-level-'+this.value" style="width:auto">
-            <option value="none">🔒 Nenhum</option><option value="view">👁 Ver</option><option value="edit">✏️ Editar</option>
-          </select>
+      </div>
+
+      <!-- Permissões de acesso -->
+      <div class="stack" id="uPermSection">
+        <div class="fieldset">
+          <div class="legend">Permissões de acesso por módulo</div>
+          <div class="panel-b flush" id="uPermList">
+            <table class="dt u-matrix">
+              <thead><tr><th>Módulo</th><th style="width:150px">Nível de acesso</th></tr></thead>
+              <tbody>
+                <tr class="grp"><td colspan="2">Comercial</td></tr>
+                <tr><td>Dashboard de vendas</td><td><select class="perm-select perm-level-none" id="uPerm-vendas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Análise comercial (BI)<span class="u-hint">Ver: só os próprios dados, se for representante</span></td><td><select class="perm-select perm-level-none" id="uPerm-analiseVendas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Clientes e contratos</td><td><select class="perm-select perm-level-none" id="uPerm-clientes" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Layout de vitrines</td><td><select class="perm-select perm-level-none" id="uPerm-vitrines" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr class="grp"><td colspan="2">Produtos e custos</td></tr>
+                <tr><td>Tabela de preços</td><td><select class="perm-select perm-level-view" id="uPerm-precos" onchange="this.className='perm-select perm-level-'+this.value;toggleUTabelasPrecoSection()"><option value="none">Nenhum</option><option value="view" selected>Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr><td>Receitas e custos</td><td><select class="perm-select perm-level-none" id="uPerm-receitas" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver</option><option value="edit">Editar</option></select></td></tr>
+                <tr class="grp"><td colspan="2">Operação</td></tr>
+                <tr><td>Consultoria<span class="u-hint">Ver: laudos, sem registrar visitas · Editar: registra visitas</span></td><td><select class="perm-select perm-level-none" id="uPerm-consultoria" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver laudos</option><option value="edit">Editar (registra visitas)</option></select></td></tr>
+                <tr><td>Técnicos<span class="u-hint">Ver: mapa e escala · Editar: altera a escala</span></td><td><select class="perm-select perm-level-none" id="uPerm-tecnicos" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="view">Ver mapa e escala</option><option value="edit">Editar escala</option></select></td></tr>
+                <tr class="grp"><td colspan="2">Qualidade</td></tr>
+                <tr><td>Rastreabilidade e qualidade<span class="u-hint">Operador: só lançamentos · Gestor: acesso completo</span></td><td><select class="perm-select perm-level-none" id="uPerm-qualidade" onchange="this.className='perm-select perm-level-'+this.value"><option value="none">Nenhum</option><option value="operador">Operador</option><option value="gestor">Gestor</option></select></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="fieldset" id="uTabelasPrecoSection" style="display:none;flex-direction:column">
