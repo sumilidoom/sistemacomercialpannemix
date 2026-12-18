@@ -29402,7 +29402,7 @@ const _TEC = (function(){
     a.rota.sort(function(x,y){ return y.km-x.km; }); a.carga.sort(function(x,y){ return y.n-x.n; });
     return a;
   }
-  async function _carregar(){ _d=_um(await _rpc('tec_painel',{})); if(!_d||!_d.tecnicos) throw new Error('Resposta inválida do servidor'); _indexar(); _carregarHor(); }
+  async function _carregar(){ _d=_um(await _rpc('tec_painel',{})); if(!_d||!_d.tecnicos) throw new Error('Resposta inválida do servidor'); _indexar(); _carregarHor(); await _carregarJor(); }
   // ── horário de trabalho de cada técnico, lido do Sankhya (função sankhya-tec-horarios, só leitura) ──
   var _hor={}, _horOk=false, _horEm=0;
   function _carregarHor(forcar){
@@ -29419,12 +29419,122 @@ const _TEC = (function(){
       var dw=_el('tqDrawer'); if(dw&&dw.classList.contains('on')&&_tecAberto) abrirTec(_tecAberto);
     }).catch(function(e){ _horOk=true; console.warn('[técnicos] horário do Sankhya indisponível:',e&&e.message); });
   }
-  var _FOLGA_DOW={seg:1,ter:2,qua:3,qui:4,sex:5,sab:6,dom:7};
-  function _horDe(t){ return t&&_hor[t.id]||null; }
+  var _FOLGA_DOW={seg:1,ter:2,qua:3,qui:4,sex:5,sab:6,dom:7}, _DOW_SIG=['','seg','ter','qua','qui','sex','sáb','dom'];
+  // ── Jornadas de trabalho cadastradas no sistema (ex.: 5x2 com folga na quarta e no domingo) ──
+  // Guardadas em pannemix_data (sheet tec_jornadas, key config): { jornadas:[...], tec:{ idTecnico: idJornada } }
+  var _JOR_PADRAO={ jornadas:[
+      { id:'j5x2qd', nome:'5x2 · folga quarta e domingo', ini:'06:00', fim:'15:24', ii:'12:00', fi:'13:00', folga:[3,7] },
+      { id:'j5x2sd', nome:'5x2 · folga sábado e domingo', ini:'06:00', fim:'15:24', ii:'12:00', fi:'13:00', folga:[6,7] } ], tec:{} };
+  var _jor=null, _jorOk=false;
+  function _jorCfg(){ return _jor||_JOR_PADRAO; }
+  async function _carregarJor(){
+    try{ var r=await _sbRead('tec_jornadas','config'); _jor=(r&&r.ok&&r.value&&r.value.jornadas)?r.value:null; }catch(e){ _jor=null; }
+    _jorOk=true;
+  }
+  async function _salvarJor(cfg){
+    await _sbWrite('tec_jornadas','config',cfg); _jor=cfg;
+  }
+  function _min(h){ var m=String(h||'').match(/^(\d{1,2}):(\d{2})$/); return m?(+m[1])*60+(+m[2]):null; }
+  function _jorHoras(j){ var a=_min(j.ini), b=_min(j.fim); if(a==null||b==null) return null; var d=b-a; if(d<=0) d+=1440;
+    var x=_min(j.ii), y=_min(j.fi); if(x!=null&&y!=null){ var iv=y-x; if(iv<0) iv+=1440; d-=iv; } return d; }
+  function _fmtHm(min){ if(min==null) return ''; var h=Math.floor(min/60), m=min%60; return h+'h'+(m?String(m).padStart(2,'0'):''); }
+  function _jorDe(t){ var c=_jorCfg(), id=t&&c.tec&&c.tec[t.id]; return id?(c.jornadas||[]).find(function(j){ return j.id===id; })||null:null; }
+  function _horDe(t){
+    if(!t) return null; var j=_jorDe(t);
+    if(j){ var dia=_jorHoras(j), dias=7-(j.folga||[]).length;
+      return { fonte:'jornada', nome:j.nome, ini:j.ini, fim:j.fim, ii:j.ii||null, fi:j.fi||null, fd:(j.folga||[]).slice(),
+        folga:(j.folga||[]).map(function(d){ return _DOW_SIG[d]; }), turno:(function(){ var h=+String(j.ini).slice(0,2); return h>=18||h<4?'N':h>=12?'T':'M'; })(),
+        hsem:dia!=null?_fmtHm(dia*dias).replace('h00','h'):null, dia:dia!=null?_fmtHm(dia):null }; }
+    var h=_hor[t.id]; if(!h) return null;
+    return { fonte:'sankhya', nome:'Sankhya', ini:h.ini, fim:h.fim, ii:h.ii, fi:h.fi, turno:h.turno, folga:h.folga||[], fd:(h.folga||[]).map(function(f){ return _FOLGA_DOW[f]; }), hsem:h.hsem?h.hsem+'h':null };
+  }
   function _horTxt(h){ return h?h.ini+'–'+h.fim:''; }
   function _horInt(h){ return h&&h.ii&&h.fi?'intervalo '+h.ii+'–'+h.fi:''; }
-  function _horTit(h){ return h?'Horário no Sankhya: '+_horTxt(h)+(h.ii&&h.fi?' · '+_horInt(h):'')+(h.folga&&h.folga.length?' · folga: '+h.folga.join(', '):'')+(h.hsem?' · '+h.hsem+' h/semana':''):''; }
-  function _horFolga(t,dow){ var h=_horDe(t); return !!(h&&h.folga&&h.folga.some(function(f){ return _FOLGA_DOW[f]===dow; })); }
+  function _horTit(h){ return h?(h.fonte==='jornada'?'Jornada '+h.nome:'Horário no Sankhya')+': '+_horTxt(h)+(h.ii&&h.fi?' · '+_horInt(h):'')+(h.folga&&h.folga.length?' · folga: '+h.folga.join(', '):'')+(h.hsem?' · '+h.hsem+' por semana':''):''; }
+  function _horFolga(t,dow){ var h=_horDe(t); return !!(h&&h.fd&&h.fd.indexOf(dow)>=0); }
+  function _horPill(t,sz){ var h=_horDe(t); if(!h) return '';
+    return '<span class="tw-hr'+(h.fonte==='jornada'?' jr':'')+'" title="'+_esc(_horTit(h))+'">'+_ic('clock',sz||13)+' '+_horTxt(h)+'</span>'+(h.folga&&h.folga.length?'<small class="tw-fgl">Folga: '+h.folga.join(', ')+'</small>':''); }
+
+  // ── tela de jornadas ──
+  var _jorEd=null;
+  function jornadas(){ _jorEd=null; _jorRender(); }
+  function _jorRender(){
+    var c=_jorCfg(), pode=_pode(), cont={};
+    Object.keys(c.tec||{}).forEach(function(k){ cont[c.tec[k]]=(cont[c.tec[k]]||0)+1; });
+    var lista=(c.jornadas||[]).map(function(j){ var dia=_jorHoras(j), dias=7-(j.folga||[]).length;
+      return '<div class="jr-it"><div class="jr-i"><b>'+_esc(j.nome)+'</b><span>'+_ic('clock',13)+' '+j.ini+'–'+j.fim+(j.ii&&j.fi?' · intervalo '+j.ii+'–'+j.fi:'')+'</span>'
+        +'<div class="jr-dias">'+[1,2,3,4,5,6,7].map(function(d){ return '<i class="'+((j.folga||[]).indexOf(d)>=0?'f':'')+'">'+DIAS[d]+'</i>'; }).join('')+'</div>'
+        +'<small>'+dias+' dias de trabalho · '+(dia!=null?_fmtHm(dia)+' por dia · '+_fmtHm(dia*dias)+' por semana':'')+' · <b>'+(cont[j.id]||0)+'</b> técnico'+((cont[j.id]||0)===1?'':'s')+'</small></div>'
+        +(pode?'<div class="jr-ac"><button class="btn btn-secondary btn-sm" onclick="_TEC.jorEditar(\''+j.id+'\')">Editar</button><button class="btn btn-ghost btn-sm" onclick="_TEC.jorExcluir(\''+j.id+'\')">Excluir</button></div>':'')+'</div>'; }).join('')
+      ||'<div class="tq-vazio">Nenhuma jornada cadastrada.</div>';
+    var e=_jorEd, form='';
+    if(e){ var dia=_jorHoras(e);
+      form='<div class="jr-form"><h4>'+(e.id?'Editar jornada':'Nova jornada')+'</h4>'
+        +'<div class="tq-field"><label>Nome</label><input class="tq-in" id="jrNome" value="'+_esc(e.nome||'')+'" placeholder="Ex.: 5x2 · folga quarta e domingo" oninput="_TEC.jorCampo(\'nome\',this.value)"></div>'
+        +'<div class="jr-g4">'+[['ini','Entrada'],['ii','Saída p/ intervalo'],['fi','Volta do intervalo'],['fim','Saída']].map(function(x){
+          return '<div class="tq-field"><label>'+x[1]+'</label><input class="tq-in" type="time" value="'+_esc(e[x[0]]||'')+'" onchange="_TEC.jorCampo(\''+x[0]+'\',this.value)"></div>'; }).join('')+'</div>'
+        +'<div class="tq-field"><label>Dias de folga</label><div class="jr-sel">'+[1,2,3,4,5,6,7].map(function(d){ var on=(e.folga||[]).indexOf(d)>=0;
+          return '<button class="'+(on?'on':'')+'" onclick="_TEC.jorFolga('+d+')">'+DIA_L[d]+'</button>'; }).join('')+'</div></div>'
+        +'<div class="jr-res">'+(dia!=null?(7-(e.folga||[]).length)+'x'+(e.folga||[]).length+' · '+_fmtHm(dia)+' por dia · <b>'+_fmtHm(dia*(7-(e.folga||[]).length))+' por semana</b>':'Preencha entrada e saída.')+'</div>'
+        +'<div class="jr-bt"><button class="btn btn-secondary" onclick="_TEC.jorEditar(null)">Cancelar</button><button class="btn btn-primary" onclick="_TEC.jorSalvar()">Salvar jornada</button></div></div>';
+    }
+    _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox jr-box"><div class="tq-mh"><h3>Jornadas de trabalho</h3>'
+      +'<div class="tq-hint" style="margin-top:4px">Horário e folgas de cada escala (5x2, 6x1…). O técnico com jornada definida usa ela; quem não tem usa o horário do Sankhya. Para definir a jornada de cada técnico, use a coluna <b>Horário</b> da aba Técnicos ou a ficha do técnico.</div></div>'
+      +'<div class="jr-body">'+form+(e?'':lista)+(pode&&!e?'<button class="btn btn-primary jr-nova" onclick="_TEC.jorEditar(\'\')">'+_ic('plus',15)+' Nova jornada</button>':'')+'</div>'
+      +'<div class="jr-ft"><button class="btn btn-secondary" onclick="_TEC.fecharModal()">Fechar</button></div></div></div>';
+  }
+  function jorEditar(id){
+    if(id===null){ _jorEd=null; return _jorRender(); }
+    var j=id?(_jorCfg().jornadas||[]).find(function(x){ return x.id===id; }):null;
+    _jorEd=j?JSON.parse(JSON.stringify(j)):{ id:'', nome:'', ini:'06:00', fim:'15:24', ii:'12:00', fi:'13:00', folga:[7] };
+    _jorRender(); setTimeout(function(){ var i=_el('jrNome'); if(i) i.focus(); },50);
+  }
+  function jorCampo(k,v){ if(!_jorEd) return; _jorEd[k]=v; if(k!=='nome') _jorRender(); }
+  function jorFolga(d){ if(!_jorEd) return; var f=_jorEd.folga||[], i=f.indexOf(d); if(i>=0) f.splice(i,1); else f.push(d); _jorEd.folga=f.sort(); _jorRender(); }
+  async function jorSalvar(){
+    var e=_jorEd; if(!e) return; var nm=_el('jrNome'); if(nm) e.nome=nm.value;
+    e.nome=String(e.nome||'').trim();
+    if(!e.nome){ _avisar('Dê um nome para a jornada','err'); return; }
+    if(_min(e.ini)==null||_min(e.fim)==null){ _avisar('Preencha entrada e saída','err'); return; }
+    if((e.ii&&!e.fi)||(!e.ii&&e.fi)){ _avisar('Preencha início e fim do intervalo, ou deixe os dois vazios','err'); return; }
+    if((e.folga||[]).length>=7){ _avisar('A jornada precisa de pelo menos um dia de trabalho','err'); return; }
+    try{
+      await _carregarJor(); var c=JSON.parse(JSON.stringify(_jorCfg())); c.tec=c.tec||{};
+      var reg={ id:e.id||('j'+Date.now().toString(36)), nome:e.nome, ini:e.ini, fim:e.fim, ii:e.ii||'', fi:e.fi||'', folga:(e.folga||[]).slice() };
+      var i=c.jornadas.findIndex(function(x){ return x.id===reg.id; }); if(i>=0) c.jornadas[i]=reg; else c.jornadas.push(reg);
+      await _salvarJor(c); _jorEd=null; _avisar('Jornada salva','ok'); _jorRender(); _jorAtualizarTelas();
+    }catch(err){ _avisar('Erro ao salvar: '+err.message,'err'); }
+  }
+  async function jorExcluir(id){
+    var c0=_jorCfg(), j=(c0.jornadas||[]).find(function(x){ return x.id===id; }); if(!j) return;
+    var n=Object.keys(c0.tec||{}).filter(function(k){ return c0.tec[k]===id; }).length;
+    if(!confirm('Excluir a jornada "'+j.nome+'"?'+(n?'\n\n'+n+' técnico'+(n===1?'':'s')+' voltam a usar o horário do Sankhya.':''))) return;
+    try{
+      await _carregarJor(); var c=JSON.parse(JSON.stringify(_jorCfg())); c.tec=c.tec||{};
+      c.jornadas=c.jornadas.filter(function(x){ return x.id!==id; });
+      Object.keys(c.tec).forEach(function(k){ if(c.tec[k]===id) delete c.tec[k]; });
+      await _salvarJor(c); _avisar('Jornada excluída','ok'); _jorRender(); _jorAtualizarTelas();
+    }catch(err){ _avisar('Erro: '+err.message,'err'); }
+  }
+  async function jorAtribuir(tid,jid){
+    try{
+      await _carregarJor(); var c=JSON.parse(JSON.stringify(_jorCfg())); c.tec=c.tec||{};
+      if(jid) c.tec[tid]=jid; else delete c.tec[tid];
+      await _salvarJor(c); var t=_tecById[tid];
+      _avisar((t?_curto(t.nome):'Técnico')+': '+(jid?(c.jornadas.find(function(x){ return x.id===jid; })||{}).nome:'horário do Sankhya'),'ok');
+      _jorAtualizarTelas();
+    }catch(err){ _avisar('Erro ao salvar: '+err.message,'err'); }
+  }
+  function _jorAtualizarTelas(){
+    if(_aba==='escala') _renderEscala(); else if(_aba==='tecnicos') _renderTecnicos();
+    var dw=_el('tqDrawer'); if(dw&&dw.classList.contains('on')&&_tecAberto) abrirTec(_tecAberto);
+  }
+  function _jorSelect(t){
+    var c=_jorCfg(), atual=(c.tec||{})[t.id]||'', sk=_hor[t.id];
+    return '<select class="tq-in jr-s" onchange="_TEC.jorAtribuir(\''+t.id+'\',this.value)">'
+      +'<option value="">Sankhya'+(sk?' · '+sk.ini+'–'+sk.fim:'')+'</option>'
+      +(c.jornadas||[]).map(function(j){ return '<option value="'+j.id+'"'+(atual===j.id?' selected':'')+'>'+_esc(j.nome)+' · '+j.ini+'–'+j.fim+'</option>'; }).join('')+'</select>';
+  }
   var _TURNO_H={M:'Manhã',T:'Tarde',N:'Noite'};
 
   // ── bibliotecas de mapa ─────────────────────────────────────
@@ -29731,10 +29841,11 @@ const _TEC = (function(){
     var t=_tecById[tid]; if(!t) return; var pode=_pode(), tl=0, tk=0, h='';
     h+='<div class="tq-dh"><span class="tq-dot" style="background:'+_cr(tid)+';width:14px;height:14px;margin-top:4px"></span><div class="i"><h3>'+_esc(_cap(t.nome))+'</h3>'+(t.dem?'<span class="badge b-err" style="margin-top:4px">Dispensado em '+_dtBR(String(t.dem).slice(0,10))+'</span>':'')+'<p>'+_esc(_cap(t.cargo))+' · Empresa '+t.emp+' · Matrícula '+t.func+(t.cel?'<br>'+_esc(t.cel):'')+'</p></div><button class="tq-dx" onclick="_TEC.fecharDrawer()" aria-label="Fechar">'+_ic('x',14)+'</button></div><div class="tq-db">';
     var hT=_horDe(t);
-    h+='<div class="tq-ds"><h4>Horário de trabalho <small class="tq-mut" style="font-weight:400">· Sankhya</small></h4>'
-      +(hT?'<div class="tw-hd"><span class="tw-hr big">'+_ic('clock',16)+' '+_horTxt(hT)+'</span>'+(hT.turno?'<span class="badge">'+_TURNO_H[hT.turno]+'</span>':'')+'</div>'
-        +'<div style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;line-height:1.5">'+[_horInt(hT),hT.folga&&hT.folga.length?'folga: '+hT.folga.join(', '):'',hT.hsem?hT.hsem+' h por semana':''].filter(Boolean).join(' · ')+'</div>'
-      :'<span class="tq-mut" style="font-size:12.5px">'+(_horOk?'Sem carga horária no cadastro do Sankhya.':'Carregando do Sankhya…')+'</span>')+'</div>';
+    h+='<div class="tq-ds"><h4>Horário de trabalho <small class="tq-mut" style="font-weight:400">· '+(hT&&hT.fonte==='jornada'?'jornada '+_esc(hT.nome):'Sankhya')+'</small></h4>'
+      +(hT?'<div class="tw-hd"><span class="tw-hr big'+(hT.fonte==='jornada'?' jr':'')+'">'+_ic('clock',16)+' '+_horTxt(hT)+'</span>'+(hT.turno?'<span class="badge">'+_TURNO_H[hT.turno]+'</span>':'')+'</div>'
+        +'<div style="font-size:12.5px;color:var(--text-secondary);margin-top:6px;line-height:1.5">'+[_horInt(hT),hT.folga&&hT.folga.length?'folga: '+hT.folga.join(', '):'',hT.hsem?hT.hsem+' por semana':''].filter(Boolean).join(' · ')+'</div>'
+      :'<span class="tq-mut" style="font-size:12.5px">'+(_horOk?'Sem jornada definida e sem carga horária no Sankhya.':'Carregando do Sankhya…')+'</span>')
+      +(pode?'<div style="display:flex;gap:8px;margin-top:10px;align-items:center">'+_jorSelect(t)+'<button class="btn btn-secondary btn-sm" onclick="_TEC.jornadas()">Jornadas</button></div>':'')+'</div>';
     if(pode) h+='<div class="tq-ds"><h4>Regime de escala</h4><div class="seg">'+[['fixa','Fixa (semanal)'],['rotativa','Rotativa (por data)']].map(function(x){ return '<button class="'+((t.rg||'fixa')===x[0]?'on':'')+'" onclick="_TEC.regime(\''+tid+'\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'
       +'<small class="tq-hint">'+(t.rg==='rotativa'?'Escalado dia a dia na aba Calendário; a escala semanal não se aplica.':'Segue a escala semanal; ajustes pontuais podem ser feitos por data no Calendário.')+'</small></div>';
     if(pode) h+='<div class="tq-ds"><h4>Situação na gestão</h4><div class="seg">'+[['tratar','Em uso'],['pendente','Triagem'],['ignorar','Fora']].map(function(x){ return '<button class="'+(t.tri===x[0]?'on':'')+'" onclick="_TEC.triagem(\''+tid+'\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div></div>';
@@ -29829,14 +29940,14 @@ const _TEC = (function(){
               +'<em>'+(i+1)+'</em><span onclick="_TEC.abrirLoja(\''+l.id+'\')">'+_esc(l.n)+'</span>'+(tu&&tu!=='integral'?'<i>'+(tu==='manha'?'M':'T')+'</i>':'')
               +(pode?'<button class="tq-x" title="Remover" onclick="_TEC.semTirar(\''+t.id+'\',\''+l.id+'\',\''+iso+'\')">'+_ic('x',14)+'</button>':'')+'</div>'; }).join('')
           +(d.ordem.length>1||alto?'<div class="tw-cf'+(alto?' alto':'')+'">'+(d.km?'≈ '+_num(d.km)+' km':'')+(alto?(d.ordem.length>LIM_LOJAS?' · dia cheio':' · rota longa'):'')+'</div>':'')
-          +(!d.ordem.length&&_horFolga(t,d.dow)?'<div class="tw-fg" title="Folga pela carga horária do Sankhya">Folga</div>':'')
+          +(_horFolga(t,d.dow)?(d.ordem.length?'<div class="tw-cf alto">Dia de folga dele</div>':'<div class="tw-fg" title="'+_esc(_horTit(_horDe(t)))+'">Folga</div>'):'')
           +(pode?'<button class="tw-add" onclick="_TEC.semAdd(\''+t.id+'\',\''+iso+'\')" title="Adicionar loja">'+_ic('plus',16)+'<span>Loja</span></button>':'')
           +'</div></td>';
       });
       tv+=rv;
       return '<tr><td class="tw-tc"><div class="tw-tn"><span class="av" style="background:'+cor+'">'+_esc(_iniciais(t.nome))+'</span><div class="i">'
         +'<b onclick="_TEC.abrirTec(\''+t.id+'\')">'+_esc(_curto(t.nome))+'</b>'
-        +(_horDe(t)?'<span class="tw-hr" title="'+_esc(_horTit(_horDe(t)))+'">'+_ic('clock',13)+' '+_horTxt(_horDe(t))+'</span>':'')
+        +_horPill(t)
         +'<small>'+(t.rg==='rotativa'?'Rotativa':'Fixa')+' · '+rv+' visita'+(rv===1?'':'s')+(rk?' · ≈ '+_num(rk)+' km':'')+'</small>'
         +(rv?'<span class="tw-ac"><button onclick="_TEC.verRota(\''+t.id+'\')" title="Ver a rota no mapa">Rota</button><button onclick="_TEC.relatorio(\''+t.id+'\',true)" title="Imagem e texto para o WhatsApp">Enviar</button></span>':'')+'</div></div></td>'+cells+'</tr>';
     }).join('');
@@ -29845,11 +29956,12 @@ const _TEC = (function(){
       +'<div class="tw-top"><div><h2 class="pg-title">Escala da semana</h2><p class="pg-sub">'+_dtBR(ds[0]).slice(0,5)+' a '+_dtBR(_isoD(f))+'</p></div>'
       +'<div class="tw-topr"><div class="tq-navm"><button onclick="_TEC.semNav(-1)" aria-label="Semana anterior">'+_ic('chevronL',15)+'</button><button onclick="_TEC.semNav(0)">Esta semana</button><button onclick="_TEC.semNav(1)" aria-label="Próxima semana">'+_ic('chevronR',15)+'</button></div>'
       +'<input class="tq-in tq-w220" id="tqEscQ" placeholder="Filtrar técnico" value="'+_esc(_bEsc.q)+'" oninput="_TEC.filtroEsc(this.value)">'
+      +'<button class="btn btn-secondary" onclick="_TEC.jornadas()">'+_ic('clock',14)+' Jornadas</button>'
       +'<button class="btn btn-primary" onclick="_TEC.relatorio(\'\',true)">'+_ic('image',14)+' Enviar escala</button></div></div>'
       +'<div class="tw-sum"><span><b>'+tecs.length+'</b> técnicos</span><span><b>'+_num(tv)+'</b> visitas</span><span><b>'+Object.keys(lojasU).length+'</b> lojas atendidas</span>'
         +'<span class="'+(nDesc?'neg':'')+'" title="Lojas de prioridade alta que ficam sem técnico em algum dia da semana"><b>'+nDesc+'</b> prioritárias sem técnico</span>'
         +(pes?'<span class="neg"><b>'+pes+'</b> dias sobrecarregados</span>':'')
-        +'<span class="grow"></span><span class="tw-leg"><i class="fx"></i>toda semana <i class="dt"></i>só nesta data <i class="tu">M/T</i>manhã/tarde '+_ic('clock',12)+' horário do Sankhya</span></div>';
+        +'<span class="grow"></span><span class="tw-leg"><i class="fx"></i>toda semana <i class="dt"></i>só nesta data <i class="tu">M/T</i>manhã/tarde '+_ic('clock',12)+' horário</span></div>';
     h+=tecs.length?'<div class="panel tw-wrap"><table class="tw-g"><thead><tr><th class="tw-tc">Técnico</th>'+dias.map(function(iso){ var dw=_dowIso(iso), e=evDia[iso]||[];
         return '<th class="'+(iso===hoje?'hoje':'')+(dw>=6?' fds':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="Ver o dia: eventos, técnicos e lojas sem cobertura"><span>'+DIAS[dw]+'</span><b>'+_dtBR(iso).slice(0,5)+'</b>'
           +(e.length?'<i title="'+_esc(e.map(function(v){ return (EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||''); }).join(' | '))+'">'+_ic((EVT[e[0].tipo]||EVT.outro)[0],12)+'</i>':'')+'</th>'; }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
@@ -30403,7 +30515,7 @@ const _TEC = (function(){
     var rows=ls.map(function(t){ var vis=0, km=0, lj={}; for(var d=1;d<=7;d++){ var l=_lojasTD(t.id,d); vis+=l.length; km+=_roteiro(l).km; l.forEach(function(x){ lj[x.id]=1; }); }
       tv+=vis; tk+=km;
       return '<tr><td><div class="tq-who"><span class="avatar" style="background:'+_cr(t.id)+'">'+_esc(_iniciais(t.nome))+'</span><div><div class="nm">'+_esc(_cap(t.nome))+(t.dem?' <span class="badge b-err" title="Data de demissão no Sankhya">Dispensado '+_dtBR(String(t.dem).slice(0,10)).slice(0,10)+'</span>':'')+'</div><small>Matrícula '+t.func+' · Empresa '+t.emp+(t.sk?'':' · fora do cadastro ativo do Sankhya')+(t.man?' · incluído manualmente':'')+'</small></div></div></td>'
-        +'<td class="hm">'+_esc(_cap(t.cargo))+'</td><td>'+(_horDe(t)?'<span class="tw-hr" style="margin:0" title="'+_esc(_horTit(_horDe(t)))+'">'+_ic('clock',12)+' '+_horTxt(_horDe(t))+'</span>':'<span class="tq-mut">—</span>')+'</td><td class="num">'+Object.keys(lj).length+'</td><td class="num hm">'+vis+'</td><td class="num hm">'+_num(km)+'</td>'
+        +'<td class="hm">'+_esc(_cap(t.cargo))+'</td><td>'+(pode?_jorSelect(t):(_horPill(t,12)||'<span class="tq-mut">—</span>'))+'</td><td class="num">'+Object.keys(lj).length+'</td><td class="num hm">'+vis+'</td><td class="num hm">'+_num(km)+'</td>'
         +'<td class="hm">'+(t.cs==='google'||t.cs==='manual'?'<span class="badge b-ok" title="'+_esc((t.ce||'')+' · '+(t.cc||''))+'">Localizada</span>':(t.cs==='aguardando'?'<span class="badge">Aguardando</span>':'<span class="badge b-warn tq-click" onclick="_TEC.moverCasa(\''+t.id+'\')" title="Clique para posicionar no mapa">'+(t.cs==='sem_endereco'?'Sem endereço':'Revisar')+'</span>'))+'</td>'
         +'<td>'+(pode?'<div class="seg tq-segs">'+[['fixa','Fixa'],['rotativa','Rotativa']].map(function(x){ return '<button class="'+((t.rg||'fixa')===x[0]?'on':'')+'" onclick="_TEC.regime(\''+t.id+'\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>'
           :'<span class="badge '+_bc(t.rg==='rotativa'?'warn':'mute')+'">'+(t.rg==='rotativa'?'Rotativa':'Fixa')+'</span>')+'</td>'
@@ -30415,7 +30527,7 @@ const _TEC = (function(){
       +'<div class="kpis">'+_kpi('Em uso',cont.tratar,'entram na escala e no mapa','accent')+_kpi('Em triagem',cont.pendente,'aguardando classificação')+_kpi('Fora da gestão',cont.ignorar,'ignorados na escala')+_kpi('Escala rotativa',rot,'escalados por data no calendário')+'</div>'
       +'<div class="pg-bar"><div class="seg">'+[['tratar','Em uso'],['pendente','Triagem'],['ignorar','Fora'],['todos','Todos']].map(function(f){ return '<button class="'+(_bTec.f===f[0]?'on':'')+'" onclick="_TEC.filtroTec(\'f\',\''+f[0]+'\')">'+f[1]+' '+cont[f[0]]+'</button>'; }).join('')+'</div>'
       +'<span class="grow"></span><input class="tq-in tq-w220" placeholder="Buscar técnico" value="'+_esc(_bTec.q)+'" oninput="_TEC.filtroTec(\'q\',this.value)"></div>'
-      +'<div class="panel"><div class="dt-wrap"><table class="dt tq-tbl"><thead><tr><th>Técnico</th><th class="hm">Cargo</th><th>Horário</th><th class="num">Lojas</th><th class="num hm">Visitas/sem.</th><th class="num hm">Km/sem.</th><th class="hm">Casa</th><th>Regime</th><th>Situação</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      +'<div class="panel"><div class="dt-wrap"><table class="dt tq-tbl"><thead><tr><th>Técnico</th><th class="hm">Cargo</th><th>Horário <button class="btn btn-ghost btn-sm" style="margin-left:4px" onclick="_TEC.jornadas()">Jornadas</button></th><th class="num">Lojas</th><th class="num hm">Visitas/sem.</th><th class="num hm">Km/sem.</th><th class="hm">Casa</th><th>Regime</th><th>Situação</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
       +'<div class="dt-foot"><span><b>'+ls.length+'</b> técnico'+(ls.length===1?'':'s')+' no filtro</span><span>Visitas por semana <b>'+tv+'</b> · Km estimados por semana <b>'+_num(tk)+'</b></span></div></div></div>';
     _el('tqTecBox').innerHTML=h;
   }
@@ -30494,7 +30606,7 @@ const _TEC = (function(){
     calView:calView, calBusca:calBusca, popBuscar:popBuscar, popTurno:popTurno, popAdd:popAdd, popRemover:popRemover, fecharPop:fecharPop,
     mesNav:mesNav, abrirDia:abrirDia, diaEscalarLoja:diaEscalarLoja, diaEscolherLoja:diaEscolherLoja, removerData:removerData,
     evNomeLivre:evNomeLivre, evEscolherLoja:evEscolherLoja, salvarEvento:salvarEvento, removerEvento:removerEvento,
-    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime, semNav:semNav, semAdd:semAdd, semOpt:semOpt, semTirar:semTirar, copiarTexto:copiarTexto,
+    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime, semNav:semNav, semAdd:semAdd, semOpt:semOpt, semTirar:semTirar, copiarTexto:copiarTexto, jornadas:jornadas, jorEditar:jorEditar, jorCampo:jorCampo, jorFolga:jorFolga, jorSalvar:jorSalvar, jorExcluir:jorExcluir, jorAtribuir:jorAtribuir,
     init:init, recarregar:recarregar, setUsuario:setUsuario, aba:aba, setDia:setDia, setBase:setBase, setFiltro:setFiltro, menu:menu,
     telaCheia:telaCheia, enquadrar:enquadrar, buscar:buscar, focarLoja:focarLoja, verRota:verRota, sairRota:sairRota,
     abrirLoja:abrirLoja, abrirTec:abrirTec, fecharDrawer:fecharDrawer, formEscala:formEscala, salvarForm:salvarForm, tirar:tirar, tirarDia:tirarDia,
@@ -34237,6 +34349,33 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 #mod-tecnicos .tq-ml .r{padding:12px 14px;}
 #mod-tecnicos .tq-ml .r b{font-size:14px;}
 @media(max-width:700px){#mod-tecnicos .tw-g .tw-tc{width:170px;} #mod-tecnicos .tw-tn .av{width:32px;height:32px;font-size:12px;} #mod-tecnicos .tw-g{min-width:1100px;}}
+</style>
+<style id="tec-v4">
+#mod-tecnicos .tw-fgl{display:block;font-size:12px!important;color:var(--text-secondary)!important;margin-top:3px!important;}
+#mod-tecnicos .tw-hr.jr{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);}
+#mod-tecnicos .jr-box{max-width:640px;width:calc(100vw - 32px);}
+#mod-tecnicos .jr-body{padding:14px 18px;overflow:auto;max-height:calc(100vh - 260px);display:flex;flex-direction:column;gap:10px;}
+#mod-tecnicos .jr-it{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--s1);}
+#mod-tecnicos .jr-i b{display:block;font-size:15px;}
+#mod-tecnicos .jr-i>span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--text-secondary);margin-top:3px;font-variant-numeric:tabular-nums;}
+#mod-tecnicos .jr-i small{display:block;font-size:12.5px;color:var(--text-tertiary);margin-top:6px;}
+#mod-tecnicos .jr-dias{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;}
+#mod-tecnicos .jr-dias i{font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:5px;background:var(--gold-glow);color:var(--brand);}
+#mod-tecnicos .jr-dias i.f{background:var(--s2);color:var(--text-tertiary);text-decoration:line-through;}
+#mod-tecnicos .jr-ac{display:flex;gap:6px;flex:none;}
+#mod-tecnicos .jr-nova{align-self:flex-start;}
+#mod-tecnicos .jr-form h4{margin:0 0 10px;font-size:15px;}
+#mod-tecnicos .jr-form .tq-field{margin-bottom:12px;}
+#mod-tecnicos .jr-form .tq-in{width:100%;font-size:14px;}
+#mod-tecnicos .jr-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+#mod-tecnicos .jr-sel{display:flex;gap:6px;flex-wrap:wrap;}
+#mod-tecnicos .jr-sel button{border:1px solid var(--border);background:var(--s1);color:var(--text-secondary);border-radius:6px;padding:8px 12px;font-size:13.5px;font-weight:600;cursor:pointer;}
+#mod-tecnicos .jr-sel button.on{background:var(--text);border-color:var(--text);color:var(--s1);}
+#mod-tecnicos .jr-res{font-size:13.5px;color:var(--text-secondary);padding:10px 12px;border-radius:6px;background:var(--s2);}
+#mod-tecnicos .jr-bt{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
+#mod-tecnicos .jr-ft{display:flex;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--border);}
+#mod-tecnicos .jr-s{min-width:170px;max-width:260px;font-size:13px;padding:6px 8px;}
+@media(max-width:700px){#mod-tecnicos .jr-g4{grid-template-columns:1fr 1fr;} #mod-tecnicos .jr-it{flex-direction:column;}}
 </style>
 </body>
 </html>
