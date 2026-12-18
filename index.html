@@ -18018,7 +18018,7 @@ function _loadNotifData(){
   }catch(e){_notifData=[];}
 }
 function _saveNotifData(){
-  try{localStorage.setItem('pannemix_notifs_'+(_nomeUsuario||''),JSON.stringify(_notifData.slice(-100)));}catch(e){}
+  try{localStorage.setItem('pannemix_notifs_'+(_nomeUsuario||''),JSON.stringify(_notifData.slice(0,100)));}catch(e){}
 }
 
 // ── Sistema de fila de toasts ──
@@ -18874,6 +18874,11 @@ async function _checkNotifUpdates(){
     }).filter(Boolean);
 
     var isGestor=_tipoUsuario==='gestor'||_tipoUsuario==='supervisor_comercial';
+    // Primeira verificação neste navegador: só registra a linha de base, sem notificar
+    // todo o histórico (antes gerava ~1.300 notificações, sons e pushes de uma vez e travava a aba).
+    var _pref='notif_check_'+(_nomeUsuario||'')+'_', _temBase=false;
+    for(var _i=0;_i<localStorage.length;_i++){var _k=localStorage.key(_i); if(_k&&_k.indexOf(_pref)===0){_temBase=true;break;}}
+    var _pend=[];
 
     novos.forEach(function(ct){
       // Gestor vê TODOS os contratos; rep/supervisor vê só os seus
@@ -18894,8 +18899,7 @@ async function _checkNotifUpdates(){
           var alreadyExists=_notifData.find(function(n){return n.ctId===ct.id&&n.ts===h.ts;});
           if(!alreadyExists){
             var empresa=ct.razaoSocial||ct.nomeFantasia||ct.numero||'Contrato';
-            // Push para o próprio usuário ("self") — o polling rodou aqui porque o evento é relevante pra ele
-            _addNotif(ct.id, tipo, empresa, h.acao+(isGestor&&ct.vendedor?' · Vendedor: '+ct.vendedor:''), 'self');
+            _pend.push({ctId:ct.id, tipo:tipo, titulo:empresa, sub:h.acao+(isGestor&&ct.vendedor?' · Vendedor: '+ct.vendedor:''), ts:h.ts});
           }
         }
       });
@@ -18907,6 +18911,20 @@ async function _checkNotifUpdates(){
       var idx=_contratos.findIndex(function(c){return c.id===ct.id;});
       if(idx>=0)_contratos[idx]=ct;else _contratos.push(ct);
     });
+
+    if(!_temBase || !_pend.length) return;
+    _pend.sort(function(a,b){return a.ts-b.ts;});
+    if(_pend.length<=5){
+      // Push para o próprio usuário ("self") — o polling rodou aqui porque o evento é relevante pra ele
+      _pend.forEach(function(n){ _addNotif(n.ctId, n.tipo, n.titulo, n.sub, 'self'); });
+    } else {
+      // Muitas novidades de uma vez: guarda todas na lista, mas toca/avisa uma vez só
+      _pend.forEach(function(n){
+        _notifData.unshift({id:'n_'+n.ts+'_'+Math.random().toString(36).slice(2,5),ctId:n.ctId,tipo:n.tipo,titulo:n.titulo,sub:n.sub,ts:n.ts,lida:false});
+      });
+      _notifData=_notifData.slice(0,100);
+      _addNotif(null,'update',_pend.length+' atualizações em contratos','Abra o sino para ver os detalhes','self');
+    }
   }catch(e){console.warn('notif poll:',e);}
 }
 
