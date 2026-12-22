@@ -29347,6 +29347,7 @@ const _TEC = (function(){
   function _cr(id){ return _cor[id]||'#525252'; }
   function _ativa(l){ return (Number(l.v)||0)>0; }
   function _geo(l){ return l.la!=null&&l.lo!=null; }
+  function _aprox(l){ return l.g==='google'&&/^aprox_/.test(l.gn||''); }
   function _escL(lid,dia){ var e=_escLocal[lid]||[]; return dia?e.filter(function(x){ return x.d===dia; }):e; }
   function _tecsL(lid,dia){ var s={}; _escL(lid,dia).forEach(function(x){ s[x.t]=1; }); return Object.keys(s); }
   function _diasPar(tid,lid){ return (_escTec[tid]||[]).filter(function(e){ return e.l===lid; }).map(function(e){ return e.d; }).sort(); }
@@ -29385,8 +29386,9 @@ const _TEC = (function(){
   }
   function _tecsEmUso(){ return (_d.tecnicos||[]).filter(function(t){ return t.tri==='tratar'||(_escTec[t.id]||[]).length; }).sort(function(a,b){ return a.nome.localeCompare(b.nome); }); }
   function _pend(){
-    var a={ sem:[], semGeo:[], carga:[], rota:[] };
-    (_d.locais||[]).forEach(function(l){ if(!_ativa(l)) return; if(!(_escLocal[l.id]||[]).length) a.sem.push(l); if(!_geo(l)) a.semGeo.push(l); });
+    var a={ sem:[], semGeo:[], aprox:[], carga:[], rota:[] };
+    (_d.locais||[]).forEach(function(l){ if(!_ativa(l)) return; if(!(_escLocal[l.id]||[]).length) a.sem.push(l); if(!_geo(l)) a.semGeo.push(l); else if(_aprox(l)) a.aprox.push(l); });
+    a.aprox.sort(function(x,y){ return (y.v||0)-(x.v||0); });
     a.sem.sort(function(x,y){ return (y.v||0)-(x.v||0); });
     Object.keys(_escTec).forEach(function(t){ for(var d=1;d<=7;d++){ var l=_lojasTD(t,d); if(!l.length) continue;
       if(l.length>LIM_LOJAS) a.carga.push({ t:t, d:d, n:l.length }); var r=_roteiro(l); if(r.km>LIM_KM) a.rota.push({ t:t, d:d, km:r.km }); } });
@@ -29645,7 +29647,8 @@ const _TEC = (function(){
     if(ts.length===1) html=_svgPin(_cr(ts[0]),'#fff','#fff');
     else if(ts.length>1) html=_svgPin('#0A0A0A','#fff','#fff')+'<span class="bdg">'+ts.length+'</span>';
     else html=_svgPin('#fff','#DC2626','#DC2626');
-    return L.divIcon({ className:'tq-pin'+(sel?' sel':''), html:html, iconSize:[24,32], iconAnchor:[12,31], tooltipAnchor:[0,-26] });
+    if(_aprox(l)) html+='<span class="apx" title="Localização aproximada">≈</span>';
+    return L.divIcon({ className:'tq-pin'+(sel?' sel':'')+(_aprox(l)?' aprox':''), html:html, iconSize:[24,32], iconAnchor:[12,31], tooltipAnchor:[0,-26] });
   }
   function _visivel(l){
     var esc=(_escLocal[l.id]||[]).length;
@@ -29768,6 +29771,10 @@ const _TEC = (function(){
     nome_rua_bairro:['Nome + rua + bairro','Mesmo nome, mesma rua e mesmo bairro do cadastro.','ok'],
     cidade_do_nome:['Pela cidade do nome','O nome da loja cita outra cidade; localizada lá pelo nome.','warn'],
     escolhido_estabelecimento:['Escolhida manualmente','Candidato escolhido no painel.','ok'], escolhido_endereco:['Escolhida manualmente','Candidato escolhido no painel.','ok'],
+    nome_cep:['Pelo nome (perto do CEP)','Estabelecimento com o nome da loja a menos de 1,5 km do ponto do CEP do cadastro.','ok'],
+    aprox_cep:['Aproximada (CEP)','Posicionada no ponto do CEP do cadastro: a loja fica nessa rua ou quadra. Confirme arrastando o pino.','warn'],
+    aprox_rua:['Aproximada (rua)','Posicionada na rua do cadastro, sem o número exato. Confirme arrastando o pino.','warn'],
+    aprox_bairro:['Aproximada (bairro)','Posicionada no centro do bairro do cadastro. Confirme arrastando o pino.','warn'],
     estabelecimento:['Pelo nome (método antigo)','Localizada só pelo nome; será reauditada.','warn'], endereco:['Pelo endereço (método antigo)','Será reauditada.','warn'] };
   function _origemHtml(l){
     var h;
@@ -30768,13 +30775,14 @@ const _TEC = (function(){
     var p=_pend(), at=(_d.locais||[]).filter(_ativa), cob=at.length-p.sem.length;
     var h='<div class="pg"><div class="pg-head"><div><h2 class="pg-title">Pendências</h2><p class="pg-sub">O que precisa de ação para fechar a cobertura da carteira e equilibrar as rotas.</p></div></div>';
     h+='<div class="kpis">'+_kpi('Cobertura das lojas ativas',(at.length?Math.round(cob*100/at.length):0)+'%',_num(cob)+' de '+_num(at.length)+' com técnico','accent')+_kpi('Lojas ativas sem técnico',p.sem.length,'ordenadas por volume')
-      +_kpi('Rotas longas',p.rota.length,'dias acima de '+LIM_KM+' km')+_kpi('Sem localização',p.semGeo.length,'lojas ativas sem ponto no mapa')+'</div>';
+      +_kpi('Rotas longas',p.rota.length,'dias acima de '+LIM_KM+' km')+_kpi('Sem localização',p.semGeo.length,p.aprox.length?_num(p.aprox.length)+' com ponto aproximado':'lojas ativas sem ponto no mapa')+'</div>';
     function card(tit,sub,n,itens,fn){ return '<div class="panel tq-pcard"><div class="panel-h"><div><h3 class="panel-t">'+tit+'</h3><div class="panel-s">'+sub+'</div></div><span class="badge '+(n?'b-warn':'b-ok')+'">'+n+'</span></div><div class="panel-b flush tq-pl"><div class="list">'+(itens.length?itens.slice(0,120).map(fn).join(''):_vazio('check','Nenhuma pendência.'))+'</div></div></div>'; }
     h+='<div class="cols-2">'
       +card('Lojas ativas sem técnico','Ordenadas pelo volume comprado em 90 dias',p.sem.length,p.sem,function(l){ return '<div class="list-row" onclick="_TEC.focarLoja(\''+l.id+'\')"><span class="tq-dot err"></span><div class="grow"><b>'+_esc(l.n)+'</b><small>'+_esc(_cap(l.c||''))+(l.r?' · '+_esc(l.r):'')+(_geo(l)?'':' · sem localização')+'</small></div><span class="badge">'+_num(l.v)+'</span></div>'; })
       +card('Rotas longas','Dias com mais de '+LIM_KM+' km estimados entre lojas',p.rota.length,p.rota,function(r){ return '<div class="list-row" onclick="_TEC.setDia('+r.d+');_TEC.verRota(\''+r.t+'\')"><span class="tq-dot" style="background:'+_cr(r.t)+'"></span><div class="grow"><b>'+_esc(_cap(_tecById[r.t].nome))+'</b><small>'+DIA_L[r.d]+'</small></div><span class="badge b-warn">'+_num(r.km)+' km</span></div>'; })
       +card('Dias sobrecarregados','Mais de '+LIM_LOJAS+' lojas no mesmo dia',p.carga.length,p.carga,function(r){ return '<div class="list-row" onclick="_TEC.setDia('+r.d+');_TEC.verRota(\''+r.t+'\')"><span class="tq-dot" style="background:'+_cr(r.t)+'"></span><div class="grow"><b>'+_esc(_cap(_tecById[r.t].nome))+'</b><small>'+DIA_L[r.d]+'</small></div><span class="badge b-warn">'+r.n+' lojas</span></div>'; })
       +card('Lojas ativas sem localização','Aguardando o Google ou não encontradas (posicione o pino)',p.semGeo.length,p.semGeo,function(l){ return '<div class="list-row" onclick="_TEC.moverPino(\''+l.id+'\')"><span class="tq-dot warn"></span><div class="grow"><b>'+_esc(l.n)+'</b><small>'+_esc(l.e)+' · '+_esc(_cap(l.c||''))+'</small></div><span class="badge">Posicionar</span></div>'; })
+      +card('Lojas com localização aproximada','Posicionadas pelo CEP, pela rua ou pelo bairro do cadastro. Confira e arraste o pino se precisar.',p.aprox.length,p.aprox,function(l){ var nv=NIVEL[l.gn]; return '<div class="list-row" onclick="_TEC.moverPino(\''+l.id+'\')"><span class="tq-dot warn"></span><div class="grow"><b>'+_esc(l.n)+'</b><small>'+_esc(l.e)+' · '+_esc(_cap(l.c||''))+'</small></div><span class="badge b-warn">'+(nv?nv[0].replace('Aproximada ','').replace(/[()]/g,''):'≈')+'</span></div>'; })
       +'</div></div>';
     _el('tqPendBox').innerHTML=h;
   }
@@ -33935,6 +33943,8 @@ body.pnx-shell #mgr-reps,body.pnx-shell #mgr-armazenamento{padding:0;}
 .tq-pin:hover svg{transform:scale(1.15) translateY(-2px);}
 .tq-pin .bdg{position:absolute;top:-4px;right:-6px;background:var(--erp-top);color:#fff;border:2px solid #fff;border-radius:10px;font:600 9.5px/1 var(--font);padding:2px 4px;}
 .tq-pin.sel svg{transform:scale(1.35) translateY(-4px);}
+.tq-pin.aprox svg{opacity:.78;}
+.tq-pin .apx{position:absolute;bottom:-3px;right:-7px;width:15px;height:15px;border-radius:50%;background:#EA580C;color:#fff;border:2px solid #fff;font:700 10px/11px var(--font);text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.3);}
 .tq-dotpin{background:none!important;border:none!important;}
 .tq-dotpin span{display:block;width:9px;height:9px;border-radius:50%;background:var(--text-tertiary);border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.3);}
 .tq-numpin{background:none!important;border:none!important;}
