@@ -34373,8 +34373,8 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
    Vendas das lojas terceirizadas (redes parceiras) registradas no FreezeStock.
    Dados: função freezestock-vendas (Supabase, só leitura).                      */
 var _TERC=(function(){
-  var _st={ per:'30d', ini:'', fim:'', rede:'', loja:'', secao:'', qProd:'', todosProd:false, ordLoja:'valor', ordProd:'valor' };
-  var _d=null, _carregando=false, _chSerie=null, _chRede=null, _chSem=null, _req=0;
+  var _st={ per:'30d', ini:'', fim:'', rede:'', loja:'', secao:'', prod:'', qProd:'', todosProd:false, ordLoja:'valor', ordProd:'valor' };
+  var _d=null, _lista=null, _carregando=false, _chSerie=null, _chRede=null, _chSem=null, _req=0;
   var SEM=['','Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
   var PER=[['hoje','Hoje'],['7d','7 dias'],['30d','30 dias'],['mes','Este mês'],['mesant','Mês passado'],['90d','90 dias'],['custom','Período']];
   function _el(id){ return document.getElementById(id); }
@@ -34386,6 +34386,7 @@ var _TERC=(function(){
   function _pct(v){ return (v>0?'+':'')+(Number(v)||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'; }
   function _var(a,b){ a=Number(a)||0; b=Number(b)||0; if(!b) return null; return (a-b)/b*100; }
   function _varH(a,b,inv){ var v=_var(a,b); if(v==null) return '<span class="tv-na">—</span>'; var pos=v>=0; return '<span class="tv-var '+(pos?'up':'dn')+'">'+(pos?'▲':'▼')+' '+_pct(Math.abs(v)).replace('+','')+'</span>'; }
+  function _dowIso(iso){ var w=new Date(String(iso).slice(0,10)+'T12:00:00').getDay(); return w===0?7:w; }
   function _iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function _br(iso){ if(!iso) return '—'; var p=String(iso).slice(0,10).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
   function _brC(iso){ return _br(iso).slice(0,5); }
@@ -34420,6 +34421,7 @@ var _TERC=(function(){
     var lojas=(f.lojas||[]).filter(function(l){ return !_st.rede||l.rede===_st.rede; });
     return '<div class="seg tv-per">'+PER.map(function(p){ return '<button class="'+(_st.per===p[0]?'on':'')+'" onclick="_TERC.periodo(\''+p[0]+'\')">'+p[1]+'</button>'; }).join('')+'</div>'
       +(_st.per==='custom'?'<span class="tv-dt"><input type="date" class="tq-in" value="'+ds.ini+'" onchange="_TERC.data(\'ini\',this.value)"><span>a</span><input type="date" class="tq-in" value="'+ds.fim+'" onchange="_TERC.data(\'fim\',this.value)"></span>':'')
+      +(_st.prod?'<span class="tv-chip" title="Clique no X para voltar a todos os produtos">'+_ic('box',14)+'<span>'+_esc((_prodSel()||{}).descricao||('Produto '+_st.prod))+'</span><button onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')" aria-label="Tirar filtro de produto">×</button></span>':'')
       +'<span class="grow"></span>'
       +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'rede\',this.value)"><option value="">Todas as redes</option>'+(f.redes||[]).map(function(r){ return '<option value="'+r.id+'"'+(_st.rede===r.id?' selected':'')+'>'+_esc(r.nome)+'</option>'; }).join('')+'</select>'
       +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'loja\',this.value)"><option value="">Todas as lojas</option>'+lojas.map(function(l){ return '<option value="'+l.id+'"'+(_st.loja===l.id?' selected':'')+'>'+_esc(l.nome)+(l.ativo?'':' (inativa)')+'</option>'; }).join('')+'</select>'
@@ -34430,12 +34432,17 @@ var _TERC=(function(){
     var b=_el('tvBar'); if(b) b.innerHTML=_barra();
     var c=_el('tvCorpo'); if(c&&_d) c.classList.add('tv-busy');
     try{
-      var r=await fetch(SUPABASE_URL+'/functions/v1/freezestock-vendas',{ method:'POST',
+      function pedir(prod){ return fetch(SUPABASE_URL+'/functions/v1/freezestock-vendas',{ method:'POST',
         headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
-        body:JSON.stringify({ ini:ds.ini, fim:ds.fim, rede:_st.rede||null, loja:_st.loja||null, secao:_st.secao||null }) });
-      var d=await r.json().catch(function(){ return null; });
+        body:JSON.stringify({ ini:ds.ini, fim:ds.fim, rede:_st.rede||null, loja:_st.loja||null, secao:_st.secao||null, prod:prod||null }) })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ if(!r.ok||!d||!d.ok) throw new Error((d&&d.erro)||('HTTP '+r.status)); return d; }); }); }
+      var chave=JSON.stringify([ds.ini,ds.fim,_st.rede,_st.loja,_st.secao]);
+      var precisaLista=_st.prod&&!(_lista&&_lista.chave===chave);
+      var rs=await Promise.all([pedir(_st.prod), precisaLista?pedir(''):null]);
       if(my!==_req) return;
-      if(!r.ok||!d||!d.ok) throw new Error((d&&d.erro)||('HTTP '+r.status));
+      var d=rs[0];
+      if(!_st.prod) _lista={chave:chave, produtos:d.produtos, tot:d.tot};
+      else if(rs[1]) _lista={chave:chave, produtos:rs[1].produtos, tot:rs[1].tot};
       _d=d; _render();
     }catch(e){
       if(my!==_req) return;
@@ -34444,7 +34451,9 @@ var _TERC=(function(){
   }
   function periodo(p){ _st.per=p; if(p==='custom'&&!_st.ini){ var ds=_datas(); _st.ini=ds.ini; _st.fim=ds.fim; } carregar(); }
   function data(k,v){ _st[k]=v; if(_st.ini&&_st.fim&&_st.fim<_st.ini){ if(k==='ini') _st.fim=v; else _st.ini=v; } carregar(); }
-  function filtro(k,v){ _st[k]=v; if(k==='rede'&&_st.loja){ var l=((_d&&_d.filtros&&_d.filtros.lojas)||[]).find(function(x){ return x.id===_st.loja; }); if(v&&l&&l.rede!==v) _st.loja=''; } carregar(); }
+  function filtro(k,v){ _st[k]=v; if(k==='secao'&&_st.prod) _st.prod=''; if(k==='rede'&&_st.loja){ var l=((_d&&_d.filtros&&_d.filtros.lojas)||[]).find(function(x){ return x.id===_st.loja; }); if(v&&l&&l.rede!==v) _st.loja=''; } carregar(); }
+  function verProd(cod){ _st.prod=(_st.prod===cod)?'':cod; carregar(); var s=_el('mod-terceirizadas'); if(s) s.scrollTo({top:0,behavior:'smooth'}); }
+  function _prodSel(){ var L=(_lista&&_lista.produtos)||(_d&&_d.produtos)||[]; return L.find(function(p){ return p.codigo===_st.prod; })||((_d&&_d.produtos)||[])[0]||null; }
   function verLoja(id){ _st.loja=id; carregar(); var s=_el('mod-terceirizadas'); if(s) s.scrollTop=0; }
 
   function _render(){
@@ -34454,6 +34463,8 @@ var _TERC=(function(){
     if(!t.n){ c.innerHTML='<div class="panel"><div class="empty">'+_ic('inbox',32)+'<div><b>Nenhuma venda no período</b><br><span class="muted">Mude o período ou os filtros.</span></div></div></div>'; return; }
     var nAt=((d.filtros&&d.filtros.lojas)||[]).filter(function(l){ return l.ativo&&(!_st.rede||l.rede===_st.rede)&&(!_st.loja||l.id===_st.loja); }).length;
     var pRec=t.valor?t.rec/t.valor*100:0, mDia=t.dias?t.valor/t.dias:0, mRec=t.dias?t.rec/t.dias:0;
+    var P=_st.prod?_prodSel():null;
+    var melhor=(d.serie||[]).reduce(function(m,x){ return (!m||+x.valor>+m.valor)?x:m; },null);
     var un=(d.unidades||[]).slice(0,2).map(function(u){ return _num(u.vol,1)+' '+_esc(u.un.toLowerCase()); }).join(' + ');
     var h='<div class="kpis tv-kpis">'
       +_k('Valor vendido',_brl(t.valor),_varH(t.valor,a.valor)+' vs. período anterior ('+_brC(d.ant_ini)+'–'+_brC(d.ant_fim)+')','acc')
@@ -34461,12 +34472,14 @@ var _TERC=(function(){
       +_k('Volume vendido',_num(t.vol,1),(un||'')+' · '+_varH(t.vol,a.vol))
       +_k('Média por dia',_brl(mDia),t.dias+' dia'+(t.dias===1?'':'s')+' com venda · a receber '+_brlC(mRec)+'/dia')
       +_k('Lojas com venda',t.lojas+(nAt?' <small>de '+nAt+'</small>':''),'ativas no FreezeStock'+(a.lojas&&a.lojas!==t.lojas?' · antes '+a.lojas:''))
-      +_k('Produtos vendidos',_num(t.prods,0),_num(t.n,0)+' lançamentos')
+      +(P?_k('Melhor dia',melhor?_brC(melhor.dia):'—',melhor?_brl(melhor.valor)+' · '+_num(melhor.vol,1)+' '+_esc(P.un.toLowerCase())+' · '+SEM[_dowIso(melhor.dia)]:'')
+         :_k('Produtos vendidos',_num(t.prods,0),_num(t.n,0)+' lançamentos'))
       +'</div>';
+    if(P){ var tl=(_lista&&_lista.tot&&_lista.tot.valor)||0; h+='<div class="tv-prodbar">'+_ic('box',16)+'<div><b>'+_esc(P.descricao)+'</b><span>Cód. '+_esc(P.codigo)+' · '+_esc(P.secao)+' / '+_esc(P.grupo)+(tl?' · '+_num(t.valor/tl*100,1)+'% do valor vendido no período':'')+'</span></div><button class="btn btn-secondary btn-sm" onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')">Ver todos os produtos</button></div>'; }
     if(t.sem_preco) h+='<div class="tv-aviso">'+_ic('alert',14)+' '+_num(t.sem_preco,0)+' lançamento'+(t.sem_preco===1?'':'s')+' sem preço na tabela do Sankhya da loja: entram no valor vendido, mas não no a receber.</div>';
-    h+='<div class="tv-g2"><div class="panel tv-ch"><div class="panel-h"><div><b>Vendas por dia</b><small>barras = valor vendido · linha = a receber</small></div></div><div class="tv-cv"><canvas id="tvCvSerie"></canvas></div></div>'
-      +'<div class="panel tv-ch"><div class="panel-h"><div><b>'+(_st.rede||_st.loja?'Por seção':'Por rede')+'</b><small>participação no valor vendido</small></div></div><div class="tv-cv tv-cvd"><canvas id="tvCvRede"></canvas></div><div class="tv-leg" id="tvLeg"></div></div></div>';
-    h+='<div class="tv-g2 tv-g2b">'+_tabLojas()+'<div class="panel tv-ch"><div class="panel-h"><div><b>Dia da semana</b><small>média de valor vendido por dia</small></div></div><div class="tv-cv tv-cvs"><canvas id="tvCvSem"></canvas></div></div></div>';
+    h+='<div class="tv-g2"><div class="panel tv-ch"><div class="panel-h"><div><b>Vendas por dia'+(P?' deste produto':'')+'</b><small>barras = valor vendido · linha = '+(P?'quantidade ('+_esc(P.un.toLowerCase())+')':'a receber')+(P&&melhor?' · barra em destaque = melhor dia ('+_brC(melhor.dia)+')':'')+'</small></div></div><div class="tv-cv"><canvas id="tvCvSerie"></canvas></div></div>'
+      +'<div class="panel tv-ch"><div class="panel-h"><div><b>'+(P?(_st.loja?'Por rede':'Por loja'):(_st.rede||_st.loja?'Por seção':'Por rede'))+'</b><small>participação no valor vendido'+(P?' deste produto':'')+'</small></div></div><div class="tv-cv tv-cvd"><canvas id="tvCvRede"></canvas></div><div class="tv-leg" id="tvLeg"></div></div></div>';
+    h+='<div class="tv-g2 tv-g2b">'+_tabLojas()+'<div class="panel tv-ch"><div class="panel-h"><div><b>Dia da semana</b><small>média de valor vendido nos dias com venda'+(P?' deste produto':'')+'</small></div></div><div class="tv-cv tv-cvs"><canvas id="tvCvSem"></canvas></div></div></div>';
     h+=_tabProd();
     c.innerHTML=h;
     _graficos();
@@ -34485,11 +34498,12 @@ var _TERC=(function(){
       +'</tbody></table></div></div>';
   }
   function _tabProd(){
-    var q=String(_st.qProd||'').toLowerCase(), P=_ord(_d.produtos||[],_st.ordProd).filter(function(p){ return !q||(p.descricao+' '+p.codigo+' '+p.secao+' '+p.grupo).toLowerCase().indexOf(q)>=0; });
-    var n=P.length, lim=_st.todosProd?n:Math.min(n,25), tot=_d.tot.valor||1;
-    return '<div class="panel tv-tab"><div class="panel-h"><div><b>Produtos</b><small>'+n+' produto'+(n===1?'':'s')+' vendidos no período</small></div><input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)"></div>'
+    var q=String(_st.qProd||'').toLowerCase(), P=_ord((_st.prod&&_lista?_lista.produtos:_d.produtos)||[],_st.ordProd).filter(function(p){ return !q||(p.descricao+' '+p.codigo+' '+p.secao+' '+p.grupo).toLowerCase().indexOf(q)>=0; });
+    var n=P.length, lim=_st.todosProd?n:Math.min(n,25), tot=(_st.prod&&_lista?_lista.tot.valor:_d.tot.valor)||1;
+    if(_st.prod&&!_st.todosProd){ var ix=P.findIndex(function(p){ return p.codigo===_st.prod; }); if(ix>=lim){ var sp=P.splice(ix,1)[0]; P.unshift(sp); } }
+    return '<div class="panel tv-tab"><div class="panel-h"><div><b>Produtos</b><small>'+n+' produto'+(n===1?'':'s')+' vendidos no período · clique num produto para ver só as vendas dele</small></div><input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)"></div>'
       +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr>'+_th('Produto','descricao','p')+'<th class="hm">Seção / grupo</th>'+_th('Volume','vol','p','num')+_th('Valor vendido','valor','p','num')+_th('Var.','var','p','num hm')+_th('A receber','rec','p','num hm')+_th('Lojas','lojas','p','num hm')+'</tr></thead><tbody>'
-      +P.slice(0,lim).map(function(p){ return '<tr><td><div class="tv-nm">'+_esc(p.descricao)+'</div><div class="tv-sm">Cód. '+_esc(p.codigo)+'</div></td><td class="hm tv-sm">'+_esc(p.secao)+'<br>'+_esc(p.grupo)+'</td>'
+      +P.slice(0,lim).map(function(p){ return '<tr class="tv-click'+(p.codigo===_st.prod?' tv-sel-row':'')+'" onclick="_TERC.verProd(\''+_esc(p.codigo)+'\')"><td><div class="tv-nm">'+_esc(p.descricao)+'</div><div class="tv-sm">Cód. '+_esc(p.codigo)+'</div></td><td class="hm tv-sm">'+_esc(p.secao)+'<br>'+_esc(p.grupo)+'</td>'
         +'<td class="num">'+_num(p.vol,1)+' <span class="tv-sm">'+_esc(p.un.toLowerCase())+'</span></td><td class="num"><b>'+_brl(p.valor)+'</b><div class="tv-sm">'+_num(p.valor/tot*100,1)+'%</div></td>'
         +'<td class="num hm">'+_varH(p.valor,p.valor_ant)+'</td><td class="num hm">'+_brl(p.rec)+'</td><td class="num hm">'+p.lojas+'</td></tr>'; }).join('')
       +'</tbody></table></div>'
@@ -34504,17 +34518,20 @@ var _TERC=(function(){
     if(!window.Chart||!_d) return;
     var brand=_cssv('--brand'), txt=_cssv('--text-secondary'), grid=_cssv('--border'), ter=_cssv('--text-tertiary'), dark=_cssv('--text');
     var base={ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{display:false} } };
-    var s=_d.serie||[];
+    var s=_d.serie||[], P1=_st.prod?_prodSel():null, mxS=Math.max.apply(null,s.map(function(x){ return +x.valor; }).concat([0]));
     if(_chSerie){ try{ _chSerie.destroy(); }catch(e){} }
     var cv=_el('tvCvSerie');
     if(cv) _chSerie=new Chart(cv.getContext('2d'),{ data:{ labels:s.map(function(x){ return _brC(x.dia); }), datasets:[
-        { type:'bar', label:'Valor vendido', data:s.map(function(x){ return +x.valor; }), backgroundColor:brand, borderRadius:3, maxBarThickness:38, order:2 },
-        { type:'line', label:'A receber', data:s.map(function(x){ return +x.rec; }), borderColor:dark, backgroundColor:dark, borderWidth:2, pointRadius:2, tension:.3, order:1 } ] },
+        { type:'bar', label:'Valor vendido', yAxisID:'y', data:s.map(function(x){ return +x.valor; }), backgroundColor:s.map(function(x){ return (P1&&+x.valor===mxS)?dark:brand; }), borderRadius:3, maxBarThickness:38, order:2 },
+        P1?{ type:'line', label:'Quantidade ('+P1.un.toLowerCase()+')', yAxisID:'y2', data:s.map(function(x){ return +x.vol; }), borderColor:'#A3A3A3', backgroundColor:'#A3A3A3', borderWidth:2, pointRadius:2, tension:.3, order:1 }
+          :{ type:'line', label:'A receber', yAxisID:'y', data:s.map(function(x){ return +x.rec; }), borderColor:dark, backgroundColor:dark, borderWidth:2, pointRadius:2, tension:.3, order:1 } ] },
       options:Object.assign({},base,{ interaction:{mode:'index',intersect:false},
         plugins:{ legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,color:txt,font:{size:11}}},
-          tooltip:{ callbacks:{ label:function(c){ return ' '+c.dataset.label+': '+_brl(c.parsed.y); }, afterBody:function(it){ var x=s[it[0].dataIndex]; return x?['Volume: '+_num(x.vol,1),'Lojas com venda: '+x.lojas]:[]; } } } },
-        scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:10},maxRotation:0,autoSkip:true} }, y:{ grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} } } }) });
-    var comp=(_st.rede||_st.loja)?(_d.secoes||[]).map(function(x){ return {r:x.secao,v:x.valor}; }):(_d.redes||[]).map(function(x){ return {r:x.rede,v:x.valor}; });
+          tooltip:{ callbacks:{ label:function(c){ return ' '+c.dataset.label+': '+(c.dataset.yAxisID==='y2'?_num(c.parsed.y,1):_brl(c.parsed.y)); }, afterBody:function(it){ var x=s[it[0].dataIndex]; return x?[SEM[_dowIso(x.dia)]+' · '+(P1?'':'volume '+_num(x.vol,1)+' · ')+x.lojas+' loja'+(x.lojas===1?'':'s')+' com venda']:[]; } } } },
+        scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:10},maxRotation:0,autoSkip:true} }, y:{ grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} },
+          y2:{ display:!!P1, position:'right', grid:{display:false}, border:{display:false}, ticks:{color:ter,font:{size:10}} } } }) });
+    var comp=P1?(_st.loja?(_d.redes||[]).map(function(x){ return {r:x.rede,v:x.valor}; }):(function(){ var L=(_d.lojas||[]).map(function(x){ return {r:x.nome,v:+x.valor}; }); if(L.length>7){ var o=L.slice(6).reduce(function(a,x){ return a+x.v; },0); L=L.slice(0,6).concat([{r:'Outras '+(L.length-6)+' lojas',v:o}]); } return L; })())
+      :(_st.rede||_st.loja)?(_d.secoes||[]).map(function(x){ return {r:x.secao,v:x.valor}; }):(_d.redes||[]).map(function(x){ return {r:x.rede,v:x.valor}; });
     var cores=[brand,_cssv('--text'),'#A3A3A3','#FB923C','#525252','#FDBA74','#D4D4D4','#9A3412'];
     if(_chRede){ try{ _chRede.destroy(); }catch(e){} }
     var cv2=_el('tvCvRede'), tot=comp.reduce(function(a,x){ return a+(+x.v||0); },0)||1;
@@ -34528,7 +34545,7 @@ var _TERC=(function(){
       options:Object.assign({},base,{ plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:function(c){ return ' Média: '+_brl(c.parsed.y); } } } },
         scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:11}} }, y:{ grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} } } }) });
   }
-  return { init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd };
+  return { init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, verProd:verProd, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd };
 })();
 window._TERC=_TERC;
 </script>
@@ -34593,6 +34610,17 @@ window._TERC=_TERC;
  #mod-terceirizadas .tv-busca{max-width:none;width:100%;}
  #mod-terceirizadas .tv-tab .panel-h{flex-wrap:wrap;}
 }
+#mod-terceirizadas .tv-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 10px;border-radius:6px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:600;max-width:360px;}
+#mod-terceirizadas .tv-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#mod-terceirizadas .tv-chip button{border:0;background:rgba(0,0,0,.2);color:#fff;width:24px;height:24px;border-radius:4px;font-size:16px;line-height:1;cursor:pointer;flex:none;}
+#mod-terceirizadas .tv-prodbar{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--brand);border-radius:6px;background:var(--s1);}
+#mod-terceirizadas .tv-prodbar>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+#mod-terceirizadas .tv-prodbar b{font-size:14px;}
+#mod-terceirizadas .tv-prodbar span{font-size:12px;color:var(--text-tertiary);}
+#mod-terceirizadas .tv-prodbar>svg{color:var(--brand);flex:none;}
+#mod-terceirizadas tr.tv-sel-row td{background:var(--s2);}
+#mod-terceirizadas tr.tv-sel-row td:first-child{box-shadow:inset 3px 0 0 var(--brand);}
+@media(max-width:640px){#mod-terceirizadas .tv-chip{max-width:100%;flex:1 1 100%;}#mod-terceirizadas .tv-prodbar{flex-wrap:wrap;}}
 </style>
 </body>
 </html>

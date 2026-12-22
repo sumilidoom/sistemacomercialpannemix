@@ -17,7 +17,7 @@ function addDias(iso: string, n: number) { const d = new Date(iso + 'T12:00:00Z'
 function diasEntre(a: string, b: string) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 86400000) }
 
 // base de vendas de um período, com o preço da tabela Sankhya da loja e a seção do produto
-function base(tx: any, ini: string, fim: string, rede: string | null, loja: string | null, secao: string | null) {
+function base(tx: any, ini: string, fim: string, rede: string | null, loja: string | null, secao: string | null, prod: string | null) {
   return tx`
     with lj as (
       select l.id, l.nome, l.cidade, l.codtab_sankhya, l.ativo, r.id rede_id, coalesce(r.nome,'Sem rede') rede
@@ -41,7 +41,8 @@ function base(tx: any, ini: string, fim: string, rede: string | null, loja: stri
     where not m.anulada and m.tipo = 'venda'
       and m.data_hora >= (${ini}::date::timestamp at time zone 'America/Fortaleza')
       and m.data_hora <  ((${fim}::date + 1)::timestamp at time zone 'America/Fortaleza')
-      and (${secao}::text is null or coalesce(d.nm_secao,'SEM SEÇÃO') = ${secao}::text)`
+      and (${secao}::text is null or coalesce(d.nm_secao,'SEM SEÇÃO') = ${secao}::text)
+      and (${prod}::text is null or p.codigo = ${prod}::text)`
 }
 
 Deno.serve(async (req) => {
@@ -55,12 +56,13 @@ Deno.serve(async (req) => {
     const rede = UUID.test(String(b.rede || '')) ? String(b.rede) : null
     const loja = UUID.test(String(b.loja || '')) ? String(b.loja) : null
     const secao = b.secao ? String(b.secao).slice(0, 80) : null
+    const prod = /^[0-9A-Za-z._-]{1,30}$/.test(String(b.prod || '')) ? String(b.prod) : null
     const n = diasEntre(ini, fim) + 1, aFim = addDias(ini, -1), aIni = addDias(aFim, -(n - 1))
 
     const out = await sql.begin('read only', async (tx: any) => {
       const [res] = await tx`
-        with v as (${base(tx, ini, fim, rede, loja, secao)}),
-        a as (${base(tx, aIni, aFim, rede, loja, secao)})
+        with v as (${base(tx, ini, fim, rede, loja, secao, prod)}),
+        a as (${base(tx, aIni, aFim, rede, loja, secao, prod)})
         select json_build_object(
           'tot', (select json_build_object('valor', round(sum(valor),2), 'vol', round(sum(q),3), 'rec', round(sum(rec),2), 'n', count(*),
                    'dias', count(distinct dia), 'lojas', count(distinct loja_id), 'prods', count(distinct codigo),
