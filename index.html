@@ -29445,12 +29445,19 @@ const _TEC = (function(){
   function _horInt(h){ return h&&h.ii&&h.fi?'intervalo '+h.ii+'–'+h.fi:''; }
   function _horTit(h){ return h?(h.fonte==='jornada'?'Jornada '+h.nome:'Horário no Sankhya')+': '+_horTxt(h)+(h.ii&&h.fi?' · '+_horInt(h):'')+(h.folga&&h.folga.length?' · folga: '+h.folga.join(', '):'')+(h.hsem?' · '+h.hsem+' por semana':''):''; }
   function _horFolga(t,dow){ var h=_horDe(t); return !!(h&&h.fd&&h.fd.indexOf(dow)>=0); }
+  // ── escalas especiais (ex.: fim de ano): num período, cada data é trabalho ('t') ou folga geral ('f') para todos os técnicos ──
+  function _espLista(){ return (_jorCfg().esp||[]); }
+  function _espDia(iso){ var L=_espLista(); for(var i=0;i<L.length;i++){ var e=L[i]; if(e.ini&&e.fim&&iso>=e.ini&&iso<=e.fim) return { e:e, st:(e.dias&&e.dias[iso])||'t' }; } return null; }
+  function _espFolga(iso){ var x=_espDia(iso); return !!(x&&x.st==='f'); }
+  function _folgaData(t,iso){ var x=_espDia(iso); if(x) return x.st==='f'; return _horFolga(t,_dowIso(iso)); }
+  function _espDatas(e){ var r=[]; if(!e||!e.ini||!e.fim||e.fim<e.ini) return r; var p=e.ini.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]);
+    for(var k=0;k<120;k++){ var iso=_iso(d.getFullYear(),d.getMonth(),d.getDate()); if(iso>e.fim) break; r.push(iso); d.setDate(d.getDate()+1); } return r; }
   function _horPill(t,sz){ var h=_horDe(t); if(!h) return '';
     return '<span class="tw-hr'+(h.fonte==='jornada'?' jr':'')+'" title="'+_esc(_horTit(h))+'">'+_ic('clock',sz||13)+' '+_horTxt(h)+'</span>'+(h.folga&&h.folga.length?'<small class="tw-fgl">Folga: '+h.folga.join(', ')+'</small>':''); }
 
   // ── tela de jornadas ──
   var _jorEd=null;
-  function jornadas(){ _jorEd=null; _jorRender(); }
+  function jornadas(){ _jorEd=null; _espEd=null; _jorRender(); }
   function _jorRender(){
     var c=_jorCfg(), pode=_pode(), cont={};
     Object.keys(c.tec||{}).forEach(function(k){ cont[c.tec[k]]=(cont[c.tec[k]]||0)+1; });
@@ -29473,10 +29480,11 @@ const _TEC = (function(){
     }
     _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox jr-box"><div class="tq-mh"><h3>Jornadas de trabalho</h3>'
       +'<div class="tq-hint" style="margin-top:4px">Horário e folgas de cada escala (5x2, 6x1…). O técnico com jornada definida usa ela; quem não tem usa o horário do Sankhya. Para definir a jornada de cada técnico, use a coluna <b>Horário</b> da aba Técnicos ou a ficha do técnico.</div></div>'
-      +'<div class="jr-body">'+form+(e?'':lista)+(pode&&!e?'<button class="btn btn-primary jr-nova" onclick="_TEC.jorEditar(\'\')">'+_ic('plus',15)+' Nova jornada</button>':'')+'</div>'
+      +'<div class="jr-body">'+(_espEd?_espHtml(pode):form+(e?'':lista)+(pode&&!e?'<button class="btn btn-primary jr-nova" onclick="_TEC.jorEditar(\'\')">'+_ic('plus',15)+' Nova jornada</button>':'')+(e?'':_espHtml(pode)))+'</div>'
       +'<div class="jr-ft"><button class="btn btn-secondary" onclick="_TEC.fecharModal()">Fechar</button></div></div></div>';
   }
   function jorEditar(id){
+    _espEd=null;
     if(id===null){ _jorEd=null; return _jorRender(); }
     var j=id?(_jorCfg().jornadas||[]).find(function(x){ return x.id===id; }):null;
     _jorEd=j?JSON.parse(JSON.stringify(j)):{ id:'', nome:'', ini:'06:00', fim:'15:24', ii:'12:00', fi:'13:00', folga:[7] };
@@ -29518,8 +29526,72 @@ const _TEC = (function(){
       _jorAtualizarTelas();
     }catch(err){ _avisar('Erro ao salvar: '+err.message,'err'); }
   }
+  function _espFaixa(dias){
+    var vis=[]; (dias||[]).forEach(function(iso){ var q=_espDia(iso); if(q&&vis.indexOf(q.e)<0) vis.push(q.e); });
+    return vis.map(function(e){ var fg=_espDatas(e).filter(function(iso){ return (e.dias||{})[iso]==='f'; });
+      return '<div class="tq-espb"><span class="ic">'+_ic('calendar',16)+'</span><div class="i"><b>'+_esc(e.nome)+'</b> · '+_dtBR(e.ini).slice(0,5)+' a '+_dtBR(e.fim).slice(0,5)
+        +'<small>Folga geral: '+(fg.length?fg.map(function(iso){ return DIAS[_dowIso(iso)]+' '+_dtBR(iso).slice(0,5); }).join(', '):'nenhuma')+'. Nos demais dias todos trabalham. Nas folgas as lojas da escala semanal não são visitadas.'+(e.obs?' '+_esc(e.obs):'')+'</small></div>'
+        +(_pode()?'<button class="btn btn-secondary btn-sm" onclick="_TEC.espAbrir(\''+e.id+'\')">Editar</button>':'')+'</div>'; }).join('');
+  }
+  var _espEd=null;
+  function espAbrir(id){ _jorEd=null; _espEd=null; if(id!==undefined&&id!==null) return espEditar(id); _jorRender(); }
+  function espEditar(id){
+    if(id===null){ _espEd=null; return _jorRender(); }
+    var e=id?_espLista().find(function(x){ return x.id===id; }):null;
+    _espEd=e?JSON.parse(JSON.stringify(e)):{ id:'', nome:'', ini:_hojeIso(), fim:_hojeIso(), obs:'', dias:{} };
+    _espEd.dias=_espEd.dias||{}; _jorEd=null; _jorRender();
+  }
+  function espCampo(k,v){ if(!_espEd) return; _espEd[k]=v; if(k==='ini'||k==='fim') _jorRender(); }
+  function espDia(iso){ if(!_espEd) return; var d=_espEd.dias; if(d[iso]==='f') delete d[iso]; else d[iso]='f'; _jorRender(); }
+  async function espSalvar(){
+    var e=_espEd; if(!e) return; ['nome','obs'].forEach(function(k){ var i=_el('esp_'+k); if(i) e[k]=i.value; });
+    e.nome=String(e.nome||'').trim();
+    if(!e.nome){ _avisar('Dê um nome para a escala especial','err'); return; }
+    if(!e.ini||!e.fim||e.fim<e.ini){ _avisar('Confira as datas de início e fim','err'); return; }
+    var ds=_espDatas(e); if(ds.length>=120){ _avisar('O período pode ter no máximo 120 dias','err'); return; }
+    var dias={}; ds.forEach(function(iso){ if(e.dias[iso]==='f') dias[iso]='f'; });
+    var choque=_espLista().find(function(x){ return x.id!==e.id&&!(x.fim<e.ini||x.ini>e.fim); });
+    if(choque){ _avisar('Esse período se sobrepõe a "'+choque.nome+'"','err'); return; }
+    try{
+      await _carregarJor(); var c=JSON.parse(JSON.stringify(_jorCfg())); c.esp=c.esp||[];
+      var reg={ id:e.id||('e'+Date.now().toString(36)), nome:e.nome, ini:e.ini, fim:e.fim, obs:String(e.obs||'').trim(), dias:dias };
+      var i=c.esp.findIndex(function(x){ return x.id===reg.id; }); if(i>=0) c.esp[i]=reg; else c.esp.push(reg);
+      await _salvarJor(c); _espEd=null; _avisar('Escala especial salva','ok'); _jorRender(); _jorAtualizarTelas();
+    }catch(err){ _avisar('Erro ao salvar: '+err.message,'err'); }
+  }
+  async function espExcluir(id){
+    var e=_espLista().find(function(x){ return x.id===id; }); if(!e) return;
+    if(!confirm('Excluir a escala especial "'+e.nome+'"?\n\nOs técnicos voltam a seguir a jornada normal nesses dias.')) return;
+    try{ await _carregarJor(); var c=JSON.parse(JSON.stringify(_jorCfg())); c.esp=(c.esp||[]).filter(function(x){ return x.id!==id; });
+      await _salvarJor(c); _avisar('Escala especial excluída','ok'); _jorRender(); _jorAtualizarTelas();
+    }catch(err){ _avisar('Erro: '+err.message,'err'); }
+  }
+  function _espHtml(pode){
+    var e=_espEd;
+    if(e){ var ds=_espDatas(e), nf=ds.filter(function(iso){ return e.dias[iso]==='f'; }).length;
+      return '<div class="jr-form"><h4>'+(e.id?'Editar escala especial':'Nova escala especial')+'</h4>'
+        +'<div class="tq-field"><label>Nome</label><input class="tq-in" id="esp_nome" value="'+_esc(e.nome||'')+'" placeholder="Ex.: Escala de fim de ano" oninput="_TEC.espCampo(\'nome\',this.value)"></div>'
+        +'<div class="jr-g4" style="grid-template-columns:1fr 1fr"><div class="tq-field"><label>De</label><input class="tq-in" type="date" value="'+_esc(e.ini)+'" onchange="_TEC.espCampo(\'ini\',this.value)"></div><div class="tq-field"><label>Até</label><input class="tq-in" type="date" value="'+_esc(e.fim)+'" onchange="_TEC.espCampo(\'fim\',this.value)"></div></div>'
+        +'<div class="tq-field"><label>Toque nos dias de folga geral (os outros são dias de trabalho)</label><div class="es-g">'
+        +(ds.length&&ds.length<120?ds.map(function(iso){ var f=e.dias[iso]==='f', fe=_feriado(iso);
+            return '<button class="'+(f?'f':'')+'" onclick="_TEC.espDia(\''+iso+'\')" title="'+_esc(fe?_ferTxt(fe):'')+'"><small>'+DIAS[_dowIso(iso)]+'</small><b>'+_dtBR(iso).slice(0,5)+'</b><span>'+(f?'Folga':'Trabalho')+'</span>'+(fe?'<i>'+_esc(fe.c)+'</i>':'')+'</button>'; }).join('')
+          :'<div class="tq-hint">Escolha um período válido.</div>')+'</div></div>'
+        +'<div class="tq-field"><label>Observação (sai na arte da escala)</label><input class="tq-in" id="esp_obs" value="'+_esc(e.obs||'')+'" placeholder="Ex.: Seg 11/01 volta a escala normal." oninput="_TEC.espCampo(\'obs\',this.value)"></div>'
+        +'<div class="jr-res">'+ds.length+' dias · <b>'+(ds.length-nf)+' de trabalho</b> · '+nf+' de folga geral · vale para todos os técnicos</div>'
+        +'<div class="jr-bt"><button class="btn btn-secondary" onclick="_TEC.espEditar(null)">Cancelar</button><button class="btn btn-primary" onclick="_TEC.espSalvar()">Salvar escala especial</button></div></div>';
+    }
+    var L=_espLista().slice().sort(function(a,b){ return a.ini<b.ini?-1:1; });
+    return '<h4 class="jr-sec">Escalas especiais <small>Períodos como fim de ano e feriados: definem, dia a dia, trabalho ou folga para todos os técnicos, no lugar da jornada.</small></h4>'
+      +(L.length?L.map(function(x){ var ds=_espDatas(x);
+        return '<div class="jr-it"><div class="jr-i"><b>'+_esc(x.nome)+'</b><span>'+_ic('calendar',13)+' '+_dtBR(x.ini)+' a '+_dtBR(x.fim)+'</span>'
+          +'<div class="jr-dias">'+ds.map(function(iso){ return '<i class="'+((x.dias||{})[iso]==='f'?'f':'')+'" title="'+((x.dias||{})[iso]==='f'?'Folga':'Trabalho')+'">'+DIAS[_dowIso(iso)]+' '+(+iso.slice(8))+'</i>'; }).join('')+'</div>'
+          +(x.obs?'<small>'+_esc(x.obs)+'</small>':'')+'</div>'
+          +(pode?'<div class="jr-ac"><button class="btn btn-secondary btn-sm" onclick="_TEC.espEditar(\''+x.id+'\')">Editar</button><button class="btn btn-ghost btn-sm" onclick="_TEC.espExcluir(\''+x.id+'\')">Excluir</button></div>':'')+'</div>'; }).join('')
+        :'<div class="tq-vazio" style="padding:14px">Nenhuma escala especial.</div>')
+      +(pode?'<button class="btn btn-secondary jr-nova" onclick="_TEC.espEditar(\'\')">'+_ic('plus',15)+' Nova escala especial</button>':'');
+  }
   function _jorAtualizarTelas(){
-    if(_aba==='escala') _renderEscala(); else if(_aba==='tecnicos') _renderTecnicos();
+    if(_aba==='escala') _renderEscala(); else if(_aba==='tecnicos') _renderTecnicos(); else if(_aba==='cal') _renderCal();
     var dw=_el('tqDrawer'); if(dw&&dw.classList.contains('on')&&_tecAberto) abrirTec(_tecAberto);
   }
   function _jorSelect(t){
@@ -29938,7 +30010,7 @@ const _TEC = (function(){
               +'<em>'+(i+1)+'</em><span onclick="_TEC.abrirLoja(\''+l.id+'\')">'+_esc(l.n)+'</span>'+(tu&&tu!=='integral'?'<i>'+(tu==='manha'?'M':'T')+'</i>':'')
               +(pode?'<button class="tq-x" title="Remover" onclick="_TEC.semTirar(\''+t.id+'\',\''+l.id+'\',\''+iso+'\')">'+_ic('x',14)+'</button>':'')+'</div>'; }).join('')
           +(d.ordem.length>1||alto?'<div class="tw-cf'+(alto?' alto':'')+'">'+(d.km?'≈ '+_num(d.km)+' km':'')+(alto?(d.ordem.length>LIM_LOJAS?' · dia cheio':' · rota longa'):'')+'</div>':'')
-          +(_horFolga(t,d.dow)?(d.ordem.length?'<div class="tw-cf alto">Dia de folga dele</div>':'<div class="tw-fg" title="'+_esc(_horTit(_horDe(t)))+'">Folga</div>'):'')
+          +(_folgaData(t,d.iso)?(d.ordem.length?'<div class="tw-cf alto">Dia de folga dele</div>':(_espDia(d.iso)?'<div class="tw-fg esp" title="'+_esc(_espDia(d.iso).e.nome)+'">Folga · '+_esc(_espDia(d.iso).e.nome)+'</div>':'<div class="tw-fg" title="'+_esc(_horTit(_horDe(t)))+'">Folga</div>')):'')
           +(pode?'<button class="tw-add" onclick="_TEC.semAdd(\''+t.id+'\',\''+iso+'\')" title="Adicionar loja">'+_ic('plus',16)+'<span>Loja</span></button>':'')
           +'</div></td>';
       });
@@ -29960,9 +30032,10 @@ const _TEC = (function(){
         +'<span class="'+(nDesc?'neg':'')+'" title="Lojas de prioridade alta que ficam sem técnico em algum dia da semana"><b>'+nDesc+'</b> prioritárias sem técnico</span>'
         +(pes?'<span class="neg"><b>'+pes+'</b> dias sobrecarregados</span>':'')
         +'<span class="grow"></span><span class="tw-leg"><i class="fx"></i>toda semana <i class="dt"></i>só nesta data <i class="tu">M/T</i>manhã/tarde '+_ic('clock',12)+' horário</span></div>';
+    h+=_espFaixa(dias);
     h+=tecs.length?'<div class="panel tw-wrap"><table class="tw-g"><thead><tr><th class="tw-tc">Técnico</th>'+dias.map(function(iso){ var dw=_dowIso(iso), e=evDia[iso]||[];
         var fe=_feriado(iso);
-        return '<th class="'+(iso===hoje?'hoje':'')+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="'+_esc((fe?_ferTxt(fe)+' — ':'')+'Ver o dia: eventos, técnicos e lojas sem cobertura')+'"><span>'+DIAS[dw]+'</span><b>'+_dtBR(iso).slice(0,5)+'</b>'+(fe?'<em class="fer" title="'+_esc(_ferTxt(fe))+'">'+_esc(fe.c)+'</em>':'')
+        return '<th class="'+(iso===hoje?'hoje':'')+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(_espFolga(iso)?' espf':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="'+_esc((fe?_ferTxt(fe)+' — ':'')+'Ver o dia: eventos, técnicos e lojas sem cobertura')+'"><span>'+DIAS[dw]+'</span><b>'+_dtBR(iso).slice(0,5)+'</b>'+(fe?'<em class="fer" title="'+_esc(_ferTxt(fe))+'">'+_esc(fe.c)+'</em>':'')+(_espFolga(iso)?'<em class="espf" title="'+_esc(_espDia(iso).e.nome)+'">Folga geral</em>':'')
           +(e.length?'<i title="'+_esc(e.map(function(v){ return (EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||''); }).join(' | '))+'">'+_ic((EVT[e[0].tipo]||EVT.outro)[0],12)+'</i>':'')+'</th>'; }).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
       :'<div class="panel">'+_vazio('users',q?'Nenhum técnico com esse nome.':'Nenhum técnico em uso. Marque técnicos como "Em uso" na aba Técnicos.')+'</div>';
     h+=pode?'<p class="tw-tip">Clique em <b>+</b> no dia para escalar uma loja. Para técnicos de escala fixa, você escolhe se a loja vale <b>toda semana</b> ou <b>só naquela data</b>. Clique no dia do cabeçalho para ver eventos e lojas sem cobertura.</p>':'';
@@ -29979,7 +30052,7 @@ const _TEC = (function(){
     _modalCtx={ modo:'sem', tid:tid, iso:iso, d:dow, cen:cen };
     _el('tqModal').innerHTML='<div class="tq-modal" onclick="if(event.target===this)_TEC.fecharModal()"><div class="tq-mbox"><div class="tq-mh">'
       +'<h3>'+_esc(_curto(t.nome))+' · '+DIA_L[dow]+', '+_dtBR(iso).slice(0,5)+'</h3>'
-      +(_horDe(t)?'<div class="tq-hint" style="margin-top:4px">'+_ic('clock',12)+' Trabalha '+_horTxt(_horDe(t))+(_horDe(t).ii?' ('+_horInt(_horDe(t))+')':'')+(_horFolga(t,dow)?' · <b style="color:var(--red)">folga neste dia</b>':'')+'</div>':'')
+      +(_horDe(t)?'<div class="tq-hint" style="margin-top:4px">'+_ic('clock',12)+' Trabalha '+_horTxt(_horDe(t))+(_horDe(t).ii?' ('+_horInt(_horDe(t))+')':'')+(_folgaData(t,iso)?' · <b style="color:var(--red)">folga neste dia'+(_espDia(iso)?' ('+_esc(_espDia(iso).e.nome)+')':'')+'</b>':'')+'</div>':'')
       +'<div class="tw-opt" id="tqWkOpt"></div>'
       +'<input class="tq-in" style="width:100%;margin-top:10px" id="tqMQ" placeholder="Buscar loja, código ou cidade" oninput="_TEC.filtrarModal(this.value)" autocomplete="off">'
       +'<div class="tq-hint" style="margin-top:8px">'+(ref.length?'Ordenadas pela distância das lojas que ele já atende.':(cen?'Ordenadas pela distância da casa do técnico.':'Ordenadas pelo volume comprado.'))+' Ponto vermelho: loja ativa sem técnico.</div></div><div class="tq-ml" id="tqML"></div></div></div>';
@@ -30076,8 +30149,8 @@ const _TEC = (function(){
   }
   // técnicos e lojas de um dia: escala fixa (técnicos de regime fixo) + escala por data
   function _escalaDia(iso,dd){
-    var dow=_dowIso(iso), por={}; dd=dd||_cal.dados;
-    (_d.escala||[]).forEach(function(e){ var t=_tecById[e.t]; if(!t||t.rg==='rotativa'||e.d!==dow||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'fixa', tu:e.tu }); });
+    var dow=_dowIso(iso), por={}, fg=_espFolga(iso); dd=dd||_cal.dados;
+    (_d.escala||[]).forEach(function(e){ var t=_tecById[e.t]; if(fg||!t||t.rg==='rotativa'||e.d!==dow||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'fixa', tu:e.tu }); });
     ((dd&&dd.escala_data)||[]).forEach(function(e){ if(e.dt!==iso||!_tecById[e.t]||!_locById[e.l]) return; (por[e.t]=por[e.t]||[]).push({ l:e.l, tipo:'data', tu:e.tu, id:e.id }); });
     return por;
   }
@@ -30085,7 +30158,7 @@ const _TEC = (function(){
   function _resumoDia(iso,dd){
     var por=_escalaDia(iso,dd), cob={}, dow=_dowIso(iso), desc={ alta:[], media:[], baixa:[] };
     Object.keys(por).forEach(function(t){ por[t].forEach(function(x){ cob[x.l]=1; }); });
-    (_d.locais||[]).forEach(function(l){ if(l.pr&&_exigeNoDia(l,dow)&&!cob[l.id]) desc[l.pr].push(l); });
+    if(!_espFolga(iso)) (_d.locais||[]).forEach(function(l){ if(l.pr&&_exigeNoDia(l,dow)&&!cob[l.id]) desc[l.pr].push(l); });
     return { por:por, tecs:Object.keys(por).length, lojas:Object.keys(cob).length, desc:desc,
              eventos:(((dd||_cal.dados)&&(dd||_cal.dados).eventos)||[]).filter(function(v){ return v.dt===iso; }) };
   }
@@ -30111,6 +30184,7 @@ const _TEC = (function(){
       +'<div class="tw-sum"><span><b>'+_tecsEmUso().length+'</b> técnicos</span><span><b>'+ev.length+'</b> eventos no mês</span><span title="'+_esc(ferT)+'"><b>'+ferM.length+'</b> '+(ferM.length===1?'feriado nacional':'feriados nacionais')+(ferM.length&&ferM.length<=3?' <span class="tq-mut">('+_esc(ferT)+')</span>':'')+'</span>'+(facM.length?'<span title="'+_esc(facT)+'"><b>'+facM.length+'</b> '+(facM.length===1?'ponto facultativo':'pontos facultativos')+'</span>':'')+'<span class="'+(descAlta?'neg':'')+'"><b>'+descAlta+'</b> dias com prioritária sem técnico</span>'+(semPrio?'<span class="tq-mut" title="Defina a prioridade no painel da loja">'+_num(semPrio)+' lojas ativas sem prioridade</span>':'')+'</div>'
       +'<div class="pg-bar"><div class="seg"><button class="'+(_calView==='quadro'?'on':'')+'" onclick="_TEC.calView(\'quadro\')">Quadro por técnico</button><button class="'+(_calView==='mes'?'on':'')+'" onclick="_TEC.calView(\'mes\')">Mês</button></div><span class="grow"></span>'
       +(_calView==='quadro'?'<input class="tq-in tq-w220" id="tqCalQ" placeholder="Filtrar técnico" value="'+_esc(_calQ)+'" oninput="_TEC.calBusca(this.value)">':'')+'</div>';
+    h+=_espFaixa(dias);
     h+=_calView==='quadro'?_quadroHtml(dias):_gradeHtml(dias);
     box.innerHTML=h+'</div>';
     if(_calView==='quadro') _ligarSelecao();
@@ -30127,8 +30201,8 @@ const _TEC = (function(){
     var h='<div class="tq-qwrap"><table class="tq-q" id="tqQ"><thead><tr><th class="tc">Técnico <small>'+(pode?'clique ou arraste nos dias para escalar':'')+'</small></th>';
     dias.forEach(function(iso){ var dw=_dowIso(iso), e=evDia[iso]||[];
       var fe=_feriado(iso);
-      h+='<th class="d'+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(iso===hoje?' hoje':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="'+_esc(DIA_L[dw]+' '+_dtBR(iso)+(fe?' — '+_ferTxt(fe):'')+(e.length?' — '+e.map(function(v){ return (EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||''); }).join(' | '):''))+'">'
-        +'<small>'+DIAS[dw]+'</small><b>'+(+iso.slice(8))+'</b>'+(fe?'<u>'+(fe.fac?'PF':'FER')+'</u>':'')+(e.length?'<i>'+_ic((EVT[e[0].tipo]||EVT.outro)[0],11)+'</i>':'')+'</th>'; });
+      h+='<th class="d'+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(_espFolga(iso)?' espf':'')+(iso===hoje?' hoje':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" title="'+_esc(DIA_L[dw]+' '+_dtBR(iso)+(fe?' — '+_ferTxt(fe):'')+(e.length?' — '+e.map(function(v){ return (EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||''); }).join(' | '):''))+'">'
+        +'<small>'+DIAS[dw]+'</small><b>'+(+iso.slice(8))+'</b>'+(fe?'<u>'+(fe.fac?'PF':'FER')+'</u>':'')+(_espFolga(iso)?'<u class="fg">FOLGA</u>':'')+(e.length?'<i>'+_ic((EVT[e[0].tipo]||EVT.outro)[0],11)+'</i>':'')+'</th>'; });
     h+='</tr></thead><tbody>';
     if(!tecs.length) h+='<tr><td class="tc" colspan="'+(dias.length+1)+'"><div class="tq-vazio">Nenhum técnico em uso.</div></td></tr>';
     tecs.forEach(function(t){
@@ -30136,16 +30210,18 @@ const _TEC = (function(){
       var cells=dias.map(function(iso){ var it=_itensTD(t.id,iso), dw=_dowIso(iso), n=it.length, temData=it.some(function(x){ return x.tipo==='data'; });
         tot+=n; var sel=_sel&&_sel.t===t.id&&_sel.datas.indexOf(iso)>=0;
         var fe=_feriado(iso);
-        return '<td class="c'+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(iso===hoje?' hoje':'')+(sel?' sel':'')+'" data-t="'+t.id+'" data-iso="'+iso+'" title="'+_esc((fe?_ferTxt(fe)+'\n':'')+(n?it.map(function(x){ return (_locById[x.l]||{}).n+(x.tipo==='data'?' (data)':''); }).join('\n'):'Sem lojas'))+'">'
+        var fg=_folgaData(t,iso);
+        return '<td class="c'+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(fg?' tfg':'')+(iso===hoje?' hoje':'')+(sel?' sel':'')+'" data-t="'+t.id+'" data-iso="'+iso+'" title="'+_esc((fe?_ferTxt(fe)+'\n':'')+(fg?'Folga'+(_espDia(iso)?' · '+_espDia(iso).e.nome:'')+'\n':'')+(n?it.map(function(x){ return (_locById[x.l]||{}).n+(x.tipo==='data'?' (data)':''); }).join('\n'):'Sem lojas'))+'">'
           +(n?'<span class="bb'+(temData?' dt':'')+'" style="--c:'+cor+'">'+n+'</span>':'')+'</td>'; }).join('');
       h+='<tr><td class="tc"><div class="tn" onclick="_TEC.abrirTec(\''+t.id+'\')"><span class="av" style="background:'+cor+'">'+_esc(_iniciais(t.nome))+'</span><div><b>'+_esc(_curto(t.nome))+'</b><small>'+(t.rg==='rotativa'?'Rotativa':'Fixa')+' · '+tot+' visitas no mês</small></div></div></td>'+cells+'</tr>';
     });
     // linha de descobertas
     h+='<tr class="rodape"><td class="tc"><div class="tn"><span class="av" style="background:var(--red)">!</span><div><b>Prioritárias sem técnico</b><small>clique no dia para ver</small></div></div></td>'
       +dias.map(function(iso){ var r=_resumoDia(iso), a=r.desc.alta.length, o=r.desc.media.length+r.desc.baixa.length;
+        if(_espFolga(iso)) return '<td class="c tfg" onclick="_TEC.abrirDia(\''+iso+'\')" title="Folga geral">–</td>';
         return '<td class="c'+(_dowIso(iso)>=6?' fds':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')">'+(a?'<span class="dsc a">'+a+'</span>':(o?'<span class="dsc">'+o+'</span>':'<span class="ok">'+_ic('check',13)+'</span>'))+'</td>'; }).join('')+'</tr>';
     h+='</tbody></table></div>';
-    h+='<div class="tq-qleg"><span><span class="bb" style="--c:#1f77b4">3</span> lojas da escala semanal</span><span><span class="bb dt" style="--c:#1f77b4">3</span> inclui escala por data</span><span><span class="dsc a">2</span> alta prioridade descoberta</span><span>'+_ic('star',12)+' evento no dia</span><span><u class="lg">FER</u> feriado nacional</span><span><u class="lg fac">PF</u> ponto facultativo</span></div>';
+    h+='<div class="tq-qleg"><span><span class="bb" style="--c:#1f77b4">3</span> lojas da escala semanal</span><span><span class="bb dt" style="--c:#1f77b4">3</span> inclui escala por data</span><span><span class="dsc a">2</span> alta prioridade descoberta</span><span>'+_ic('star',12)+' evento no dia</span><span><u class="lg">FER</u> feriado nacional</span><span><u class="lg fac">PF</u> ponto facultativo</span><span><i class="lgfg"></i> folga do técnico</span></div>';
     return h;
   }
   function _ligarSelecao(){
@@ -30224,13 +30300,14 @@ const _TEC = (function(){
     for(var b=1;b<pri;b++) h+='<div class="tq-cd fora"></div>';
     dias.forEach(function(iso){ var r=_resumoDia(iso), dw=_dowIso(iso), ts=Object.keys(r.por), a=r.desc.alta.length, o=r.desc.media.length+r.desc.baixa.length;
       var fe=_feriado(iso);
-      h+='<div class="tq-cd'+(iso===hoje?' hoje':'')+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(iso<hoje?' passado':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" role="button" tabindex="0">'
+      h+='<div class="tq-cd'+(iso===hoje?' hoje':'')+(dw>=6?' fds':'')+(fe?(fe.fac?' fac':' fer'):'')+(_espFolga(iso)?' espf':'')+(iso<hoje?' passado':'')+'" onclick="_TEC.abrirDia(\''+iso+'\')" role="button" tabindex="0">'
         +'<div class="n"><span>'+(+iso.slice(8))+'</span>'+(iso===hoje?'<em>hoje</em>':'')+(a?'<i class="dsc a" title="'+a+' de alta prioridade sem técnico">'+a+'</i>':'')+'</div>'
         +(fe?'<div class="fer" title="'+_esc(_ferTxt(fe))+'">'+_ic('flag',11)+' '+_esc(fe.n)+'</div>':'')
+        +(_espFolga(iso)?'<div class="espf" title="'+_esc(_espDia(iso).e.nome)+'">Folga geral</div>':'')
         +r.eventos.slice(0,2).map(function(v){ var t=EVT[v.tipo]||EVT.outro; return '<div class="ev ev-'+v.tipo+'" title="'+_esc(t[1]+' · '+(v.nome||'')+(v.obs?' — '+v.obs:''))+'">'+_ic(t[0],11)+' '+_esc(_curtoLoja(v.nome))+'</div>'; }).join('')
         +(r.eventos.length>2?'<div class="ev ev-outro">+'+(r.eventos.length-2)+'</div>':'')
         +'<div class="avs">'+ts.slice(0,7).map(function(t){ return '<span class="av" style="background:'+_cr(t)+'" title="'+_esc(_cap(_tecById[t].nome)+' · '+r.por[t].length+' loja(s)')+'">'+_esc(_iniciais(_tecById[t].nome))+'</span>'; }).join('')+(ts.length>7?'<span class="av mais">+'+(ts.length-7)+'</span>':'')+'</div>'
-        +'<div class="st">'+(r.tecs?r.lojas+' lojas'+(o&&!a?' · <span style="color:var(--orange)">'+o+' descob.</span>':''):'<span style="color:var(--text-tertiary)">sem escala</span>')+'</div></div>'; });
+        +'<div class="st">'+(r.tecs?r.lojas+' lojas'+(o&&!a?' · <span style="color:var(--orange)">'+o+' descob.</span>':''):(_espFolga(iso)?'<span style="color:var(--text-tertiary)">ninguém em campo</span>':'<span style="color:var(--text-tertiary)">sem escala</span>'))+'</div></div>'; });
     return h+'</div>';
   }
   function _curtoLoja(n){ n=String(n||''); return n.length>22?n.slice(0,21)+'…':n; }
@@ -30239,7 +30316,7 @@ const _TEC = (function(){
   // ── painel do dia ──
   function abrirDia(iso){
     _diaAberto=iso; var r=_resumoDia(iso), pode=_pode(), dw=_dowIso(iso);
-    var h='<div class="tq-dh"><div class="i"><h3>'+DIA_L[dw]+', '+_dtBR(iso)+'</h3><p>'+r.tecs+' técnico(s) em campo · '+r.lojas+' loja(s) atendida(s)</p>'+(_feriado(iso)?'<span class="tq-ferb'+(_feriado(iso).fac?' fac':'')+'">'+_ic('flag',12)+' '+_esc(_ferTxt(_feriado(iso)))+'</span>':'')+'</div><button class="tq-dx" onclick="_TEC.fecharDrawer()" aria-label="Fechar">'+_ic('x',14)+'</button></div><div class="tq-db">';
+    var h='<div class="tq-dh"><div class="i"><h3>'+DIA_L[dw]+', '+_dtBR(iso)+'</h3><p>'+r.tecs+' técnico(s) em campo · '+r.lojas+' loja(s) atendida(s)</p>'+(_feriado(iso)?'<span class="tq-ferb'+(_feriado(iso).fac?' fac':'')+'">'+_ic('flag',12)+' '+_esc(_ferTxt(_feriado(iso)))+'</span>':'')+(_espDia(iso)?'<span class="tq-ferb esp">'+_esc(_espDia(iso).e.nome)+' · '+(_espFolga(iso)?'folga geral':'dia de trabalho')+'</span>':'')+'</div><button class="tq-dx" onclick="_TEC.fecharDrawer()" aria-label="Fechar">'+_ic('x',14)+'</button></div><div class="tq-db">';
     // eventos
     h+='<div class="tq-ds"><h4>Eventos do dia</h4>'+(r.eventos.length?r.eventos.map(function(v){ var t=EVT[v.tipo]||EVT.outro;
         return '<div class="tq-asg"><span class="tq-evic">'+_ic(t[0],16)+'</span><div class="i"><b>'+_esc(t[1])+' · '+_esc(v.nome||'')+'</b><small>'+_esc(v.obs||'')+(v.por?(v.obs?' · ':'')+'por '+_esc(v.por):'')+'</small></div>'
@@ -30365,6 +30442,11 @@ const _TEC = (function(){
     +'.rx-lj a{color:#737373;text-decoration:none;}'
     +'.rx-tu{flex:none;font-size:11px;font-weight:800;color:#C2410C;background:#FFEDD5;border-radius:999px;padding:3px 9px;margin-top:2px;}'
     +'.rx-folga{margin:0 30px;padding:12px 16px;border-radius:10px;background:#F5F5F5;font-size:13px;color:#525252;}'
+    +'.rx-folga+.rx-folga{margin-top:8px;}'
+    +'.rx-esp{border-color:#171717;background:#FAFAFA;color:#262626;}.rx-esp b{color:#171717!important;}'
+    +'.rx-ed{display:inline-block;margin:6px 6px 0 0;padding:4px 9px;border-radius:6px;background:#DCFCE7;color:#166534;font-size:12.5px;font-weight:600;}'
+    +'.rx-ed.f{background:#E5E5E5;color:#404040;}'
+    +'.rx-eo{margin-top:8px;font-size:12.5px;color:#525252;}'
     +'.rx-folga b{color:#0A0A0A;}'
     +'.rx-ft{display:flex;justify-content:space-between;gap:12px;padding:16px 30px 20px;margin-top:18px;background:#FAFAFA;border-top:1px solid #EDEDED;font-size:11px;color:#8A8A8A;}'
     +'@media print{@page{margin:10mm}.rx{width:100%;page-break-after:always}.rx:last-child{page-break-after:auto}.rx-hd,.rx-hd:after,.rx-dt,.rx-lj em,.rx-tu,.rx-ev,.rx-folga,.rx-ft{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
@@ -30406,7 +30488,7 @@ const _TEC = (function(){
     var tecs=_rel.tid?[_tecById[_rel.tid]]:_tecsEmUso();
     var porTec=tecs.map(function(t){
       var dias=datas.map(function(iso){ var dow=_dowIso(iso), it=[];
-        if(t.rg!=='rotativa') (_escTec[t.id]||[]).forEach(function(e){ if(e.d===dow&&_locById[e.l]) it.push({ l:e.l, tu:e.tu }); });
+        if(t.rg!=='rotativa'&&!_espFolga(iso)) (_escTec[t.id]||[]).forEach(function(e){ if(e.d===dow&&_locById[e.l]) it.push({ l:e.l, tu:e.tu }); });
         (dados.escala_data||[]).forEach(function(e){ if(e.t===t.id&&e.dt===iso&&_locById[e.l]&&!it.some(function(x){ return x.l===e.l; })) it.push({ l:e.l, tu:e.tu }); });
         var casa=_casa(t), r=_roteiro(it.map(function(x){ return _locById[x.l]; }),casa), tu={}; it.forEach(function(x){ tu[x.l]=x.tu; });
         return { iso:iso, dow:dow, ordem:r.ordem, km:r.km, kmCasa:r.kmCasa, volta:r.volta, casa:casa, tu:tu }; });
@@ -30417,12 +30499,15 @@ const _TEC = (function(){
   function _relCard(R,x,comLinks){
     var t=x.t, logo=_logoBranco(), u={};
     x.dias.forEach(function(d){ d.ordem.forEach(function(l){ u[l.id]=1; }); });
-    var emCampo=x.dias.filter(function(d){ return d.ordem.length; }), folga=x.dias.filter(function(d){ return !d.ordem.length&&d.dow!==7; });
+    var emCampo=x.dias.filter(function(d){ return d.ordem.length; }), fgs=x.dias.filter(function(d){ return _folgaData(t,d.iso); }), folga=x.dias.filter(function(d){ return !d.ordem.length&&d.dow!==7&&!_folgaData(t,d.iso); });
+    var esps=[]; x.dias.forEach(function(d){ var q=_espDia(d.iso); if(q&&esps.indexOf(q.e)<0) esps.push(q.e); });
     var h='<div class="rx"><div class="rx-hd"><div class="rx-top">'+(logo?'<img class="rx-logo" src="'+logo+'" alt="Pannemix">':'<b style="font-size:20px">Pannemix</b>')+'<span class="rx-tag">ESCALA SEMANAL</span></div>'
       +'<div class="rx-tt">'+_esc(_cap(t.nome))+'</div><div class="rx-sb">'+_relPeriodo(R)+(_horDe(t)?'<span class="rx-hr">Horário '+_horTxt(_horDe(t))+(_horDe(t).ii?' · intervalo '+_horDe(t).ii+'–'+_horDe(t).fi:'')+'</span>':'')+'</div></div>'
       +'<div class="rx-res"><div><b>'+x.vis+'</b><span>visitas</span></div><div><b>'+emCampo.length+'</b><span>dias em campo</span></div><div><b>'+Object.keys(u).length+'</b><span>lojas</span></div></div>';
     var evs=R.eventos.filter(function(v){ return !v.l||u[v.l]; });
     if(evs.length) h+='<div class="rx-ev"><b>EVENTOS DA SEMANA</b>'+evs.map(function(v){ var e=EVT[v.tipo]||EVT.outro; return DIAS[_dowIso(v.dt)]+' '+_dtBR(v.dt).slice(0,5)+' · '+_esc(e[1])+' · <b style="display:inline;letter-spacing:0;font-size:13px;color:#7C2D12">'+_esc(v.nome||'')+'</b>'+(v.obs?' — '+_esc(v.obs):''); }).join('<br>')+'</div>';
+    esps.forEach(function(e){ h+='<div class="rx-ev rx-esp"><b>'+_esc(e.nome).toUpperCase()+'</b>'+x.dias.filter(function(d){ return _espDia(d.iso)&&_espDia(d.iso).e===e; }).map(function(d){ var f=_espFolga(d.iso);
+        return '<span class="rx-ed'+(f?' f':'')+'">'+DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5)+' · '+(f?'FOLGA':'Trabalho')+(_feriado(d.iso)?' (feriado)':'')+'</span>'; }).join('')+(e.obs?'<div class="rx-eo">'+_esc(e.obs)+'</div>':'')+'</div>'; });
     var fers=x.dias.filter(function(d){ return _feriado(d.iso); });
     if(fers.length) h+='<div class="rx-ev rx-fer"><b>FERIADOS DA SEMANA</b>'+fers.map(function(d){ var fe=_feriado(d.iso); return DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5)+' · <b style="display:inline;letter-spacing:0;font-size:13px;color:#7C2D12">'+_esc(fe.n)+'</b>'+(fe.fac?' (ponto facultativo)':''); }).join('<br>')+'</div>';
     h+='<div class="rx-dias">';
@@ -30435,6 +30520,7 @@ const _TEC = (function(){
       h+='</div></div>';
     });
     h+='</div>';
+    if(fgs.length) h+='<div class="rx-folga"><b>Folga:</b> '+fgs.map(function(d){ return DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5); }).join(' · ')+'</div>';
     if(folga.length&&emCampo.length) h+='<div class="rx-folga"><b>Sem lojas programadas:</b> '+folga.map(function(d){ return DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5); }).join(' · ')+'</div>';
     return h+'<div class="rx-ft"><span>Ordem de visita = roteiro mais curto'+(_casa(t)?' saindo de casa':'')+'.</span><span>Pannemix · '+new Date().toLocaleDateString('pt-BR')+'</span></div></div>';
   }
@@ -30455,6 +30541,10 @@ const _TEC = (function(){
         if(l.e||l.c) L.push('   '+[l.e,_cap(l.c||'')].filter(Boolean).join(' · '));
         if(_geo(l)) L.push('   https://maps.google.com/?q='+l.la+','+l.lo); });
       L.push(''); });
+    var fgT=x.dias.filter(function(d){ return _folgaData(x.t,d.iso); });
+    if(fgT.length) L.push('*Folga:* '+fgT.map(function(d){ return DIAS[d.dow]+' '+_dtBR(d.iso).slice(0,5); }).join(', '),'');
+    var esT=[]; x.dias.forEach(function(d){ var q=_espDia(d.iso); if(q&&esT.indexOf(q.e)<0) esT.push(q.e); });
+    esT.forEach(function(e){ if(e.obs) L.push('_'+e.nome+': '+e.obs+'_',''); });
     var evs=R.eventos.filter(function(v){ return !v.l||x.dias.some(function(d){ return d.ordem.some(function(l){ return l.id===v.l; }); }); });
     if(evs.length){ L.push('*Eventos*'); evs.forEach(function(v){ L.push(_dtBR(v.dt).slice(0,5)+' · '+(EVT[v.tipo]||EVT.outro)[1]+' · '+(v.nome||'')+(v.obs?' — '+v.obs:'')); }); }
     return L.join('\n').trim();
@@ -30626,7 +30716,7 @@ const _TEC = (function(){
     return '';
   }
   function _relGrpVal(r,g){ var t=r.t; return g==='jor'?(r.j?r.j.nome:(r.h?'Horário do Sankhya':'Sem horário')):g==='emp'?'Empresa '+t.emp:g==='cargo'?_cap(t.cargo):g==='cid'?(_cap(t.cc)||'Sem cidade'):g==='sit'?SIT_L[t.tri]:g==='rg'?(t.rg==='rotativa'?'Rotativa':'Fixa'):''; }
-  function _relDados(){
+  function _rbDados(){
     var c=_relCfg(), q=_norm(c.q);
     var L=(_d.tecnicos||[]).filter(function(t){
       if(c.sit.length&&c.sit.indexOf(t.tri)<0) return false;
@@ -30664,7 +30754,7 @@ const _TEC = (function(){
       return '<button class="'+(on?'on':'')+'" onclick="_TEC.relSet(\''+campo+'\','+(typeof o[0]==='number'?o[0]:'\''+_esc(String(o[0]).replace(/'/g,"\\'"))+'\'')+')">'+_esc(o[1])+(o[2]!=null?' <small>'+o[2]+'</small>':'')+'</button>'; }).join('')+'</div>';
   }
   function _relRender(){
-    var c=_relCfg(), O=_relOpcoes(), D=_relDados(), cols=c.cols.map(function(k){ return REL_COLS.find(function(x){ return x.k===k; }); }).filter(Boolean);
+    var c=_relCfg(), O=_relOpcoes(), D=_rbDados(), cols=c.cols.map(function(k){ return REL_COLS.find(function(x){ return x.k===k; }); }).filter(Boolean);
     var grupos=[]; REL_COLS.forEach(function(x){ if(grupos.indexOf(x.g)<0) grupos.push(x.g); });
     var nF=c.sit.length+c.emp.length+c.cargo.length+c.jor.length+c.rg.length+c.cid.length+c.folga.length+(c.casa?1:0)+(c.esc?1:0)+(c.q?1:0);
     var fil='<div class="rl-sec"><div class="rl-st">'+_ic('filter',15)+' Quem entra <button class="btn btn-ghost btn-sm" onclick="_TEC.relLimpar()"'+(nF?'':' disabled')+'>Limpar filtros</button></div>'
@@ -30697,7 +30787,7 @@ const _TEC = (function(){
       +'<div class="rl-prev">'+(cols.length?(D.length?prev:_vazio('users','Nenhum técnico com esses filtros.')):_vazio('list','Escolha ao menos uma informação para mostrar.'))+'</div></section></div>'
       +'<div class="rl-ft"><span class="tq-mut" id="tqRelMsg"></span><button class="btn btn-secondary" onclick="_TEC.fecharModal()">Fechar</button>'
       +'<button class="btn btn-secondary" onclick="_TEC.relCopiar()"'+(D.length&&cols.length?'':' disabled')+'>'+_ic('copy',15)+' Copiar</button>'
-      +'<button class="btn btn-secondary" onclick="_TEC.relPdf()"'+(D.length&&cols.length?'':' disabled')+'>'+_ic('print',15)+' PDF / imprimir</button>'
+      +'<button class="btn btn-secondary" onclick="_TEC.rbPdf()"'+(D.length&&cols.length?'':' disabled')+'>'+_ic('print',15)+' PDF / imprimir</button>'
       +'<button class="btn btn-primary" onclick="_TEC.relExcel()"'+(D.length&&cols.length?'':' disabled')+'>'+_ic('download',15)+' Baixar Excel</button></div></div></div>';
   }
   var _relT=null;
@@ -30710,7 +30800,7 @@ const _TEC = (function(){
   function relPreset(k){ _relCfg().cols=REL_PRE[k].c.slice(); _relSalvarCfg(); _relKeep(); }
   function relLimpar(){ var c=_relCfg(); ['sit','emp','cargo','jor','rg','folga','cid'].forEach(function(k){ c[k]=[]; }); c.casa=''; c.esc=''; c.q=''; _relSalvarCfg(); _relRender(); }
   function _relKeep(){ var sc=document.querySelector('.rl-side'), top=sc?sc.scrollTop:0; _relRender(); var s2=document.querySelector('.rl-side'); if(s2) s2.scrollTop=top; }
-  function _relTabela(){ var c=_relCfg(), D=_relDados(), cols=c.cols.map(function(k){ return REL_COLS.find(function(x){ return x.k===k; }); }).filter(Boolean);
+  function _relTabela(){ var c=_relCfg(), D=_rbDados(), cols=c.cols.map(function(k){ return REL_COLS.find(function(x){ return x.k===k; }); }).filter(Boolean);
     if(c.grp) cols=[{k:'__g',l:{jor:'Jornada',emp:'Empresa',cargo:'Cargo',cid:'Cidade',sit:'Situação',rg:'Regime'}[c.grp]}].concat(cols.filter(function(x){ return x.k!==c.grp; }));
     return { D:D, cols:cols, rows:D.map(function(r){ return cols.map(function(x){ return x.k==='__g'?_relGrpVal(r,c.grp):_relVal(r,x.k); }); }) }; }
   function _relResumoFiltros(){ var c=_relCfg(), O=_relOpcoes(), p=[], nm=function(lst,vs){ return vs.map(function(v){ var o=lst.find(function(x){ return x[0]===v; }); return o?o[1]:v; }).join(', '); };
@@ -30743,7 +30833,7 @@ const _TEC = (function(){
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,function(){ _relMsg('Não foi possível copiar.'); });
     else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){} ta.remove(); }
   }
-  function relPdf(){
+  function rbPdf(){
     var T=_relTabela(), c=_relCfg(), w=window.open('','_blank');
     if(!w){ _relMsg('O navegador bloqueou a janela. Libere pop-ups para este site.'); return; }
     var logo=_logoBranco();
@@ -30840,7 +30930,7 @@ const _TEC = (function(){
     calView:calView, calBusca:calBusca, popBuscar:popBuscar, popTurno:popTurno, popAdd:popAdd, popRemover:popRemover, fecharPop:fecharPop,
     mesNav:mesNav, abrirDia:abrirDia, diaEscalarLoja:diaEscalarLoja, diaEscolherLoja:diaEscolherLoja, removerData:removerData,
     evNomeLivre:evNomeLivre, evEscolherLoja:evEscolherLoja, salvarEvento:salvarEvento, removerEvento:removerEvento,
-    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime, semNav:semNav, semAdd:semAdd, semOpt:semOpt, semTirar:semTirar, copiarTexto:copiarTexto, jornadas:jornadas, relatorioTec:relatorioTec, relSet:relSet, relBusca:relBusca, relCol:relCol, relPreset:relPreset, relLimpar:relLimpar, relExcel:relExcel, relCopiar:relCopiar, relPdf:relPdf, jorEditar:jorEditar, jorCampo:jorCampo, jorFolga:jorFolga, jorSalvar:jorSalvar, jorExcluir:jorExcluir, jorAtribuir:jorAtribuir,
+    attSet:attSet, attDia:attDia, attSalvar:attSalvar, regime:regime, semNav:semNav, semAdd:semAdd, semOpt:semOpt, semTirar:semTirar, copiarTexto:copiarTexto, jornadas:jornadas, rbPdf:rbPdf, espAbrir:espAbrir, espEditar:espEditar, espCampo:espCampo, espDia:espDia, espSalvar:espSalvar, espExcluir:espExcluir, relatorioTec:relatorioTec, relSet:relSet, relBusca:relBusca, relCol:relCol, relPreset:relPreset, relLimpar:relLimpar, relExcel:relExcel, relCopiar:relCopiar, relPdf:relPdf, jorEditar:jorEditar, jorCampo:jorCampo, jorFolga:jorFolga, jorSalvar:jorSalvar, jorExcluir:jorExcluir, jorAtribuir:jorAtribuir,
     init:init, recarregar:recarregar, setUsuario:setUsuario, aba:aba, setDia:setDia, setBase:setBase, setFiltro:setFiltro, menu:menu,
     telaCheia:telaCheia, enquadrar:enquadrar, buscar:buscar, focarLoja:focarLoja, verRota:verRota, sairRota:sairRota,
     abrirLoja:abrirLoja, abrirTec:abrirTec, fecharDrawer:fecharDrawer, formEscala:formEscala, salvarForm:salvarForm, tirar:tirar, tirarDia:tirarDia,
@@ -34625,6 +34715,33 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 #mod-tecnicos .jr-res{font-size:13.5px;color:var(--text-secondary);padding:10px 12px;border-radius:6px;background:var(--s2);}
 #mod-tecnicos .jr-bt{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;}
 #mod-tecnicos .jr-ft{display:flex;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--border);}
+#mod-tecnicos .jr-sec{margin:14px 0 2px;font-size:15px;}
+#mod-tecnicos .jr-sec small{display:block;font-weight:400;font-size:12.5px;color:var(--text-tertiary);margin-top:3px;}
+#mod-tecnicos .es-g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+#mod-tecnicos .es-g button{border:1px solid var(--border);background:color-mix(in srgb,#16A34A 10%,var(--s1));border-color:color-mix(in srgb,#16A34A 35%,var(--border));border-radius:7px;padding:7px 4px;cursor:pointer;text-align:center;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:1px;min-height:64px;}
+#mod-tecnicos .es-g button small{font-size:11px;color:var(--text-tertiary);}
+#mod-tecnicos .es-g button b{font-size:14px;}
+#mod-tecnicos .es-g button span{font-size:11px;font-weight:600;color:#16A34A;}
+#mod-tecnicos .es-g button i{font-style:normal;font-size:9.5px;font-weight:700;color:#DC2626;}
+#mod-tecnicos .es-g button.f{background:var(--s2);border-color:var(--border);}
+#mod-tecnicos .es-g button.f span{color:var(--text-tertiary);}
+#mod-tecnicos .es-g button.f b{color:var(--text-secondary);}
+#mod-tecnicos .tq-espb{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--brand) 40%,var(--border));background:color-mix(in srgb,var(--brand) 7%,var(--s1));border-radius:8px;font-size:13.5px;}
+#mod-tecnicos .tq-espb .ic{color:var(--brand);display:flex;}
+#mod-tecnicos .tq-espb .i{flex:1;min-width:0;}
+#mod-tecnicos .tq-espb small{display:block;color:var(--text-secondary);font-size:12.5px;margin-top:2px;}
+#mod-tecnicos .tq-q td.c.tfg{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--text) 9%,transparent) 5px 6px);}
+#mod-tecnicos .tq-q tr.rodape td.c.tfg{color:var(--text-tertiary);text-align:center;}
+#mod-tecnicos .tq-q th.d.espf{background:color-mix(in srgb,var(--text) 10%,transparent);}
+#mod-tecnicos .tq-q th.d u.fg{background:#525252;font-size:7.5px;margin:3px 1px 0;}
+#mod-tecnicos .tq-qleg i.lgfg{display:inline-block;width:14px;height:14px;vertical-align:-3px;border:1px solid var(--border);border-radius:3px;background-image:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--text) 25%,transparent) 3px 4px);}
+#mod-tecnicos .tq-cd.espf{background-image:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--text) 6%,transparent) 7px 8px);}
+#mod-tecnicos .tq-cd .espf{font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;}
+#mod-tecnicos .tw-g th.espf{background:color-mix(in srgb,var(--text) 10%,transparent);}
+#mod-tecnicos .tw-g th em.espf{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;margin-top:2px;}
+#mod-tecnicos .tw-fg.esp{font-weight:600;}
+#mod-tecnicos .tq-ferb.esp{color:var(--text-secondary);background:var(--s2);margin-left:6px;}
+@media(max-width:700px){#mod-tecnicos .es-g{grid-template-columns:repeat(4,1fr);}}
 #mod-tecnicos .jr-s{min-width:170px;max-width:260px;font-size:13px;padding:6px 8px;}
 @media(max-width:700px){#mod-tecnicos .jr-g4{grid-template-columns:1fr 1fr;} #mod-tecnicos .jr-it{flex-direction:column;}}
 #mod-tecnicos .tq-mbox.rl-box{width:min(1280px,100%);height:100%;max-height:100%;}
