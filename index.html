@@ -34843,18 +34843,52 @@ var _TERC=(function(){
   function _barra(){
     var f=(_d&&_d.filtros)||{redes:[],lojas:[],secoes:[]}, ds=_datas();
     var lojas=(f.lojas||[]).filter(function(l){ return !_st.rede||l.rede===_st.rede; });
-    var ab=_el('tvAbas'); if(ab) ab.innerHTML=[['mes','Como está o mês'],['geral','Visão geral']].map(function(x){ return '<button class="'+(_st.vista===x[0]?'on':'')+'" onclick="_TERC.vista(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
-    var selCmp='<label class="tv-cmp"><span>Comparar com</span><select class="tq-in tv-sel" onchange="_TERC.comparar(this.value)">'+_cmpOpc().map(function(x){ return '<option value="'+x[0]+'"'+(_cmp()===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>';
+    var ab=_el('tvAbas'); if(ab) ab.innerHTML=[['mes','Acompanhamento do mês',''],['geral','Análise por período','']].map(function(x){ return '<button class="'+(_st.vista===x[0]?'on':'')+'" onclick="_TERC.vista(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+    var fg=function(lb,ctl,cl){ return '<div class="tv-fg'+(cl?' '+cl:'')+'"><label>'+lb+'</label>'+ctl+'</div>'; };
     var meses=((_d&&_d.meses)||[]).filter(function(x){ return x.nivel==='total'; }).map(function(x){ return x.mes; }), sm=_st.mes||_mesAt(); [_mesAt(),sm].forEach(function(x){ if(meses.indexOf(x)<0) meses.push(x); }); meses.sort().reverse();
-    return (_st.vista==='mes'?'<select class="tq-in tv-sel tv-mes" aria-label="Mês" onchange="_TERC.mes(this.value)">'+meses.map(function(x){ return '<option value="'+x+'"'+(x===sm?' selected':'')+'>'+_cap(_mesNome(x,1))+(x===_mesAt()?' (em andamento)':'')+'</option>'; }).join('')+'</select>'
-      :'<div class="seg tv-per">'+PER.map(function(p){ return '<button class="'+(_st.per===p[0]?'on':'')+'" onclick="_TERC.periodo(\''+p[0]+'\')">'+p[1]+'</button>'; }).join('')+'</div>')
-      +(_st.vista==='geral'&&_st.per==='custom'?'<span class="tv-dt"><input type="date" class="tq-in" value="'+ds.ini+'" onchange="_TERC.data(\'ini\',this.value)"><span>a</span><input type="date" class="tq-in" value="'+ds.fim+'" onchange="_TERC.data(\'fim\',this.value)"></span>':'')
-      +(_st.prod?'<span class="tv-chip" title="Clique no X para voltar a todos os produtos">'+_ic('box',14)+'<span>'+_esc((_prodSel()||{}).descricao||('Produto '+_st.prod))+'</span><button onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')" aria-label="Tirar filtro de produto">×</button></span>':'')
-      +selCmp+'<span class="grow"></span>'
-      +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'rede\',this.value)"><option value="">Todas as redes</option>'+(f.redes||[]).map(function(r){ return '<option value="'+r.id+'"'+(_st.rede===r.id?' selected':'')+'>'+_esc(r.nome)+'</option>'; }).join('')+'</select>'
-      +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'loja\',this.value)"><option value="">Todas as lojas</option>'+lojas.map(function(l){ return '<option value="'+l.id+'"'+(_st.loja===l.id?' selected':'')+'>'+_esc(l.nome)+(l.ativo?'':' (inativa)')+'</option>'; }).join('')+'</select>'
-      +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'secao\',this.value)"><option value="">Todas as seções</option>'+(f.secoes||[]).slice().sort().map(function(s){ return '<option'+(_st.secao===s?' selected':'')+'>'+_esc(s)+'</option>'; }).join('')+'</select>';
+    var per=_st.vista==='mes'
+      ? fg('Mês','<select class="tq-in" onchange="_TERC.mes(this.value)">'+meses.map(function(x){ return '<option value="'+x+'"'+(x===sm?' selected':'')+'>'+_cap(_mesNome(x,1))+(x===_mesAt()?' · atual':'')+'</option>'; }).join('')+'</select>')
+      : fg('Período','<select class="tq-in" onchange="_TERC.periodo(this.value)">'+PER.map(function(p){ return '<option value="'+p[0]+'"'+(_st.per===p[0]?' selected':'')+'>'+(p[0]==='custom'?'Escolher datas…':p[1])+'</option>'; }).join('')+'</select>')
+        +(_st.per==='custom'?fg('De','<input type="date" class="tq-in" value="'+ds.ini+'" onchange="_TERC.data(\'ini\',this.value)">','tv-fd')+fg('Até','<input type="date" class="tq-in" value="'+ds.fim+'" onchange="_TERC.data(\'fim\',this.value)">','tv-fd'):'');
+    var cmp=fg('Comparar com','<select class="tq-in" onchange="_TERC.comparar(this.value)">'+_cmpOpc().map(function(x){ return '<option value="'+x[0]+'"'+(_cmp()===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select>','tv-fw');
+    var lojaSel=(f.lojas||[]).find(function(l){ return l.id===_st.loja; });
+    var prods=(_lista&&_lista.produtos)||(_d&&_d.produtos)||[], pSel=_st.prod?_prodSel():null;
+    var h='<div class="tv-filtros tv-fq">'+per+cmp+'</div><div class="tv-filtros tv-fo">'
+      +fg('Rede','<select class="tq-in" onchange="_TERC.filtro(\'rede\',this.value)"><option value="">Todas</option>'+(f.redes||[]).map(function(r){ return '<option value="'+r.id+'"'+(_st.rede===r.id?' selected':'')+'>'+_esc(r.nome)+'</option>'; }).join('')+'</select>')
+      +fg('Loja','<div class="tv-srch">'+_ic('search',14)+'<input class="tq-in" list="tvDlLoja" placeholder="Todas · digite o nome" value="'+_esc(lojaSel?lojaSel.nome:'')+'" onchange="_TERC.lojaTxt(this.value)" onfocus="this.select()"></div>'
+        +'<datalist id="tvDlLoja">'+lojas.map(function(l){ return '<option value="'+_esc(l.nome)+'">'+(l.ativo?'':'inativa')+'</option>'; }).join('')+'</datalist>','tv-fw')
+      +fg('Seção','<select class="tq-in" onchange="_TERC.filtro(\'secao\',this.value)"><option value="">Todas</option>'+(f.secoes||[]).slice().sort().map(function(x){ return '<option'+(_st.secao===x?' selected':'')+'>'+_esc(x)+'</option>'; }).join('')+'</select>')
+      +fg('Produto','<div class="tv-srch">'+_ic('search',14)+'<input class="tq-in" list="tvDlProd" placeholder="Todos · nome ou código" value="'+_esc(pSel?pSel.descricao:'')+'" onchange="_TERC.prodTxt(this.value)" onfocus="this.select()"></div>'
+        +'<datalist id="tvDlProd">'+prods.filter(function(x){ return +x.valor; }).map(function(x){ return '<option value="'+_esc(x.descricao)+'">Cód. '+_esc(x.codigo)+' · '+_esc(x.secao)+'</option>'; }).join('')+'</datalist>','tv-fw')
+      +'</div>';
+    // o que está sendo mostrado, com cada filtro removível
+    var chips=[];
+    if(_st.rede){ var r=(f.redes||[]).find(function(x){ return x.id===_st.rede; }); chips.push(['rede','Rede: '+(r?r.nome:'')]); }
+    if(lojaSel) chips.push(['loja','Loja: '+lojaSel.nome]);
+    if(_st.secao) chips.push(['secao','Seção: '+_st.secao]);
+    if(_st.prod) chips.push(['prod','Produto: '+((pSel&&pSel.descricao)||_st.prod)]);
+    var oq=_st.vista==='mes'?_cap(_mesNome(ds.ini.slice(0,7),1))+(ds.ini.slice(0,7)===_mesAt()?' até hoje':''):_br(ds.ini)+' a '+_br(ds.fim);
+    h+='<div class="tv-ativos"><span class="tv-oq"><b>Mostrando:</b> '+_esc(oq)+(_d&&_d.cmp?' · comparado com '+_esc(_refTxt()):'')+'</span>'
+      +(chips.length?chips.map(function(c){ return '<span class="tv-ft">'+_esc(c[1])+'<button onclick="_TERC.tirar(\''+c[0]+'\')" aria-label="Tirar filtro" title="Tirar este filtro">×</button></span>'; }).join('')
+        +(chips.length>1?'<button class="tv-lk" onclick="_TERC.limpar()">Limpar filtros</button>':''):'<span class="tv-mut">todas as redes, lojas e produtos</span>')+'</div>';
+    return h;
   }
+  function _norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+  function lojaTxt(v){
+    var q=_norm(v); if(!q){ if(_st.loja) filtro('loja',''); return; }
+    var L=((_d&&_d.filtros&&_d.filtros.lojas)||[]).filter(function(l){ return !_st.rede||l.rede===_st.rede; });
+    var m=L.find(function(l){ return _norm(l.nome)===q; })||(function(){ var c=L.filter(function(l){ return _norm(l.nome).indexOf(q)>=0; }); return c.length===1?c[0]:null; })();
+    if(m) filtro('loja',m.id); else { _avisoBusca('Nenhuma loja única encontrada para "'+v+'". Escolha uma da lista.'); }
+  }
+  function prodTxt(v){
+    var q=_norm(v); if(!q){ if(_st.prod){ _st.prod=''; carregar(); } return; }
+    var P=((_lista&&_lista.produtos)||(_d&&_d.produtos)||[]).filter(function(x){ return +x.valor; });
+    var m=P.find(function(x){ return _norm(x.descricao)===q||String(x.codigo)===v.trim(); })||(function(){ var c=P.filter(function(x){ return _norm(x.descricao+' '+x.codigo).indexOf(q)>=0; }); return c.length===1?c[0]:null; })();
+    if(m){ if(_st.prod!==m.codigo) verProd(m.codigo); } else _avisoBusca('Nenhum produto único encontrado para "'+v+'". Escolha um da lista.');
+  }
+  function _avisoBusca(t){ var b=_el('tvBar'); if(!b) return; var x=b.querySelector('.tv-bmsg'); if(!x){ x=document.createElement('div'); x.className='tv-bmsg'; b.appendChild(x); } x.textContent=t; setTimeout(function(){ if(x) x.remove(); },4000); }
+  function tirar(k){ if(k==='prod'){ _st.prod=''; carregar(); } else filtro(k,''); }
+  function limpar(){ _st.rede=''; _st.loja=''; _st.secao=''; _st.prod=''; carregar(); }
   async function carregar(){
     var ds=_datas(), cmp=_cmp(), my=++_req; _carregando=true;
     var b=_el('tvBar'); if(b) b.innerHTML=_barra();
@@ -34895,7 +34929,7 @@ var _TERC=(function(){
   function _render(){
     var d=_d, t=d.tot||{}, a=d.ant||{}, cp=d.comp||{}, c=_el('tvCorpo'); if(!c) return;
     var b=_el('tvBar'); if(b) b.innerHTML=_barra();
-    var sub=_el('tvSub'); if(sub) sub.innerHTML='Lojas parceiras registradas no FreezeStock · '+_br(d.ini)+' a '+_br(d.fim)+' · comparado com '+_refTxt()+(d.filtros&&d.filtros.ultima_venda?' · última venda lançada em '+_br(d.filtros.ultima_venda):'');
+    var sub=_el('tvSub'); if(sub) sub.innerHTML='Lojas parceiras registradas no FreezeStock'+(d.filtros&&d.filtros.ultima_venda?' · última venda lançada em '+_br(d.filtros.ultima_venda):'');
     if(!t.n){ c.innerHTML='<div class="panel"><div class="empty">'+_ic('inbox',32)+'<div><b>Nenhuma venda no período</b><br><span class="muted">Mude o período ou os filtros.</span></div></div></div>'; return; }
     if(_st.vista==='mes') return _renderMes();
     var nAt=((d.filtros&&d.filtros.lojas)||[]).filter(function(l){ return l.ativo&&(!_st.rede||l.rede===_st.rede)&&(!_st.loja||l.id===_st.loja); }).length;
@@ -34940,7 +34974,7 @@ var _TERC=(function(){
     var q=String(_st.qProd||'').toLowerCase(), P=_ord((_st.prod&&_lista?_lista.produtos:_d.produtos)||[],_st.ordProd).filter(function(p){ return +p.valor&&(!q||(p.descricao+' '+p.codigo+' '+p.secao+' '+p.grupo).toLowerCase().indexOf(q)>=0); });
     var n=P.length, lim=_st.todosProd?n:Math.min(n,25), tot=(_st.prod&&_lista?_lista.tot.valor:_d.tot.valor)||1;
     if(_st.prod&&!_st.todosProd){ var ix=P.findIndex(function(p){ return p.codigo===_st.prod; }); if(ix>=lim){ var sp=P.splice(ix,1)[0]; P.unshift(sp); } }
-    return '<div class="panel tv-tab"><div class="panel-h"><div><b>Produtos</b><small>'+n+' produto'+(n===1?'':'s')+' vendidos no período · clique num produto para ver só as vendas dele</small></div><input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)"></div>'
+    return '<div class="panel tv-tab"><div class="panel-h"><div><b>Produtos</b><small>'+n+' produto'+(n===1?'':'s')+' vendidos no período · clique num produto para ver só as vendas dele</small></div><input class="tq-in tv-busca" placeholder="Filtrar esta lista…" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)"></div>'
       +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr>'+_th('Produto','descricao','p')+'<th class="hm">Seção / grupo</th>'+_th('Volume','vol','p','num')+_th('Valor vendido','valor','p','num')+_th('Var.','var','p','num hm')+_th('A receber','rec','p','num hm')+_th('Lojas','lojas','p','num hm')+'</tr></thead><tbody>'
       +P.slice(0,lim).map(function(p){ return '<tr class="tv-click'+(p.codigo===_st.prod?' tv-sel-row':'')+'" onclick="_TERC.verProd(\''+_esc(p.codigo)+'\')"><td><div class="tv-nm">'+_esc(p.descricao)+'</div><div class="tv-sm">Cód. '+_esc(p.codigo)+'</div></td><td class="hm tv-sm">'+_esc(p.secao)+'<br>'+_esc(p.grupo)+'</td>'
         +'<td class="num">'+_num(p.vol,1)+' <span class="tv-sm">'+_esc(p.un.toLowerCase())+'</span></td><td class="num"><b>'+_brl(p.valor)+'</b><div class="tv-sm">'+_num(p.valor/tot*100,1)+'%</div></td>'
@@ -35047,7 +35081,7 @@ var _TERC=(function(){
     var chips='<div class="seg tv-mini tv-sits">'+[['todas','Todos',T.length]].concat(['caiu','subiu','parou','novo','estavel','sem'].filter(function(k){ return n[k]; }).map(function(k){ return [k,SIT[k],n[k]]; })).map(function(x){ return '<button class="'+(_st[sk]===x[0]?'on':'')+'" onclick="_TERC.opcao(\''+sk+'\',\''+x[0]+'\')">'+x[1]+' <small>'+x[2]+'</small></button>'; }).join('')+'</div>';
     var S=L.reduce(function(a,x){ a.v+=+x.valor||0; a.c+=+x.comp||0; a.a+=+x.ant||0; return a; },{v:0,c:0,a:0});
     return '<div class="panel tv-tab"><div class="panel-h tv-ph"><div><b>'+(l?'Lojas: quem subiu e quem caiu':'Produtos: o que subiu e o que caiu')+'</b><small>'+(l?'clique numa loja para ver os produtos que explicam':'clique num produto para ver em quais lojas mudou')+' · estável = até 5% de variação</small></div>'
-      +(l&&_st.loja?'<button class="btn btn-secondary btn-sm" onclick="_TERC.filtro(\'loja\',\'\')">Ver todas</button>':'')+(l?'':'<input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)">')
+      +(l&&_st.loja?'<button class="btn btn-secondary btn-sm" onclick="_TERC.filtro(\'loja\',\'\')">Ver todas</button>':'')+(l?'':'<input class="tq-in tv-busca" placeholder="Filtrar esta lista…" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)">')
       +'<button class="btn btn-secondary btn-sm" onclick="_TERC.baixar(\''+t+'\')">'+_ic('download',14)+' Excel (CSV)</button></div><div class="tv-sitbar">'+chips+'</div>'
       +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr>'+th(l?'Loja':'Produto',l?'nome':'descricao')+th('Total no mês','valor','num hm')+th(nm+', dias iguais','comp','num')+th(_refNome(),'ant','num hm')+th('Diferença','dif','num')+th('Var.','pct','num')+(l?th('Dias comparados','dias_comp','num hm')+'<th class="hm">Última</th>':th('Lojas','lojas','num hm'))+'</tr></thead><tbody>'
       +L.slice(0,lim).map(function(x){ var sem=x.s==='sem'; return '<tr class="tv-click'+(!l&&x.codigo===_st.prod?' tv-sel-row':'')+'" onclick="'+(l?'_TERC.verLoja(\''+x.id+'\')':'_TERC.verProd(\''+_esc(x.codigo)+'\')')+'"><td><div class="tv-nm">'+_esc(l?x.nome:x.descricao)+'</div><div class="tv-sm">'+(l?_esc(x.rede)+(x.cidade?' · '+_esc(x.cidade):''):'Cód. '+_esc(x.codigo)+' · '+_esc(x.secao))+'</div></td>'
@@ -35090,7 +35124,7 @@ var _TERC=(function(){
       plugins:{ legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,color:txt,font:{size:11}}}, tooltip:{ callbacks:{ title:function(it){ var x=S[it[0].dataIndex]; return _brC(x.dia)+' · '+SEM[_dowIso(x.dia)]; }, label:function(c){ return ' '+c.dataset.label+': '+_brl(c.parsed.y); }, afterBody:function(it){ var k=it[0].dataIndex, v=_var(A[k],B[k]); return v==null?[]:['Diferença: '+_sinal(A[k]-B[k])+' ('+_pct(v)+')']; } } } },
       scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:10},maxRotation:0,autoSkip:true} }, y:{ beginAtZero:true, grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} } } } });
   }
-  return { vista:vista, mes:mes, comparar:comparar, opcao:opcao, ordM:ordM, baixar:baixar, init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, verProd:verProd, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd };
+  return { vista:vista, mes:mes, comparar:comparar, opcao:opcao, ordM:ordM, baixar:baixar, init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, verProd:verProd, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd, lojaTxt:lojaTxt, prodTxt:prodTxt, tirar:tirar, limpar:limpar };
 })();
 window._TERC=_TERC;
 </script>
@@ -35186,6 +35220,27 @@ window._TERC=_TERC;
 #mod-terceirizadas .tv-tag.dn{color:var(--red,#dc2626);}
 #mod-terceirizadas .tv-tot td{font-weight:700;border-top:2px solid var(--border);background:var(--s2);}
 @media(max-width:640px){#mod-terceirizadas .tv-cmp{flex:1 1 100%;flex-wrap:wrap;}#mod-terceirizadas .tv-cmp .tv-sel{max-width:none;}#mod-terceirizadas .tv-abas{align-self:stretch;}#mod-terceirizadas .tv-abas button{flex:1;padding:8px 6px;}}
+#mod-terceirizadas .tv-bar{display:block;padding:12px 14px;}
+#mod-terceirizadas .tv-filtros{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;}
+#mod-terceirizadas .tv-fg{display:flex;flex-direction:column;gap:4px;min-width:0;}
+#mod-terceirizadas .tv-fq .tv-fg{flex:0 1 270px;}
+#mod-terceirizadas .tv-fq .tv-fg.tv-fw{flex:0 1 330px;}
+#mod-terceirizadas .tv-fq .tv-fg.tv-fd{flex:0 1 160px;}
+#mod-terceirizadas .tv-fo{margin-top:10px;}
+#mod-terceirizadas .tv-fo .tv-fg{flex:1 1 160px;max-width:220px;}
+#mod-terceirizadas .tv-fo .tv-fg.tv-fw{flex:2 1 260px;max-width:none;}
+#mod-terceirizadas .tv-fg label{font-size:11.5px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;}
+#mod-terceirizadas .tv-fg .tq-in{height:36px;width:100%;font-size:13.5px;}
+#mod-terceirizadas .tv-srch{position:relative;}
+#mod-terceirizadas .tv-srch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-tertiary);pointer-events:none;}
+#mod-terceirizadas .tv-srch .tq-in{padding-left:30px;}
+#mod-terceirizadas .tv-ativos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary);}
+#mod-terceirizadas .tv-oq b{color:var(--text);}
+#mod-terceirizadas .tv-ft{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:12.5px;max-width:100%;}
+#mod-terceirizadas .tv-ft button{border:0;background:rgba(0,0,0,.22);color:#fff;width:20px;height:20px;min-height:0;padding:0;border-radius:50%;font-size:14px;line-height:1;cursor:pointer;}
+#mod-terceirizadas .tv-mut{color:var(--text-tertiary);}
+#mod-terceirizadas .tv-bmsg{margin-top:8px;font-size:12.5px;color:var(--red,#dc2626);}
+@media(max-width:640px){#mod-terceirizadas .tv-filtros .tv-fg,#mod-terceirizadas .tv-filtros .tv-fg.tv-fw{flex:1 1 100%;max-width:none;}#mod-terceirizadas .tv-filtros .tv-fg.tv-fd,#mod-terceirizadas .tv-fo .tv-fg:not(.tv-fw){flex:1 1 40%;}}
 </style>
 </body>
 </html>
