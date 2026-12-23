@@ -34782,12 +34782,17 @@ body.pnx-shell #modGrid .mod-card-icon{width:40px !important;height:40px !import
 <script id="terc-mod">
 /* ═══ MÓDULO: VENDAS TERCEIRIZADAS ═══════════════════════════════════════════
    Vendas das lojas terceirizadas (redes parceiras) registradas no FreezeStock.
-   Dados: função freezestock-vendas (Supabase, só leitura).                      */
+   Dados: função freezestock-vendas-comparativo (Supabase, só leitura).
+   Comparação justa: valor = tudo que foi lançado; comp × ant = só os dias que a loja
+   mandou nos dois períodos (regra completa na função).                          */
 var _TERC=(function(){
-  var _st={ per:'30d', ini:'', fim:'', rede:'', loja:'', secao:'', prod:'', qProd:'', todosProd:false, ordLoja:'valor', ordProd:'valor' };
-  var _d=null, _lista=null, _carregando=false, _chSerie=null, _chRede=null, _chSem=null, _req=0;
+  var _st={ vista:'mes', mes:'', cmpM:'mes', cmpG:'', graf:'acum', mm:'rede', sitL:'todas', sitP:'todas', ordL:{k:'dif',d:1}, ordP:{k:'dif',d:1}, per:'30d', ini:'', fim:'', rede:'', loja:'', secao:'', prod:'', qProd:'', todosProd:false, ordLoja:'valor', ordProd:'valor' };
+  var _d=null, _lista=null, _carregando=false, _chSerie=null, _chRede=null, _chSem=null, _chMes=null, _req=0;
   var SEM=['','Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
   var PER=[['hoje','Hoje'],['7d','7 dias'],['30d','30 dias'],['mes','Este mês'],['mesant','Mês passado'],['90d','90 dias'],['custom','Período']];
+  var CMP=[['mes','Mês anterior, mesmos dias'],['sem4','4 semanas antes, mesmos dias da semana'],['media','Média dos 3 meses anteriores'],['ano','Mesmo período do ano passado'],['ant','Período imediatamente anterior']];
+  var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var SIT={ subiu:'Subiram', caiu:'Caíram', parou:'Pararam', novo:'Novos', estavel:'Estáveis', sem:'Sem comparação' };
   function _el(id){ return document.getElementById(id); }
   function _esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function _ic(n,s){ try{ return window.pnxIco?window.pnxIco(n,s||14):''; }catch(e){ return ''; } }
@@ -34802,8 +34807,16 @@ var _TERC=(function(){
   function _br(iso){ if(!iso) return '—'; var p=String(iso).slice(0,10).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
   function _brC(iso){ return _br(iso).slice(0,5); }
   function _cssv(n){ try{ return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'; }catch(e){ return '#888'; } }
+  function _mesAt(){ return _iso(new Date()).slice(0,7); }
+  function _mesMais(m,n){ var p=m.split('-'); return _iso(new Date(+p[0],+p[1]-1+n,1)).slice(0,7); }
+  function _mesNome(m,ano){ var p=String(m).split('-'); return MES[+p[1]-1]+(ano?' de '+p[0]:''); }
+  function _cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  function _nDias(){ var d=_datas(); return Math.round((new Date(d.fim+'T12:00:00')-new Date(d.ini+'T12:00:00'))/864e5)+1; }
+  function _cmpOpc(){ return _st.vista==='mes'?CMP.slice(0,4):(_nDias()>31?CMP.slice(3):CMP); }
+  function _cmp(){ if(_st.vista==='mes') return _st.cmpM; var c=_st.cmpG||((_st.per==='mes'||_st.per==='mesant')?'mes':'ant'); return _cmpOpc().some(function(x){ return x[0]===c; })?c:'ant'; }
   function _datas(){
     var h=new Date(), i=new Date(h), f=new Date(h);
+    if(_st.vista==='mes'){ var ms=_st.mes||_mesAt(), q=ms.split('-'), ult=_iso(new Date(+q[0],+q[1],0)); return { ini:ms+'-01', fim:ms===_mesAt()?_iso(h):ult }; }
     if(_st.per==='hoje'){}
     else if(_st.per==='7d') i.setDate(h.getDate()-6);
     else if(_st.per==='30d') i.setDate(h.getDate()-29);
@@ -34824,42 +34837,54 @@ var _TERC=(function(){
       +'<div class="pg-head"><div class="tv-hl"><span class="tv-hic">'+_ic('store',20)+'</span><div><h1 class="pg-title">Vendas terceirizadas</h1>'
       +'<div class="pg-sub" id="tvSub">Lojas parceiras registradas no FreezeStock</div></div></div>'
       +'<div class="pg-actions"><button class="btn btn-secondary btn-sm" onclick="_TERC.carregar()">'+_ic('refresh',14)+' Atualizar</button></div></div>'
-      +'<div class="pg-bar tv-bar" id="tvBar"></div>'
+      +'<div class="seg tv-abas" id="tvAbas"></div><div class="pg-bar tv-bar" id="tvBar"></div>'
       +'<div id="tvCorpo"><div class="tv-load"><span class="bi-spin"></span>Carregando vendas…</div></div></div>';
   }
   function _barra(){
     var f=(_d&&_d.filtros)||{redes:[],lojas:[],secoes:[]}, ds=_datas();
     var lojas=(f.lojas||[]).filter(function(l){ return !_st.rede||l.rede===_st.rede; });
-    return '<div class="seg tv-per">'+PER.map(function(p){ return '<button class="'+(_st.per===p[0]?'on':'')+'" onclick="_TERC.periodo(\''+p[0]+'\')">'+p[1]+'</button>'; }).join('')+'</div>'
-      +(_st.per==='custom'?'<span class="tv-dt"><input type="date" class="tq-in" value="'+ds.ini+'" onchange="_TERC.data(\'ini\',this.value)"><span>a</span><input type="date" class="tq-in" value="'+ds.fim+'" onchange="_TERC.data(\'fim\',this.value)"></span>':'')
+    var ab=_el('tvAbas'); if(ab) ab.innerHTML=[['mes','Como está o mês'],['geral','Visão geral']].map(function(x){ return '<button class="'+(_st.vista===x[0]?'on':'')+'" onclick="_TERC.vista(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+    var selCmp='<label class="tv-cmp"><span>Comparar com</span><select class="tq-in tv-sel" onchange="_TERC.comparar(this.value)">'+_cmpOpc().map(function(x){ return '<option value="'+x[0]+'"'+(_cmp()===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></label>';
+    var meses=((_d&&_d.meses)||[]).filter(function(x){ return x.nivel==='total'; }).map(function(x){ return x.mes; }), sm=_st.mes||_mesAt(); [_mesAt(),sm].forEach(function(x){ if(meses.indexOf(x)<0) meses.push(x); }); meses.sort().reverse();
+    return (_st.vista==='mes'?'<select class="tq-in tv-sel tv-mes" aria-label="Mês" onchange="_TERC.mes(this.value)">'+meses.map(function(x){ return '<option value="'+x+'"'+(x===sm?' selected':'')+'>'+_cap(_mesNome(x,1))+(x===_mesAt()?' (em andamento)':'')+'</option>'; }).join('')+'</select>'
+      :'<div class="seg tv-per">'+PER.map(function(p){ return '<button class="'+(_st.per===p[0]?'on':'')+'" onclick="_TERC.periodo(\''+p[0]+'\')">'+p[1]+'</button>'; }).join('')+'</div>')
+      +(_st.vista==='geral'&&_st.per==='custom'?'<span class="tv-dt"><input type="date" class="tq-in" value="'+ds.ini+'" onchange="_TERC.data(\'ini\',this.value)"><span>a</span><input type="date" class="tq-in" value="'+ds.fim+'" onchange="_TERC.data(\'fim\',this.value)"></span>':'')
       +(_st.prod?'<span class="tv-chip" title="Clique no X para voltar a todos os produtos">'+_ic('box',14)+'<span>'+_esc((_prodSel()||{}).descricao||('Produto '+_st.prod))+'</span><button onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')" aria-label="Tirar filtro de produto">×</button></span>':'')
-      +'<span class="grow"></span>'
+      +selCmp+'<span class="grow"></span>'
       +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'rede\',this.value)"><option value="">Todas as redes</option>'+(f.redes||[]).map(function(r){ return '<option value="'+r.id+'"'+(_st.rede===r.id?' selected':'')+'>'+_esc(r.nome)+'</option>'; }).join('')+'</select>'
       +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'loja\',this.value)"><option value="">Todas as lojas</option>'+lojas.map(function(l){ return '<option value="'+l.id+'"'+(_st.loja===l.id?' selected':'')+'>'+_esc(l.nome)+(l.ativo?'':' (inativa)')+'</option>'; }).join('')+'</select>'
       +'<select class="tq-in tv-sel" onchange="_TERC.filtro(\'secao\',this.value)"><option value="">Todas as seções</option>'+(f.secoes||[]).slice().sort().map(function(s){ return '<option'+(_st.secao===s?' selected':'')+'>'+_esc(s)+'</option>'; }).join('')+'</select>';
   }
   async function carregar(){
-    var ds=_datas(), my=++_req; _carregando=true;
+    var ds=_datas(), cmp=_cmp(), my=++_req; _carregando=true;
     var b=_el('tvBar'); if(b) b.innerHTML=_barra();
     var c=_el('tvCorpo'); if(c&&_d) c.classList.add('tv-busy');
     try{
-      function pedir(prod){ return fetch(SUPABASE_URL+'/functions/v1/freezestock-vendas',{ method:'POST',
+      function pedir(prod){ return fetch(SUPABASE_URL+'/functions/v1/freezestock-vendas-comparativo',{ method:'POST',
         headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
-        body:JSON.stringify({ ini:ds.ini, fim:ds.fim, rede:_st.rede||null, loja:_st.loja||null, secao:_st.secao||null, prod:prod||null }) })
+        body:JSON.stringify({ ini:ds.ini, fim:ds.fim, cmp:cmp, rede:_st.rede||null, loja:_st.loja||null, secao:_st.secao||null, prod:prod||null }) })
         .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ if(!r.ok||!d||!d.ok) throw new Error((d&&d.erro)||('HTTP '+r.status)); return d; }); }); }
-      var chave=JSON.stringify([ds.ini,ds.fim,_st.rede,_st.loja,_st.secao]);
+      var chave=JSON.stringify([ds.ini,ds.fim,cmp,_st.rede,_st.loja,_st.secao]);
       var precisaLista=_st.prod&&!(_lista&&_lista.chave===chave);
       var rs=await Promise.all([pedir(_st.prod), precisaLista?pedir(''):null]);
       if(my!==_req) return;
       var d=rs[0];
       if(!_st.prod) _lista={chave:chave, produtos:d.produtos, tot:d.tot};
       else if(rs[1]) _lista={chave:chave, produtos:rs[1].produtos, tot:rs[1].tot};
+      // virada do mês: enquanto não chega arquivo do mês novo, abre no último mês com venda
+      var uv=d.filtros&&d.filtros.ultima_venda;
+      if(_st.vista==='mes'&&!_st.mes&&!d.tot.n&&uv&&uv.slice(0,7)<_mesAt()){ _st.mes=uv.slice(0,7); _d=d; return carregar(); }
       _d=d; _render();
     }catch(e){
       if(my!==_req) return;
       if(c) c.innerHTML='<div class="panel"><div class="empty">'+_ic('alert',32)+'<div><b>Não foi possível carregar as vendas</b><br><span class="muted">'+_esc(e.message)+'</span></div><button class="btn btn-primary btn-sm" onclick="_TERC.carregar()">Tentar novamente</button></div></div>';
     }finally{ if(my===_req){ _carregando=false; if(c) c.classList.remove('tv-busy'); } }
   }
+  function vista(v){ if(_st.vista===v) return; _st.vista=v; carregar(); }
+  function mes(v){ _st.mes=v; carregar(); }
+  function comparar(v){ if(_st.vista==='mes') _st.cmpM=v; else _st.cmpG=v; carregar(); }
+  function opcao(k,v){ _st[k]=v; _render(); }
+  function ordM(t,k){ var o=t==='l'?_st.ordL:_st.ordP; if(o.k===k) o.d=-o.d; else { o.k=k; o.d=(k==='nome'||k==='descricao'||k==='dif'||k==='pct')?1:-1; } _render(); }
   function periodo(p){ _st.per=p; if(p==='custom'&&!_st.ini){ var ds=_datas(); _st.ini=ds.ini; _st.fim=ds.fim; } carregar(); }
   function data(k,v){ _st[k]=v; if(_st.ini&&_st.fim&&_st.fim<_st.ini){ if(k==='ini') _st.fim=v; else _st.ini=v; } carregar(); }
   function filtro(k,v){ _st[k]=v; if(k==='secao'&&_st.prod) _st.prod=''; if(k==='rede'&&_st.loja){ var l=((_d&&_d.filtros&&_d.filtros.lojas)||[]).find(function(x){ return x.id===_st.loja; }); if(v&&l&&l.rede!==v) _st.loja=''; } carregar(); }
@@ -34868,26 +34893,28 @@ var _TERC=(function(){
   function verLoja(id){ _st.loja=id; carregar(); var s=_el('mod-terceirizadas'); if(s) s.scrollTop=0; }
 
   function _render(){
-    var d=_d, t=d.tot||{}, a=d.ant||{}, c=_el('tvCorpo'); if(!c) return;
+    var d=_d, t=d.tot||{}, a=d.ant||{}, cp=d.comp||{}, c=_el('tvCorpo'); if(!c) return;
     var b=_el('tvBar'); if(b) b.innerHTML=_barra();
-    var sub=_el('tvSub'); if(sub) sub.innerHTML='Lojas parceiras registradas no FreezeStock · '+_br(d.ini)+' a '+_br(d.fim)+' · comparado com '+_brC(d.ant_ini)+' a '+_brC(d.ant_fim)+(d.filtros&&d.filtros.ultima_venda?' · última venda lançada em '+_br(d.filtros.ultima_venda):'');
+    var sub=_el('tvSub'); if(sub) sub.innerHTML='Lojas parceiras registradas no FreezeStock · '+_br(d.ini)+' a '+_br(d.fim)+' · comparado com '+_refTxt()+(d.filtros&&d.filtros.ultima_venda?' · última venda lançada em '+_br(d.filtros.ultima_venda):'');
     if(!t.n){ c.innerHTML='<div class="panel"><div class="empty">'+_ic('inbox',32)+'<div><b>Nenhuma venda no período</b><br><span class="muted">Mude o período ou os filtros.</span></div></div></div>'; return; }
+    if(_st.vista==='mes') return _renderMes();
     var nAt=((d.filtros&&d.filtros.lojas)||[]).filter(function(l){ return l.ativo&&(!_st.rede||l.rede===_st.rede)&&(!_st.loja||l.id===_st.loja); }).length;
     var pRec=t.valor?t.rec/t.valor*100:0, mDia=t.dias?t.valor/t.dias:0, mRec=t.dias?t.rec/t.dias:0;
     var P=_st.prod?_prodSel():null;
     var melhor=(d.serie||[]).reduce(function(m,x){ return (!m||+x.valor>+m.valor)?x:m; },null);
     var un=(d.unidades||[]).slice(0,2).map(function(u){ return _num(u.vol,1)+' '+_esc(u.un.toLowerCase()); }).join(' + ');
     var h='<div class="kpis tv-kpis">'
-      +_k('Valor vendido',_brl(t.valor),_varH(t.valor,a.valor)+' vs. período anterior ('+_brC(d.ant_ini)+'–'+_brC(d.ant_fim)+')','acc')
-      +_k('A receber (tabela Sankhya)',_brl(t.rec),_num(pRec,0)+'% do valor vendido · '+_varH(t.rec,a.rec))
-      +_k('Volume vendido',_num(t.vol,1),(un||'')+' · '+_varH(t.vol,a.vol))
+      +_k('Valor vendido',_brl(t.valor),_varH(cp.valor,a.valor)+' vs. '+_refTxt()+', dias iguais','acc')
+      +_k('A receber (tabela Sankhya)',_brl(t.rec),_num(pRec,0)+'% do valor vendido · '+_varH(cp.rec,a.rec))
+      +_k('Volume vendido',_num(t.vol,1),(un||'')+' · '+_varH(cp.vol,a.vol))
       +_k('Média por dia',_brl(mDia),t.dias+' dia'+(t.dias===1?'':'s')+' com venda · a receber '+_brlC(mRec)+'/dia')
-      +_k('Lojas com venda',t.lojas+(nAt?' <small>de '+nAt+'</small>':''),'ativas no FreezeStock'+(a.lojas&&a.lojas!==t.lojas?' · antes '+a.lojas:''))
+      +_k('Lojas com venda',t.lojas+(nAt?' <small>de '+nAt+'</small>':''),'ativas no FreezeStock')
       +(P?_k('Melhor dia',melhor?_brC(melhor.dia):'—',melhor?_brl(melhor.valor)+' · '+_num(melhor.vol,1)+' '+_esc(P.un.toLowerCase())+' · '+SEM[_dowIso(melhor.dia)]:'')
          :_k('Produtos vendidos',_num(t.prods,0),_num(t.n,0)+' lançamentos'))
       +'</div>';
     if(P){ var tl=(_lista&&_lista.tot&&_lista.tot.valor)||0; h+='<div class="tv-prodbar">'+_ic('box',16)+'<div><b>'+_esc(P.descricao)+'</b><span>Cód. '+_esc(P.codigo)+' · '+_esc(P.secao)+' / '+_esc(P.grupo)+(tl?' · '+_num(t.valor/tl*100,1)+'% do valor vendido no período':'')+'</span></div><button class="btn btn-secondary btn-sm" onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')">Ver todos os produtos</button></div>'; }
     if(t.sem_preco) h+='<div class="tv-aviso">'+_ic('alert',14)+' '+_num(t.sem_preco,0)+' lançamento'+(t.sem_preco===1?'':'s')+' sem preço na tabela do Sankhya da loja: entram no valor vendido, mas não no a receber.</div>';
+    h+=_avisos();
     h+='<div class="tv-g2"><div class="panel tv-ch"><div class="panel-h"><div><b>Vendas por dia'+(P?' deste produto':'')+'</b><small>barras = valor vendido · linha = '+(P?'quantidade ('+_esc(P.un.toLowerCase())+')':'a receber')+(P&&melhor?' · barra em destaque = melhor dia ('+_brC(melhor.dia)+')':'')+'</small></div></div><div class="tv-cv"><canvas id="tvCvSerie"></canvas></div></div>'
       +'<div class="panel tv-ch"><div class="panel-h"><div><b>'+(P?(_st.loja?'Por rede':'Por loja'):(_st.rede||_st.loja?'Por seção':'Por rede'))+'</b><small>participação no valor vendido'+(P?' deste produto':'')+'</small></div></div><div class="tv-cv tv-cvd"><canvas id="tvCvRede"></canvas></div><div class="tv-leg" id="tvLeg"></div></div></div>';
     h+='<div class="tv-g2 tv-g2b">'+_tabLojas()+'<div class="panel tv-ch"><div class="panel-h"><div><b>Dia da semana</b><small>média de valor vendido nos dias com venda'+(P?' deste produto':'')+'</small></div></div><div class="tv-cv tv-cvs"><canvas id="tvCvSem"></canvas></div></div></div>';
@@ -34896,27 +34923,28 @@ var _TERC=(function(){
     _graficos();
   }
   function _k(l,v,s,cls){ return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kpi-l">'+l+'</div><div class="kpi-v">'+v+'</div><div class="kpi-d">'+s+'</div></div>'; }
-  function _ord(lista,campo){ return lista.slice().sort(function(x,y){ if(campo==='nome'||campo==='descricao') return String(x[campo]).localeCompare(String(y[campo])); if(campo==='var') return (_var(y.valor,y.valor_ant)||-1e9)-(_var(x.valor,x.valor_ant)||-1e9); return (Number(y[campo])||0)-(Number(x[campo])||0); }); }
+  function _vN(x){ var v=_var(x.comp,x.ant); return v==null?-1e9:v; }
+  function _ord(lista,campo){ return lista.slice().sort(function(x,y){ if(campo==='nome'||campo==='descricao') return String(x[campo]).localeCompare(String(y[campo])); if(campo==='var') return _vN(y)-_vN(x); return (Number(y[campo])||0)-(Number(x[campo])||0); }); }
   function _th(lbl,campo,tipo,cls){ var on=(tipo==='l'?_st.ordLoja:_st.ordProd)===campo; return '<th class="'+(cls||'')+' tv-th'+(on?' on':'')+'" onclick="_TERC.ordenar(\''+tipo+'\',\''+campo+'\')">'+lbl+(on?' ▾':'')+'</th>'; }
   function ordenar(tipo,campo){ if(tipo==='l') _st.ordLoja=campo; else _st.ordProd=campo; _render(); }
   function _tabLojas(){
-    var L=_ord(_d.lojas||[],_st.ordLoja), max=Math.max.apply(null,L.map(function(x){ return x.valor; }).concat([1])), tot=_d.tot.valor||1;
+    var L=_ord((_d.lojas||[]).filter(function(x){ return +x.valor; }),_st.ordLoja), max=Math.max.apply(null,L.map(function(x){ return x.valor; }).concat([1])), tot=_d.tot.valor||1;
     return '<div class="panel tv-tab"><div class="panel-h"><div><b>Ranking de lojas</b><small>clique numa loja para ver só ela</small></div>'+(_st.loja?'<button class="btn btn-secondary btn-sm" onclick="_TERC.filtro(\'loja\',\'\')">Ver todas</button>':'')+'</div>'
       +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr><th class="num">#</th>'+_th('Loja','nome','l')+_th('Valor vendido','valor','l','num')+_th('Var.','var','l','num')+_th('A receber','rec','l','num hm')+_th('Volume','vol','l','num hm')+_th('Dias','dias','l','num hm')+'<th class="hm">Última</th></tr></thead><tbody>'
       +L.map(function(l,i){ return '<tr class="tv-click" onclick="_TERC.verLoja(\''+l.id+'\')"><td class="num tv-mut">'+(i+1)+'</td><td><div class="tv-nm">'+_esc(l.nome)+'</div><div class="tv-sm">'+_esc(l.rede)+(l.cidade?' · '+_esc(l.cidade):'')+'</div><div class="tv-bar-in"><i style="width:'+(l.valor/max*100).toFixed(1)+'%"></i></div></td>'
-        +'<td class="num"><b>'+_brl(l.valor)+'</b><div class="tv-sm">'+_num(l.valor/tot*100,1)+'% do total</div></td><td class="num">'+_varH(l.valor,l.valor_ant)+'</td>'
+        +'<td class="num"><b>'+_brl(l.valor)+'</b><div class="tv-sm">'+_num(l.valor/tot*100,1)+'% do total</div></td><td class="num">'+_varH(l.comp,l.ant)+'</td>'
         +'<td class="num hm">'+_brl(l.rec)+'<div class="tv-sm">'+(l.valor?_num(l.rec/l.valor*100,0):0)+'%</div></td><td class="num hm">'+_num(l.vol,1)+'</td><td class="num hm">'+l.dias+'</td><td class="hm tv-sm">'+_brC(l.ult)+'</td></tr>'; }).join('')
       +'</tbody></table></div></div>';
   }
   function _tabProd(){
-    var q=String(_st.qProd||'').toLowerCase(), P=_ord((_st.prod&&_lista?_lista.produtos:_d.produtos)||[],_st.ordProd).filter(function(p){ return !q||(p.descricao+' '+p.codigo+' '+p.secao+' '+p.grupo).toLowerCase().indexOf(q)>=0; });
+    var q=String(_st.qProd||'').toLowerCase(), P=_ord((_st.prod&&_lista?_lista.produtos:_d.produtos)||[],_st.ordProd).filter(function(p){ return +p.valor&&(!q||(p.descricao+' '+p.codigo+' '+p.secao+' '+p.grupo).toLowerCase().indexOf(q)>=0); });
     var n=P.length, lim=_st.todosProd?n:Math.min(n,25), tot=(_st.prod&&_lista?_lista.tot.valor:_d.tot.valor)||1;
     if(_st.prod&&!_st.todosProd){ var ix=P.findIndex(function(p){ return p.codigo===_st.prod; }); if(ix>=lim){ var sp=P.splice(ix,1)[0]; P.unshift(sp); } }
     return '<div class="panel tv-tab"><div class="panel-h"><div><b>Produtos</b><small>'+n+' produto'+(n===1?'':'s')+' vendidos no período · clique num produto para ver só as vendas dele</small></div><input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)"></div>'
       +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr>'+_th('Produto','descricao','p')+'<th class="hm">Seção / grupo</th>'+_th('Volume','vol','p','num')+_th('Valor vendido','valor','p','num')+_th('Var.','var','p','num hm')+_th('A receber','rec','p','num hm')+_th('Lojas','lojas','p','num hm')+'</tr></thead><tbody>'
       +P.slice(0,lim).map(function(p){ return '<tr class="tv-click'+(p.codigo===_st.prod?' tv-sel-row':'')+'" onclick="_TERC.verProd(\''+_esc(p.codigo)+'\')"><td><div class="tv-nm">'+_esc(p.descricao)+'</div><div class="tv-sm">Cód. '+_esc(p.codigo)+'</div></td><td class="hm tv-sm">'+_esc(p.secao)+'<br>'+_esc(p.grupo)+'</td>'
         +'<td class="num">'+_num(p.vol,1)+' <span class="tv-sm">'+_esc(p.un.toLowerCase())+'</span></td><td class="num"><b>'+_brl(p.valor)+'</b><div class="tv-sm">'+_num(p.valor/tot*100,1)+'%</div></td>'
-        +'<td class="num hm">'+_varH(p.valor,p.valor_ant)+'</td><td class="num hm">'+_brl(p.rec)+'</td><td class="num hm">'+p.lojas+'</td></tr>'; }).join('')
+        +'<td class="num hm">'+_varH(p.comp,p.ant)+'</td><td class="num hm">'+_brl(p.rec)+'</td><td class="num hm">'+p.lojas+'</td></tr>'; }).join('')
       +'</tbody></table></div>'
       +(n>25?'<div class="dt-foot"><span>Mostrando '+lim+' de '+n+'</span><button class="btn btn-ghost btn-sm" onclick="_TERC.todosProd()">'+(_st.todosProd?'Mostrar só os 25 primeiros':'Mostrar todos')+'</button></div>':'')+'</div>';
   }
@@ -34926,7 +34954,7 @@ var _TERC=(function(){
 
   async function _graficos(){
     try{ await _loadChartJs(); }catch(e){ return; }
-    if(!window.Chart||!_d) return;
+    if(!window.Chart||!_d||_st.vista==='mes') return;
     var brand=_cssv('--brand'), txt=_cssv('--text-secondary'), grid=_cssv('--border'), ter=_cssv('--text-tertiary'), dark=_cssv('--text');
     var base={ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{display:false} } };
     var s=_d.serie||[], P1=_st.prod?_prodSel():null, mxS=Math.max.apply(null,s.map(function(x){ return +x.valor; }).concat([0]));
@@ -34956,7 +34984,113 @@ var _TERC=(function(){
       options:Object.assign({},base,{ plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:function(c){ return ' Média: '+_brl(c.parsed.y); } } } },
         scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:11}} }, y:{ grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} } } }) });
   }
-  return { init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, verProd:verProd, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd };
+  /* ── Como está o mês ─────────────────────────────────────────────────── */
+  function _refTxt(){ var d=_d||{}, c=d.cmp; if(c==='media') return 'a média dos 3 meses anteriores'; return d.ref_ini?_brC(d.ref_ini)+' a '+_brC(d.ref_fim)+(c==='ano'?'/'+d.ref_ini.slice(0,4):''):'—'; }
+  function _refNome(){ var c=_d.cmp; return c==='mes'?_cap(_mesNome(_mesMais(_d.ini.slice(0,7),-1))):c==='sem4'?'4 semanas antes':c==='media'?'Média 3 meses':c==='ano'?_cap(_mesNome(_d.ini.slice(0,7)))+'/'+(+_d.ini.slice(0,4)-1):'Antes'; }
+  function _brl0(v){ return 'R$ '+Math.round(Number(v)||0).toLocaleString('pt-BR'); }
+  function _sinal(v,z){ v=Number(v)||0; return (v>0?'+ ':v<0?'− ':'')+(z?_brl0:_brl)(Math.abs(v)); }
+  function _difH(a,b,z){ var v=(+a||0)-(+b||0); return '<span class="tv-var '+(v>=0?'up':'dn')+'">'+_sinal(v,z)+'</span>'; }
+  function _sit(x){ var a=+x.comp||0,b=+x.ant||0; if(!a&&!b) return 'sem'; if(!b) return 'novo'; if(!a) return 'parou'; var v=(a-b)/b*100; return v>=5?'subiu':v<=-5?'caiu':'estavel'; }
+  function _avisos(){
+    var d=_d, t=d.tot||{}, cp=d.comp||{}, p=d.par||{}, L=[], fora=(+t.valor||0)-(+cp.valor||0);
+    if(!+(d.ant||{}).valor){
+      var h0=((d.meses||[]).map(function(x){ return x.ini; }).sort())[0];
+      L.push('<b>Não há vendas lançadas para comparar com '+_refTxt()+'.</b> O histórico começa em '+_br(h0)+'.');
+    } else {
+      if(fora>=1) L.push('A comparação usa só os dias que cada loja mandou nos dois períodos. '+_brl(fora)+' de '+_brl(t.valor)+' ficaram fora por não ter dia equivalente.');
+      if((d.cmp==='mes')&&p.fds!==p.ref_fds) L.push('Nos dias comparados há '+p.fds+' domingo'+(p.fds===1?'':'s')+' agora e '+p.ref_fds+' antes, e isso pesa no resultado. <button class="tv-lk" onclick="_TERC.comparar(\'sem4\')">Comparar os mesmos dias da semana</button>');
+    }
+    var ur={}; (d.lojas||[]).forEach(function(l){ if(l.ult&&(!ur[l.rede]||l.ult>ur[l.rede])) ur[l.rede]=l.ult; });
+    var hoje=_iso(new Date()), lim=d.fim<hoje?d.fim:t.ult;
+    if(!_st.prod&&!_st.secao) Object.keys(ur).forEach(function(r){ var n=Math.round((new Date(lim+'T12:00:00')-new Date(ur[r]+'T12:00:00'))/864e5); if(n>=2) L.push('<b>'+_esc(r)+'</b>: última venda lançada em '+_brC(ur[r])+', '+n+' dias atrás das outras.'); });
+    var F=d.fora||[]; if(F.length) L.push('Dias fora do padrão, não entram na comparação: '+F.slice(0,4).map(function(x){ return _esc(x.loja)+' '+_brC(x.dia)+' ('+_brl(x.valor)+'; o normal é '+_brl(x.normal)+')'; }).join(', ')+(F.length>4?' e mais '+(F.length-4):'')+'.');
+    return L.length?'<div class="tv-aviso tv-avisos">'+_ic('alert',14)+'<ul>'+L.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>':'';
+  }
+  function _renderMes(){
+    var d=_d, t=d.tot, a=d.ant||{}, cp=d.comp||{}, c=_el('tvCorpo'), P=_st.prod?_prodSel():null;
+    var ms=d.ini.slice(0,7), ma=_mesMais(ms,-1), nm=_cap(_mesNome(ms)), nma=_cap(_mesNome(ma)), M=d.meses||[];
+    // mês inteiro contra mês inteiro: só lojas que mandaram o mês anterior completo (tolera 2 dias sem venda)
+    var qa=ma.split('-'), nda=new Date(+qa[0],+qa[1],0).getDate(), ok={}, mt={valor:0,agora:0,lojas:0};
+    M.forEach(function(x){ if(x.nivel==='loja'&&x.mes===ma&&x.dias_n>=nda-2){ ok[x.loja]=1; mt.valor+=+x.valor; mt.lojas++; } });
+    M.forEach(function(x){ if(x.nivel==='loja'&&x.mes===ms&&ok[x.loja]) mt.agora+=+x.valor; });
+    if(!mt.lojas) mt=null;
+    var base=mt?mt.lojas+' loja'+(mt.lojas===1?'':'s')+' com '+nma.toLowerCase()+' completo':'';
+    var q=ms.split('-'), nd=new Date(+q[0],+q[1],0).getDate(), rest=ms===_mesAt()?nd-(+String(t.ult).slice(8)):0, tem=+a.valor>0, dif=(+cp.valor||0)-(+a.valor||0), falta=mt?mt.valor-mt.agora:0;
+    var h='<div class="kpis tv-kpis">'
+      +_k('Vendido em '+_mesNome(ms),_brl0(t.valor),'até '+_brC(t.ult)+' · média '+_brlC(t.valor/(t.dias||1))+'/dia','acc')
+      +_k('Contra '+_refNome().toLowerCase(),tem?_varH(cp.valor,a.valor):'—',tem?_brlC(cp.valor)+' contra '+_brlC(a.valor)+' em dias iguais':'sem vendas para comparar','tv-kv')
+      +_k('Diferença',tem?_difH(cp.valor,a.valor,1):'—',tem?(dif>=0?'a mais':'a menos')+' que '+_refNome().toLowerCase():'','tv-kv')
+      +_k('A receber (tabela Sankhya)',_brl0(t.rec),_num(t.valor?t.rec/t.valor*100:0,0)+'% do vendido · '+_varH(cp.rec,a.rec))
+      +_k(nma+' inteiro',mt?_brl0(mt.valor):'—',mt?nm+' já fez '+_num(mt.agora/mt.valor*100,1)+'% · '+base:'nenhuma loja com o mês completo')
+      +(!mt?_k('Volume vendido',_num(t.vol,1),_varH(cp.vol,a.vol)):falta<=0?_k('Acima de '+nma.toLowerCase(),_brl0(-falta),'mesmas '+base)
+        :rest>0?_k('Falta para igualar '+nma.toLowerCase(),_brl0(falta),_brlC(falta/rest)+'/dia nos '+rest+' dia'+(rest===1?'':'s')+' que falta'+(rest===1?'':'m')+' lançar'):_k('Abaixo de '+nma.toLowerCase(),_brl0(falta),'mesmas '+base))
+      +'</div>';
+    if(P) h+='<div class="tv-prodbar">'+_ic('box',16)+'<div><b>'+_esc(P.descricao)+'</b><span>Cód. '+_esc(P.codigo)+' · '+_esc(P.secao)+' / '+_esc(P.grupo)+'</span></div><button class="btn btn-secondary btn-sm" onclick="_TERC.verProd(\''+_esc(_st.prod)+'\')">Ver todos os produtos</button></div>';
+    h+=_avisos();
+    var seg=function(k,ops){ return '<div class="seg tv-mini">'+ops.map(function(o){ return '<button class="'+(_st[k]===o[0]?'on':'')+'" onclick="_TERC.opcao(\''+k+'\',\''+o[0]+'\')">'+o[1]+'</button>'; }).join('')+'</div>'; };
+    var gr=(_st.rede||_st.loja)?(d.secoes||[]).map(function(x){ return {n:x.secao,x:x}; }):(d.redes||[]).map(function(x){ return {n:x.rede,x:x}; });
+    h+='<div class="tv-g2"><div class="panel tv-ch"><div class="panel-h"><div><b>'+nm+' contra '+_refNome().toLowerCase()+'</b><small>'+(_st.graf==='acum'?'valor vendido somado dia a dia':'valor vendido em cada dia')+', só dias comparáveis</small></div>'+seg('graf',[['acum','Acumulado'],['dia','Por dia']])+'</div><div class="tv-cv"><canvas id="tvCvMes"></canvas></div></div>'
+      +'<div class="panel tv-tab"><div class="panel-h"><div><b>'+(_st.rede||_st.loja?'Por seção':'Por rede')+'</b><small>dias comparáveis</small></div></div><div class="dt-wrap"><table class="dt tv-tb"><thead><tr><th>'+(_st.rede||_st.loja?'Seção':'Rede')+'</th><th class="num">'+nm+'</th><th class="num">Diferença</th></tr></thead><tbody>'
+      +gr.map(function(g){ return '<tr><td><div class="tv-nm">'+_esc(g.n)+'</div></td><td class="num"><b>'+_brlC(g.x.comp)+'</b><div class="tv-sm">antes '+_brlC(g.x.ant)+'</div></td><td class="num">'+_varH(g.x.comp,g.x.ant)+'<div class="tv-sm">'+(+g.x.ant||+g.x.comp?_sinal(g.x.comp-g.x.ant):'')+'</div></td></tr>'; }).join('')+'</tbody></table></div></div></div>';
+    h+=_tabMov('l')+_tabMov('p')+_tabMeses(seg);
+    c.innerHTML=h; _grafMes();
+  }
+  function _movLista(t){ return ((t==='l'?_d.lojas:(_st.prod&&_lista?_lista.produtos:_d.produtos))||[]).map(function(x){ return Object.assign({},x,{ s:_sit(x), dif:(+x.comp||0)-(+x.ant||0), pct:_var(x.comp,x.ant) }); }); }
+  function _tabMov(t){
+    var l=t==='l', T=_movLista(t), sk=l?'sitL':'sitP', o=l?_st.ordL:_st.ordP, q=l?'':String(_st.qProd||'').toLowerCase(), n={}, nm=_cap(_mesNome(_d.ini.slice(0,7)));
+    T.forEach(function(x){ n[x.s]=(n[x.s]||0)+1; });
+    if(_st[sk]!=='todas'&&!n[_st[sk]]) _st[sk]='todas';
+    var L=T.filter(function(x){ return (_st[sk]==='todas'||x.s===_st[sk])&&(!q||(x.descricao+' '+x.codigo+' '+x.secao+' '+x.grupo).toLowerCase().indexOf(q)>=0); });
+    L.sort(function(x,y){ if(x.s!==y.s&&(x.s==='sem'||y.s==='sem')) return x.s==='sem'?1:-1; if(o.k==='nome'||o.k==='descricao') return o.d*String(x[o.k]).localeCompare(String(y[o.k])); var a=x[o.k],b=y[o.k]; if(a==null||b==null) return a==null?(b==null?0:1):-1; return o.d*(a-b); });
+    var tot=L.length, lim=(l||_st.todosProd)?tot:Math.min(tot,25);
+    var th=function(r,k,cl){ return '<th class="'+(cl||'')+' tv-th'+(o.k===k?' on':'')+'" onclick="_TERC.ordM(\''+t+'\',\''+k+'\')">'+r+(o.k===k?(o.d>0?' ▴':' ▾'):'')+'</th>'; };
+    var chips='<div class="seg tv-mini tv-sits">'+[['todas','Todos',T.length]].concat(['caiu','subiu','parou','novo','estavel','sem'].filter(function(k){ return n[k]; }).map(function(k){ return [k,SIT[k],n[k]]; })).map(function(x){ return '<button class="'+(_st[sk]===x[0]?'on':'')+'" onclick="_TERC.opcao(\''+sk+'\',\''+x[0]+'\')">'+x[1]+' <small>'+x[2]+'</small></button>'; }).join('')+'</div>';
+    var S=L.reduce(function(a,x){ a.v+=+x.valor||0; a.c+=+x.comp||0; a.a+=+x.ant||0; return a; },{v:0,c:0,a:0});
+    return '<div class="panel tv-tab"><div class="panel-h tv-ph"><div><b>'+(l?'Lojas: quem subiu e quem caiu':'Produtos: o que subiu e o que caiu')+'</b><small>'+(l?'clique numa loja para ver os produtos que explicam':'clique num produto para ver em quais lojas mudou')+' · estável = até 5% de variação</small></div>'
+      +(l&&_st.loja?'<button class="btn btn-secondary btn-sm" onclick="_TERC.filtro(\'loja\',\'\')">Ver todas</button>':'')+(l?'':'<input class="tq-in tv-busca" placeholder="Buscar produto, código ou seção" value="'+_esc(_st.qProd)+'" oninput="_TERC.buscaProd(this.value)">')
+      +'<button class="btn btn-secondary btn-sm" onclick="_TERC.baixar(\''+t+'\')">'+_ic('download',14)+' Excel (CSV)</button></div><div class="tv-sitbar">'+chips+'</div>'
+      +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr>'+th(l?'Loja':'Produto',l?'nome':'descricao')+th('Total no mês','valor','num hm')+th(nm+', dias iguais','comp','num')+th(_refNome(),'ant','num hm')+th('Diferença','dif','num')+th('Var.','pct','num')+(l?th('Dias comparados','dias_comp','num hm')+'<th class="hm">Última</th>':th('Lojas','lojas','num hm'))+'</tr></thead><tbody>'
+      +L.slice(0,lim).map(function(x){ var sem=x.s==='sem'; return '<tr class="tv-click'+(!l&&x.codigo===_st.prod?' tv-sel-row':'')+'" onclick="'+(l?'_TERC.verLoja(\''+x.id+'\')':'_TERC.verProd(\''+_esc(x.codigo)+'\')')+'"><td><div class="tv-nm">'+_esc(l?x.nome:x.descricao)+'</div><div class="tv-sm">'+(l?_esc(x.rede)+(x.cidade?' · '+_esc(x.cidade):''):'Cód. '+_esc(x.codigo)+' · '+_esc(x.secao))+'</div></td>'
+        +'<td class="num hm">'+_brl(x.valor)+'</td><td class="num"><b>'+(sem?'—':_brl(x.comp))+'</b></td><td class="num hm">'+(sem?'—':_brl(x.ant))+'</td><td class="num">'+(sem?'<span class="tv-na">—</span>':_difH(x.comp,x.ant))+'</td>'
+        +'<td class="num">'+(x.s==='novo'?'<span class="tv-tag">Novo</span>':x.s==='parou'?'<span class="tv-tag dn">Parou</span>':_varH(x.comp,x.ant))+'</td>'
+        +(l?'<td class="num hm">'+(x.dias_comp||0)+'</td><td class="hm tv-sm">'+_brC(x.ult)+'</td>':'<td class="num hm">'+(x.lojas||0)+'</td>')+'</tr>'; }).join('')
+      +(tot?'<tr class="tv-tot"><td>Total ('+tot+')</td><td class="num hm">'+_brl(S.v)+'</td><td class="num">'+_brl(S.c)+'</td><td class="num hm">'+_brl(S.a)+'</td><td class="num">'+_difH(S.c,S.a)+'</td><td class="num">'+_varH(S.c,S.a)+'</td><td class="hm"'+(l?' colspan="2"':'')+'></td></tr>':'<tr><td colspan="8" class="tv-sm">Nada encontrado.</td></tr>')
+      +'</tbody></table></div>'
+      +(!l&&tot>25?'<div class="dt-foot"><span>Mostrando '+lim+' de '+tot+'</span><button class="btn btn-ghost btn-sm" onclick="_TERC.todosProd()">'+(_st.todosProd?'Mostrar só os 25 primeiros':'Mostrar todos')+'</button></div>':'')+'</div>';
+  }
+  function _tabMeses(seg){
+    var M=_d.meses||[], ms=[]; M.forEach(function(x){ if(x.nivel==='total'&&ms.indexOf(x.mes)<0) ms.push(x.mes); }); ms.sort(); ms=ms.slice(-6);
+    var niv=_st.loja?'loja':_st.mm, R={}; M.forEach(function(x){ if(x.nivel===niv&&ms.indexOf(x.mes)>=0){ var k=niv==='loja'?x.loja:x.rede; (R[k]=R[k]||{n:k,r:x.rede,m:{}}).m[x.mes]=x; } });
+    var u=ms[ms.length-1], pu=ms[ms.length-2], md=function(x){ return x&&x.dias_n?x.valor_n/x.dias_n:0; };
+    var L=Object.keys(R).map(function(k){ return R[k]; }).sort(function(a,b){ return ((b.m[u]||{}).valor||0)-((a.m[u]||{}).valor||0); });
+    return '<div class="panel tv-tab"><div class="panel-h tv-ph"><div><b>Mês a mês</b><small>total vendido e média por dia com venda; a variação compara as médias por dia de '+(pu?_mesNome(pu)+' e '+_mesNome(u):'cada mês')+'</small></div>'+(_st.loja?'':seg('mm',[['rede','Por rede'],['loja','Por loja']]))+'</div>'
+      +'<div class="dt-wrap"><table class="dt tv-tb"><thead><tr><th>'+(niv==='loja'?'Loja':'Rede')+'</th>'+ms.map(function(m){ return '<th class="num">'+_cap(_mesNome(m)).slice(0,3)+'/'+m.slice(2,4)+(m===_mesAt()?' (parcial)':'')+'</th>'; }).join('')+(pu?'<th class="num">Var. média/dia</th>':'')+'</tr></thead><tbody>'
+      +L.map(function(x){ return '<tr><td><div class="tv-nm">'+_esc(x.n)+'</div></td>'+ms.map(function(m){ var y=x.m[m]; return '<td class="num">'+(y?'<b>'+_brl(y.valor)+'</b><div class="tv-sm">'+_brlC(md(y))+'/dia · '+y.dias+' dia'+(y.dias===1?'':'s')+'</div>':'<span class="tv-na">—</span>')+'</td>'; }).join('')+(pu?'<td class="num">'+_varH(md(x.m[u]),md(x.m[pu]))+'</td>':'')+'</tr>'; }).join('')
+      +(L.length>1?'<tr class="tv-tot"><td>Total</td>'+ms.map(function(m){ var y=M.find(function(z){ return z.nivel==='total'&&z.mes===m; }); return '<td class="num">'+(y?_brl(y.valor):'—')+'</td>'; }).join('')+(pu?'<td></td>':'')+'</tr>':'')
+      +'</tbody></table></div></div>';
+  }
+  function baixar(t){
+    var l=t==='l', nf=function(v){ return v==null?'':(Math.round(v*100)/100).toString().replace('.',','); }, cel=function(v){ v=String(v==null?'':v); if(/^[=+\-@]/.test(v)&&!/^-?[\d,]+$/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; };
+    var cab=(l?['Loja','Rede','Cidade']:['Código','Produto','Seção']).concat(['Situação','Total no mês','Dias iguais: atual','Dias iguais: '+_refNome(),'Diferença R$','Variação %',l?'Dias comparados':'Lojas']);
+    var N={subiu:'Subiu',caiu:'Caiu',parou:'Parou',novo:'Novo',estavel:'Estável',sem:'Sem comparação'};
+    var li=_movLista(t).sort(function(a,b){ return a.dif-b.dif; }).map(function(x){ return (l?[x.nome,x.rede,x.cidade]:[x.codigo,x.descricao,x.secao]).concat([N[x.s],nf(x.valor),nf(x.comp),nf(x.ant),nf(x.dif),nf(x.pct),l?x.dias_comp:x.lojas]); });
+    var b=new Blob(['\ufeff'+[cab].concat(li).map(function(r){ return r.map(cel).join(';'); }).join('\r\n')],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='terceirizadas_'+(l?'lojas':'produtos')+'_'+_d.ini.slice(0,7)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+  }
+  async function _grafMes(){
+    try{ await _loadChartJs(); }catch(e){ return; }
+    var cv=_el('tvCvMes'); if(!window.Chart||!_d||!cv) return;
+    if(_chMes){ try{ _chMes.destroy(); }catch(e){} }
+    var brand=_cssv('--brand'), txt=_cssv('--text-secondary'), grid=_cssv('--border'), ter=_cssv('--text-tertiary');
+    var S=(_d.serie||[]).filter(function(x){ return +x.comp||+x.ant; }), ac=_st.graf==='acum', sa=0, sb=0;
+    var A=S.map(function(x){ sa+=+x.comp; return ac?sa:+x.comp; }), B=S.map(function(x){ sb+=+x.ant; return ac?sb:+x.ant; });
+    var ds=ac?[{ label:_cap(_mesNome(_d.ini.slice(0,7))), data:A, borderColor:brand, backgroundColor:brand, borderWidth:3, pointRadius:2, tension:.2 },{ label:_refNome(), data:B, borderColor:'#A3A3A3', backgroundColor:'#A3A3A3', borderWidth:2, borderDash:[5,4], pointRadius:0, tension:.2 }]
+      :[{ label:_cap(_mesNome(_d.ini.slice(0,7))), data:A, backgroundColor:brand, borderRadius:3 },{ label:_refNome(), data:B, backgroundColor:'#A3A3A3', borderRadius:3 }];
+    _chMes=new Chart(cv.getContext('2d'),{ type:ac?'line':'bar', data:{ labels:S.map(function(x){ return _brC(x.dia); }), datasets:ds }, options:{ responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,color:txt,font:{size:11}}}, tooltip:{ callbacks:{ title:function(it){ var x=S[it[0].dataIndex]; return _brC(x.dia)+' · '+SEM[_dowIso(x.dia)]; }, label:function(c){ return ' '+c.dataset.label+': '+_brl(c.parsed.y); }, afterBody:function(it){ var k=it[0].dataIndex, v=_var(A[k],B[k]); return v==null?[]:['Diferença: '+_sinal(A[k]-B[k])+' ('+_pct(v)+')']; } } } },
+      scales:{ x:{ grid:{display:false}, ticks:{color:ter,font:{size:10},maxRotation:0,autoSkip:true} }, y:{ beginAtZero:true, grid:{color:grid}, border:{display:false}, ticks:{color:ter,font:{size:10},callback:function(v){ return _brlC(v); }} } } } });
+  }
+  return { vista:vista, mes:mes, comparar:comparar, opcao:opcao, ordM:ordM, baixar:baixar, init:init, carregar:carregar, periodo:periodo, data:data, filtro:filtro, verLoja:verLoja, verProd:verProd, ordenar:ordenar, buscaProd:buscaProd, todosProd:todosProd };
 })();
 window._TERC=_TERC;
 </script>
@@ -34969,6 +35103,7 @@ window._TERC=_TERC;
 #mod-terceirizadas .tv-bar .grow{flex:1;}
 #mod-terceirizadas .tv-per button{padding:7px 13px;font-size:13px;}
 #mod-terceirizadas .tv-sel{min-width:170px;max-width:240px;height:34px;}
+#mod-terceirizadas .tv-sel.tv-mes{min-width:250px;max-width:none;}
 #mod-terceirizadas .tv-dt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary);}
 #mod-terceirizadas .tv-dt input{height:34px;}
 #mod-terceirizadas .tv-load{display:flex;align-items:center;gap:10px;padding:60px;justify-content:center;color:var(--text-secondary);}
@@ -35032,6 +35167,25 @@ window._TERC=_TERC;
 #mod-terceirizadas tr.tv-sel-row td{background:var(--s2);}
 #mod-terceirizadas tr.tv-sel-row td:first-child{box-shadow:inset 3px 0 0 var(--brand);}
 @media(max-width:640px){#mod-terceirizadas .tv-chip{max-width:100%;flex:1 1 100%;}#mod-terceirizadas .tv-prodbar{flex-wrap:wrap;}}
+#mod-terceirizadas .tv-abas{align-self:flex-start;}
+#mod-terceirizadas .tv-abas button{padding:8px 18px;font-size:13.5px;font-weight:600;}
+#mod-terceirizadas .tv-cmp{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-secondary);}
+#mod-terceirizadas .tv-cmp .tv-sel{max-width:310px;}
+#mod-terceirizadas .tv-kv .tv-var{font-size:inherit;}
+#mod-terceirizadas .tv-avisos{align-items:flex-start;}
+#mod-terceirizadas .tv-avisos>svg{flex:none;margin-top:2px;}
+#mod-terceirizadas .tv-avisos ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;}
+#mod-terceirizadas .tv-lk{border:0;min-height:0;height:auto;line-height:inherit;background:none;padding:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;}
+#mod-terceirizadas .tv-mini button{padding:5px 11px;font-size:12px;}
+#mod-terceirizadas .tv-mini small{opacity:.7;}
+#mod-terceirizadas .tv-ph{flex-wrap:wrap;gap:8px;}
+#mod-terceirizadas .tv-ph>div:first-child{flex:1 1 260px;}
+#mod-terceirizadas .tv-sitbar{padding:10px 14px;overflow-x:auto;}
+#mod-terceirizadas .tv-sits{display:inline-flex;white-space:nowrap;}
+#mod-terceirizadas .tv-tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--s2);color:var(--text-secondary);}
+#mod-terceirizadas .tv-tag.dn{color:var(--red,#dc2626);}
+#mod-terceirizadas .tv-tot td{font-weight:700;border-top:2px solid var(--border);background:var(--s2);}
+@media(max-width:640px){#mod-terceirizadas .tv-cmp{flex:1 1 100%;flex-wrap:wrap;}#mod-terceirizadas .tv-cmp .tv-sel{max-width:none;}#mod-terceirizadas .tv-abas{align-self:stretch;}#mod-terceirizadas .tv-abas button{flex:1;padding:8px 6px;}}
 </style>
 </body>
 </html>
