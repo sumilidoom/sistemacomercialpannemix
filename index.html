@@ -26739,6 +26739,7 @@ const _BI = (function(){
 
     h += '</div>';
 
+    if(!_escopoRep) h += '<div class="bi-bf" id="biBf"></div>';
     h += '<div class="bi-ffoot">'
       + '<span class="bi-fhint">Os filtros de período e de dimensão valem para todos os gráficos e para o detalhamento.</span>'
       + '<div class="bi-fg-acoes">'
@@ -26915,9 +26916,68 @@ const _BI = (function(){
       _dados.topCli  = _arr(res[4]);
       _dados.topProd = _arr(res[5]);
       _render();
+      _bfCarregar();
     }catch(e){
       corpo.innerHTML = '<div class="panel"><div class="empty bi-vazio">'+_ico('alert',32)+'<div>Erro na consulta: '+_esc(e.message)+'</div></div></div>';
     }
+  }
+
+
+  // ── Clientes BF Pães: venda direta fora do total (mesma regra do Painel de Vendas) ──
+  var _bf = { lista:null, aberto:false, msg:'', err:'' };
+  async function _bfCarregar(){
+    if(_escopoRep || !document.getElementById('biBf')) return;
+    try{ _bf.lista = _arr(await _rpc('bi_bf_lista', { p_ini:_f.ini, p_fim:_f.fim })); _bf.err=''; }
+    catch(e){ _bf.lista = null; _bf.err = e.message||String(e); }
+    _bfRender();
+  }
+  function _bfRender(){
+    var el = document.getElementById('biBf'); if(!el) return;
+    if(_bf.err){ el.innerHTML = '<span class="bi-bf-t">Clientes BF Pães</span><span class="bi-fhint">Não foi possível carregar a lista ('+_esc(_bf.err)+').</span>'; return; }
+    if(!_bf.lista){ el.innerHTML = ''; return; }
+    var L = _bf.lista, tot = L.reduce(function(a,x){ return a+(Number(x.v)||0); },0);
+    var h = '<div class="bi-bf-l"><span class="bi-bf-t">Clientes BF Pães</span>'
+      + '<span>A venda direta de <b>'+L.length+' clientes</b> fica fora do total (eles contam só pela TOP 1966)'
+      + ' · <b>'+_fmtBRL(tot)+'</b> fora no período</span>'
+      + '<button type="button" class="btn btn-secondary btn-sm" onclick="_BI.bfAbrir()">'+(_bf.aberto?'Fechar lista':'Ver e editar lista')+'</button></div>';
+    if(_bf.aberto){
+      var naLista = {}; L.forEach(function(x){ naLista[x.cd]=1; });
+      var cand = ((_meta&&_meta.clientes)||[]).filter(function(c){ return !naLista[c.cd]; });
+      h += '<div class="bi-bf-box">'
+        + '<div class="bi-bf-add"><input class="bi-bf-in" id="biBfIn" list="biBfDl" placeholder="Digite o nome ou o código do cliente">'
+        + '<datalist id="biBfDl">'+cand.slice(0,3000).map(function(c){ return '<option value="'+_esc(c.nm+' ('+c.cd+')')+'">'; }).join('')+'</datalist>'
+        + '<button type="button" class="btn btn-primary btn-sm" onclick="_BI.bfAdd()">Adicionar à lista</button></div>'
+        + (_bf.msg?'<div class="bi-bf-msg">'+_esc(_bf.msg)+'</div>':'')
+        + '<div class="bi-bf-chips">'+L.map(function(x){
+            return '<span class="bi-bf-c" title="'+_esc('Na lista desde '+(x.em?new Date(x.em).toLocaleDateString('pt-BR'):'—')+(x.por?' · '+x.por:''))+'">'
+              + _esc(x.nm)+' <small>('+_esc(x.cd)+')</small>'+(Number(x.v)?' <small>· '+_fmtBRL(x.v)+'</small>':'')
+              + '<button type="button" onclick="_BI.bfDel(\''+_esc(x.cd)+'\')" title="Tirar da lista">×</button></span>';
+          }).join('')+'</div>'
+        + '<div class="bi-fhint">Vale para todos os usuários da Análise Comercial. A lista do Painel de Vendas fica no navegador de quem a edita: mantenha as duas iguais.</div>'
+        + '</div>';
+    }
+    el.innerHTML = h;
+  }
+  function bfAbrir(){ _bf.aberto = !_bf.aberto; _bf.msg=''; _bfRender(); }
+  async function bfAdd(){
+    var inp = document.getElementById('biBfIn'); var v = (inp&&inp.value||'').trim(); if(!v) return;
+    var cl = (_meta&&_meta.clientes)||[], m = /\(([^()]+)\)\s*$/.exec(v), achou = null;
+    if(m) achou = cl.find(function(c){ return String(c.cd)===m[1]; });
+    if(!achou && /^\d+$/.test(v)) achou = cl.find(function(c){ return String(c.cd)===v; }) || { cd:v, nm:'' };
+    if(!achou){ var q=v.toLowerCase(), c2=cl.filter(function(c){ return (c.nm||'').toLowerCase().indexOf(q)>=0; }); if(c2.length===1) achou=c2[0]; }
+    if(!achou){ _bf.msg = 'Não encontrei um cliente único para "'+v+'". Escolha um da lista ou digite o código.'; _bfRender(); return; }
+    if(!confirm('Tirar a venda direta de '+(achou.nm||('cliente '+achou.cd))+' ('+achou.cd+') do total da Análise Comercial?')) return;
+    var por = ''; try{ por = (typeof currentRep!=='undefined' && currentRep && currentRep.nome) || (typeof loginTarget!=='undefined' && loginTarget) || ''; }catch(e){}
+    try{ await _rpc('bi_bf_add', { p_cod:String(achou.cd), p_nome:achou.nm||'', p_por:por||'Gestor' }); _bf.msg = (achou.nm||achou.cd)+' entrou na lista.'; }
+    catch(e){ _bf.msg = 'Erro ao salvar: '+(e.message||e); _bfRender(); return; }
+    await _bfCarregar(); atualizar();
+  }
+  async function bfDel(cd){
+    var x = (_bf.lista||[]).find(function(i){ return String(i.cd)===String(cd); });
+    if(!confirm('Tirar '+(x?x.nm:cd)+' da lista? A venda direta dele volta a contar no total.')) return;
+    try{ await _rpc('bi_bf_del', { p_cod:String(cd) }); _bf.msg = (x?x.nm:cd)+' saiu da lista.'; }
+    catch(e){ _bf.msg = 'Erro ao salvar: '+(e.message||e); _bfRender(); return; }
+    await _bfCarregar(); atualizar();
   }
 
   // ── render principal ────────────────────────────────────────
@@ -27535,6 +27595,7 @@ const _BI = (function(){
     init: init,
     recarregar: recarregar,
     atualizar: atualizar,
+    bfAbrir: bfAbrir, bfAdd: bfAdd, bfDel: bfDel,
     preset: preset,
     setData: setData,
     limpar: limpar,
@@ -33055,6 +33116,18 @@ body.pnx-shell #mgr-reps,body.pnx-shell #mgr-armazenamento{padding:0;}
 #mod-bi.so-farol #biSubAnalise,#mod-bi.so-farol #biEscopo,#mod-bi.so-farol .bi-info{display:none !important;}
 #mod-bi .bi-ffoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);}
 #mod-bi .bi-fhint{font-size:12px;color:var(--text-tertiary);}
+#mod-bi .bi-bf{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary);}
+#mod-bi .bi-bf:empty{display:none;}
+#mod-bi .bi-bf-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+#mod-bi .bi-bf-t{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-tertiary);}
+#mod-bi .bi-bf-box{margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--s2);display:flex;flex-direction:column;gap:10px;}
+#mod-bi .bi-bf-add{display:flex;gap:8px;flex-wrap:wrap;}
+#mod-bi .bi-bf-add .bi-bf-in{flex:1 1 280px;max-width:480px;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:var(--s1);color:var(--text);font:inherit;}
+#mod-bi .bi-bf-msg{font-size:12.5px;color:var(--brand);font-weight:600;}
+#mod-bi .bi-bf-chips{display:flex;flex-wrap:wrap;gap:6px;}
+#mod-bi .bi-bf-c{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--s1);font-size:12px;color:var(--text);}
+#mod-bi .bi-bf-c small{color:var(--text-tertiary);}
+#mod-bi .bi-bf-c button{border:0;background:none;color:var(--red,#dc2626);cursor:pointer;font-size:15px;line-height:1;padding:0 5px;min-height:0;height:auto;}
 #mod-bi .bi-ffoot .bi-fg-acoes{margin-left:auto;}
 
 /* ═══ Faróis de pedidos ═════════════════════════════════════════════════ */
